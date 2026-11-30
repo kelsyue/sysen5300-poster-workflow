@@ -1,0 +1,600 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 40903,
+  "tokens_out": 30553,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Price Manipulation Attacks have caused billions of dollars in losses.",
+        "poster_quote": "Price Manipulation Attacks have caused billions of dollars in losses.",
+        "label": "supported",
+        "paper_evidence": "Such exploits have resulted in billions of dollars in financial losses and severely compromised the economic stability of the decentralized ecosystem [6].",
+        "reason": "Section I, page 1. The paper explicitly states that price manipulation attacks have caused billions of dollars in losses."
+      },
+      {
+        "id": 2,
+        "text": "Transaction methods miss contract semantics.",
+        "poster_quote": "Transaction methods miss contract semantics;",
+        "label": "supported",
+        "paper_evidence": "Transaction-centric methods lack awareness of contract execution semantics, making them prone to false positives under legitimate market volatility",
+        "reason": "Abstract, page 1. The paper states that transaction-centric methods lack awareness of contract execution semantics."
+      },
+      {
+        "id": 3,
+        "text": "Static analysis ignores runtime exploitability.",
+        "poster_quote": "static analysis ignores runtime exploitability.",
+        "label": "supported",
+        "paper_evidence": "while static contract analyses ignore real transaction behaviors and frequently report vulnerabilities that are infeasible to exploit in practice.",
+        "reason": "Abstract, page 1. The paper states that static contract analyses ignore real transaction behaviors and report vulnerabilities that are infeasible to exploit."
+      },
+      {
+        "id": 4,
+        "text": "DeFiFusion combines both transaction methods and static analysis.",
+        "poster_quote": "DeFiFusion combines both",
+        "label": "supported",
+        "paper_evidence": "We present DeFiFusion, a dual-modal PMA detection framework that closes this gap by jointly modeling transaction events and smart contract semantics within a unified pipeline.",
+        "reason": "Abstract, page 1. The paper introduces DeFiFusion as a framework that jointly models transaction events and smart contract semantics."
+      },
+      {
+        "id": 5,
+        "text": "Event and contract features provide complementary evidence.",
+        "poster_quote": "event and contract features providing complementary evidence.",
+        "label": "supported",
+        "paper_evidence": "confirming that the two modalities supply complementary evidence and that T5-RPE is decisive for generalization.",
+        "reason": "Section IV-D, page 9. The paper confirms that the two modalities (events and contracts) supply complementary evidence."
+      },
+      {
+        "id": 6,
+        "text": "Events use feature families capturing semantics, anomalies, timing, and structure.",
+        "poster_quote": "Events use feature families capturing semantics, anomalies, timing, and structure.",
+        "label": "supported",
+        "paper_evidence": "our encoding characterizes each event from three complementary perspectives: basic features describe intrinsic event attributes, core price manipulation risk features explicitly model manipulation-related behavioral signals, and global features capture broader statistical context across the event sequence.",
+        "reason": "Section III-B, page 3. The paper describes the three feature perspectives (basic, core risk, and global) which capture semantics, anomalies, timing, and structure."
+      },
+      {
+        "id": 7,
+        "text": "Basic features encode position, address, name, topics, payload, and 12 business categories.",
+        "poster_quote": "Basic features encode position, address, name, topics, payload, and 12 business categories.",
+        "label": "supported",
+        "paper_evidence": "Deconstructing an event yields the tuple et = (nt , at , mt , Tt , dt ), comprising the event number, the emitting contract address, the event name, the indexed topics, and the data payload",
+        "reason": "Section III-B1, page 3. The basic features encode the event number (position), address, name, topics, payload, and map names to 12 business categories."
+      },
+      {
+        "id": 8,
+        "text": "Address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies.",
+        "poster_quote": "Address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies.",
+        "label": "supported",
+        "paper_evidence": "Numeric payloads x are clipped to x̄ = clip(x, ±1020 ) and compressed by a saturated logarithmic map. This transformation tames the ∼!60 orders of magnitude spanned by raw token amounts, amplified by heterogeneous decimals conventions, while remaining strictly monotone in |x|.",
+        "reason": "Section III-B1, page 4. The paper details how address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies."
+      },
+      {
+        "id": 9,
+        "text": "Manipulation-risk features fuse abnormal amounts, volatility, routing, self-reference, and high-frequency activity with fixed weights.",
+        "poster_quote": "Manipulation-risk features fuse abnormal amounts, volatility, routing, self-reference, and high-frequency activity with fixed weights,",
+        "label": "supported",
+        "paper_evidence": "And the fusion uses fixed a priori weights, so the risk feature requires no labeled attack data to construct.",
+        "reason": "Section III-B2, page 4. The paper describes the multi-source risk fusion which aggregates abnormal amounts, volatility, routing, self-reference, and high-frequency activity using fixed weights."
+      },
+      {
+        "id": 10,
+        "text": "Manipulation-risk features fuse features without attack labels.",
+        "poster_quote": "without attack labels.",
+        "label": "supported",
+        "paper_evidence": "And the fusion uses fixed a priori weights, so the risk feature requires no labeled attack data to construct.",
+        "reason": "Section III-B2, page 4. The paper explicitly states that the risk feature requires no labeled attack data to construct."
+      },
+      {
+        "id": 11,
+        "text": "Global features summarize field density and payload scale.",
+        "poster_quote": "Global features summarize field density and payload scale.",
+        "label": "supported",
+        "paper_evidence": "Global features complement the fine-grained local features with two macro-level metrics. Field filling density, the proportion of non-null values in an event tuple, separates highly structured malicious manipulations from rudimentary transfers. Structural payload scale, the normalized cumulative character length of key textual fields (address, name, and topics), reflects the depth of the underlying contract execution logic and exposes manipulation patterns concealed within protracted execution flows.",
+        "reason": "Section III-B3, page 5. The paper defines global features as field filling density and structural payload scale."
+      },
+      {
+        "id": 12,
+        "text": "DeFiFusion outperformed transaction and contract-only detectors.",
+        "poster_quote": "DeFiFusion outperformed transaction and contract-only detectors.",
+        "label": "supported",
+        "paper_evidence": "shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)",
+        "reason": "Section I, page 2. The paper shows that DeFiFusion outperforms SOTA transaction-based and contract-based methods."
+      },
+      {
+        "id": 13,
+        "text": "DeFiFusion detected 222 of 225 PMAs.",
+        "poster_quote": "Detected 222 of 225 PMAs:",
+        "label": "supported",
+        "paper_evidence": "effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.",
+        "reason": "Abstract, page 1. The paper states that DeFiFusion recalled 222 of the 225 PMA cases."
+      },
+      {
+        "id": 14,
+        "text": "DeFiFusion achieved 98.67% recall.",
+        "poster_quote": "98.67% recall,",
+        "label": "supported",
+        "paper_evidence": "shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)",
+        "reason": "Section I, page 2. The paper states that DeFiFusion achieved a recall of 98.67%."
+      },
+      {
+        "id": 15,
+        "text": "DeFiFusion achieved 96.10% precision.",
+        "poster_quote": "96.10% precision.",
+        "label": "supported",
+        "paper_evidence": "effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.",
+        "reason": "Abstract, page 1. The paper states that DeFiFusion maintained a precision of 96.10%."
+      },
+      {
+        "id": 16,
+        "text": "DeFiFusion detected 51 of 52 incidents with $1 million-plus losses.",
+        "poster_quote": "Detected 51 of 52 incidents with $1 million-plus losses.",
+        "label": "supported",
+        "paper_evidence": "identifying a total of 222 PMAs, including 51 instances with financial losses exceeding or equal to $1M.",
+        "reason": "Section IV-C, page 7. Table II lists 52 protocols with losses >= $1M, and DeFiFusion successfully detected 51 of them."
+      },
+      {
+        "id": 17,
+        "text": "Baseline DeFiRanger detected 127 cases.",
+        "poster_quote": "DeFiRanger 127,",
+        "label": "supported",
+        "paper_evidence": "As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases",
+        "reason": "Section IV-C, page 7. The paper states that DeFiRanger recalled 127 cases."
+      },
+      {
+        "id": 18,
+        "text": "Baseline DeFort detected 117 cases.",
+        "poster_quote": "DeFort 117,",
+        "label": "supported",
+        "paper_evidence": "As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases",
+        "reason": "Section IV-C, page 7. The paper states that DeFort recalled 117 cases."
+      },
+      {
+        "id": 19,
+        "text": "Baseline DeFiScope detected 120 cases.",
+        "poster_quote": "DeFiScope 120;",
+        "label": "supported",
+        "paper_evidence": "As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases",
+        "reason": "Section IV-C, page 7. The paper states that DeFiScope recalled 120 cases."
+      },
+      {
+        "id": 20,
+        "text": "Baseline DeFiTainter detected 34 of 95 cases.",
+        "poster_quote": "DeFiTainter 34 of 95;",
+        "label": "supported",
+        "paper_evidence": "Among the 95 attacks benchmarked by DeFiScope [9], DeFiTainter recalled 34 (35.79%), whereas DeFiFusion recalled 93 (97.89%).",
+        "reason": "Section IV-C, page 8. The paper states that DeFiTainter recalled 34 of 95 cases."
+      },
+      {
+        "id": 21,
+        "text": "Baseline SMARTCAT detected 83 of 194 evaluable cases.",
+        "poster_quote": "SMARTCAT 83 of 194 evaluable cases.",
+        "label": "supported",
+        "paper_evidence": "On 194 evaluable cases with victim contracts located from public exploit PoCs, SMARTCAT recalled 83 (42.78%), whereas DeFiFusion recalled 192 (98.97%).",
+        "reason": "Section IV-C, page 8. The paper states that SMARTCAT recalled 83 of 194 evaluable cases."
+      },
+      {
+        "id": 22,
+        "text": "Three attacks were missed.",
+        "poster_quote": "Three attacks were missed;",
+        "label": "supported",
+        "paper_evidence": "DeFiFusion produced three false negatives, all sharing a single failure mode: attack traces whose event composition closely resembles benign high-value activity.",
+        "reason": "Section IV-C, page 7. The paper states that DeFiFusion produced three false negatives (missed attacks)."
+      },
+      {
+        "id": 23,
+        "text": "Probability averaging recovered all three missed attacks.",
+        "poster_quote": "probability averaging recovered all three.",
+        "label": "supported",
+        "paper_evidence": "The failures are nevertheless seed-dependent rather than systematic: majority voting across seeds recovers two cases, and probability averaging recovers all three.",
+        "reason": "Section IV-C, page 7. The paper states that probability averaging recovers all three missed cases."
+      },
+      {
+        "id": 24,
+        "text": "Contract semantics explain why events may be malicious.",
+        "poster_quote": "Contract semantics explain why events may be malicious.",
+        "label": "supported",
+        "paper_evidence": "The event feature He nonetheless remains purely behavioral: it quantifies what happened during execution but not why. A large-volume swap, for instance, may reflect routine arbitrage in a robustly priced pool, or an exploitation step against a pool that interrogates instantaneous spot prices, and only the underlying contract logic can distinguish the two.",
+        "reason": "Section III-B3, page 5. The paper explains that contract logic is needed to understand why events are malicious."
+      },
+      {
+        "id": 25,
+        "text": "Source code passes through a frozen code-oriented LLM.",
+        "poster_quote": "Source code passes through a frozen code-oriented LLM",
+        "label": "supported",
+        "paper_evidence": "We employ DeepSeek-Coder-7B-Instruct-v1.5 [14] as the default LLM (kept frozen).",
+        "reason": "Section IV-B, page 6. The paper states that the default LLM is kept frozen."
+      },
+      {
+        "id": 26,
+        "text": "The LLM uses 4-bit NormalFloat.",
+        "poster_quote": "with 4-bit NormalFloat,",
+        "label": "supported",
+        "paper_evidence": "We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.",
+        "reason": "Section III-C, page 5. The paper states that the backbone is compressed with 4-bit NormalFloat."
+      },
+      {
+        "id": 27,
+        "text": "The LLM uses double quantization.",
+        "poster_quote": "double quantization,",
+        "label": "supported",
+        "paper_evidence": "We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.",
+        "reason": "Section III-C, page 5. The paper states that double quantization is used."
+      },
+      {
+        "id": 28,
+        "text": "The LLM uses BFloat16 inference.",
+        "poster_quote": "and BFloat16 inference.",
+        "label": "supported",
+        "paper_evidence": "We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.",
+        "reason": "Section III-C, page 5. The paper states that inference is run in BFloat16."
+      },
+      {
+        "id": 29,
+        "text": "Masked average pooling creates fixed-dimensional signatures.",
+        "poster_quote": "Masked average pooling creates fixed-dimensional signatures",
+        "label": "supported",
+        "paper_evidence": "To transform the variable-length sequence of hidden states Hc′ into a fixed-dimensional contract representation, we perform masked average pooling over Hc′.",
+        "reason": "Section III-C, page 5. The paper states that masked average pooling transforms the sequence into a fixed-dimensional representation."
+      },
+      {
+        "id": 30,
+        "text": "Masked average pooling creates signatures without backbone training.",
+        "poster_quote": "without backbone training.",
+        "label": "supported",
+        "paper_evidence": "The projection Wc , the bias tables b(h) , the encoder, and the head constitute the only trainable parameters; the LLM backbone of Phase 2 remains frozen.",
+        "reason": "Section III-D2, page 6. The paper states that the LLM backbone remains frozen, meaning signatures are created without backbone training."
+      },
+      {
+        "id": 31,
+        "text": "Across nine LLM backbones, metrics show significant pairwise differences.",
+        "poster_quote": "Across nine LLM backbones, metrics show significant pairwise differences.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Section IV-F1, page 10. The paper states that 'all nine LLMs achieve comparable performance, suggesting that DeFiFusion is relatively insensitive to the backbone choice', which contradicts the claim that metrics show significant pairwise differences across all nine backbones."
+      },
+      {
+        "id": 32,
+        "text": "The 'Total' row on the left of Table II represents the number of successful PMA detections for cases with losses exceeding or equal to $1M.",
+        "poster_quote": "The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M,",
+        "label": "supported",
+        "paper_evidence": "The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M, while the right indicates the performance across the entire dataset (225 cases).",
+        "reason": "Table II caption, page 8. The caption explicitly defines the meaning of the left 'Total' row."
+      },
+      {
+        "id": 33,
+        "text": "The 'Total' row on the right of Table II indicates the performance across the entire dataset (225 cases).",
+        "poster_quote": "while the right indicates the performance across the entire dataset (225 cases).",
+        "label": "supported",
+        "paper_evidence": "The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M, while the right indicates the performance across the entire dataset (225 cases).",
+        "reason": "Table II caption, page 8. The caption explicitly defines the meaning of the right 'Total' row."
+      },
+      {
+        "id": 34,
+        "text": "Without source code, DeFiFusion becomes event-only.",
+        "poster_quote": "Without source code, DeFiFusion becomes event-only,",
+        "label": "supported",
+        "paper_evidence": "For unverified or closed-source contracts that disclose only bytecode, the model degenerates into a unimodal detector, limiting its capacity to capture complex manipulation logic.",
+        "reason": "Section V, page 10. Without source code, the model degenerates into a unimodal detector (which is event-only)."
+      },
+      {
+        "id": 35,
+        "text": "Without source code, DeFiFusion loses complex manipulation semantics.",
+        "poster_quote": "losing complex manipulation semantics.",
+        "label": "supported",
+        "paper_evidence": "For unverified or closed-source contracts that disclose only bytecode, the model degenerates into a unimodal detector, limiting its capacity to capture complex manipulation logic.",
+        "reason": "Section V, page 10. The paper states that without source code, the model's capacity to capture complex manipulation logic is limited."
+      },
+      {
+        "id": 36,
+        "text": "Few verified PMAs raise overfitting risk despite safeguards.",
+        "poster_quote": "Few verified PMAs raise overfitting risk despite safeguards.",
+        "label": "supported",
+        "paper_evidence": "The bottleneck halves the representation, and combined with dropout, keeps the readout capacity small relative to the encoder, a deliberate guard against overfitting given the scarcity of verified PMA incidents.",
+        "reason": "Section III-D2, page 6. The paper states that the scarcity of verified PMA incidents raises overfitting risk, which is guarded against by the bottleneck and dropout."
+      },
+      {
+        "id": 37,
+        "text": "The failure mode is imbalanced traces that bury malicious events.",
+        "poster_quote": "The failure mode is imbalanced traces that bury malicious events.",
+        "label": "supported",
+        "paper_evidence": "DeFiFusion produced three false negatives, all sharing a single failure mode: attack traces whose event composition closely resembles benign high-value activity.",
+        "reason": "Section IV-C, page 7. The paper describes the failure mode where attack traces are diluted with routine operations, burying the malicious events."
+      },
+      {
+        "id": 38,
+        "text": "Fig. 2 shows scatter plots of the predicted probabilities under the ablation of event and contract features.",
+        "poster_quote": "Fig. 2: Scatter plots of the predicted probabilities under the ablation of event and contract features.",
+        "label": "supported",
+        "paper_evidence": "Fig. 2: Scatter plots of the predicted probabilities under the ablation of event and contract features.",
+        "reason": "Fig. 2 caption, page 9. The caption describes the scatter plots of predicted probabilities under ablation."
+      },
+      {
+        "id": 39,
+        "text": "F basic denotes the basic features, F cpmr denotes the core price-manipulation risk features, and F global denotes the global features.",
+        "poster_quote": "Here, F basic denotes the basic features, F cpmr denotes the core price-manipulation risk features, and F global denotes the global features;",
+        "label": "supported",
+        "paper_evidence": "Here, Fbasic denotes the basic features, Fcpmr denotes the core price-manipulation risk features, and Fglobal denotes the global features; He and Hc represent the event and contract features, respectively.",
+        "reason": "Fig. 2 caption, page 9. The caption defines Fbasic, Fcpmr, and Fglobal."
+      },
+      {
+        "id": 40,
+        "text": "H e and H c represent the event and contract features, respectively.",
+        "poster_quote": "H e and H c represent the event and contract features, respectively.",
+        "label": "supported",
+        "paper_evidence": "Here, Fbasic denotes the basic features, Fcpmr denotes the core price-manipulation risk features, and Fglobal denotes the global features; He and Hc represent the event and contract features, respectively.",
+        "reason": "Fig. 2 caption, page 9. The caption defines He and Hc."
+      },
+      {
+        "id": 41,
+        "text": "Transaction events trigger contract logic, updating state.",
+        "poster_quote": "Transaction events trigger contract logic, updating state.",
+        "label": "supported",
+        "paper_evidence": "Transaction events and smart contracts are causally coupled: events trigger the execution of contract logic, while the contract processes these requests.",
+        "reason": "Section II-A and Section II-B. The paper states that events trigger contract logic and precipitate internal state transitions (updating state)."
+      },
+      {
+        "id": 42,
+        "text": "A typical PMA cycle uses flash-loan capital, distorts a pool or oracle, extracts value, then repays.",
+        "poster_quote": "A typical PMA cycle uses flash-loan capital, distorts a pool or oracle, extracts value, then repays.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "The paper does not describe this specific sequence of steps (using flash-loan capital, distorting a pool/oracle, extracting value, then repaying) as a typical PMA cycle."
+      },
+      {
+        "id": 43,
+        "text": "DeFiFusion’s framework links behavior to exploitable logic and unsafe spot-price reliance.",
+        "poster_quote": "DeFiFusion’s framework links behavior to exploitable logic and unsafe spot-price reliance.",
+        "label": "supported",
+        "paper_evidence": "We present DeFiFusion, a dual-modal PMA detection framework that closes this gap by jointly modeling transaction events and smart contract semantics within a unified pipeline.",
+        "reason": "Section I, Section II-B, and Section III-B3. The framework links transaction behaviors to contract semantics, specifically highlighting vulnerabilities like unsafe spot-price reliance as key to distinguishing attacks from normal activity."
+      },
+      {
+        "id": 44,
+        "text": "DeFiFusion unifies event/contract semantics and relative-position fusion.",
+        "poster_quote": "DeFiFusion unifies event/contract semantics and relative-position fusion;",
+        "label": "supported",
+        "paper_evidence": "To fuse these modalities, we propose a Dual-Modal Projection-Fusion Transformer (DPF-Transformer) with T5-style relative positional encoding, capturing the cyclic multi-stage execution structures that distinguish PMAs from benign market activity.",
+        "reason": "Section I. The paper explicitly states that DeFiFusion fuses event and contract semantics using relative positional encoding."
+      },
+      {
+        "id": 45,
+        "text": "DeFiFusion detects 222 of 225 attacks.",
+        "poster_quote": "detects 222 of 225 attacks",
+        "label": "supported",
+        "paper_evidence": "effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.",
+        "reason": "Section I and Table II. The paper states that DeFiFusion successfully detected 222 out of 225 PMA cases."
+      },
+      {
+        "id": 46,
+        "text": "DeFiFusion achieves 96.10% precision.",
+        "poster_quote": "at 96.10% precision",
+        "label": "supported",
+        "paper_evidence": "effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.",
+        "reason": "Section I. The paper explicitly states a precision of 96.10%."
+      },
+      {
+        "id": 47,
+        "text": "DeFiFusion achieves 98.67% recall.",
+        "poster_quote": "and 98.67% recall.",
+        "label": "supported",
+        "paper_evidence": "shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)",
+        "reason": "Section I. The paper explicitly states a recall of 98.67%."
+      },
+      {
+        "id": 48,
+        "text": "Simulated zero-day testing achieved 100% recall on 18 unseen 2026 incidents.",
+        "poster_quote": "Simulated zero-day testing achieved 100% recall on 18 unseen 2026 incidents.",
+        "label": "supported",
+        "paper_evidence": "attains 100% recall on 18 real-world PMA incidents, demonstrating its practicality for real-world DeFi security monitoring.",
+        "reason": "Section I and Section IV-D. The simulated zero-day testing on 18 incidents from 2026 achieved 100% recall."
+      },
+      {
+        "id": 49,
+        "text": "Fig. 4 shows the distribution of accuracy, precision, recall, and F1 for nine LLM backbones.",
+        "poster_quote": "Fig. 4: Distribution of accuracy, precision, recall, and F1 for nine LLM backbones.",
+        "label": "supported",
+        "paper_evidence": "Fig. 4: Distribution of accuracy, precision, recall, and F1 for nine LLM backbones.",
+        "reason": "Figure 4 caption. The caption explicitly describes the contents of the figure."
+      },
+      {
+        "id": 50,
+        "text": "Boxes show interquartile ranges with medians in Fig. 4.",
+        "poster_quote": "Boxes show interquartile ranges with medians;",
+        "label": "supported",
+        "paper_evidence": "Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.",
+        "reason": "Figure 4 caption. The caption explicitly states that boxes show interquartile ranges with medians."
+      },
+      {
+        "id": 51,
+        "text": "Whiskers denote the non-outlier range in Fig. 4.",
+        "poster_quote": "whiskers denote the non-outlier range;",
+        "label": "supported",
+        "paper_evidence": "Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.",
+        "reason": "Figure 4 caption. The caption explicitly states that whiskers denote the non-outlier range."
+      },
+      {
+        "id": 52,
+        "text": "Black dots are outliers in Fig. 4.",
+        "poster_quote": "black dots are outliers.",
+        "label": "supported",
+        "paper_evidence": "Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.",
+        "reason": "Figure 4 caption. The caption explicitly states that black dots are outliers."
+      },
+      {
+        "id": 53,
+        "text": "Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test) in Fig. 4.",
+        "poster_quote": "Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test).",
+        "label": "supported",
+        "paper_evidence": "Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test).",
+        "reason": "Figure 4 caption. The caption explicitly states that brackets with asterisks mark significant pairwise differences."
+      },
+      {
+        "id": 54,
+        "text": "Event representations are 80-dimensional.",
+        "poster_quote": "Pair 80-dimensional event",
+        "label": "supported",
+        "paper_evidence": "Each ft concatenates the event feature vt ∈ R80 (the row of He )",
+        "reason": "Section III-D1. The event feature vector vt is defined as 80-dimensional."
+      },
+      {
+        "id": 55,
+        "text": "Contract representations are 1,024-dimensional.",
+        "poster_quote": "and 1,024-dimensional contract representations",
+        "label": "supported",
+        "paper_evidence": "with a learnable projection Wc ct + bc ∈ Rdp of the Phase-2 contract embedding ct (the row of Hc ), where dp = 1024.",
+        "reason": "Section III-D1. The projected contract representation dimension dp is defined as 1024."
+      },
+      {
+        "id": 56,
+        "text": "Representations are paired in a padded, masked 1,104-wide sequence.",
+        "poster_quote": "in a padded, masked 1,104-wide sequence.",
+        "label": "supported",
+        "paper_evidence": "The two modality sequences are paired index-wise, and the shorter one is zero-padded, so every position carries both modalities. Each ft concatenates the event feature vt ∈ R80 (the row of He ) with a learnable projection Wc ct + bc ∈ Rdp of the Phase-2 contract embedding ct (the row of Hc ), where dp = 1024. ... With the default backbone (dc ), the fused width is d = 1104. A validity mask ρ ∈ {0, 1}L marks authentic positions, so batch padding contributes to neither attention nor readout.",
+        "reason": "Section III-D1. The paper describes pairing the modalities in a padded, masked sequence of width d = 1104."
+      },
+      {
+        "id": 57,
+        "text": "DPF-Transformer is encoder-only.",
+        "poster_quote": "The encoder-only DPF-Transformer",
+        "label": "supported",
+        "paper_evidence": "DPF-Transformer is an encoder-only classifier: it contextualizes the fused sequence Hm and reads out a single manipulation probability.",
+        "reason": "Section III-D2. The paper explicitly states that the DPF-Transformer is an encoder-only classifier."
+      },
+      {
+        "id": 58,
+        "text": "DPF-Transformer uses T5-style relative positions to capture cyclic patterns.",
+        "poster_quote": "uses T5-style relative positions to capture cyclic patterns;",
+        "label": "supported",
+        "paper_evidence": "We propose the DPF-Transformer [19] with T5-style relative positional encoding (T5-RPE) [20], which preserves the structure of cyclic execution patterns and outputs the probability that an incident is a PMA.",
+        "reason": "Section III-D and Section III-D1. The paper states that T5-RPE is used to capture cyclic execution patterns."
+      },
+      {
+        "id": 59,
+        "text": "Masked pooling and a bottleneck head classify incidents.",
+        "poster_quote": "masked pooling and a bottleneck head classify incidents.",
+        "label": "supported",
+        "paper_evidence": "The encoded sequence Ĥ = (ĥ1 , . . . , ĥL ) is aggregated into one probability by a masked readout and a bottleneck classification head,",
+        "reason": "Section III-D2 and Section III-C. The classification uses masked average pooling (readout) and a bottleneck classification head."
+      },
+      {
+        "id": 60,
+        "text": "Loss landscapes compare sinusoidal APE with T5-RPE optimization.",
+        "poster_quote": "Loss landscapes compare sinusoidal APE with T5-RPE optimization.",
+        "label": "supported",
+        "paper_evidence": "To compare the optimization behavior of the two positional encoding schemes, we visualize the training loss landscapes of the DPF-Transformer with sinusoidal APE and with T5-RPE",
+        "reason": "Section IV-E2 and Figure 3. The paper compares the loss landscapes of sinusoidal APE and T5-RPE."
+      },
+      {
+        "id": 61,
+        "text": "Table III shows prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.",
+        "poster_quote": "TABLE III: Prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.",
+        "label": "supported",
+        "paper_evidence": "TABLE III: Prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.",
+        "reason": "Table III caption. The caption explicitly describes the contents of the table."
+      },
+      {
+        "id": 62,
+        "text": "DFu e considers transaction events only.",
+        "poster_quote": "DFu e considers transaction events only,",
+        "label": "supported",
+        "paper_evidence": "DFue considers transaction events only,",
+        "reason": "Table III caption. The caption explicitly defines DFue."
+      },
+      {
+        "id": 63,
+        "text": "DFu c considers smart contracts only.",
+        "poster_quote": "whereas DFu c considers smart contracts only.",
+        "label": "supported",
+        "paper_evidence": "whereas DFuc considers smart contracts only.",
+        "reason": "Table III caption. The caption explicitly defines DFuc."
+      },
+      {
+        "id": 64,
+        "text": "DFu APE and DFu RPE denote DPF-Transformer variants using APE and T5-RPE, respectively.",
+        "poster_quote": "DFu APE and DFu RPE denote DPF-Transformer variants using APE and T5-RPE, respectively.",
+        "label": "supported",
+        "paper_evidence": "DFuAP E and DFuRP E denote DPF-Transformer variants using APE and T5-RPE, respectively.",
+        "reason": "Table III caption. The caption explicitly defines DFuAPE and DFuRPE."
+      },
+      {
+        "id": 65,
+        "text": "PC-Time denotes the precomputation time required to extract contract semantics.",
+        "poster_quote": "PC-Time denotes the precomputation time required to extract contract semantics,",
+        "label": "supported",
+        "paper_evidence": "PC-Time denotes the precomputation time required to extract contract semantics,",
+        "reason": "Table III caption. The caption explicitly defines PC-Time."
+      },
+      {
+        "id": 66,
+        "text": "RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by '+'.",
+        "poster_quote": "while RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by ’+’.",
+        "label": "supported",
+        "paper_evidence": "while RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by “+”.",
+        "reason": "Table III caption. The caption explicitly defines RunTime."
+      },
+      {
+        "id": 67,
+        "text": "Fig. 1 shows the framework of DeFiFusion.",
+        "poster_quote": "Fig. 1: The framework of DeFiFusion.",
+        "label": "supported",
+        "paper_evidence": "Fig. 1: The framework of DeFiFusion.",
+        "reason": "Figure 1 caption. The caption explicitly describes the figure."
+      },
+      {
+        "id": 68,
+        "text": "Novelty is marked with a yellow star in Fig. 1.",
+        "poster_quote": "Our novelty is marked with a yellow star.",
+        "label": "supported",
+        "paper_evidence": "Our novelty is marked with a yellow star.",
+        "reason": "Figure 1 caption. The caption explicitly states that novelty is marked with a yellow star."
+      },
+      {
+        "id": 69,
+        "text": "Fig. 3 shows 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.",
+        "poster_quote": "Fig. 3: 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.",
+        "label": "supported",
+        "paper_evidence": "Fig. 3: 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.",
+        "reason": "Figure 3 caption. The caption explicitly describes the figure."
+      },
+      {
+        "id": 70,
+        "text": "Surfaces are projected onto the first two principal components in Fig. 3.",
+        "poster_quote": "Surfaces are projected onto the first two principal components,",
+        "label": "supported",
+        "paper_evidence": "Surfaces are projected onto the first two principal components,",
+        "reason": "Figure 3 caption. The caption explicitly states that surfaces are projected onto the first two principal components."
+      },
+      {
+        "id": 71,
+        "text": "The vertical axis denotes the BCE loss in Fig. 3.",
+        "poster_quote": "with the vertical axis denoting the BCE loss.",
+        "label": "supported",
+        "paper_evidence": "with the vertical axis denoting the BCE loss.",
+        "reason": "Figure 3 caption. The caption explicitly states that the vertical axis denotes the BCE loss."
+      },
+      {
+        "id": 72,
+        "text": "The red curve is the training trajectory for seed 0 in Fig. 3.",
+        "poster_quote": "The red curve is the training trajectory for seed 0,",
+        "label": "supported",
+        "paper_evidence": "The red curve is the training trajectory for seed 0,",
+        "reason": "Figure 3 caption. The caption explicitly states that the red curve is the training trajectory for seed 0."
+      },
+      {
+        "id": 73,
+        "text": "Green and black markers denote the initial and final model states in Fig. 3.",
+        "poster_quote": "with green and black markers denoting the initial and final model states.",
+        "label": "supported",
+        "paper_evidence": "with green and black markers denoting the initial and final model states.",
+        "reason": "Figure 3 caption. The caption explicitly states that green and black markers denote the initial and final model states."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Price Manipulation Attacks have caused billions of dollars in losses.\\\",\\n      \\\"poster_quote\\\": \\\"Price Manipulation Attacks have caused billions of dollars in losses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Transaction methods miss contract semantics.\\\",\\n      \\\"poster_quote\\\": \\\"Transaction methods miss contract semantics;\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Static analysis ignores runtime exploitability.\\\",\\n      \\\"poster_quote\\\": \\\"static analysis ignores runtime exploitability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"DeFiFusion combines both transaction methods and static analysis.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiFusion combines both\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Event and contract features provide complementary evidence.\\\",\\n      \\\"poster_quote\\\": \\\"event and contract features providing complementary evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Events use feature families capturing semantics, anomalies, timing, and structure.\\\",\\n      \\\"poster_quote\\\": \\\"Events use feature families capturing semantics, anomalies, timing, and structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Basic features encode position, address, name, topics, payload, and 12 business categories.\\\",\\n      \\\"poster_quote\\\": \\\"Basic features encode position, address, name, topics, payload, and 12 business categories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies.\\\",\\n      \\\"poster_quote\\\": \\\"Address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Manipulation-risk features fuse abnormal amounts, volatility, routing, self-reference, and high-frequency activity with fixed weights.\\\",\\n      \\\"poster_quote\\\": \\\"Manipulation-risk features fuse abnormal amounts, volatility, routing, self-reference, and high-frequency activity with fixed weights,\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Manipulation-risk features fuse features without attack labels.\\\",\\n      \\\"poster_quote\\\": \\\"without attack labels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Global features summarize field density and payload scale.\\\",\\n      \\\"poster_quote\\\": \\\"Global features summarize field density and payload scale.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"DeFiFusion outperformed transaction and contract-only detectors.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiFusion outperformed transaction and contract-only detectors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"DeFiFusion detected 222 of 225 PMAs.\\\",\\n      \\\"poster_quote\\\": \\\"Detected 222 of 225 PMAs:\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"DeFiFusion achieved 98.67% recall.\\\",\\n      \\\"poster_quote\\\": \\\"98.67% recall,\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"DeFiFusion achieved 96.10% precision.\\\",\\n      \\\"poster_quote\\\": \\\"96.10% precision.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"DeFiFusion detected 51 of 52 incidents with $1 million-plus losses.\\\",\\n      \\\"poster_quote\\\": \\\"Detected 51 of 52 incidents with $1 million-plus losses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Baseline DeFiRanger detected 127 cases.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiRanger 127,\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Baseline DeFort detected 117 cases.\\\",\\n      \\\"poster_quote\\\": \\\"DeFort 117,\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Baseline DeFiScope detected 120 cases.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiScope 120;\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Baseline DeFiTainter detected 34 of 95 cases.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiTainter 34 of 95;\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Baseline SMARTCAT detected 83 of 194 evaluable cases.\\\",\\n      \\\"poster_quote\\\": \\\"SMARTCAT 83 of 194 evaluable cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Three attacks were missed.\\\",\\n      \\\"poster_quote\\\": \\\"Three attacks were missed;\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Probability averaging recovered all three missed attacks.\\\",\\n      \\\"poster_quote\\\": \\\"probability averaging recovered all three.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Contract semantics explain why events may be malicious.\\\",\\n      \\\"poster_quote\\\": \\\"Contract semantics explain why events may be malicious.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Source code passes through a frozen code-oriented LLM.\\\",\\n      \\\"poster_quote\\\": \\\"Source code passes through a frozen code-oriented LLM\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"The LLM uses 4-bit NormalFloat.\\\",\\n      \\\"poster_quote\\\": \\\"with 4-bit NormalFloat,\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"The LLM uses double quantization.\\\",\\n      \\\"poster_quote\\\": \\\"double quantization,\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"The LLM uses BFloat16 inference.\\\",\\n      \\\"poster_quote\\\": \\\"and BFloat16 inference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"Masked average pooling creates fixed-dimensional signatures.\\\",\\n      \\\"poster_quote\\\": \\\"Masked average pooling creates fixed-dimensional signatures\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Masked average pooling creates signatures without backbone training.\\\",\\n      \\\"poster_quote\\\": \\\"without backbone training.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Across nine LLM backbones, metrics show significant pairwise differences.\\\",\\n      \\\"poster_quote\\\": \\\"Across nine LLM backbones, metrics show significant pairwise differences.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"The 'Total' row on the left of Table II represents the number of successful PMA detections for cases with losses exceeding or equal to $1M.\\\",\\n      \\\"poster_quote\\\": \\\"The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M,\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"The 'Total' row on the right of Table II indicates the performance across the entire dataset (225 cases).\\\",\\n      \\\"poster_quote\\\": \\\"while the right indicates the performance across the entire dataset (225 cases).\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Without source code, DeFiFusion becomes event-only.\\\",\\n      \\\"poster_quote\\\": \\\"Without source code, DeFiFusion becomes event-only,\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"Without source code, DeFiFusion loses complex manipulation semantics.\\\",\\n      \\\"poster_quote\\\": \\\"losing complex manipulation semantics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Few verified PMAs raise overfitting risk despite safeguards.\\\",\\n      \\\"poster_quote\\\": \\\"Few verified PMAs raise overfitting risk despite safeguards.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"The failure mode is imbalanced traces that bury malicious events.\\\",\\n      \\\"poster_quote\\\": \\\"The failure mode is imbalanced traces that bury malicious events.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"Fig. 2 shows scatter plots of the predicted probabilities under the ablation of event and contract features.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 2: Scatter plots of the predicted probabilities under the ablation of event and contract features.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"F basic denotes the basic features, F cpmr denotes the core price-manipulation risk features, and F global denotes the global features.\\\",\\n      \\\"poster_quote\\\": \\\"Here, F basic denotes the basic features, F cpmr denotes the core price-manipulation risk features, and F global denotes the global features;\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"H e and H c represent the event and contract features, respectively.\\\",\\n      \\\"poster_quote\\\": \\\"H e and H c represent the event and contract features, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Transaction events trigger contract logic, updating state.\\\",\\n      \\\"poster_quote\\\": \\\"Transaction events trigger contract logic, updating state.\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"A typical PMA cycle uses flash-loan capital, distorts a pool or oracle, extracts value, then repays.\\\",\\n      \\\"poster_quote\\\": \\\"A typical PMA cycle uses flash-loan capital, distorts a pool or oracle, extracts value, then repays.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"DeFiFusion’s framework links behavior to exploitable logic and unsafe spot-price reliance.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiFusion’s framework links behavior to exploitable logic and unsafe spot-price reliance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"DeFiFusion unifies event/contract semantics and relative-position fusion.\\\",\\n      \\\"poster_quote\\\": \\\"DeFiFusion unifies event/contract semantics and relative-position fusion;\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"DeFiFusion detects 222 of 225 attacks.\\\",\\n      \\\"poster_quote\\\": \\\"detects 222 of 225 attacks\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"DeFiFusion achieves 96.10% precision.\\\",\\n      \\\"poster_quote\\\": \\\"at 96.10% precision\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"DeFiFusion achieves 98.67% recall.\\\",\\n      \\\"poster_quote\\\": \\\"and 98.67% recall.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"Simulated zero-day testing achieved 100% recall on 18 unseen 2026 incidents.\\\",\\n      \\\"poster_quote\\\": \\\"Simulated zero-day testing achieved 100% recall on 18 unseen 2026 incidents.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"Fig. 4 shows the distribution of accuracy, precision, recall, and F1 for nine LLM backbones.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 4: Distribution of accuracy, precision, recall, and F1 for nine LLM backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"Boxes show interquartile ranges with medians in Fig. 4.\\\",\\n      \\\"poster_quote\\\": \\\"Boxes show interquartile ranges with medians;\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"Whiskers denote the non-outlier range in Fig. 4.\\\",\\n      \\\"poster_quote\\\": \\\"whiskers denote the non-outlier range;\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Black dots are outliers in Fig. 4.\\\",\\n      \\\"poster_quote\\\": \\\"black dots are outliers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test) in Fig. 4.\\\",\\n      \\\"poster_quote\\\": \\\"Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test).\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"Event representations are 80-dimensional.\\\",\\n      \\\"poster_quote\\\": \\\"Pair 80-dimensional event\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"Contract representations are 1,024-dimensional.\\\",\\n      \\\"poster_quote\\\": \\\"and 1,024-dimensional contract representations\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"Representations are paired in a padded, masked 1,104-wide sequence.\\\",\\n      \\\"poster_quote\\\": \\\"in a padded, masked 1,104-wide sequence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"DPF-Transformer is encoder-only.\\\",\\n      \\\"poster_quote\\\": \\\"The encoder-only DPF-Transformer\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"DPF-Transformer uses T5-style relative positions to capture cyclic patterns.\\\",\\n      \\\"poster_quote\\\": \\\"uses T5-style relative positions to capture cyclic patterns;\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"Masked pooling and a bottleneck head classify incidents.\\\",\\n      \\\"poster_quote\\\": \\\"masked pooling and a bottleneck head classify incidents.\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"Loss landscapes compare sinusoidal APE with T5-RPE optimization.\\\",\\n      \\\"poster_quote\\\": \\\"Loss landscapes compare sinusoidal APE with T5-RPE optimization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"Table III shows prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE III: Prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"DFu e considers transaction events only.\\\",\\n      \\\"poster_quote\\\": \\\"DFu e considers transaction events only,\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"DFu c considers smart contracts only.\\\",\\n      \\\"poster_quote\\\": \\\"whereas DFu c considers smart contracts only.\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"DFu APE and DFu RPE denote DPF-Transformer variants using APE and T5-RPE, respectively.\\\",\\n      \\\"poster_quote\\\": \\\"DFu APE and DFu RPE denote DPF-Transformer variants using APE and T5-RPE, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 65,\\n      \\\"text\\\": \\\"PC-Time denotes the precomputation time required to extract contract semantics.\\\",\\n      \\\"poster_quote\\\": \\\"PC-Time denotes the precomputation time required to extract contract semantics,\\\"\\n    },\\n    {\\n      \\\"id\\\": 66,\\n      \\\"text\\\": \\\"RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by '+'.\\\",\\n      \\\"poster_quote\\\": \\\"while RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by ’+’.\\\"\\n    },\\n    {\\n      \\\"id\\\": 67,\\n      \\\"text\\\": \\\"Fig. 1 shows the framework of DeFiFusion.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 1: The framework of DeFiFusion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 68,\\n      \\\"text\\\": \\\"Novelty is marked with a yellow star in Fig. 1.\\\",\\n      \\\"poster_quote\\\": \\\"Our novelty is marked with a yellow star.\\\"\\n    },\\n    {\\n      \\\"id\\\": 69,\\n      \\\"text\\\": \\\"Fig. 3 shows 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 3: 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.\\\"\\n    },\\n    {\\n      \\\"id\\\": 70,\\n      \\\"text\\\": \\\"Surfaces are projected onto the first two principal components in Fig. 3.\\\",\\n      \\\"poster_quote\\\": \\\"Surfaces are projected onto the first two principal components,\\\"\\n    },\\n    {\\n      \\\"id\\\": 71,\\n      \\\"text\\\": \\\"The vertical axis denotes the BCE loss in Fig. 3.\\\",\\n      \\\"poster_quote\\\": \\\"with the vertical axis denoting the BCE loss.\\\"\\n    },\\n    {\\n      \\\"id\\\": 72,\\n      \\\"text\\\": \\\"The red curve is the training trajectory for seed 0 in Fig. 3.\\\",\\n      \\\"poster_quote\\\": \\\"The red curve is the training trajectory for seed 0,\\\"\\n    },\\n    {\\n      \\\"id\\\": 73,\\n      \\\"text\\\": \\\"Green and black markers denote the initial and final model states in Fig. 3.\\\",\\n      \\\"poster_quote\\\": \\\"with green and black markers denoting the initial and final model states.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Such exploits have resulted in billions of dollars in financial losses and severely compromised the economic stability of the decentralized ecosystem [6].\\\",\\n      \\\"reason\\\": \\\"Section I, page 1. The paper explicitly states that price manipulation attacks have caused billions of dollars in losses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Transaction-centric methods lack awareness of contract execution semantics, making them prone to false positives under legitimate market volatility\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper states that transaction-centric methods lack awareness of contract execution semantics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while static contract analyses ignore real transaction behaviors and frequently report vulnerabilities that are infeasible to exploit in practice.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper states that static contract analyses ignore real transaction behaviors and report vulnerabilities that are infeasible to exploit.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present DeFiFusion, a dual-modal PMA detection framework that closes this gap by jointly modeling transaction events and smart contract semantics within a unified pipeline.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper introduces DeFiFusion as a framework that jointly models transaction events and smart contract semantics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"confirming that the two modalities supply complementary evidence and that T5-RPE is decisive for generalization.\\\",\\n      \\\"reason\\\": \\\"Section IV-D, page 9. The paper confirms that the two modalities (events and contracts) supply complementary evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"our encoding characterizes each event from three complementary perspectives: basic features describe intrinsic event attributes, core price manipulation risk features explicitly model manipulation-related behavioral signals, and global features capture broader statistical context across the event sequence.\\\",\\n      \\\"reason\\\": \\\"Section III-B, page 3. The paper describes the three feature perspectives (basic, core risk, and global) which capture semantics, anomalies, timing, and structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Deconstructing an event yields the tuple et = (nt , at , mt , Tt , dt ), comprising the event number, the emitting contract address, the event name, the indexed topics, and the data payload\\\",\\n      \\\"reason\\\": \\\"Section III-B1, page 3. The basic features encode the event number (position), address, name, topics, payload, and map names to 12 business categories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Numeric payloads x are clipped to x̄ = clip(x, ±1020 ) and compressed by a saturated logarithmic map. This transformation tames the ∼!60 orders of magnitude spanned by raw token amounts, amplified by heterogeneous decimals conventions, while remaining strictly monotone in |x|.\\\",\\n      \\\"reason\\\": \\\"Section III-B1, page 4. The paper details how address, topic, and typed-payload features preserve routing, participants, format, and numeric anomalies.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"And the fusion uses fixed a priori weights, so the risk feature requires no labeled attack data to construct.\\\",\\n      \\\"reason\\\": \\\"Section III-B2, page 4. The paper describes the multi-source risk fusion which aggregates abnormal amounts, volatility, routing, self-reference, and high-frequency activity using fixed weights.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"And the fusion uses fixed a priori weights, so the risk feature requires no labeled attack data to construct.\\\",\\n      \\\"reason\\\": \\\"Section III-B2, page 4. The paper explicitly states that the risk feature requires no labeled attack data to construct.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Global features complement the fine-grained local features with two macro-level metrics. Field filling density, the proportion of non-null values in an event tuple, separates highly structured malicious manipulations from rudimentary transfers. Structural payload scale, the normalized cumulative character length of key textual fields (address, name, and topics), reflects the depth of the underlying contract execution logic and exposes manipulation patterns concealed within protracted execution flows.\\\",\\n      \\\"reason\\\": \\\"Section III-B3, page 5. The paper defines global features as field filling density and structural payload scale.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)\\\",\\n      \\\"reason\\\": \\\"Section I, page 2. The paper shows that DeFiFusion outperforms SOTA transaction-based and contract-based methods.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper states that DeFiFusion recalled 222 of the 225 PMA cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)\\\",\\n      \\\"reason\\\": \\\"Section I, page 2. The paper states that DeFiFusion achieved a recall of 98.67%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper states that DeFiFusion maintained a precision of 96.10%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"identifying a total of 222 PMAs, including 51 instances with financial losses exceeding or equal to $1M.\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. Table II lists 52 protocols with losses >= $1M, and DeFiFusion successfully detected 51 of them.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper states that DeFiRanger recalled 127 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper states that DeFort recalled 117 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Table II, DeFiRanger, DeFort, and DeFiScope recalled 127, 117, and 120 of the 225 PMA cases\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper states that DeFiScope recalled 120 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Among the 95 attacks benchmarked by DeFiScope [9], DeFiTainter recalled 34 (35.79%), whereas DeFiFusion recalled 93 (97.89%).\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 8. The paper states that DeFiTainter recalled 34 of 95 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On 194 evaluable cases with victim contracts located from public exploit PoCs, SMARTCAT recalled 83 (42.78%), whereas DeFiFusion recalled 192 (98.97%).\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 8. The paper states that SMARTCAT recalled 83 of 194 evaluable cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DeFiFusion produced three false negatives, all sharing a single failure mode: attack traces whose event composition closely resembles benign high-value activity.\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper states that DeFiFusion produced three false negatives (missed attacks).\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The failures are nevertheless seed-dependent rather than systematic: majority voting across seeds recovers two cases, and probability averaging recovers all three.\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper states that probability averaging recovers all three missed cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The event feature He nonetheless remains purely behavioral: it quantifies what happened during execution but not why. A large-volume swap, for instance, may reflect routine arbitrage in a robustly priced pool, or an exploitation step against a pool that interrogates instantaneous spot prices, and only the underlying contract logic can distinguish the two.\\\",\\n      \\\"reason\\\": \\\"Section III-B3, page 5. The paper explains that contract logic is needed to understand why events are malicious.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We employ DeepSeek-Coder-7B-Instruct-v1.5 [14] as the default LLM (kept frozen).\\\",\\n      \\\"reason\\\": \\\"Section IV-B, page 6. The paper states that the default LLM is kept frozen.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.\\\",\\n      \\\"reason\\\": \\\"Section III-C, page 5. The paper states that the backbone is compressed with 4-bit NormalFloat.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.\\\",\\n      \\\"reason\\\": \\\"Section III-C, page 5. The paper states that double quantization is used.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We compress the backbone with 4-bit NormalFloat and double quantization [31] and run inference in BFloat16 [32] for numerical stability, which sharply reduces GPU memory while preserving semantic capacity.\\\",\\n      \\\"reason\\\": \\\"Section III-C, page 5. The paper states that inference is run in BFloat16.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To transform the variable-length sequence of hidden states Hc′ into a fixed-dimensional contract representation, we perform masked average pooling over Hc′.\\\",\\n      \\\"reason\\\": \\\"Section III-C, page 5. The paper states that masked average pooling transforms the sequence into a fixed-dimensional representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The projection Wc , the bias tables b(h) , the encoder, and the head constitute the only trainable parameters; the LLM backbone of Phase 2 remains frozen.\\\",\\n      \\\"reason\\\": \\\"Section III-D2, page 6. The paper states that the LLM backbone remains frozen, meaning signatures are created without backbone training.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Section IV-F1, page 10. The paper states that 'all nine LLMs achieve comparable performance, suggesting that DeFiFusion is relatively insensitive to the backbone choice', which contradicts the claim that metrics show significant pairwise differences across all nine backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M, while the right indicates the performance across the entire dataset (225 cases).\\\",\\n      \\\"reason\\\": \\\"Table II caption, page 8. The caption explicitly defines the meaning of the left 'Total' row.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The ’Total’ row on the left represents the number of successful PMA detections for cases with losses exceeding or equal to $1M, while the right indicates the performance across the entire dataset (225 cases).\\\",\\n      \\\"reason\\\": \\\"Table II caption, page 8. The caption explicitly defines the meaning of the right 'Total' row.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For unverified or closed-source contracts that disclose only bytecode, the model degenerates into a unimodal detector, limiting its capacity to capture complex manipulation logic.\\\",\\n      \\\"reason\\\": \\\"Section V, page 10. Without source code, the model degenerates into a unimodal detector (which is event-only).\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For unverified or closed-source contracts that disclose only bytecode, the model degenerates into a unimodal detector, limiting its capacity to capture complex manipulation logic.\\\",\\n      \\\"reason\\\": \\\"Section V, page 10. The paper states that without source code, the model's capacity to capture complex manipulation logic is limited.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The bottleneck halves the representation, and combined with dropout, keeps the readout capacity small relative to the encoder, a deliberate guard against overfitting given the scarcity of verified PMA incidents.\\\",\\n      \\\"reason\\\": \\\"Section III-D2, page 6. The paper states that the scarcity of verified PMA incidents raises overfitting risk, which is guarded against by the bottleneck and dropout.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DeFiFusion produced three false negatives, all sharing a single failure mode: attack traces whose event composition closely resembles benign high-value activity.\\\",\\n      \\\"reason\\\": \\\"Section IV-C, page 7. The paper describes the failure mode where attack traces are diluted with routine operations, burying the malicious events.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 2: Scatter plots of the predicted probabilities under the ablation of event and contract features.\\\",\\n      \\\"reason\\\": \\\"Fig. 2 caption, page 9. The caption describes the scatter plots of predicted probabilities under ablation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Here, Fbasic denotes the basic features, Fcpmr denotes the core price-manipulation risk features, and Fglobal denotes the global features; He and Hc represent the event and contract features, respectively.\\\",\\n      \\\"reason\\\": \\\"Fig. 2 caption, page 9. The caption defines Fbasic, Fcpmr, and Fglobal.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Here, Fbasic denotes the basic features, Fcpmr denotes the core price-manipulation risk features, and Fglobal denotes the global features; He and Hc represent the event and contract features, respectively.\\\",\\n      \\\"reason\\\": \\\"Fig. 2 caption, page 9. The caption defines He and Hc.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Transaction events and smart contracts are causally coupled: events trigger the execution of contract logic, while the contract processes these requests.\\\",\\n      \\\"reason\\\": \\\"Section II-A and Section II-B. The paper states that events trigger contract logic and precipitate internal state transitions (updating state).\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"The paper does not describe this specific sequence of steps (using flash-loan capital, distorting a pool/oracle, extracting value, then repaying) as a typical PMA cycle.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present DeFiFusion, a dual-modal PMA detection framework that closes this gap by jointly modeling transaction events and smart contract semantics within a unified pipeline.\\\",\\n      \\\"reason\\\": \\\"Section I, Section II-B, and Section III-B3. The framework links transaction behaviors to contract semantics, specifically highlighting vulnerabilities like unsafe spot-price reliance as key to distinguishing attacks from normal activity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To fuse these modalities, we propose a Dual-Modal Projection-Fusion Transformer (DPF-Transformer) with T5-style relative positional encoding, capturing the cyclic multi-stage execution structures that distinguish PMAs from benign market activity.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper explicitly states that DeFiFusion fuses event and contract semantics using relative positional encoding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.\\\",\\n      \\\"reason\\\": \\\"Section I and Table II. The paper states that DeFiFusion successfully detected 222 out of 225 PMA cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"effectively recalling 222 of the 225 PMA cases while maintaining a precision of 96.10%.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper explicitly states a precision of 96.10%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"shows that it outperforms state-of-the-art (SOTA) methods across all metrics (precision 96.10%, recall 98.67%)\\\",\\n      \\\"reason\\\": \\\"Section I. The paper explicitly states a recall of 98.67%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"attains 100% recall on 18 real-world PMA incidents, demonstrating its practicality for real-world DeFi security monitoring.\\\",\\n      \\\"reason\\\": \\\"Section I and Section IV-D. The simulated zero-day testing on 18 incidents from 2026 achieved 100% recall.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 4: Distribution of accuracy, precision, recall, and F1 for nine LLM backbones.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The caption explicitly describes the contents of the figure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The caption explicitly states that boxes show interquartile ranges with medians.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The caption explicitly states that whiskers denote the non-outlier range.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Boxes show interquartile ranges with medians; whiskers denote the non-outlier range; black dots are outliers.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The caption explicitly states that black dots are outliers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Brackets with asterisks mark significant pairwise differences (Wilcoxon signed-rank test).\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The caption explicitly states that brackets with asterisks mark significant pairwise differences.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each ft concatenates the event feature vt ∈ R80 (the row of He )\\\",\\n      \\\"reason\\\": \\\"Section III-D1. The event feature vector vt is defined as 80-dimensional.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"with a learnable projection Wc ct + bc ∈ Rdp of the Phase-2 contract embedding ct (the row of Hc ), where dp = 1024.\\\",\\n      \\\"reason\\\": \\\"Section III-D1. The projected contract representation dimension dp is defined as 1024.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The two modality sequences are paired index-wise, and the shorter one is zero-padded, so every position carries both modalities. Each ft concatenates the event feature vt ∈ R80 (the row of He ) with a learnable projection Wc ct + bc ∈ Rdp of the Phase-2 contract embedding ct (the row of Hc ), where dp = 1024. ... With the default backbone (dc ), the fused width is d = 1104. A validity mask ρ ∈ {0, 1}L marks authentic positions, so batch padding contributes to neither attention nor readout.\\\",\\n      \\\"reason\\\": \\\"Section III-D1. The paper describes pairing the modalities in a padded, masked sequence of width d = 1104.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DPF-Transformer is an encoder-only classifier: it contextualizes the fused sequence Hm and reads out a single manipulation probability.\\\",\\n      \\\"reason\\\": \\\"Section III-D2. The paper explicitly states that the DPF-Transformer is an encoder-only classifier.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose the DPF-Transformer [19] with T5-style relative positional encoding (T5-RPE) [20], which preserves the structure of cyclic execution patterns and outputs the probability that an incident is a PMA.\\\",\\n      \\\"reason\\\": \\\"Section III-D and Section III-D1. The paper states that T5-RPE is used to capture cyclic execution patterns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The encoded sequence Ĥ = (ĥ1 , . . . , ĥL ) is aggregated into one probability by a masked readout and a bottleneck classification head,\\\",\\n      \\\"reason\\\": \\\"Section III-D2 and Section III-C. The classification uses masked average pooling (readout) and a bottleneck classification head.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To compare the optimization behavior of the two positional encoding schemes, we visualize the training loss landscapes of the DPF-Transformer with sinusoidal APE and with T5-RPE\\\",\\n      \\\"reason\\\": \\\"Section IV-E2 and Figure 3. The paper compares the loss landscapes of sinusoidal APE and T5-RPE.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"TABLE III: Prediction results for 2026 PMA incidents under simulated zero-day attack scenarios.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly describes the contents of the table.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DFue considers transaction events only,\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly defines DFue.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"whereas DFuc considers smart contracts only.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly defines DFuc.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DFuAP E and DFuRP E denote DPF-Transformer variants using APE and T5-RPE, respectively.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly defines DFuAPE and DFuRPE.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PC-Time denotes the precomputation time required to extract contract semantics,\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly defines PC-Time.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while RunTime measures PMA prediction latency, including event feature extraction and inference, with the two stages separated by “+”.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The caption explicitly defines RunTime.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 1: The framework of DeFiFusion.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption explicitly describes the figure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our novelty is marked with a yellow star.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption explicitly states that novelty is marked with a yellow star.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 3: 3D loss landscapes and optimization trajectories under (a) sinusoidal APE and (b) T5-RPE.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The caption explicitly describes the figure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Surfaces are projected onto the first two principal components,\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The caption explicitly states that surfaces are projected onto the first two principal components.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"with the vertical axis denoting the BCE loss.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The caption explicitly states that the vertical axis denotes the BCE loss.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The red curve is the training trajectory for seed 0,\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The caption explicitly states that the red curve is the training trajectory for seed 0.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"with green and black markers denoting the initial and final model states.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The caption explicitly states that green and black markers denote the initial and final model states.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

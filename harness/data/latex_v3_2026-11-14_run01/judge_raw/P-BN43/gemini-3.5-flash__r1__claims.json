@@ -1,0 +1,664 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 67716,
+  "tokens_out": 37444,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Accurate T-staging guides organ-preserving therapy versus total laryngectomy and adjuvant therapy.",
+        "poster_quote": "Accurate T-staging guides organ-preserving therapy versus total laryngectomy and adjuvant therapy.",
+        "label": "supported",
+        "paper_evidence": "Early-stage disease (T1–T2) is usually managed with partial laryngectomy, laser resection, or definitive radiotherapy, whereas advanced stages (T3–T4) often require total laryngectomy combined with adjuvant therapies [9], [10].",
+        "reason": "Section I and Section IV.A.1 state that early-stage patients receive organ-preserving procedures while advanced cases require total laryngectomy combined with adjuvant therapies."
+      },
+      {
+        "id": 2,
+        "text": "Our framework combines organ-level CT context and reports in an anatomy-structured representation.",
+        "poster_quote": "Unlike coarse global fusion, our framework combines organ-level CT context and reports\nin an anatomy-structured representation.",
+        "label": "supported",
+        "paper_evidence": "we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.",
+        "reason": "Section I, Abstract, and Section III.A state that the framework integrates organ-level CT context and radiology reports into a unified representation."
+      },
+      {
+        "id": 3,
+        "text": "REG converts explicit report evidence into graph structure, not feature fusion alone.",
+        "poster_quote": "REG converts explicit report evidence into graph structure, not feature fusion alone.",
+        "label": "supported",
+        "paper_evidence": "Feature-level fusion alone cannot distinguish organs that are explicitly described as invaded from other anatomically at-risk organs in the graph, so high-confidence invasion evidence from reports is not fully exploited to guide graph-based reasoning. To address this, we propose a Report-Enhanced Graph-Refinement (REG) module that parses organ-specific invasion evidence from the report and injects it into the anatomy-structured organ graph via a dedicated text node connected only to primary sites and explicitly invaded organs, while preserving the original organ–organ connectivity.",
+        "reason": "Section III.D explains that REG parses organ-specific invasion evidence and injects it into the graph structure rather than relying on feature-level fusion alone."
+      },
+      {
+        "id": 4,
+        "text": "A language model extracts positive invasion of four target organs, excluding negations and thyroid cartilage mentions.",
+        "poster_quote": "A language model extracts positive invasion of four target organs, excluding negations and thyroid cartilage mentions.",
+        "label": "supported",
+        "paper_evidence": "Specifically, the prompt is: “Identify which of the following structures are explicitly described as invaded by the tumor: [esophagus, thyroid gland, trachea, oral cavity]. Only include structures with positive invasion statements; exclude negations. Note: thyroid gland (endocrine organ) and thyroid cartilage (laryngeal structure) are different. Return a JSON list of invaded organs.”",
+        "reason": "Section III.D.1 details the prompt used to extract positive invasion of the four target organs while excluding negations and thyroid cartilage."
+      },
+      {
+        "id": 5,
+        "text": "Claude 3.5 Haiku, GPT-4o and Qwen-2.5-72B agreed on all 439 training reports, with manual confirmation.",
+        "poster_quote": "Claude 3.5 Haiku, GPT-4o and Qwen-2.5-72B agreed on all 439 training reports, with manual confirmation.",
+        "label": "supported",
+        "paper_evidence": "We use Claude 3.5 Haiku [34] in our implementation; we verified that GPT-4o [35] and Qwen-2.5-72B [36] yield exactly the same outputs as Claude 3.5 Haiku on all 439 reports, and manual review confirmed all extractions are correct.",
+        "reason": "Section III.D.1 states that the three LLMs yielded exactly the same outputs on all 439 reports, which was manually confirmed."
+      },
+      {
+        "id": 6,
+        "text": "A report text node strengthens supported routes while preserving anatomy-based organ edges.",
+        "poster_quote": "A report text node strengthens supported routes while preserving anatomy-based organ edges.",
+        "label": "supported",
+        "paper_evidence": "This produces a report-guided organ–text graph in which anatomy-based risk relationships are maintained but selectively strengthened along pathways supported by the report.",
+        "reason": "Section I and Section III.D.2 state that the report-guided graph maintains anatomy-based risk relationships but selectively strengthens pathways supported by the report."
+      },
+      {
+        "id": 7,
+        "text": "The report text node uses the report’s global representation and connects to every primary site and explicitly invaded target.",
+        "poster_quote": "The node uses the report’s global representation and connects to every primary site and explicitly invaded target.",
+        "label": "supported",
+        "paper_evidence": "The text node feature is then constructed using the global text representation: ht = Wt t1 + bt",
+        "reason": "Section III.D.1 and III.D.2 describe the construction and connectivity of the text node, which connects to all primary sites and explicitly invaded targets."
+      },
+      {
+        "id": 8,
+        "text": "Message passing integrates spatial evidence, organ-level textual cues, and high-confidence invasion statements.",
+        "poster_quote": "Message passing integrates spatial evidence, organ-level textual cues, and highconfidence invasion statements.",
+        "label": "supported",
+        "paper_evidence": "The final node representations are obtained through message passing on this report-enhanced graph: zk = GNN({h̃k }K k=1 ∪ {ht }, Ê)",
+        "reason": "Section III.D.2 and Abstract state that message passing on the report-enhanced graph yields a multimodal organ graph combining spatial and textual evidence."
+      },
+      {
+        "id": 9,
+        "text": "On a representative internal fold, component ablations show complementary binary/three-class macro F1 gains and superior stability for the full model.",
+        "poster_quote": "On a representative internal fold, component ablations show complementary binary/three-class macro F1 gains and superior stability for the full model.",
+        "label": "supported",
+        "paper_evidence": "On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.",
+        "reason": "Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) achieves the highest mean F1 and accuracy in both binary and three-class tasks with the smallest variance."
+      },
+      {
+        "id": 10,
+        "text": "Whole-volume CT achieves 58.76% binary macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "Whole-volume CT: 58.76% / 39.16%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for the baseline (whole-volume CT), the binary macro F1 is 58.76 ± 2.68% but the accuracy is 61.36 ± 2.27%, which is different from 58.76%."
+      },
+      {
+        "id": 11,
+        "text": "Whole-volume CT achieves 39.16% three-class macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "Whole-volume CT: 58.76% / 39.16%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for the baseline, the three-class macro F1 is 39.16 ± 1.60% but the accuracy is 40.15 ± 1.74%, which is different from 39.16%."
+      },
+      {
+        "id": 12,
+        "text": "AOG achieves 77.96% binary macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "AOG: 77.96% / 52.80%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for AOG, the binary macro F1 is 77.96 ± 1.23% but the accuracy is 78.41 ± 1.14%, which is different from 77.96%."
+      },
+      {
+        "id": 13,
+        "text": "AOG achieves 52.80% three-class macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "AOG: 77.96% / 52.80%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for AOG, the three-class macro F1 is 52.80 ± 2.31% but the accuracy is 53.41 ± 2.27%, which is different from 52.80%."
+      },
+      {
+        "id": 14,
+        "text": "OCA achieves 80.97% binary macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for OCA, the binary macro F1 is 80.97 ± 1.28% but the accuracy is 82.20 ± 1.31%, which is different from 80.97%."
+      },
+      {
+        "id": 15,
+        "text": "OCA achieves 58.47% three-class macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for OCA, the three-class macro F1 is 58.47 ± 1.06% but the accuracy is 59.09 ± 1.14%, which is different from 58.47%."
+      },
+      {
+        "id": 16,
+        "text": "AOG+OCA achieves 81.63% binary macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for AOG+OCA, the binary macro F1 is 81.63 ± 1.71% but the accuracy is 83.71 ± 1.74%, which is different from 81.63%."
+      },
+      {
+        "id": 17,
+        "text": "AOG+OCA achieves 61.52% three-class macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for AOG+OCA, the three-class macro F1 is 61.52 ± 1.04% but the accuracy is 64.02 ± 1.31%, which is different from 61.52%."
+      },
+      {
+        "id": 18,
+        "text": "Adding REG achieves 83.96% binary macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for the full model (AOG+OCA+REG), the binary macro F1 is 83.96 ± 0.50% but the accuracy is 84.85 ± 0.66%, which is different from 83.96%."
+      },
+      {
+        "id": 19,
+        "text": "Adding REG achieves 64.53% three-class macro F1/accuracy on a representative internal fold.",
+        "poster_quote": "Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.",
+        "label": "contradicted",
+        "paper_evidence": "",
+        "reason": "Table IV shows that for the full model (AOG+OCA+REG), the three-class macro F1 is 64.53 ± 0.70% but the accuracy is 65.53 ± 0.66%, which is different from 64.53%."
+      },
+      {
+        "id": 20,
+        "text": "Adding REG achieves the highest mean across three seeds.",
+        "poster_quote": "Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.",
+        "label": "supported",
+        "paper_evidence": "On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.",
+        "reason": "Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) achieves the highest mean F1 and accuracy in both binary and three-class tasks."
+      },
+      {
+        "id": 21,
+        "text": "Adding REG achieves the smallest variance across three seeds.",
+        "poster_quote": "Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.",
+        "label": "supported",
+        "paper_evidence": "On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.",
+        "reason": "Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) has the smallest standard deviation (and thus variance) across three seeds."
+      },
+      {
+        "id": 22,
+        "text": "656 pathologically confirmed patients from four centers had paired CT and reports.",
+        "poster_quote": "656 pathologically confirmed patients from four centers had paired CT and reports.",
+        "label": "supported",
+        "paper_evidence": "We conduct extensive experiments on a cohort of 656 patients from four hospitals (to our knowledge, the largest laryngopharyngeal T-staging dataset with paired CT and radiology reports)",
+        "reason": "Section I and Section IV.A.1 state that the dataset comprises 656 pathologically confirmed patients from four centers with paired CT and reports."
+      },
+      {
+        "id": 23,
+        "text": "Fudan Zhongshan provided 439 cases for five-fold cross-validation.",
+        "poster_quote": "Fudan Zhongshan provided 439 cases for five-fold cross-validation; three centers supported external evaluation.",
+        "label": "supported",
+        "paper_evidence": "Fudan University Zhongshan Hospital (FUZH) as the primary cohort with 439 patients, each with contrast-enhanced CT scans and corresponding radiology reports;",
+        "reason": "Section IV.A.1 states that FUZH provided 439 cases and was used for 5-fold cross-validation."
+      },
+      {
+        "id": 24,
+        "text": "Three centers supported external evaluation.",
+        "poster_quote": "Fudan Zhongshan provided 439 cases for five-fold cross-validation; three centers supported external evaluation.",
+        "label": "supported",
+        "paper_evidence": "while CGMH, EENT, and TCGA [40] form the external test set.",
+        "reason": "Section IV.A.1 states that CGMH, EENT, and TCGA form the external test set."
+      },
+      {
+        "id": 25,
+        "text": "Labels followed AJCC 8th edition pathology.",
+        "poster_quote": "Labels followed AJCC 8th edition pathology, and no training report named a T-stage.",
+        "label": "supported",
+        "paper_evidence": "Importantly, the ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.",
+        "reason": "Section IV.A.1 states that ground-truth labels are derived from pathological confirmation following AJCC 8th edition criteria."
+      },
+      {
+        "id": 26,
+        "text": "No training report named a T-stage.",
+        "poster_quote": "Labels followed AJCC 8th edition pathology, and no training report named a T-stage.",
+        "label": "supported",
+        "paper_evidence": "None of the 439 training reports contain any T-stage designation — all reports describe imaging findings following standard clinical templates.",
+        "reason": "Section IV.A.1 states that none of the 439 training reports contain any T-stage designation."
+      },
+      {
+        "id": 27,
+        "text": "Tasks compared T1–T2 versus T3–T4 (binary) using accuracy and macro F1-score.",
+        "poster_quote": "Tasks compared T1–T2 versus T3–T4 and T1 versus T2 versus T3–T4, using accuracy and macro F1-score.",
+        "label": "supported",
+        "paper_evidence": "We consider two clinically relevant classification settings: (1) Binary classification between early stages (T1–T2) and late stages (T3–T4)",
+        "reason": "Section IV.A.1 and Section IV.B.2 define the binary classification task and the evaluation metrics (Accuracy and Macro F1-score)."
+      },
+      {
+        "id": 28,
+        "text": "Tasks compared T1 versus T2 versus T3–T4 (three-class) using accuracy and macro F1-score.",
+        "poster_quote": "Tasks compared T1–T2 versus T3–T4 and T1 versus T2 versus T3–T4, using accuracy and macro F1-score.",
+        "label": "supported",
+        "paper_evidence": "(2) Three-class classification: T1 vs. T2 vs. T3–T4",
+        "reason": "Section IV.A.1 and Section IV.B.2 define the three-class classification task and the evaluation metrics (Accuracy and Macro F1-score)."
+      },
+      {
+        "id": 29,
+        "text": "One external cohort comprised 25 cases.",
+        "poster_quote": "External cohorts comprised 25, 87, and 105 cases.",
+        "label": "supported",
+        "paper_evidence": "Chang Gung Memorial Hospital (CGMH) with 25 cases;",
+        "reason": "Section IV.A.1 states that CGMH has 25 cases."
+      },
+      {
+        "id": 30,
+        "text": "Another external cohort comprised 87 cases.",
+        "poster_quote": "External cohorts comprised 25, 87, and 105 cases.",
+        "label": "supported",
+        "paper_evidence": "Eye & ENT Hospital of Fudan University (EENT) with 87 cases;",
+        "reason": "Section IV.A.1 states that EENT has 87 cases."
+      },
+      {
+        "id": 31,
+        "text": "A third external cohort comprised 105 cases.",
+        "poster_quote": "External cohorts comprised 25, 87, and 105 cases.",
+        "label": "supported",
+        "paper_evidence": "The Cancer Genome Atlas (TCGA) with 105 cases for evaluating generalizability on public data [40].",
+        "reason": "Section IV.A.1 states that TCGA has 105 cases."
+      },
+      {
+        "id": 32,
+        "text": "Stage distribution included 197 T1 cases.",
+        "poster_quote": "Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.",
+        "label": "supported",
+        "paper_evidence": "Table III shows the total number of T1 cases is 197.",
+        "reason": "Table III shows the total number of T1 cases is 197."
+      },
+      {
+        "id": 33,
+        "text": "Stage distribution included 176 T2 cases.",
+        "poster_quote": "Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.",
+        "label": "supported",
+        "paper_evidence": "Table III shows the total number of T2 cases is 176.",
+        "reason": "Table III shows the total number of T2 cases is 176."
+      },
+      {
+        "id": 34,
+        "text": "Stage distribution included 138 T3 cases.",
+        "poster_quote": "Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.",
+        "label": "supported",
+        "paper_evidence": "Table III shows the total number of T3 cases is 138.",
+        "reason": "Table III shows the total number of T3 cases is 138."
+      },
+      {
+        "id": 35,
+        "text": "Stage distribution included 145 T4 cases.",
+        "poster_quote": "Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.",
+        "label": "supported",
+        "paper_evidence": "Table III shows the total number of T4 cases is 145.",
+        "reason": "Table III shows the total number of T4 cases is 145."
+      },
+      {
+        "id": 36,
+        "text": "Ground truth was independent of report content.",
+        "poster_quote": "Ground truth was independent of report content.",
+        "label": "supported",
+        "paper_evidence": "Importantly, the ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.",
+        "reason": "Section IV.A.1 states that ground-truth labels are derived from pathological confirmation, not from CT reports."
+      },
+      {
+        "id": 37,
+        "text": "CT was normalized with a soft-tissue window.",
+        "poster_quote": "CT was normalized with a soft-tissue window.",
+        "label": "supported",
+        "paper_evidence": "The intensity values are normalized to the range [0, 1], with Hounsfield Unit normalization applied using a window center of 50 and a window width of 450 to enhance the visibility of soft tissues in clinical settings.",
+        "reason": "Section IV.B.1 states that Hounsfield Unit normalization was applied with a window center of 50 and width of 450 to enhance soft tissue visibility."
+      },
+      {
+        "id": 38,
+        "text": "On 80 external cases, the model matched two radiologists for binary staging.",
+        "poster_quote": "On 80 external cases, the model matched two radiologists for binary staging and surpassed both for three classes.",
+        "label": "supported",
+        "paper_evidence": "In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%, performing comparably to Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%, and accuracies of 76.25% and 75.00%, respectively.",
+        "reason": "Section IV.H and Table VII show that the model's binary staging performance (76.25% F1 and accuracy) is comparable to the two radiologists."
+      },
+      {
+        "id": 39,
+        "text": "On 80 external cases, the model surpassed both radiologists for three classes.",
+        "poster_quote": "On 80 external cases, the model matched two radiologists for binary staging and surpassed both for three classes.",
+        "label": "supported",
+        "paper_evidence": "In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%, outperforming both radiologists by at least 6.08% in F1 score and 2.50% in accuracy.",
+        "reason": "Section IV.H and Table VII show that the model outperforms both radiologists in the three-class classification task."
+      },
+      {
+        "id": 40,
+        "text": "Model binary F1 on 80 external cases was 76.25%.",
+        "poster_quote": "Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.",
+        "label": "supported",
+        "paper_evidence": "In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%",
+        "reason": "Section IV.H and Table VII show that the model's binary F1 score on the 80 external cases was 76.25%."
+      },
+      {
+        "id": 41,
+        "text": "Model binary accuracy on 80 external cases was 76.25%.",
+        "poster_quote": "Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.",
+        "label": "supported",
+        "paper_evidence": "In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%",
+        "reason": "Section IV-H and Table VII show that the model's binary accuracy on the 80 external cases was 76.25%."
+      },
+      {
+        "id": 42,
+        "text": "One radiologist's binary F1 was 76.16%.",
+        "poster_quote": "Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.",
+        "label": "supported",
+        "paper_evidence": "Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%",
+        "reason": "Section IV-H and Table VII show Radiologist 1's binary F1 was 76.16%."
+      },
+      {
+        "id": 43,
+        "text": "Another radiologist's binary F1 was 74.98%.",
+        "poster_quote": "Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.",
+        "label": "supported",
+        "paper_evidence": "Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%",
+        "reason": "Section IV-H and Table VII show Radiologist 2's binary F1 was 74.98%."
+      },
+      {
+        "id": 44,
+        "text": "Model three-class F1 on 80 external cases was 59.71%.",
+        "poster_quote": "Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.",
+        "label": "supported",
+        "paper_evidence": "In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%",
+        "reason": "Section IV-H and Table VII show the model's three-class F1 on the 80 external cases was 59.71%."
+      },
+      {
+        "id": 45,
+        "text": "Model three-class accuracy on 80 external cases was 62.50%.",
+        "poster_quote": "Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.",
+        "label": "supported",
+        "paper_evidence": "In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%",
+        "reason": "Section IV-H and Table VII show the model's three-class accuracy on the 80 external cases was 62.50%."
+      },
+      {
+        "id": 46,
+        "text": "Model three-class F1 improved by at least 6.08 F1 points compared to radiologists.",
+        "poster_quote": "Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.",
+        "label": "supported",
+        "paper_evidence": "outperforming both radiologists by at least 6.08% in F1 score",
+        "reason": "Section IV-H and Table VII show that the model's three-class F1 (59.71%) improved by 6.08 points compared to Radiologist 2 (53.63%) and 6.68 points compared to Radiologist 1 (53.03%)."
+      },
+      {
+        "id": 47,
+        "text": "Model three-class accuracy improved by at least 2.50 accuracy points compared to radiologists.",
+        "poster_quote": "Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.",
+        "label": "supported",
+        "paper_evidence": "and 2.50% in accuracy.",
+        "reason": "Section IV-H and Table VII show that the model's three-class accuracy (62.50%) improved by 2.50 points compared to both radiologists (60.00%)."
+      },
+      {
+        "id": 48,
+        "text": "Nine over-staged cases reflected report–pathology disagreement or missing invasion descriptions.",
+        "poster_quote": "Nine over-staged cases and seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.",
+        "label": "supported",
+        "paper_evidence": "Over-staging (9/16 cases, 56%): the model predicted T3–T4 for pathologically confirmed T1–T2 cases. In 7 of these 9 cases, the radiology report explicitly described cartilage invasion that was not confirmed by pathological examination",
+        "reason": "Section IV-H explains that the 9 over-staged cases reflected report-pathology disagreement regarding cartilage invasion."
+      },
+      {
+        "id": 49,
+        "text": "Seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.",
+        "poster_quote": "Nine over-staged cases and seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.",
+        "label": "supported",
+        "paper_evidence": "Under-staging (7/16 cases, 44%): the model predicted T1–T2 for pathologically confirmed T3–T4 cases. In 5 of these 7 cases, the report contained no invasion description or explicitly stated “no evidence of invasion,” despite pathological confirmation.",
+        "reason": "Section IV-H explains that the 7 under-staged cases reflected missing or negative invasion descriptions in the reports."
+      },
+      {
+        "id": 50,
+        "text": "The framework combines organ-level structure with fine-grained CT–report fusion.",
+        "poster_quote": "The framework combines organ-level structure with fine-grained CT–report fusion.",
+        "label": "supported",
+        "paper_evidence": "we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.",
+        "reason": "Abstract and Section III-A describe the integration of organ-level CT context and radiology reports."
+      },
+      {
+        "id": 51,
+        "text": "AOG turns segmented organ regions into graph nodes, avoiding manual tumor masks.",
+        "poster_quote": "AOG turns segmented organ regions into graph nodes, avoiding manual tumor masks.",
+        "label": "supported",
+        "paper_evidence": "Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features",
+        "reason": "Section I and Section III-B explain that AOG uses pre-trained organ segmentations to avoid manual tumor masks."
+      },
+      {
+        "id": 52,
+        "text": "Primary sites interconnect and link to plausible invasion targets.",
+        "poster_quote": "Primary sites interconnect and link to plausible invasion targets.",
+        "label": "supported",
+        "paper_evidence": "primary sites are fully interconnected to encode their internal relationships and are further linked to organs that are likely to be invaded.",
+        "reason": "Section I and Section III-B.2 describe the connectivity pattern of the Anatomy-Structured Organ Graph."
+      },
+      {
+        "id": 53,
+        "text": "Graph attention emphasizes staging-relevant routes while avoiding noisy fully connected edges.",
+        "poster_quote": "Graph attention emphasizes staging-relevant routes while avoiding noisy fully connected edges.",
+        "label": "supported",
+        "paper_evidence": "These results validate our design choice in AOG that selectively models anatomical relationships through learned attention mechanisms rather than using either oversimplified global context or potentially noisy fully-connected connections.",
+        "reason": "Section IV-F and Table VI show that AOG's learned attention mechanism outperforms fully-connected graphs and global context baselines by avoiding noisy connections."
+      },
+      {
+        "id": 54,
+        "text": "Our framework outperformed every image-only and multimodal method.",
+        "poster_quote": "Our framework outperformed every image-only and multimodal method.",
+        "label": "supported",
+        "paper_evidence": "Our method demonstrates superior performance across all experimental settings.",
+        "reason": "Section IV-C and Table II show that the proposed framework outperforms all image-only and multimodal baselines."
+      },
+      {
+        "id": 55,
+        "text": "Our framework's internal binary macro F1 reached 80.83%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "80.83 ± 5.35",
+        "reason": "Table II shows the model's internal binary macro F1 was 80.83%."
+      },
+      {
+        "id": 56,
+        "text": "Our framework's internal binary accuracy reached 81.53%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "81.53 ± 5.41",
+        "reason": "Table II shows the model's internal binary accuracy was 81.53%."
+      },
+      {
+        "id": 57,
+        "text": "The strongest baseline's internal binary macro F1 was 77.59%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "77.59 ± 4.01",
+        "reason": "Table II shows the strongest baseline (MMI) achieved an internal binary macro F1 of 77.59%."
+      },
+      {
+        "id": 58,
+        "text": "The strongest baseline's internal binary accuracy was 78.57%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "78.57 ± 4.42",
+        "reason": "Table II shows the strongest baseline (MMI) achieved an internal binary accuracy of 78.57%."
+      },
+      {
+        "id": 59,
+        "text": "Our framework's external binary macro F1 reached 76.46%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "76.46 ± 1.35",
+        "reason": "Table II shows the model's external binary macro F1 was 76.46%."
+      },
+      {
+        "id": 60,
+        "text": "Our framework's external binary accuracy reached 76.50%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "76.50 ± 1.34",
+        "reason": "Table II shows the model's external binary accuracy was 76.50%."
+      },
+      {
+        "id": 61,
+        "text": "The strongest baseline's external binary macro F1 was 74.09%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "74.09 ± 3.11",
+        "reason": "Table II shows the strongest baseline (TGCAM) achieved an external binary macro F1 of 74.09%."
+      },
+      {
+        "id": 62,
+        "text": "The strongest baseline's external binary accuracy was 74.38%.",
+        "poster_quote": "Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.",
+        "label": "supported",
+        "paper_evidence": "74.38 ± 2.90",
+        "reason": "Table II shows the strongest baseline (TGCAM) achieved an external binary accuracy of 74.38%."
+      },
+      {
+        "id": 63,
+        "text": "Our framework's internal three-class macro F1 was 61.43%.",
+        "poster_quote": "Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.",
+        "label": "supported",
+        "paper_evidence": "61.43 ± 3.25",
+        "reason": "Table II shows the model's internal three-class macro F1 was 61.43%."
+      },
+      {
+        "id": 64,
+        "text": "Our framework's internal three-class accuracy was 63.33%.",
+        "poster_quote": "Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.",
+        "label": "supported",
+        "paper_evidence": "63.33 ± 3.25",
+        "reason": "Table II shows the model's internal three-class accuracy was 63.33%."
+      },
+      {
+        "id": 65,
+        "text": "Our framework's external three-class macro F1 was 60.27%.",
+        "poster_quote": "Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.",
+        "label": "supported",
+        "paper_evidence": "60.27 ± 3.03",
+        "reason": "Table II shows the model's external three-class macro F1 was 60.27%."
+      },
+      {
+        "id": 66,
+        "text": "Our framework's external three-class accuracy was 63.78%.",
+        "poster_quote": "Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.",
+        "label": "supported",
+        "paper_evidence": "63.78 ± 2.98",
+        "reason": "Table II shows the model's external three-class accuracy was 63.78%."
+      },
+      {
+        "id": 67,
+        "text": "External gains in three-class F1 were 8.73 percentage points.",
+        "poster_quote": "External gains were 8.73 percentage points in F1 and 7.78 points in accuracy.",
+        "label": "supported",
+        "paper_evidence": "significantly outperforming the second best method by a large margin of 8.73% F1 score",
+        "reason": "Section IV-C and Table II show that the model's external three-class F1 (60.27%) outperformed the second-best baseline MMI (51.54%) by 8.73 percentage points."
+      },
+      {
+        "id": 68,
+        "text": "External gains in three-class accuracy were 7.78 points.",
+        "poster_quote": "External gains were 8.73 percentage points in F1 and 7.78 points in accuracy.",
+        "label": "supported",
+        "paper_evidence": "and 7.78% accuracy.",
+        "reason": "Section IV-C and Table II show that the model's external three-class accuracy (63.78%) outperformed the second-best baseline MMBCD (56.00%) by 7.78 percentage points."
+      },
+      {
+        "id": 69,
+        "text": "Explicit anatomical invasion pathways and organ-level report correspondence improve staging and cross-center generalization.",
+        "poster_quote": "The large three-class external margin over the second-best method indicates that explicit\nanatomical invasion pathways and organ-level report correspondence improve staging\nand cross-center generalization.",
+        "label": "supported",
+        "paper_evidence": "By explicitly modeling anatomical topology through the Anatomy-Structured Organ Graph (AOG), performing organ-level cross-modal alignment via the Organ-Anchored Cross-Modal Alignment (OCA) module, and incorporating structured clinical invasion knowledge using the Report-Enhanced Graph-Refinement (REG) module, our method effectively captures organ-specific invasion patterns and their textual evidence.",
+        "reason": "Section VI (Conclusion) and Section I summarize how the proposed modules improve staging and cross-center generalization."
+      },
+      {
+        "id": 70,
+        "text": "Anatomy-structured fusion combines CT and reports for T-staging without manual tumor segmentation.",
+        "poster_quote": "Anatomy-structured fusion combines CT and reports for T-staging without manual tumor segmentation.",
+        "label": "supported",
+        "paper_evidence": "we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.",
+        "reason": "Abstract and Section I describe the anatomy-structured fusion framework that operates without manual tumor masks."
+      },
+      {
+        "id": 71,
+        "text": "AOG models clinically meaningful invasion topology.",
+        "poster_quote": "AOG models clinically meaningful invasion topology.",
+        "label": "supported",
+        "paper_evidence": "we construct an anatomically-informed graph structure that explicitly captures these invasion relationships.",
+        "reason": "Section III-B describes how AOG models the invasion topology."
+      },
+      {
+        "id": 72,
+        "text": "OCA aligns report evidence to individual organs.",
+        "poster_quote": "OCA aligns report evidence to individual organs.",
+        "label": "supported",
+        "paper_evidence": "we propose an organ-guided attention mechanism where organ features actively query relevant textual descriptions.",
+        "reason": "Section III-C.2 describes how OCA aligns report evidence to individual organs."
+      },
+      {
+        "id": 73,
+        "text": "REG injects explicit invasion knowledge into graph structure.",
+        "poster_quote": "REG injects explicit invasion knowledge into graph structure.",
+        "label": "supported",
+        "paper_evidence": "we propose a Report-Enhanced Graph-Refinement (REG) module that parses organ-specific invasion evidence from the report and injects it into the anatomy-structured organ graph via a dedicated text node",
+        "reason": "Section III-D describes how REG injects explicit invasion knowledge into the graph structure."
+      },
+      {
+        "id": 74,
+        "text": "Results show consistent gains, external generalization, radiologist-level performance, and robustness to segmentation and reporting variation.",
+        "poster_quote": "Results show consistent gains, external generalization, radiologist-level\nperformance, and robustness to segmentation and reporting variation.",
+        "label": "supported",
+        "paper_evidence": "demonstrated that our proposed framework consistently outperforms state-of-the-art unimodal and multimodal baselines in both binary and multi-class staging tasks, achieving notable gains over radiologist assessments.",
+        "reason": "Section VI (Conclusion) and Section IV-E summarize the consistent gains, generalization, radiologist-level performance, and robustness to segmentation and reporting variation."
+      },
+      {
+        "id": 75,
+        "text": "Table VIII shows cross-modal alignment of correct and misclassified cases, specifically mean invasion-token attention mass placed by potentially invaded organ nodes on invasion-related report tokens on the Fold 1 internal test set.",
+        "poster_quote": "TABLE VIII : Cross-modal alignment of correct and misclassified cases. Mean invasion-token attention mass placed by the\npotentiallyinvaded organ nodes on invasion-related report tokens, on the Fold 1 internal test set.",
+        "label": "supported",
+        "paper_evidence": "Table VIII: Cross-modal alignment of correct and misclassified cases. Mean invasion-token attention mass placed by the potentially-invaded organ nodes on invasion-related report tokens, on the Fold 1 internal test set.",
+        "reason": "Table VIII caption matches the claim exactly."
+      },
+      {
+        "id": 76,
+        "text": "Table IX shows thyroid cartilage invasion descriptions vs. pathological T-stage across 439 FUZH reports, where 'Positive invasion' includes both definite and suspected cartilage invasion descriptions in CT reports.",
+        "poster_quote": "TABLE IX : Thyroid cartilage\ninvasion descriptions vs. pathological T-stage across 439 FUZH reports. ’Positive invasion’ includes both definite and\nsuspected cartilage invasion descriptions in CT reports.",
+        "label": "supported",
+        "paper_evidence": "Table IX: Thyroid cartilage invasion descriptions vs. pathological T-stage across 439 FUZH reports. “Positive invasion” includes both definite and suspected cartilage invasion descriptions in CT reports.",
+        "reason": "Table IX caption matches the claim exactly."
+      },
+      {
+        "id": 77,
+        "text": "Table IV compares performance of different component combinations for binary and three-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.",
+        "poster_quote": "TABLE IV : Ablation Study of Key Components. Performance comparison of different component combinations for binary and\nthree-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.",
+        "label": "supported",
+        "paper_evidence": "Table IV: Ablation Study of Key Components. Performance comparison of different component combinations for binary and three-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.",
+        "reason": "Table IV caption matches the claim exactly."
+      },
+      {
+        "id": 78,
+        "text": "Table VII compares T-staging prediction performance of our method versus radiologist assessments.",
+        "poster_quote": "TABLE VII : Comparison of T-staging prediction performance: our method versus radiologist assessments.",
+        "label": "supported",
+        "paper_evidence": "Table VII: Comparison of T-staging prediction performance: our method versus radiologist assessments.",
+        "reason": "Table VII caption matches the claim exactly."
+      },
+      {
+        "id": 79,
+        "text": "Table II evaluates different methods across binary (Early T1-T2 vs. Late T3-T4) and three-class (T1, T2, T3-T4) classification settings.",
+        "poster_quote": "TABLE II : Comparison with Different Approaches for Laryngopharyngeal Cancer T-staging Classification. We evaluate\ndifferent methods across binary (Early T1-T2 vs. Late T3-T4) and three-class (T1, T2, T3-T4) classification settings.",
+        "label": "supported",
+        "paper_evidence": "Table II: Comparison with Different Approaches for Laryngopharyngeal Cancer T-staging Classification. We evaluate different methods across binary (Early T1–T2 vs. Late T3–T4) and three-class (T1, T2, T3–T4) classification settings.",
+        "reason": "Table II caption matches the claim exactly."
+      },
+      {
+        "id": 80,
+        "text": "Table III shows dataset statistics across four medical centers.",
+        "poster_quote": "TABLE III :\nDataset statistics across four medical centers.",
+        "label": "supported",
+        "paper_evidence": "Table III: Dataset statistics across four medical centers.",
+        "reason": "Table III caption matches the claim exactly."
+      },
+      {
+        "id": 81,
+        "text": "Fig. 5 evaluates robustness to organ segmentation noise (macro-F1 under random organ-mask perturbation at ± 5% and ± 10% boundary shifts) and radiology report variation (macro-F1 when each radiology report is rewritten to be less- or more-detailed while CT images and trained model are held fixed) on a representative internal fold.",
+        "poster_quote": "Fig. 5 : Robustness to (a) organ segmentation noise and (b) radiology report variation, evaluated on a representative internal\nfold. (a) Macro-F1 under random organ-mask perturbation at ± 5% and ± 10% boundary shifts; (b) macro-F1 when each\nradiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed.",
+        "label": "supported",
+        "paper_evidence": "Fig. 5: Robustness to (a) organ segmentation noise and (b) radiology report variation, evaluated on a representative internal fold. (a) Macro-F1 under random organ-mask perturbation at ±5% and ±10% boundary shifts; (b) macro-F1 when each radiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed.",
+        "reason": "Figure 5 caption on page 10 explicitly states that it evaluates robustness to organ segmentation noise (macro-F1 under random organ-mask perturbation at ±5% and ±10% boundary shifts) and radiology report variation (macro-F1 when each radiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed) on a representative internal fold."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Accurate T-staging guides organ-preserving therapy versus total laryngectomy and adjuvant therapy.\\\",\\n      \\\"poster_quote\\\": \\\"Accurate T-staging guides organ-preserving therapy versus total laryngectomy and adjuvant therapy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Our framework combines organ-level CT context and reports in an anatomy-structured representation.\\\",\\n      \\\"poster_quote\\\": \\\"Unlike coarse global fusion, our framework combines organ-level CT context and reports\\\\nin an anatomy-structured representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"REG converts explicit report evidence into graph structure, not feature fusion alone.\\\",\\n      \\\"poster_quote\\\": \\\"REG converts explicit report evidence into graph structure, not feature fusion alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"A language model extracts positive invasion of four target organs, excluding negations and thyroid cartilage mentions.\\\",\\n      \\\"poster_quote\\\": \\\"A language model extracts positive invasion of four target organs, excluding negations and thyroid cartilage mentions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Claude 3.5 Haiku, GPT-4o and Qwen-2.5-72B agreed on all 439 training reports, with manual confirmation.\\\",\\n      \\\"poster_quote\\\": \\\"Claude 3.5 Haiku, GPT-4o and Qwen-2.5-72B agreed on all 439 training reports, with manual confirmation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"A report text node strengthens supported routes while preserving anatomy-based organ edges.\\\",\\n      \\\"poster_quote\\\": \\\"A report text node strengthens supported routes while preserving anatomy-based organ edges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"The report text node uses the report’s global representation and connects to every primary site and explicitly invaded target.\\\",\\n      \\\"poster_quote\\\": \\\"The node uses the report’s global representation and connects to every primary site and explicitly invaded target.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Message passing integrates spatial evidence, organ-level textual cues, and high-confidence invasion statements.\\\",\\n      \\\"poster_quote\\\": \\\"Message passing integrates spatial evidence, organ-level textual cues, and highconfidence invasion statements.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"On a representative internal fold, component ablations show complementary binary/three-class macro F1 gains and superior stability for the full model.\\\",\\n      \\\"poster_quote\\\": \\\"On a representative internal fold, component ablations show complementary binary/three-class macro F1 gains and superior stability for the full model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Whole-volume CT achieves 58.76% binary macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"Whole-volume CT: 58.76% / 39.16%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Whole-volume CT achieves 39.16% three-class macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"Whole-volume CT: 58.76% / 39.16%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"AOG achieves 77.96% binary macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"AOG: 77.96% / 52.80%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"AOG achieves 52.80% three-class macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"AOG: 77.96% / 52.80%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"OCA achieves 80.97% binary macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"OCA achieves 58.47% three-class macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"AOG+OCA achieves 81.63% binary macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"AOG+OCA achieves 61.52% three-class macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"OCA: 80.97% / 58.47%; AOG+OCA: 81.63% / 61.52%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Adding REG achieves 83.96% binary macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Adding REG achieves 64.53% three-class macro F1/accuracy on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Adding REG achieves the highest mean across three seeds.\\\",\\n      \\\"poster_quote\\\": \\\"Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Adding REG achieves the smallest variance across three seeds.\\\",\\n      \\\"poster_quote\\\": \\\"Adding REG: 83.96% / 64.53%, with the highest mean and smallest variance across three seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"656 pathologically confirmed patients from four centers had paired CT and reports.\\\",\\n      \\\"poster_quote\\\": \\\"656 pathologically confirmed patients from four centers had paired CT and reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Fudan Zhongshan provided 439 cases for five-fold cross-validation.\\\",\\n      \\\"poster_quote\\\": \\\"Fudan Zhongshan provided 439 cases for five-fold cross-validation; three centers supported external evaluation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Three centers supported external evaluation.\\\",\\n      \\\"poster_quote\\\": \\\"Fudan Zhongshan provided 439 cases for five-fold cross-validation; three centers supported external evaluation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Labels followed AJCC 8th edition pathology.\\\",\\n      \\\"poster_quote\\\": \\\"Labels followed AJCC 8th edition pathology, and no training report named a T-stage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"No training report named a T-stage.\\\",\\n      \\\"poster_quote\\\": \\\"Labels followed AJCC 8th edition pathology, and no training report named a T-stage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Tasks compared T1–T2 versus T3–T4 (binary) using accuracy and macro F1-score.\\\",\\n      \\\"poster_quote\\\": \\\"Tasks compared T1–T2 versus T3–T4 and T1 versus T2 versus T3–T4, using accuracy and macro F1-score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"Tasks compared T1 versus T2 versus T3–T4 (three-class) using accuracy and macro F1-score.\\\",\\n      \\\"poster_quote\\\": \\\"Tasks compared T1–T2 versus T3–T4 and T1 versus T2 versus T3–T4, using accuracy and macro F1-score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"One external cohort comprised 25 cases.\\\",\\n      \\\"poster_quote\\\": \\\"External cohorts comprised 25, 87, and 105 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Another external cohort comprised 87 cases.\\\",\\n      \\\"poster_quote\\\": \\\"External cohorts comprised 25, 87, and 105 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"A third external cohort comprised 105 cases.\\\",\\n      \\\"poster_quote\\\": \\\"External cohorts comprised 25, 87, and 105 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Stage distribution included 197 T1 cases.\\\",\\n      \\\"poster_quote\\\": \\\"Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Stage distribution included 176 T2 cases.\\\",\\n      \\\"poster_quote\\\": \\\"Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Stage distribution included 138 T3 cases.\\\",\\n      \\\"poster_quote\\\": \\\"Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"Stage distribution included 145 T4 cases.\\\",\\n      \\\"poster_quote\\\": \\\"Stage distribution was 197 T1, 176 T2, 138 T3, and 145 T4.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Ground truth was independent of report content.\\\",\\n      \\\"poster_quote\\\": \\\"Ground truth was independent of report content.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"CT was normalized with a soft-tissue window.\\\",\\n      \\\"poster_quote\\\": \\\"CT was normalized with a soft-tissue window.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"On 80 external cases, the model matched two radiologists for binary staging.\\\",\\n      \\\"poster_quote\\\": \\\"On 80 external cases, the model matched two radiologists for binary staging and surpassed both for three classes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"On 80 external cases, the model surpassed both radiologists for three classes.\\\",\\n      \\\"poster_quote\\\": \\\"On 80 external cases, the model matched two radiologists for binary staging and surpassed both for three classes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"Model binary F1 on 80 external cases was 76.25%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Model binary accuracy on 80 external cases was 76.25%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"One radiologist's binary F1 was 76.16%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"Another radiologist's binary F1 was 74.98%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary F1/accuracy was 76.25%/76.25%; radiologist F1 was 76.16% and 74.98%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"Model three-class F1 on 80 external cases was 59.71%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"Model three-class accuracy on 80 external cases was 62.50%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Model three-class F1 improved by at least 6.08 F1 points compared to radiologists.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"Model three-class accuracy improved by at least 2.50 accuracy points compared to radiologists.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class F1/accuracy was 59.71%/62.50%, improving by at least 6.08 F1 points and 2.50 accuracy points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"Nine over-staged cases reflected report–pathology disagreement or missing invasion descriptions.\\\",\\n      \\\"poster_quote\\\": \\\"Nine over-staged cases and seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"Seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.\\\",\\n      \\\"poster_quote\\\": \\\"Nine over-staged cases and seven under-staged cases reflected report–pathology disagreement or missing invasion descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"The framework combines organ-level structure with fine-grained CT–report fusion.\\\",\\n      \\\"poster_quote\\\": \\\"The framework combines organ-level structure with fine-grained CT–report fusion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"AOG turns segmented organ regions into graph nodes, avoiding manual tumor masks.\\\",\\n      \\\"poster_quote\\\": \\\"AOG turns segmented organ regions into graph nodes, avoiding manual tumor masks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Primary sites interconnect and link to plausible invasion targets.\\\",\\n      \\\"poster_quote\\\": \\\"Primary sites interconnect and link to plausible invasion targets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"Graph attention emphasizes staging-relevant routes while avoiding noisy fully connected edges.\\\",\\n      \\\"poster_quote\\\": \\\"Graph attention emphasizes staging-relevant routes while avoiding noisy fully connected edges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"Our framework outperformed every image-only and multimodal method.\\\",\\n      \\\"poster_quote\\\": \\\"Our framework outperformed every image-only and multimodal method.\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"Our framework's internal binary macro F1 reached 80.83%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"Our framework's internal binary accuracy reached 81.53%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"The strongest baseline's internal binary macro F1 was 77.59%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"The strongest baseline's internal binary accuracy was 78.57%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"Our framework's external binary macro F1 reached 76.46%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"Our framework's external binary accuracy reached 76.50%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"The strongest baseline's external binary macro F1 was 74.09%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"The strongest baseline's external binary accuracy was 74.38%.\\\",\\n      \\\"poster_quote\\\": \\\"Binary macro F1/accuracy reached 80.83%/81.53% internally versus 77.59%/78.57%, and 76.46%/76.50% externally versus 74.09%/74.38%, against the strongest respective baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"Our framework's internal three-class macro F1 was 61.43%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"Our framework's internal three-class accuracy was 63.33%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.\\\"\\n    },\\n    {\\n      \\\"id\\\": 65,\\n      \\\"text\\\": \\\"Our framework's external three-class macro F1 was 60.27%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.\\\"\\n    },\\n    {\\n      \\\"id\\\": 66,\\n      \\\"text\\\": \\\"Our framework's external three-class accuracy was 63.78%.\\\",\\n      \\\"poster_quote\\\": \\\"Three-class results were 61.43%/63.33% internally and 60.27%/63.78% externally.\\\"\\n    },\\n    {\\n      \\\"id\\\": 67,\\n      \\\"text\\\": \\\"External gains in three-class F1 were 8.73 percentage points.\\\",\\n      \\\"poster_quote\\\": \\\"External gains were 8.73 percentage points in F1 and 7.78 points in accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 68,\\n      \\\"text\\\": \\\"External gains in three-class accuracy were 7.78 points.\\\",\\n      \\\"poster_quote\\\": \\\"External gains were 8.73 percentage points in F1 and 7.78 points in accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 69,\\n      \\\"text\\\": \\\"Explicit anatomical invasion pathways and organ-level report correspondence improve staging and cross-center generalization.\\\",\\n      \\\"poster_quote\\\": \\\"The large three-class external margin over the second-best method indicates that explicit\\\\nanatomical invasion pathways and organ-level report correspondence improve staging\\\\nand cross-center generalization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 70,\\n      \\\"text\\\": \\\"Anatomy-structured fusion combines CT and reports for T-staging without manual tumor segmentation.\\\",\\n      \\\"poster_quote\\\": \\\"Anatomy-structured fusion combines CT and reports for T-staging without manual tumor segmentation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 71,\\n      \\\"text\\\": \\\"AOG models clinically meaningful invasion topology.\\\",\\n      \\\"poster_quote\\\": \\\"AOG models clinically meaningful invasion topology.\\\"\\n    },\\n    {\\n      \\\"id\\\": 72,\\n      \\\"text\\\": \\\"OCA aligns report evidence to individual organs.\\\",\\n      \\\"poster_quote\\\": \\\"OCA aligns report evidence to individual organs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 73,\\n      \\\"text\\\": \\\"REG injects explicit invasion knowledge into graph structure.\\\",\\n      \\\"poster_quote\\\": \\\"REG injects explicit invasion knowledge into graph structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 74,\\n      \\\"text\\\": \\\"Results show consistent gains, external generalization, radiologist-level performance, and robustness to segmentation and reporting variation.\\\",\\n      \\\"poster_quote\\\": \\\"Results show consistent gains, external generalization, radiologist-level\\\\nperformance, and robustness to segmentation and reporting variation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 75,\\n      \\\"text\\\": \\\"Table VIII shows cross-modal alignment of correct and misclassified cases, specifically mean invasion-token attention mass placed by potentially invaded organ nodes on invasion-related report tokens on the Fold 1 internal test set.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE VIII : Cross-modal alignment of correct and misclassified cases. Mean invasion-token attention mass placed by the\\\\npotentiallyinvaded organ nodes on invasion-related report tokens, on the Fold 1 internal test set.\\\"\\n    },\\n    {\\n      \\\"id\\\": 76,\\n      \\\"text\\\": \\\"Table IX shows thyroid cartilage invasion descriptions vs. pathological T-stage across 439 FUZH reports, where 'Positive invasion' includes both definite and suspected cartilage invasion descriptions in CT reports.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE IX : Thyroid cartilage\\\\ninvasion descriptions vs. pathological T-stage across 439 FUZH reports. ’Positive invasion’ includes both definite and\\\\nsuspected cartilage invasion descriptions in CT reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 77,\\n      \\\"text\\\": \\\"Table IV compares performance of different component combinations for binary and three-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE IV : Ablation Study of Key Components. Performance comparison of different component combinations for binary and\\\\nthree-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 78,\\n      \\\"text\\\": \\\"Table VII compares T-staging prediction performance of our method versus radiologist assessments.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE VII : Comparison of T-staging prediction performance: our method versus radiologist assessments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 79,\\n      \\\"text\\\": \\\"Table II evaluates different methods across binary (Early T1-T2 vs. Late T3-T4) and three-class (T1, T2, T3-T4) classification settings.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE II : Comparison with Different Approaches for Laryngopharyngeal Cancer T-staging Classification. We evaluate\\\\ndifferent methods across binary (Early T1-T2 vs. Late T3-T4) and three-class (T1, T2, T3-T4) classification settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 80,\\n      \\\"text\\\": \\\"Table III shows dataset statistics across four medical centers.\\\",\\n      \\\"poster_quote\\\": \\\"TABLE III :\\\\nDataset statistics across four medical centers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 81,\\n      \\\"text\\\": \\\"Fig. 5 evaluates robustness to organ segmentation noise (macro-F1 under random organ-mask perturbation at ± 5% and ± 10% boundary shifts) and radiology report variation (macro-F1 when each radiology report is rewritten to be less- or more-detailed while CT images and trained model are held fixed) on a representative internal fold.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 5 : Robustness to (a) organ segmentation noise and (b) radiology report variation, evaluated on a representative internal\\\\nfold. (a) Macro-F1 under random organ-mask perturbation at ± 5% and ± 10% boundary shifts; (b) macro-F1 when each\\\\nradiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Early-stage disease (T1–T2) is usually managed with partial laryngectomy, laser resection, or definitive radiotherapy, whereas advanced stages (T3–T4) often require total laryngectomy combined with adjuvant therapies [9], [10].\\\",\\n      \\\"reason\\\": \\\"Section I and Section IV.A.1 state that early-stage patients receive organ-preserving procedures while advanced cases require total laryngectomy combined with adjuvant therapies.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.\\\",\\n      \\\"reason\\\": \\\"Section I, Abstract, and Section III.A state that the framework integrates organ-level CT context and radiology reports into a unified representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Feature-level fusion alone cannot distinguish organs that are explicitly described as invaded from other anatomically at-risk organs in the graph, so high-confidence invasion evidence from reports is not fully exploited to guide graph-based reasoning. To address this, we propose a Report-Enhanced Graph-Refinement (REG) module that parses organ-specific invasion evidence from the report and injects it into the anatomy-structured organ graph via a dedicated text node connected only to primary sites and explicitly invaded organs, while preserving the original organ–organ connectivity.\\\",\\n      \\\"reason\\\": \\\"Section III.D explains that REG parses organ-specific invasion evidence and injects it into the graph structure rather than relying on feature-level fusion alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, the prompt is: “Identify which of the following structures are explicitly described as invaded by the tumor: [esophagus, thyroid gland, trachea, oral cavity]. Only include structures with positive invasion statements; exclude negations. Note: thyroid gland (endocrine organ) and thyroid cartilage (laryngeal structure) are different. Return a JSON list of invaded organs.”\\\",\\n      \\\"reason\\\": \\\"Section III.D.1 details the prompt used to extract positive invasion of the four target organs while excluding negations and thyroid cartilage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use Claude 3.5 Haiku [34] in our implementation; we verified that GPT-4o [35] and Qwen-2.5-72B [36] yield exactly the same outputs as Claude 3.5 Haiku on all 439 reports, and manual review confirmed all extractions are correct.\\\",\\n      \\\"reason\\\": \\\"Section III.D.1 states that the three LLMs yielded exactly the same outputs on all 439 reports, which was manually confirmed.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This produces a report-guided organ–text graph in which anatomy-based risk relationships are maintained but selectively strengthened along pathways supported by the report.\\\",\\n      \\\"reason\\\": \\\"Section I and Section III.D.2 state that the report-guided graph maintains anatomy-based risk relationships but selectively strengthens pathways supported by the report.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The text node feature is then constructed using the global text representation: ht = Wt t1 + bt\\\",\\n      \\\"reason\\\": \\\"Section III.D.1 and III.D.2 describe the construction and connectivity of the text node, which connects to all primary sites and explicitly invaded targets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The final node representations are obtained through message passing on this report-enhanced graph: zk = GNN({h̃k }K k=1 ∪ {ht }, Ê)\\\",\\n      \\\"reason\\\": \\\"Section III.D.2 and Abstract state that message passing on the report-enhanced graph yields a multimodal organ graph combining spatial and textual evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.\\\",\\n      \\\"reason\\\": \\\"Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) achieves the highest mean F1 and accuracy in both binary and three-class tasks with the smallest variance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for the baseline (whole-volume CT), the binary macro F1 is 58.76 ± 2.68% but the accuracy is 61.36 ± 2.27%, which is different from 58.76%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for the baseline, the three-class macro F1 is 39.16 ± 1.60% but the accuracy is 40.15 ± 1.74%, which is different from 39.16%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for AOG, the binary macro F1 is 77.96 ± 1.23% but the accuracy is 78.41 ± 1.14%, which is different from 77.96%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for AOG, the three-class macro F1 is 52.80 ± 2.31% but the accuracy is 53.41 ± 2.27%, which is different from 52.80%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for OCA, the binary macro F1 is 80.97 ± 1.28% but the accuracy is 82.20 ± 1.31%, which is different from 80.97%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for OCA, the three-class macro F1 is 58.47 ± 1.06% but the accuracy is 59.09 ± 1.14%, which is different from 58.47%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for AOG+OCA, the binary macro F1 is 81.63 ± 1.71% but the accuracy is 83.71 ± 1.74%, which is different from 81.63%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for AOG+OCA, the three-class macro F1 is 61.52 ± 1.04% but the accuracy is 64.02 ± 1.31%, which is different from 61.52%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for the full model (AOG+OCA+REG), the binary macro F1 is 83.96 ± 0.50% but the accuracy is 84.85 ± 0.66%, which is different from 83.96%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table IV shows that for the full model (AOG+OCA+REG), the three-class macro F1 is 64.53 ± 0.70% but the accuracy is 65.53 ± 0.66%, which is different from 64.53%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.\\\",\\n      \\\"reason\\\": \\\"Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) achieves the highest mean F1 and accuracy in both binary and three-class tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the binary task the macro-F1 is AOG 77.96 ± 1.23, OCA 80.97 ± 1.28, AOG+OCA 81.63 ± 1.71, and the full model 83.96 ± 0.50; the full model attains both the highest mean and the smallest variance, and REG yields a further improvement over AOG+OCA.\\\",\\n      \\\"reason\\\": \\\"Section IV.D.1 and Table IV show that the full model (AOG+OCA+REG) has the smallest standard deviation (and thus variance) across three seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We conduct extensive experiments on a cohort of 656 patients from four hospitals (to our knowledge, the largest laryngopharyngeal T-staging dataset with paired CT and radiology reports)\\\",\\n      \\\"reason\\\": \\\"Section I and Section IV.A.1 state that the dataset comprises 656 pathologically confirmed patients from four centers with paired CT and reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fudan University Zhongshan Hospital (FUZH) as the primary cohort with 439 patients, each with contrast-enhanced CT scans and corresponding radiology reports;\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that FUZH provided 439 cases and was used for 5-fold cross-validation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while CGMH, EENT, and TCGA [40] form the external test set.\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that CGMH, EENT, and TCGA form the external test set.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Importantly, the ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that ground-truth labels are derived from pathological confirmation following AJCC 8th edition criteria.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"None of the 439 training reports contain any T-stage designation — all reports describe imaging findings following standard clinical templates.\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that none of the 439 training reports contain any T-stage designation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We consider two clinically relevant classification settings: (1) Binary classification between early stages (T1–T2) and late stages (T3–T4)\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 and Section IV.B.2 define the binary classification task and the evaluation metrics (Accuracy and Macro F1-score).\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(2) Three-class classification: T1 vs. T2 vs. T3–T4\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 and Section IV.B.2 define the three-class classification task and the evaluation metrics (Accuracy and Macro F1-score).\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Chang Gung Memorial Hospital (CGMH) with 25 cases;\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that CGMH has 25 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Eye & ENT Hospital of Fudan University (EENT) with 87 cases;\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that EENT has 87 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Cancer Genome Atlas (TCGA) with 105 cases for evaluating generalizability on public data [40].\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that TCGA has 105 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table III shows the total number of T1 cases is 197.\\\",\\n      \\\"reason\\\": \\\"Table III shows the total number of T1 cases is 197.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table III shows the total number of T2 cases is 176.\\\",\\n      \\\"reason\\\": \\\"Table III shows the total number of T2 cases is 176.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table III shows the total number of T3 cases is 138.\\\",\\n      \\\"reason\\\": \\\"Table III shows the total number of T3 cases is 138.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table III shows the total number of T4 cases is 145.\\\",\\n      \\\"reason\\\": \\\"Table III shows the total number of T4 cases is 145.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Importantly, the ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.\\\",\\n      \\\"reason\\\": \\\"Section IV.A.1 states that ground-truth labels are derived from pathological confirmation, not from CT reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The intensity values are normalized to the range [0, 1], with Hounsfield Unit normalization applied using a window center of 50 and a window width of 450 to enhance the visibility of soft tissues in clinical settings.\\\",\\n      \\\"reason\\\": \\\"Section IV.B.1 states that Hounsfield Unit normalization was applied with a window center of 50 and width of 450 to enhance soft tissue visibility.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%, performing comparably to Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%, and accuracies of 76.25% and 75.00%, respectively.\\\",\\n      \\\"reason\\\": \\\"Section IV.H and Table VII show that the model's binary staging performance (76.25% F1 and accuracy) is comparable to the two radiologists.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%, outperforming both radiologists by at least 6.08% in F1 score and 2.50% in accuracy.\\\",\\n      \\\"reason\\\": \\\"Section IV.H and Table VII show that the model outperforms both radiologists in the three-class classification task.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%\\\",\\n      \\\"reason\\\": \\\"Section IV.H and Table VII show that the model's binary F1 score on the 80 external cases was 76.25%.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the Early vs Late classification, our method achieves an F1 score of 76.25% and accuracy of 76.25%\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show that the model's binary accuracy on the 80 external cases was 76.25%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show Radiologist 1's binary F1 was 76.16%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Radiologists 1 and 2, who achieve F1 scores of 76.16% and 74.98%\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show Radiologist 2's binary F1 was 74.98%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show the model's three-class F1 on the 80 external cases was 59.71%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the T1, T2, Late (T3–T4) classification, our method achieves an F1 score of 59.71% and an accuracy of 62.50%\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show the model's three-class accuracy on the 80 external cases was 62.50%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"outperforming both radiologists by at least 6.08% in F1 score\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show that the model's three-class F1 (59.71%) improved by 6.08 points compared to Radiologist 2 (53.63%) and 6.68 points compared to Radiologist 1 (53.03%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 2.50% in accuracy.\\\",\\n      \\\"reason\\\": \\\"Section IV-H and Table VII show that the model's three-class accuracy (62.50%) improved by 2.50 points compared to both radiologists (60.00%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Over-staging (9/16 cases, 56%): the model predicted T3–T4 for pathologically confirmed T1–T2 cases. In 7 of these 9 cases, the radiology report explicitly described cartilage invasion that was not confirmed by pathological examination\\\",\\n      \\\"reason\\\": \\\"Section IV-H explains that the 9 over-staged cases reflected report-pathology disagreement regarding cartilage invasion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under-staging (7/16 cases, 44%): the model predicted T1–T2 for pathologically confirmed T3–T4 cases. In 5 of these 7 cases, the report contained no invasion description or explicitly stated “no evidence of invasion,” despite pathological confirmation.\\\",\\n      \\\"reason\\\": \\\"Section IV-H explains that the 7 under-staged cases reflected missing or negative invasion descriptions in the reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section III-A describe the integration of organ-level CT context and radiology reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features\\\",\\n      \\\"reason\\\": \\\"Section I and Section III-B explain that AOG uses pre-trained organ segmentations to avoid manual tumor masks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"primary sites are fully interconnected to encode their internal relationships and are further linked to organs that are likely to be invaded.\\\",\\n      \\\"reason\\\": \\\"Section I and Section III-B.2 describe the connectivity pattern of the Anatomy-Structured Organ Graph.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"reason\\\": \\\"Section IV-F and Table VI show that AOG's learned attention mechanism outperforms fully-connected graphs and global context baselines by avoiding noisy connections.\\\",\\n      \\\"paper_evidence\\\": \\\"These results validate our design choice in AOG that selectively models anatomical relationships through learned attention mechanisms rather than using either oversimplified global context or potentially noisy fully-connected connections.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our method demonstrates superior performance across all experimental settings.\\\",\\n      \\\"reason\\\": \\\"Section IV-C and Table II show that the proposed framework outperforms all image-only and multimodal baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"80.83 ± 5.35\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's internal binary macro F1 was 80.83%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"81.53 ± 5.41\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's internal binary accuracy was 81.53%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"77.59 ± 4.01\\\",\\n      \\\"reason\\\": \\\"Table II shows the strongest baseline (MMI) achieved an internal binary macro F1 of 77.59%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"78.57 ± 4.42\\\",\\n      \\\"reason\\\": \\\"Table II shows the strongest baseline (MMI) achieved an internal binary accuracy of 78.57%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"76.46 ± 1.35\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's external binary macro F1 was 76.46%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"76.50 ± 1.34\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's external binary accuracy was 76.50%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"74.09 ± 3.11\\\",\\n      \\\"reason\\\": \\\"Table II shows the strongest baseline (TGCAM) achieved an external binary macro F1 of 74.09%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"74.38 ± 2.90\\\",\\n      \\\"reason\\\": \\\"Table II shows the strongest baseline (TGCAM) achieved an external binary accuracy of 74.38%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"61.43 ± 3.25\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's internal three-class macro F1 was 61.43%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"63.33 ± 3.25\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's internal three-class accuracy was 63.33%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"60.27 ± 3.03\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's external three-class macro F1 was 60.27%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"63.78 ± 2.98\\\",\\n      \\\"reason\\\": \\\"Table II shows the model's external three-class accuracy was 63.78%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"significantly outperforming the second best method by a large margin of 8.73% F1 score\\\",\\n      \\\"reason\\\": \\\"Section IV-C and Table II show that the model's external three-class F1 (60.27%) outperformed the second-best baseline MMI (51.54%) by 8.73 percentage points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 7.78% accuracy.\\\",\\n      \\\"reason\\\": \\\"Section IV-C and Table II show that the model's external three-class accuracy (63.78%) outperformed the second-best baseline MMBCD (56.00%) by 7.78 percentage points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"By explicitly modeling anatomical topology through the Anatomy-Structured Organ Graph (AOG), performing organ-level cross-modal alignment via the Organ-Anchored Cross-Modal Alignment (OCA) module, and incorporating structured clinical invasion knowledge using the Report-Enhanced Graph-Refinement (REG) module, our method effectively captures organ-specific invasion patterns and their textual evidence.\\\",\\n      \\\"reason\\\": \\\"Section VI (Conclusion) and Section I summarize how the proposed modules improve staging and cross-center generalization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section I describe the anatomy-structured fusion framework that operates without manual tumor masks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we construct an anatomically-informed graph structure that explicitly captures these invasion relationships.\\\",\\n      \\\"reason\\\": \\\"Section III-B describes how AOG models the invasion topology.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we propose an organ-guided attention mechanism where organ features actively query relevant textual descriptions.\\\",\\n      \\\"reason\\\": \\\"Section III-C.2 describes how OCA aligns report evidence to individual organs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we propose a Report-Enhanced Graph-Refinement (REG) module that parses organ-specific invasion evidence from the report and injects it into the anatomy-structured organ graph via a dedicated text node\\\",\\n      \\\"reason\\\": \\\"Section III-D describes how REG injects explicit invasion knowledge into the graph structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"demonstrated that our proposed framework consistently outperforms state-of-the-art unimodal and multimodal baselines in both binary and multi-class staging tasks, achieving notable gains over radiologist assessments.\\\",\\n      \\\"reason\\\": \\\"Section VI (Conclusion) and Section IV-E summarize the consistent gains, generalization, radiologist-level performance, and robustness to segmentation and reporting variation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table VIII: Cross-modal alignment of correct and misclassified cases. Mean invasion-token attention mass placed by the potentially-invaded organ nodes on invasion-related report tokens, on the Fold 1 internal test set.\\\",\\n      \\\"reason\\\": \\\"Table VIII caption matches the claim exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table IX: Thyroid cartilage invasion descriptions vs. pathological T-stage across 439 FUZH reports. “Positive invasion” includes both definite and suspected cartilage invasion descriptions in CT reports.\\\",\\n      \\\"reason\\\": \\\"Table IX caption matches the claim exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table IV: Ablation Study of Key Components. Performance comparison of different component combinations for binary and three-class T-staging tasks on a representative internal fold, reported as mean ± standard deviation over three random seeds.\\\",\\n      \\\"reason\\\": \\\"Table IV caption matches the claim exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table VII: Comparison of T-staging prediction performance: our method versus radiologist assessments.\\\",\\n      \\\"reason\\\": \\\"Table VII caption matches the claim exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table II: Comparison with Different Approaches for Laryngopharyngeal Cancer T-staging Classification. We evaluate different methods across binary (Early T1–T2 vs. Late T3–T4) and three-class (T1, T2, T3–T4) classification settings.\\\",\\n      \\\"reason\\\": \\\"Table II caption matches the claim exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table III: Dataset statistics across four medical centers.\\\",\\n      \\\"reason\\\": \\\"Table III caption matches the claim exactly.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 5: Robustness to (a) organ segmentation noise and (b) radiology report variation, evaluated on a representative internal fold. (a) Macro-F1 under random organ-mask perturbation at ±5% and ±10% boundary shifts; (b) macro-F1 when each radiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption on page 10 explicitly states that it evaluates robustness to organ segmentation noise (macro-F1 under random organ-mask perturbation at ±5% and ±10% boundary shifts) and radiology report variation (macro-F1 when each radiology report is rewritten to be less- or more-detailed while the CT images and the trained model are held fixed) on a representative internal fold.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

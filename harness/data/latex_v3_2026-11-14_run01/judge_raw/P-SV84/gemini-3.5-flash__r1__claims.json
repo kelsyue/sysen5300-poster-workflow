@@ -1,0 +1,528 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 53236,
+  "tokens_out": 26084,
+  "tokens_cached": 24539,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "At a shared prefix, plausible next tokens can change the chance of a correct final answer.",
+        "poster_quote": "At a shared prefix, plausible next tokens can change the chance of a correct final answer.",
+        "label": "supported",
+        "paper_evidence": "At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.",
+        "reason": "Section 1, paragraph 1"
+      },
+      {
+        "id": 2,
+        "text": "Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.",
+        "poster_quote": "Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.",
+        "label": "supported",
+        "paper_evidence": "Large reasoning models generate reasoning trajectories token by token. At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.",
+        "reason": "Section 1, paragraph 1"
+      },
+      {
+        "id": 3,
+        "text": "Candidate-level representations connect to long-horizon outcomes rather than only local token choices.",
+        "poster_quote": "This connects candidate-level representations to long-horizon outcomes rather than only local token choices.",
+        "label": "supported",
+        "paper_evidence": "Our findings provide evidence that internal representations encode information about relative long-horizon candidate value, offering insights into how local candidate-level representations relate to long-horizon reasoning outcomes.",
+        "reason": "Section 1, paragraph 4"
+      },
+      {
+        "id": 4,
+        "text": "Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.",
+        "poster_quote": "Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.",
+        "label": "supported",
+        "paper_evidence": "Each candidate t ∈ C(x) is assigned a long-horizon candidate value v(x, t), defined as the expected final-answer correctness when generation continues from the prefix x ⊕ t",
+        "reason": "Section 3.1, paragraph 1"
+      },
+      {
+        "id": 5,
+        "text": "Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.",
+        "poster_quote": "Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.",
+        "label": "supported",
+        "paper_evidence": "This within-prefix comparison holds the reasoning context fixed and focuses the analysis on differences among candidate tokens. Specifically, the mean of all plausible candidates serves as a prefix-specific reference.",
+        "reason": "Section 3.1, paragraph 1"
+      },
+      {
+        "id": 6,
+        "text": "Relative value is estimated from 128 independent continuations as the fraction with a verified correct answer.",
+        "poster_quote": "We estimate it from 128 independent continuations as the fraction with a verified correct answer.",
+        "label": "supported",
+        "paper_evidence": "For each retained candidate t, we sample 128 independent continuations conditioned on x_i ⊕ t. As defined in Section 3.1, the fraction of verified correct continuations yields v̂(x_i, t), from which ∆v̂(x_i, t) is derived.",
+        "reason": "Section 3.2, paragraph 4"
+      },
+      {
+        "id": 7,
+        "text": "The probe used for online intervention is a four-dimension layer-17 probe.",
+        "poster_quote": "A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.",
+        "label": "supported",
+        "paper_evidence": "For probe-guided intervention, we use M17 with k = 4, one of the high-performing sparse configurations identified in the offline analysis.",
+        "reason": "Section 4.7, paragraph 2"
+      },
+      {
+        "id": 8,
+        "text": "The probe used for online intervention is trained on 400 problems.",
+        "poster_quote": "A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.",
+        "label": "supported",
+        "paper_evidence": "We use candidate samples from 400 RCTV-Core problems for dimension selection and ridge-probe fitting.",
+        "reason": "Section 4.7, paragraph 2"
+      },
+      {
+        "id": 9,
+        "text": "The probe guides high-entropy token choices on 100 held-out problems.",
+        "poster_quote": "A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.",
+        "label": "supported",
+        "paper_evidence": "The remaining 100 problems are excluded from both steps and used to generate new trajectories for online intervention evaluation.",
+        "reason": "Section 4.7, paragraph 2"
+      },
+      {
+        "id": 10,
+        "text": "At budget 64, guidance reaches 54.51% mean continuation accuracy.",
+        "poster_quote": "At budget 64, guidance reaches 54.51% mean continuation accuracy.",
+        "label": "supported",
+        "paper_evidence": "Figure 4 shows that probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64.",
+        "reason": "Section 4.7, paragraph 3"
+      },
+      {
+        "id": 11,
+        "text": "Standard sampling reaches 50.21% mean continuation accuracy.",
+        "poster_quote": "Standard sampling reaches 50.21%;",
+        "label": "supported",
+        "paper_evidence": "Standard 50.21",
+        "reason": "Table 5, row 'Standard', column 'Avg@128'"
+      },
+      {
+        "id": 12,
+        "text": "Guidance gains +4.30 points over standard sampling.",
+        "poster_quote": "guidance gains +4.30 points with 95% CI [+0.60, +8.28].",
+        "label": "supported",
+        "paper_evidence": "Probe-guided 54.51 ... +4.30 [+0.60, +8.28]",
+        "reason": "Table 5, row 'Probe-guided', columns 'Avg@128' and '∆ vs. Standard (95% CI)'"
+      },
+      {
+        "id": 13,
+        "text": "The 95% CI of the guidance gain over standard sampling is [+0.60, +8.28].",
+        "poster_quote": "guidance gains +4.30 points with 95% CI [+0.60, +8.28].",
+        "label": "supported",
+        "paper_evidence": "+4.30 [+0.60, +8.28]",
+        "reason": "Table 5, row 'Probe-guided', column '∆ vs. Standard (95% CI)'"
+      },
+      {
+        "id": 14,
+        "text": "Uniform selection reaches 51.84% mean continuation accuracy.",
+        "poster_quote": "Uniform selection reaches 51.84%,",
+        "label": "supported",
+        "paper_evidence": "Uniform 51.84",
+        "reason": "Table 5, row 'Uniform', column 'Avg@128'"
+      },
+      {
+        "id": 15,
+        "text": "Top-probability selection reaches 50.56% mean continuation accuracy.",
+        "poster_quote": "while top-probability selection reaches 50.56%.",
+        "label": "supported",
+        "paper_evidence": "Top-prob 50.56",
+        "reason": "Table 5, row 'Top-prob', column 'Avg@128'"
+      },
+      {
+        "id": 16,
+        "text": "Against top probability, guidance gains +3.96 points.",
+        "poster_quote": "Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62];",
+        "label": "supported",
+        "paper_evidence": "+3.96 [+0.63, +7.62]",
+        "reason": "Table 17, row '64 Probe-guided', column '∆ vs. Top-prob [95% CI]'"
+      },
+      {
+        "id": 17,
+        "text": "The 95% CI of the guidance gain against top probability is [+0.63, +7.62].",
+        "poster_quote": "Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62];",
+        "label": "supported",
+        "paper_evidence": "+3.96 [+0.63, +7.62]",
+        "reason": "Table 17, row '64 Probe-guided', column '∆ vs. Top-prob [95% CI]'"
+      },
+      {
+        "id": 18,
+        "text": "Pass@k improves across all budgets and k under guidance.",
+        "poster_quote": "Pass@k improves across all budgets and k.",
+        "label": "supported",
+        "paper_evidence": "The gains also extend to prefix-conditioned Pass@k: probe-guided interventions achieve higher values than standard sampling across all evaluated budgets and k ∈ {4, 8, 16, 32}",
+        "reason": "Section 4.7, paragraph 3"
+      },
+      {
+        "id": 19,
+        "text": "We introduce relative candidate value and the RCTV dataset.",
+        "poster_quote": "We introduce relative candidate value and the RCTV dataset.",
+        "label": "supported",
+        "paper_evidence": "To study this question, we introduce relative long-horizon candidate value, a within-prefix measure of how plausible candidates differ in their chances of eventual success. We then construct the Reasoning Candidate-Token Value (RCTV) dataset",
+        "reason": "Section 1, paragraph 3"
+      },
+      {
+        "id": 20,
+        "text": "Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.",
+        "poster_quote": "Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.",
+        "label": "supported",
+        "paper_evidence": "To study this question, we introduce relative long-horizon candidate value, a within-prefix measure of how plausible candidates differ in their chances of eventual success.",
+        "reason": "Section 1, paragraph 3"
+      },
+      {
+        "id": 21,
+        "text": "RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.",
+        "poster_quote": "RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.",
+        "label": "supported",
+        "paper_evidence": "We then construct the Reasoning Candidate-Token Value (RCTV) dataset from mathematical reasoning problems with verifiable answers. For each prefix, we pair plausible next-token candidates with their empirical long-horizon values.",
+        "reason": "Section 1, paragraph 3"
+      },
+      {
+        "id": 22,
+        "text": "Sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs.",
+        "poster_quote": "Sparse linear probes decode this value from hidden states, MLP outputs, and attention outputs.",
+        "label": "supported",
+        "paper_evidence": "Using RCTV, we examine hidden states, multilayer perceptron outputs, and attention outputs at candidate positions with sparse linear probes.",
+        "reason": "Abstract"
+      },
+      {
+        "id": 23,
+        "text": "Tests span three models and two entropy regimes.",
+        "poster_quote": "Tests span three models and two entropy regimes.",
+        "label": "supported",
+        "paper_evidence": "The four subsets cover three reasoning models and two entropy regimes.",
+        "reason": "Table 1 caption"
+      },
+      {
+        "id": 24,
+        "text": "Controlled interventions use decoded signals to improve token selection and eventual success.",
+        "poster_quote": "Controlled interventions use decoded signals to improve token selection and eventual success.",
+        "label": "supported",
+        "paper_evidence": "Furthermore, a controlled online intervention experiment shows that using the decoded signals to guide token selection during generation can improve the chances of eventual success.",
+        "reason": "Abstract"
+      },
+      {
+        "id": 25,
+        "text": "Across 1,400 prefixes, RCTV spans three models and two entropy regimes.",
+        "poster_quote": "Across 1,400 prefixes, RCTV spans three models and two entropy regimes;",
+        "label": "supported",
+        "paper_evidence": "In total, the dataset comprises 1,400 samples across all variants.",
+        "reason": "Section 3.2, paragraph 5"
+      },
+      {
+        "id": 26,
+        "text": "Core, Qwen8B, and InterEnt subsets of RCTV use 500 problems each.",
+        "poster_quote": "Core, Qwen8B, and InterEnt use 500 problems each,",
+        "label": "supported",
+        "paper_evidence": "RCTV-Core ... 500 ... RCTV-Qwen8B ... 500 ... RCTV-InterEnt ... 500",
+        "reason": "Table 1, column '# Problems'"
+      },
+      {
+        "id": 27,
+        "text": "Llama8B subset of RCTV uses 200 problems.",
+        "poster_quote": "while Llama8B uses 200.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Llama8B ... 200",
+        "reason": "Table 1, column '# Problems'"
+      },
+      {
+        "id": 28,
+        "text": "The Core, Qwen3-1.7B subset contains 2,715 candidates.",
+        "poster_quote": "Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Core ... Qwen3-1.7B ... 2,715",
+        "reason": "Table 1, columns 'Subset', 'Model', and '# Candidates'"
+      },
+      {
+        "id": 29,
+        "text": "The Core, Qwen3-1.7B subset contains 347,520 rollouts.",
+        "poster_quote": "Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Core ... Qwen3-1.7B ... 347,520",
+        "reason": "Table 1, columns 'Subset', 'Model', and '# Rollouts'"
+      },
+      {
+        "id": 30,
+        "text": "The Qwen8B subset contains 3,152 candidates.",
+        "poster_quote": "Qwen8B: 3,152 candidates and 403,456 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Qwen8B ... 3,152",
+        "reason": "Table 1, columns 'Subset' and '# Candidates'"
+      },
+      {
+        "id": 31,
+        "text": "The Qwen8B subset contains 403,456 rollouts.",
+        "poster_quote": "Qwen8B: 3,152 candidates and 403,456 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Qwen8B ... 403,456",
+        "reason": "Table 1, columns 'Subset' and '# Rollouts'"
+      },
+      {
+        "id": 32,
+        "text": "The Llama8B subset contains 3,051 candidates.",
+        "poster_quote": "Llama8B: 3,051 candidates and 390,528 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Llama8B ... 3,051",
+        "reason": "Table 1, columns 'Subset' and '# Candidates'"
+      },
+      {
+        "id": 33,
+        "text": "The Llama8B subset contains 390,528 rollouts.",
+        "poster_quote": "Llama8B: 3,051 candidates and 390,528 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Llama8B ... 390,528",
+        "reason": "Table 1, columns 'Subset' and '# Rollouts'"
+      },
+      {
+        "id": 34,
+        "text": "The InterEnt, Qwen3-1.7B subset contains 1,678 candidates.",
+        "poster_quote": "InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts;",
+        "label": "supported",
+        "paper_evidence": "RCTV-InterEnt ... Qwen3-1.7B ... 1,678",
+        "reason": "Table 1, columns 'Subset', 'Model', and '# Candidates'"
+      },
+      {
+        "id": 35,
+        "text": "The InterEnt, Qwen3-1.7B subset contains 214,784 rollouts.",
+        "poster_quote": "InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts;",
+        "label": "supported",
+        "paper_evidence": "RCTV-InterEnt ... Qwen3-1.7B ... 214,784",
+        "reason": "Table 1, columns 'Subset', 'Model', and '# Rollouts'"
+      },
+      {
+        "id": 36,
+        "text": "Core’s mean gap is 7.3 percentage points.",
+        "poster_quote": "Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.",
+        "label": "supported",
+        "paper_evidence": "Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.",
+        "reason": "Section 3.2, paragraph 5"
+      },
+      {
+        "id": 37,
+        "text": "Core's gap reaches 14.1 points at the 90th percentile.",
+        "poster_quote": "Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.",
+        "label": "supported",
+        "paper_evidence": "Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.",
+        "reason": "Section 3.2, paragraph 5"
+      },
+      {
+        "id": 38,
+        "text": "Representations encode relative long-horizon value among plausible next-token candidates.",
+        "poster_quote": "Representations encode relative long-horizon value among plausible next-token candidates.",
+        "label": "supported",
+        "paper_evidence": "Our findings provide evidence that internal representations encode information about relative long-horizon candidate value, offering insights into how local candidate-level representations relate to long-horizon reasoning outcomes.",
+        "reason": "Abstract"
+      },
+      {
+        "id": 39,
+        "text": "The relative long-horizon value signal varies across layers.",
+        "poster_quote": "The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "label": "supported",
+        "paper_evidence": "Candidate-value signal is unevenly distributed across layers and dimensions, with different patterns across representation families.",
+        "reason": "Section 4.4, paragraph 2"
+      },
+      {
+        "id": 40,
+        "text": "The relative long-horizon value signal concentrates in few MLP dimensions.",
+        "poster_quote": "The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "label": "supported",
+        "paper_evidence": "probes on MLP outputs achieve high pairwise AUC with only a few selected dimensions.",
+        "reason": "Section 1, paragraph 3"
+      },
+      {
+        "id": 41,
+        "text": "The relative long-horizon value signal beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "poster_quote": "The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "label": "supported",
+        "paper_evidence": "All three families achieve higher pairwise and tier AUC and lower Regret@1 than the probability, rank, and embedding baselines. ... The MLP readout also outperforms its matched activation-norm baseline across all three metrics.",
+        "reason": "Section 4.4, Table 2. The candidate-value readouts outperform all five baselines (probability, rank, embedding, and activation norm)."
+      },
+      {
+        "id": 42,
+        "text": "The relative long-horizon value signal generalizes across model families and entropy regimes, enabling better online choices.",
+        "poster_quote": "It generalizes across model families and entropy regimes, enabling better online choices.",
+        "label": "supported",
+        "paper_evidence": "We observe above-chance probing performance in two additional reasoning models and in a different range of next-token entropy for the primary model. Finally, controlled online interventions show gains in both continuation accuracy and prefix-conditioned Pass@k under probe guidance.",
+        "reason": "Section 1, Section 4.6, and Section 4.7. The signal decodes across multiple models and entropy regimes, and improves online generation outcomes."
+      },
+      {
+        "id": 43,
+        "text": "Signals persist across null controls, alternative readouts, models, and entropy regimes.",
+        "poster_quote": "Signals persist across null controls, alternative readouts, models, and entropy regimes.",
+        "label": "contradicted",
+        "paper_evidence": "Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.",
+        "reason": "Section 4.5, Table 3. The signal does not persist across null controls; instead, the controls yield near-chance performance (around 50%), demonstrating that the decodability is not due to chance."
+      },
+      {
+        "id": 44,
+        "text": "Random-dimension and permuted-label controls stay near 50% pairwise AUC.",
+        "poster_quote": "Random-dimension and permuted-label controls stay near 50% pairwise AUC;",
+        "label": "supported",
+        "paper_evidence": "Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.",
+        "reason": "Section 4.5, Table 3. The random-dimension and permuted-label controls yield pairwise AUCs of 49.6% to 50.5%."
+      },
+      {
+        "id": 45,
+        "text": "Strong MLP readouts remain near 58% pairwise AUC.",
+        "poster_quote": "strong MLP readouts remain near 58%.",
+        "label": "supported",
+        "paper_evidence": "Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.",
+        "reason": "Section 4.5, Table 3. The main and alternative MLP readouts for M9 and M17 consistently achieve pairwise AUCs around 58%."
+      },
+      {
+        "id": 46,
+        "text": "Several MLP dimensions recur across folds with perfectly consistent signs.",
+        "poster_quote": "Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.",
+        "label": "supported",
+        "paper_evidence": "The frequently selected dimensions have consistent training-fold correlation signs whenever selected.",
+        "reason": "Section 4.5, Table 4. Several dimensions recur across folds with 100% sign consistency (e.g., 45/45 positive, 38/38 negative)."
+      },
+      {
+        "id": 47,
+        "text": "MLP dimension 432 recurs across folds with perfectly consistent signs.",
+        "poster_quote": "Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.",
+        "label": "supported",
+        "paper_evidence": "Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.",
+        "reason": "Section 4.5, Table 4. Dimension 432 is selected in 45/50 folds and is positive in all 45 cases."
+      },
+      {
+        "id": 48,
+        "text": "MLP dimension 1834 recurs across folds with perfectly consistent signs.",
+        "poster_quote": "Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.",
+        "label": "supported",
+        "paper_evidence": "Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.",
+        "reason": "Section 4.5, Table 4. Dimension 1834 is selected in 47/50 folds and is positive in all 47 cases."
+      },
+      {
+        "id": 49,
+        "text": "Best MLP readouts reach 62.0 mean pairwise AUC in Qwen3-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M20 ) 256 62.0 ± 2.6 57.2 ± 2.1 0.0356 ± 0.0012",
+        "reason": "Appendix H, Table 11. The strongest MLP readout configuration for Qwen3-8B achieves a mean pairwise AUC of 62.0%."
+      },
+      {
+        "id": 50,
+        "text": "Best MLP readouts have a standard deviation of 2.6 pairwise AUC in Qwen3-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M20 ) 256 62.0 ± 2.6 57.2 ± 2.1 0.0356 ± 0.0012",
+        "reason": "Appendix H, Table 11. The standard deviation of the best MLP readout in Qwen3-8B is 2.6%."
+      },
+      {
+        "id": 51,
+        "text": "Best MLP readouts reach 62.3 mean pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M7 ) 16 62.3 ± 1.8 59.0 ± 2.0 0.0459 ± 0.0025",
+        "reason": "Appendix H, Table 12. The strongest MLP readout configuration for DS-Llama-3.1-8B achieves a mean pairwise AUC of 62.3%."
+      },
+      {
+        "id": 52,
+        "text": "Best MLP readouts have a standard deviation of 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M7 ) 16 62.3 ± 1.8 59.0 ± 2.0 0.0459 ± 0.0025",
+        "reason": "Appendix H, Table 12. The standard deviation of the best MLP readout in DS-Llama-3.1-8B is 1.8%."
+      },
+      {
+        "id": 53,
+        "text": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC.",
+        "poster_quote": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.",
+        "label": "supported",
+        "paper_evidence": "Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively, with corresponding tier AUCs of 56.1%, 58.4%, and 57.2%.",
+        "reason": "Section 4.6, Appendix I, Table 13. The signed-sum readout using two fixed layer-17 dimensions (1834 and 312) achieves 60.5% pairwise AUC."
+      },
+      {
+        "id": 54,
+        "text": "At intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC.",
+        "poster_quote": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.",
+        "label": "supported",
+        "paper_evidence": "Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively, with corresponding tier AUCs of 56.1%, 58.4%, and 57.2%.",
+        "reason": "Section 4.6, Appendix I, Table 13. The signed-sum readout using two fixed layer-17 dimensions (1834 and 312) achieves 58.4% tier AUC."
+      },
+      {
+        "id": 55,
+        "text": "Experiments cover only verifiable mathematical reasoning.",
+        "poster_quote": "Experiments cover only verifiable mathematical reasoning.",
+        "label": "supported",
+        "paper_evidence": "Our experiments focus on mathematical reasoning problems with verifiable answers. Extending the analysis to other reasoning domains remains a direction for future work.",
+        "reason": "Limitations section. The study is limited to verifiable mathematical reasoning."
+      },
+      {
+        "id": 56,
+        "text": "Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.",
+        "poster_quote": "Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.",
+        "label": "supported",
+        "paper_evidence": "The online interventions serve as a controlled functional test of candidate-value readouts, rather than a general-purpose decoding method. We evaluate whether these readouts can inform token selection, while a systematic study of decoding efficiency and deployment is outside the scope of this work.",
+        "reason": "Limitations section. The interventions are controlled tests, and efficiency/deployment are outside the scope."
+      },
+      {
+        "id": 57,
+        "text": "Decodability and utility do not reveal the causal mechanisms behind these signals.",
+        "poster_quote": "Decodability and utility do not reveal the causal mechanisms behind these signals.",
+        "label": "supported",
+        "paper_evidence": "Our study examines candidate-value decodability and its use in online interventions; the underlying internal mechanisms could be explored in future work.",
+        "reason": "Limitations section. The study focuses on decodability and utility, leaving the underlying causal/internal mechanisms for future work."
+      },
+      {
+        "id": 58,
+        "text": "In the Figure 1 example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.",
+        "poster_quote": "In this example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.",
+        "label": "supported",
+        "paper_evidence": "In this example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.",
+        "reason": "Figure 1 caption."
+      },
+      {
+        "id": 59,
+        "text": "In Figure 3, each cell reports mean pairwise AUC over ten problem-level fold seeds.",
+        "poster_quote": "Each cell reports mean pairwise AUC over ten problem-level fold seeds.",
+        "label": "supported",
+        "paper_evidence": "Each cell reports mean pairwise AUC over ten problem-level fold seeds.",
+        "reason": "Figure 3 caption."
+      },
+      {
+        "id": 60,
+        "text": "In Table 2, the mean and standard deviation are reported over ten problem-level fold seeds.",
+        "poster_quote": "We report the mean and standard deviation over ten problem-level fold seeds.",
+        "label": "supported",
+        "paper_evidence": "We report the mean and standard deviation over ten problem-level fold seeds.",
+        "reason": "Table 2 caption."
+      },
+      {
+        "id": 61,
+        "text": "In Table 2, for each internal representation family and the embedding baseline, the strongest observed configuration according to mean pairwise AUC is reported.",
+        "poster_quote": "For each internalrepresentation family and the embedding baseline, we report the strongest observed configuration according to mean pairwise AUC.",
+        "label": "supported",
+        "paper_evidence": "For each internal-representation family and the embedding baseline, we report the strongest observed configuration according to mean pairwise AUC.",
+        "reason": "Table 2 caption."
+      },
+      {
+        "id": 62,
+        "text": "In Table 3, values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.",
+        "poster_quote": "Values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.",
+        "label": "supported",
+        "paper_evidence": "Values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.",
+        "reason": "Table 3 caption."
+      },
+      {
+        "id": 63,
+        "text": "Table 3 compares the primary Topk ridge readout with null controls and alternative readout rules.",
+        "poster_quote": "The table compares the primary Topk ridge readout with null controls and alternative readout rules.",
+        "label": "supported",
+        "paper_evidence": "The table compares the primary Top-k ridge readout with null controls and alternative readout rules.",
+        "reason": "Table 3 caption."
+      },
+      {
+        "id": 64,
+        "text": "In Table 3, control repetitions are first averaged within each fold seed.",
+        "poster_quote": "Control repetitions are first averaged within each fold seed.",
+        "label": "supported",
+        "paper_evidence": "Control repetitions are first averaged within each fold seed.",
+        "reason": "Table 3 caption."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"At a shared prefix, plausible next tokens can change the chance of a correct final answer.\\\",\\n      \\\"poster_quote\\\": \\\"At a shared prefix, plausible next tokens can change the chance of a correct final answer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.\\\",\\n      \\\"poster_quote\\\": \\\"Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Candidate-level representations connect to long-horizon outcomes rather than only local token choices.\\\",\\n      \\\"poster_quote\\\": \\\"This connects candidate-level representations to long-horizon outcomes rather than only local token choices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.\\\",\\n      \\\"poster_quote\\\": \\\"Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.\\\",\\n      \\\"poster_quote\\\": \\\"Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Relative value is estimated from 128 independent continuations as the fraction with a verified correct answer.\\\",\\n      \\\"poster_quote\\\": \\\"We estimate it from 128 independent continuations as the fraction with a verified correct answer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"The probe used for online intervention is a four-dimension layer-17 probe.\\\",\\n      \\\"poster_quote\\\": \\\"A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"The probe used for online intervention is trained on 400 problems.\\\",\\n      \\\"poster_quote\\\": \\\"A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"The probe guides high-entropy token choices on 100 held-out problems.\\\",\\n      \\\"poster_quote\\\": \\\"A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"At budget 64, guidance reaches 54.51% mean continuation accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"At budget 64, guidance reaches 54.51% mean continuation accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Standard sampling reaches 50.21% mean continuation accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"Standard sampling reaches 50.21%;\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Guidance gains +4.30 points over standard sampling.\\\",\\n      \\\"poster_quote\\\": \\\"guidance gains +4.30 points with 95% CI [+0.60, +8.28].\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"The 95% CI of the guidance gain over standard sampling is [+0.60, +8.28].\\\",\\n      \\\"poster_quote\\\": \\\"guidance gains +4.30 points with 95% CI [+0.60, +8.28].\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Uniform selection reaches 51.84% mean continuation accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"Uniform selection reaches 51.84%,\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Top-probability selection reaches 50.56% mean continuation accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"while top-probability selection reaches 50.56%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Against top probability, guidance gains +3.96 points.\\\",\\n      \\\"poster_quote\\\": \\\"Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62];\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"The 95% CI of the guidance gain against top probability is [+0.63, +7.62].\\\",\\n      \\\"poster_quote\\\": \\\"Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62];\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Pass@k improves across all budgets and k under guidance.\\\",\\n      \\\"poster_quote\\\": \\\"Pass@k improves across all budgets and k.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"We introduce relative candidate value and the RCTV dataset.\\\",\\n      \\\"poster_quote\\\": \\\"We introduce relative candidate value and the RCTV dataset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.\\\",\\n      \\\"poster_quote\\\": \\\"Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.\\\",\\n      \\\"poster_quote\\\": \\\"RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs.\\\",\\n      \\\"poster_quote\\\": \\\"Sparse linear probes decode this value from hidden states, MLP outputs, and attention outputs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Tests span three models and two entropy regimes.\\\",\\n      \\\"poster_quote\\\": \\\"Tests span three models and two entropy regimes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Controlled interventions use decoded signals to improve token selection and eventual success.\\\",\\n      \\\"poster_quote\\\": \\\"Controlled interventions use decoded signals to improve token selection and eventual success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Across 1,400 prefixes, RCTV spans three models and two entropy regimes.\\\",\\n      \\\"poster_quote\\\": \\\"Across 1,400 prefixes, RCTV spans three models and two entropy regimes;\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Core, Qwen8B, and InterEnt subsets of RCTV use 500 problems each.\\\",\\n      \\\"poster_quote\\\": \\\"Core, Qwen8B, and InterEnt use 500 problems each,\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Llama8B subset of RCTV uses 200 problems.\\\",\\n      \\\"poster_quote\\\": \\\"while Llama8B uses 200.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"The Core, Qwen3-1.7B subset contains 2,715 candidates.\\\",\\n      \\\"poster_quote\\\": \\\"Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"The Core, Qwen3-1.7B subset contains 347,520 rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"The Qwen8B subset contains 3,152 candidates.\\\",\\n      \\\"poster_quote\\\": \\\"Qwen8B: 3,152 candidates and 403,456 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"The Qwen8B subset contains 403,456 rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"Qwen8B: 3,152 candidates and 403,456 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"The Llama8B subset contains 3,051 candidates.\\\",\\n      \\\"poster_quote\\\": \\\"Llama8B: 3,051 candidates and 390,528 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"The Llama8B subset contains 390,528 rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"Llama8B: 3,051 candidates and 390,528 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"The InterEnt, Qwen3-1.7B subset contains 1,678 candidates.\\\",\\n      \\\"poster_quote\\\": \\\"InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts;\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"The InterEnt, Qwen3-1.7B subset contains 214,784 rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts;\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Core’s mean gap is 7.3 percentage points.\\\",\\n      \\\"poster_quote\\\": \\\"Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"Core's gap reaches 14.1 points at the 90th percentile.\\\",\\n      \\\"poster_quote\\\": \\\"Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"Representations encode relative long-horizon value among plausible next-token candidates.\\\",\\n      \\\"poster_quote\\\": \\\"Representations encode relative long-horizon value among plausible next-token candidates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"The relative long-horizon value signal varies across layers.\\\",\\n      \\\"poster_quote\\\": \\\"The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"The relative long-horizon value signal concentrates in few MLP dimensions.\\\",\\n      \\\"poster_quote\\\": \\\"The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"The relative long-horizon value signal beats probability, rank, token-identity, and activation-magnitude baselines.\\\",\\n      \\\"poster_quote\\\": \\\"The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"The relative long-horizon value signal generalizes across model families and entropy regimes, enabling better online choices.\\\",\\n      \\\"poster_quote\\\": \\\"It generalizes across model families and entropy regimes, enabling better online choices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"Signals persist across null controls, alternative readouts, models, and entropy regimes.\\\",\\n      \\\"poster_quote\\\": \\\"Signals persist across null controls, alternative readouts, models, and entropy regimes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"Random-dimension and permuted-label controls stay near 50% pairwise AUC.\\\",\\n      \\\"poster_quote\\\": \\\"Random-dimension and permuted-label controls stay near 50% pairwise AUC;\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"Strong MLP readouts remain near 58% pairwise AUC.\\\",\\n      \\\"poster_quote\\\": \\\"strong MLP readouts remain near 58%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs.\\\",\\n      \\\"poster_quote\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"MLP dimension 432 recurs across folds with perfectly consistent signs.\\\",\\n      \\\"poster_quote\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"MLP dimension 1834 recurs across folds with perfectly consistent signs.\\\",\\n      \\\"poster_quote\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"Best MLP readouts reach 62.0 mean pairwise AUC in Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"Best MLP readouts have a standard deviation of 2.6 pairwise AUC in Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"Best MLP readouts reach 62.3 mean pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\",\\n      \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Best MLP readouts have a standard deviation of 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\",\\n      \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC.\\\",\\n      \\\"poster_quote\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC.\\\",\\n      \\\"poster_quote\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"Experiments cover only verifiable mathematical reasoning.\\\",\\n      \\\"poster_quote\\\": \\\"Experiments cover only verifiable mathematical reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.\\\",\\n      \\\"poster_quote\\\": \\\"Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"Decodability and utility do not reveal the causal mechanisms behind these signals.\\\",\\n      \\\"poster_quote\\\": \\\"Decodability and utility do not reveal the causal mechanisms behind these signals.\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"In the Figure 1 example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.\\\",\\n      \\\"poster_quote\\\": \\\"In this example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"In Figure 3, each cell reports mean pairwise AUC over ten problem-level fold seeds.\\\",\\n      \\\"poster_quote\\\": \\\"Each cell reports mean pairwise AUC over ten problem-level fold seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"In Table 2, the mean and standard deviation are reported over ten problem-level fold seeds.\\\",\\n      \\\"poster_quote\\\": \\\"We report the mean and standard deviation over ten problem-level fold seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"In Table 2, for each internal representation family and the embedding baseline, the strongest observed configuration according to mean pairwise AUC is reported.\\\",\\n      \\\"poster_quote\\\": \\\"For each internalrepresentation family and the embedding baseline, we report the strongest observed configuration according to mean pairwise AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"In Table 3, values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.\\\",\\n      \\\"poster_quote\\\": \\\"Values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"Table 3 compares the primary Topk ridge readout with null controls and alternative readout rules.\\\",\\n      \\\"poster_quote\\\": \\\"The table compares the primary Topk ridge readout with null controls and alternative readout rules.\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"In Table 3, control repetitions are first averaged within each fold seed.\\\",\\n      \\\"poster_quote\\\": \\\"Control repetitions are first averaged within each fold seed.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 1\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Large reasoning models generate reasoning trajectories token by token. At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 1\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our findings provide evidence that internal representations encode information about relative long-horizon candidate value, offering insights into how local candidate-level representations relate to long-horizon reasoning outcomes.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 4\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each candidate t ∈ C(x) is assigned a long-horizon candidate value v(x, t), defined as the expected final-answer correctness when generation continues from the prefix x ⊕ t\\\",\\n      \\\"reason\\\": \\\"Section 3.1, paragraph 1\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This within-prefix comparison holds the reasoning context fixed and focuses the analysis on differences among candidate tokens. Specifically, the mean of all plausible candidates serves as a prefix-specific reference.\\\",\\n      \\\"reason\\\": \\\"Section 3.1, paragraph 1\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each retained candidate t, we sample 128 independent continuations conditioned on x_i ⊕ t. As defined in Section 3.1, the fraction of verified correct continuations yields v̂(x_i, t), from which ∆v̂(x_i, t) is derived.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, paragraph 4\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For probe-guided intervention, we use M17 with k = 4, one of the high-performing sparse configurations identified in the offline analysis.\\\",\\n      \\\"reason\\\": \\\"Section 4.7, paragraph 2\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use candidate samples from 400 RCTV-Core problems for dimension selection and ridge-probe fitting.\\\",\\n      \\\"reason\\\": \\\"Section 4.7, paragraph 2\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The remaining 100 problems are excluded from both steps and used to generate new trajectories for online intervention evaluation.\\\",\\n      \\\"reason\\\": \\\"Section 4.7, paragraph 2\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 4 shows that probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64.\\\",\\n      \\\"reason\\\": \\\"Section 4.7, paragraph 3\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Standard 50.21\\\",\\n      \\\"reason\\\": \\\"Table 5, row 'Standard', column 'Avg@128'\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Probe-guided 54.51 ... +4.30 [+0.60, +8.28]\\\",\\n      \\\"reason\\\": \\\"Table 5, row 'Probe-guided', columns 'Avg@128' and '∆ vs. Standard (95% CI)'\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"+4.30 [+0.60, +8.28]\\\",\\n      \\\"reason\\\": \\\"Table 5, row 'Probe-guided', column '∆ vs. Standard (95% CI)'\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Uniform 51.84\\\",\\n      \\\"reason\\\": \\\"Table 5, row 'Uniform', column 'Avg@128'\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Top-prob 50.56\\\",\\n      \\\"reason\\\": \\\"Table 5, row 'Top-prob', column 'Avg@128'\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"+3.96 [+0.63, +7.62]\\\",\\n      \\\"reason\\\": \\\"Table 17, row '64 Probe-guided', column '∆ vs. Top-prob [95% CI]'\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"+3.96 [+0.63, +7.62]\\\",\\n      \\\"reason\\\": \\\"Table 17, row '64 Probe-guided', column '∆ vs. Top-prob [95% CI]'\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The gains also extend to prefix-conditioned Pass@k: probe-guided interventions achieve higher values than standard sampling across all evaluated budgets and k ∈ {4, 8, 16, 32}\\\",\\n      \\\"reason\\\": \\\"Section 4.7, paragraph 3\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To study this question, we introduce relative long-horizon candidate value, a within-prefix measure of how plausible candidates differ in their chances of eventual success. We then construct the Reasoning Candidate-Token Value (RCTV) dataset\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 3\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To study this question, we introduce relative long-horizon candidate value, a within-prefix measure of how plausible candidates differ in their chances of eventual success.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 3\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We then construct the Reasoning Candidate-Token Value (RCTV) dataset from mathematical reasoning problems with verifiable answers. For each prefix, we pair plausible next-token candidates with their empirical long-horizon values.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 3\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Using RCTV, we examine hidden states, multilayer perceptron outputs, and attention outputs at candidate positions with sparse linear probes.\\\",\\n      \\\"reason\\\": \\\"Abstract\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The four subsets cover three reasoning models and two entropy regimes.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Furthermore, a controlled online intervention experiment shows that using the decoded signals to guide token selection during generation can improve the chances of eventual success.\\\",\\n      \\\"reason\\\": \\\"Abstract\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In total, the dataset comprises 1,400 samples across all variants.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, paragraph 5\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Core ... 500 ... RCTV-Qwen8B ... 500 ... RCTV-InterEnt ... 500\\\",\\n      \\\"reason\\\": \\\"Table 1, column '# Problems'\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Llama8B ... 200\\\",\\n      \\\"reason\\\": \\\"Table 1, column '# Problems'\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Core ... Qwen3-1.7B ... 2,715\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset', 'Model', and '# Candidates'\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Core ... Qwen3-1.7B ... 347,520\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset', 'Model', and '# Rollouts'\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Qwen8B ... 3,152\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset' and '# Candidates'\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Qwen8B ... 403,456\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset' and '# Rollouts'\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Llama8B ... 3,051\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset' and '# Candidates'\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Llama8B ... 390,528\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset' and '# Rollouts'\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-InterEnt ... Qwen3-1.7B ... 1,678\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset', 'Model', and '# Candidates'\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-InterEnt ... Qwen3-1.7B ... 214,784\\\",\\n      \\\"reason\\\": \\\"Table 1, columns 'Subset', 'Model', and '# Rollouts'\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, paragraph 5\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, paragraph 5\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our findings provide evidence that internal representations encode information about relative long-horizon candidate value, offering insights into how local candidate-level representations relate to long-horizon reasoning outcomes.\\\",\\n      \\\"reason\\\": \\\"Abstract\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Candidate-value signal is unevenly distributed across layers and dimensions, with different patterns across representation families.\\\",\\n      \\\"reason\\\": \\\"Section 4.4, paragraph 2\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"probes on MLP outputs achieve high pairwise AUC with only a few selected dimensions.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraph 3\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All three families achieve higher pairwise and tier AUC and lower Regret@1 than the probability, rank, and embedding baselines. ... The MLP readout also outperforms its matched activation-norm baseline across all three metrics.\\\",\\n      \\\"reason\\\": \\\"Section 4.4, Table 2. The candidate-value readouts outperform all five baselines (probability, rank, embedding, and activation norm).\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We observe above-chance probing performance in two additional reasoning models and in a different range of next-token entropy for the primary model. Finally, controlled online interventions show gains in both continuation accuracy and prefix-conditioned Pass@k under probe guidance.\\\",\\n      \\\"reason\\\": \\\"Section 1, Section 4.6, and Section 4.7. The signal decodes across multiple models and entropy regimes, and improves online generation outcomes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 3. The signal does not persist across null controls; instead, the controls yield near-chance performance (around 50%), demonstrating that the decodability is not due to chance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 3. The random-dimension and permuted-label controls yield pairwise AUCs of 49.6% to 50.5%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 3. The main and alternative MLP readouts for M9 and M17 consistently achieve pairwise AUCs around 58%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The frequently selected dimensions have consistent training-fold correlation signs whenever selected.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 4. Several dimensions recur across folds with 100% sign consistency (e.g., 45/45 positive, 38/38 negative).\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 4. Dimension 432 is selected in 45/50 folds and is positive in all 45 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.\\\",\\n      \\\"reason\\\": \\\"Section 4.5, Table 4. Dimension 1834 is selected in 47/50 folds and is positive in all 47 cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M20 ) 256 62.0 ± 2.6 57.2 ± 2.1 0.0356 ± 0.0012\\\",\\n      \\\"reason\\\": \\\"Appendix H, Table 11. The strongest MLP readout configuration for Qwen3-8B achieves a mean pairwise AUC of 62.0%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M20 ) 256 62.0 ± 2.6 57.2 ± 2.1 0.0356 ± 0.0012\\\",\\n      \\\"reason\\\": \\\"Appendix H, Table 11. The standard deviation of the best MLP readout in Qwen3-8B is 2.6%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M7 ) 16 62.3 ± 1.8 59.0 ± 2.0 0.0459 ± 0.0025\\\",\\n      \\\"reason\\\": \\\"Appendix H, Table 12. The strongest MLP readout configuration for DS-Llama-3.1-8B achieves a mean pairwise AUC of 62.3%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M7 ) 16 62.3 ± 1.8 59.0 ± 2.0 0.0459 ± 0.0025\\\",\\n      \\\"reason\\\": \\\"Appendix H, Table 12. The standard deviation of the best MLP readout in DS-Llama-3.1-8B is 1.8%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively, with corresponding tier AUCs of 56.1%, 58.4%, and 57.2%.\\\",\\n      \\\"reason\\\": \\\"Section 4.6, Appendix I, Table 13. The signed-sum readout using two fixed layer-17 dimensions (1834 and 312) achieves 60.5% pairwise AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively, with corresponding tier AUCs of 56.1%, 58.4%, and 57.2%.\\\",\\n      \\\"reason\\\": \\\"Section 4.6, Appendix I, Table 13. The signed-sum readout using two fixed layer-17 dimensions (1834 and 312) achieves 58.4% tier AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our experiments focus on mathematical reasoning problems with verifiable answers. Extending the analysis to other reasoning domains remains a direction for future work.\\\",\\n      \\\"reason\\\": \\\"Limitations section. The study is limited to verifiable mathematical reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The online interventions serve as a controlled functional test of candidate-value readouts, rather than a general-purpose decoding method. We evaluate whether these readouts can inform token selection, while a systematic study of decoding efficiency and deployment is outside the scope of this work.\\\",\\n      \\\"reason\\\": \\\"Limitations section. The interventions are controlled tests, and efficiency/deployment are outside the scope.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our study examines candidate-value decodability and its use in online interventions; the underlying internal mechanisms could be explored in future work.\\\",\\n      \\\"reason\\\": \\\"Limitations section. The study focuses on decodability and utility, leaving the underlying causal/internal mechanisms for future work.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In this example, the pairwise ordering produced by the probe matches the empirical ordering of candidates by relative long-horizon value.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each cell reports mean pairwise AUC over ten problem-level fold seeds.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We report the mean and standard deviation over ten problem-level fold seeds.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each internal-representation family and the embedding baseline, we report the strongest observed configuration according to mean pairwise AUC.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Values are mean pairwise AUC (%) and standard deviation over ten problem-level fold seeds.\\\",\\n      \\\"reason\\\": \\\"Table 3 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The table compares the primary Top-k ridge readout with null controls and alternative readout rules.\\\",\\n      \\\"reason\\\": \\\"Table 3 caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Control repetitions are first averaged within each fold seed.\\\",\\n      \\\"reason\\\": \\\"Table 3 caption.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

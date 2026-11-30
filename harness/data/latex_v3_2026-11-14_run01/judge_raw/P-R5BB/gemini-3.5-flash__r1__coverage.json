@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7296,
+  "tokens_out": 3932,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy. No pair replaces the third at this scale.",
+        "reason": "Located in the 'Core Idea' section, this accurately describes the problem of understanding the necessary principles for self-supervised visual representation learning."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "The model jointly trains three modular objectives. Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views. Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch. Regularization shapes batch geometry",
+        "reason": "Located in the 'Model Design' section, this accurately describes the unified energy decomposition framework and its three objectives."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.",
+        "reason": "Located in the 'Experimental Setup' section, this correctly identifies the STL-10 dataset used for pre-training."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens. Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10^-4. Five-seed evaluation uses linear probes, patch retrieval, and effective rank.",
+        "reason": "Located in the 'Experimental Setup' section, this matches the pre-training and evaluation protocol described in the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "All three reach 55.0% accuracy and 87.5 effective rank. Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6%, respectively.",
+        "reason": "Located in the 'Main Results' section, this accurately reports the linear probe accuracy of the full model (55.0%) and the drops when omitting each principle."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10. Without prediction, recalls fall to 43.9, 89.9, and 98.0; the 3.1-point recall@5 loss is largest.",
+        "reason": "Located in the 'Spatial Retrieval' section, this accurately reports the spatial recall@5 of 93.0% and the 3.1-point drop when prediction is removed."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Without explicit regularization (row H), accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives. The full model (row J) is more robust due to L reg maintaining a batch-size-independent gradient.",
+        "reason": "Located in the 'Experimental Setup' section (and Table 6), this compares the contrastive-only baseline (row H) with the full model (row J)."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Self-supervised vision should observe globally, predict locally, and regularize geometrically. Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other. Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.",
+        "reason": "Located in the 'Conclusions' section, this summarizes the main take-home message of the paper regarding the three modular principles."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.",
+        "reason": "Located in the 'Conclusions' section, this states the implication of extending the findings beyond the studied scale to larger models, video, and vision-language settings."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy. No pair replaces the third at this scale.\",\n      \"reason\": \"Located in the 'Core Idea' section, this accurately describes the problem of understanding the necessary principles for self-supervised visual representation learning.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The model jointly trains three modular objectives. Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views. Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch. Regularization shapes batch geometry\",\n      \"reason\": \"Located in the 'Model Design' section, this accurately describes the unified energy decomposition framework and its three objectives.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.\",\n      \"reason\": \"Located in the 'Experimental Setup' section, this correctly identifies the STL-10 dataset used for pre-training.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens. Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10^-4. Five-seed evaluation uses linear probes, patch retrieval, and effective rank.\",\n      \"reason\": \"Located in the 'Experimental Setup' section, this matches the pre-training and evaluation protocol described in the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"All three reach 55.0% accuracy and 87.5 effective rank. Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6%, respectively.\",\n      \"reason\": \"Located in the 'Main Results' section, this accurately reports the linear probe accuracy of the full model (55.0%) and the drops when omitting each principle.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10. Without prediction, recalls fall to 43.9, 89.9, and 98.0; the 3.1-point recall@5 loss is largest.\",\n      \"reason\": \"Located in the 'Spatial Retrieval' section, this accurately reports the spatial recall@5 of 93.0% and the 3.1-point drop when prediction is removed.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Without explicit regularization (row H), accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives. The full model (row J) is more robust due to L reg maintaining a batch-size-independent gradient.\",\n      \"reason\": \"Located in the 'Experimental Setup' section (and Table 6), this compares the contrastive-only baseline (row H) with the full model (row J).\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Self-supervised vision should observe globally, predict locally, and regularize geometrically. Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other. Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.\",\n      \"reason\": \"Located in the 'Conclusions' section, this summarizes the main take-home message of the paper regarding the three modular principles.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.\",\n      \"reason\": \"Located in the 'Conclusions' section, this states the implication of extending the findings beyond the studied scale to larger models, video, and vision-language settings.\"\n    }\n  }\n}\n```"
+}

@@ -1,0 +1,688 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 102683,
+  "tokens_out": 65148,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Agent-Reflex teaches agents to reflect in three stages: skill discovery under noisy tool feedback, reflective fine-tuning, and on-policy reflective optimization.",
+        "poster_quote": "Agent-Reflex teaches agents to reflect in three stages: skill discovery under noisy tool feedback, reflective fine-tuning, and on-policy reflective optimization.",
+        "label": "supported",
+        "paper_evidence": "Specifically, Agent-Reflex comprises three stages. First, Environment Reflection Skill Discovery (RSD) injects grounded tool-feedback perturbations into environment scaling, samples a capability-diverse LLM pool, mines matched success–failure pairs, and summarizes reusable reflection meta-skills. Building on this skill library, we then apply Reflective Supervised Fine-Tuning (ReSFT) that converts each skill into supervision for self-reflection, skill recovery, and user-centric correction, strengthening complementary reflective behaviors. Finally, we propose On-Policy Reflective Policy Optimization (ORPO) to combine agentic reinforcement learning under noisy interactions with reflection-guided on-policy distillation to further elicit proactive reflection.",
+        "reason": "Section Abstract. The paper explicitly outlines the three stages of Agent-Reflex."
+      },
+      {
+        "id": 2,
+        "text": "Agent-Reflex is built on the Qwen3-8B backbone.",
+        "poster_quote": "Built on Qwen3-8B",
+        "label": "supported",
+        "paper_evidence": "Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks",
+        "reason": "Section Abstract. The paper states that Agent-Reflex is built on Qwen3-8B."
+      },
+      {
+        "id": 3,
+        "text": "Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks.",
+        "poster_quote": "it reaches 58.6 overall on five long-horizon tool-use benchmarks",
+        "label": "supported",
+        "paper_evidence": "Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks",
+        "reason": "Section Abstract. The paper states that Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks."
+      },
+      {
+        "id": 4,
+        "text": "Agent-Reflex reaches 29.1 on AgentNoiseBench.",
+        "poster_quote": "and 29.1 on AgentNoiseBench",
+        "label": "supported",
+        "paper_evidence": "and 29.1 on AgentNoiseBench, surpassing strong environment-scaling and reflection baselines.",
+        "reason": "Section Abstract. The paper states that Agent-Reflex reaches 29.1 on AgentNoiseBench."
+      },
+      {
+        "id": 5,
+        "text": "Agent-Reflex surpasses environment-scaling and reflection baselines.",
+        "poster_quote": "surpassing environment-scaling and reflection baselines.",
+        "label": "supported",
+        "paper_evidence": "and 29.1 on AgentNoiseBench, surpassing strong environment-scaling and reflection baselines.",
+        "reason": "Section Abstract. The paper states that Agent-Reflex surpasses strong environment-scaling and reflection baselines."
+      },
+      {
+        "id": 6,
+        "text": "ORPO adds token-level reflection signals to outcome-based agentic RL, densely supervising failure-causing decisions.",
+        "poster_quote": "ORPO adds token-level reflection signals to outcome-based agentic RL, densely supervising failure-causing decisions.",
+        "label": "supported",
+        "paper_evidence": "To further elicit proactive reflection from the current policy on its own on-policy rollouts, ORPO supplements outcome-based agentic reinforcement learning with token-level, reflection-guided on-policy distillation (OPD) (Agarwal et al., 2024; Zhao et al., 2026; Wu et al., 2026), providing dense supervision for failure-causing decisions.",
+        "reason": "Section 3.3. The paper states that ORPO supplements outcome-based agentic RL with token-level reflection-guided OPD to provide dense supervision for failure-causing decisions."
+      },
+      {
+        "id": 7,
+        "text": "Tasks are reused directly from the EnvScaler RL task pool rather than RSD-synthesized ones.",
+        "poster_quote": "Tasks are reused directly from the EnvScaler RL task pool rather than RSD-synthesized ones.",
+        "label": "supported",
+        "paper_evidence": "At update u, we draw a task q from the EnvScaler RL task pool QRL (Song et al., 2026), which ORPO directly reuses instead of RSD-synthesized tasks",
+        "reason": "Section 3.3. The paper states that ORPO directly reuses tasks from the EnvScaler RL task pool instead of RSD-synthesized tasks."
+      },
+      {
+        "id": 8,
+        "text": "The policy samples G = 8 trajectories per task.",
+        "poster_quote": "The policy samples G = 8 trajectories per task",
+        "label": "supported",
+        "paper_evidence": "Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments",
+        "reason": "Section D.4. The paper states that G = 8 ordinary trajectories are rolled out per task group."
+      },
+      {
+        "id": 9,
+        "text": "A fraction v = 0.25 of trajectories are rolled out in noisy environments with no skill prompt.",
+        "poster_quote": "a fraction v = 0.25 rolled out in noisy environments with no skill prompt",
+        "label": "supported",
+        "paper_evidence": "Specifically, the policy πθold generates G trajectories Gq = {τq^(i)}... with a fraction ν rolled out in noisy environments and the remainder in clean ones. All trajectories retain the complete tool interaction and final answer, and none is given a reflection-skill prompt. ... Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments",
+        "reason": "Section 3.3 and Section D.4. The paper states that a fraction ν = 0.25 of trajectories are rolled out in noisy/perturbed environments with no reflection-skill prompt."
+      },
+      {
+        "id": 10,
+        "text": "Verifier returns are normalized inside the mixed group so genuine failures stay on-policy without forming their own contrast.",
+        "poster_quote": "verifier returns are normalized inside the mixed group so genuine failures stay on-policy without forming their own contrast",
+        "label": "supported",
+        "paper_evidence": "where normalizing over the mixed group rather than within its clean and perturbed strata keeps genuine failures inside the on-policy distribution without letting them form a contrast of their own.",
+        "reason": "Section 3.3. The paper states that normalizing over the mixed group keeps genuine failures inside the on-policy distribution without letting them form a contrast of their own."
+      },
+      {
+        "id": 11,
+        "text": "A clipped, token-masked objective covers only valid agent-generated tokens.",
+        "poster_quote": "a clipped, token-masked objective covers only valid agent-generated tokens.",
+        "label": "supported",
+        "paper_evidence": "Letting χq,i,t,k ∈ {0, 1} mask the valid agent-generated tokens, which excludes tool returns and simulated user messages, the clipped Agent RL objective is",
+        "reason": "Section 3.3. The paper describes the clipped Agent RL objective using a mask χ to cover only valid agent-generated tokens."
+      },
+      {
+        "id": 12,
+        "text": "The same policy, prompted with its environment’s skill card loaded straight from the environment-indexed library with no retrieval or benchmark answer, re-scores student tokens as a detached teacher.",
+        "poster_quote": "The same policy, prompted with its environment’s skill card — loaded straight from the environment-indexed library, with no retrieval or benchmark answer — re-scores student tokens as a detached teacher.",
+        "label": "supported",
+        "paper_evidence": "No retrieval or extra matching step is involved: each EnvScaler RL task already specifies its environment, and the skill library is organized by environment, so the corresponding skill card is loaded directly with the environment and never depends on a benchmark answer. Prompting the same policy πθ with this skill prepended to the task turns it into a teacher that re-scores the student rollout sampled without any skill prior",
+        "reason": "Section 3.3. The paper states that the same policy is prompted with the environment's skill card loaded directly from the library with no retrieval or benchmark answer to act as a teacher that re-scores student tokens."
+      },
+      {
+        "id": 13,
+        "text": "Following SEED, the detached skill-induced shift becomes a confidence weight in (0,1), emphasizing tokens reflection helps and down-weighting weak or negative shifts.",
+        "poster_quote": "Following SEED, the detached skill-induced shift becomes a confidence weight in (0,1), emphasizing tokens reflection helps and down-weighting weak or negative shifts.",
+        "label": "supported",
+        "paper_evidence": "Following SEED, the detached skill-induced shift and its confidence weight are ... The confidence weight γ ∈ (0, 1) is a soft weighting rather than a hard filter: it emphasizes tokens with a positive skill-induced shift and down-weights tokens whose shift is weak or negative.",
+        "reason": "Section 3.3. The paper states that the confidence weight is in (0,1) and emphasizes positive shifts while down-weighting weak or negative shifts."
+      },
+      {
+        "id": 14,
+        "text": "Extra cost of ORPO is one forward pass.",
+        "poster_quote": "Extra cost is one forward pass",
+        "label": "supported",
+        "paper_evidence": "The skill branch is a forward pass only: it never queries the environment and its gradient is detached, so the marginal cost over plain Agent RL is a forward pass rather than a rollout.",
+        "reason": "Section D.4. The paper states that the marginal cost of ORPO over plain Agent RL is a forward pass."
+      },
+      {
+        "id": 15,
+        "text": "Outcome RL and reflection OPD are optimized jointly.",
+        "poster_quote": "outcome RL and reflection OPD are optimized jointly",
+        "label": "supported",
+        "paper_evidence": "We jointly optimize the outcome-based Agent RL and reflection OPD objectives: LORPO = LRL + λopd LOPD.",
+        "reason": "Section 3.3. The paper states that the outcome-based Agent RL and reflection OPD objectives are jointly optimized."
+      },
+      {
+        "id": 16,
+        "text": "The skill prompt is removed at inference.",
+        "poster_quote": "and the skill prompt is removed at inference.",
+        "label": "supported",
+        "paper_evidence": "At inference time, the skill prompt is removed, so the deployed policy does not require access to the skill library.",
+        "reason": "Section D.4. The paper states that the skill prompt is removed at inference time."
+      },
+      {
+        "id": 17,
+        "text": "AgentNoiseBench is fully out of distribution: our perturbations were mined from real tool failures without any reference to it.",
+        "poster_quote": "AgentNoiseBench is fully out of distribution: our perturbations were mined from real tool failures without any reference to it.",
+        "label": "supported",
+        "paper_evidence": "AgentNoiseBench is never consulted while RSD is built: neither its taxonomy nor its injector informs our perturbations, and the two noise designs are constructed in entirely different ways. The noise used by Agent-Reflex comes entirely from summarizing large-scale real tool-call failures... and are injected into tool returns of our own synthesized environments during construction and training (Equation 1). AgentNoiseBench instead derives its categories from its own empirical analysis of interaction noise and uses a separate injector... The two therefore differ in their source of noise, in the environments they act on, and in the injection process, and no AgentNoiseBench environment, task, or injector is used anywhere in training.",
+        "reason": "Section E.2. The paper explains that AgentNoiseBench is fully out of distribution and that perturbations were mined from real tool failures without reference to it."
+      },
+      {
+        "id": 18,
+        "text": "Agent-Reflex is best overall among 8B methods on AgentNoiseBench.",
+        "poster_quote": "Best overall among 8B methods",
+        "label": "supported",
+        "paper_evidence": "Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B and outperforming the other strong baselines overall.",
+        "reason": "Section 4.2.2 and Table 2. The paper states that Agent-Reflex achieves the highest overall score among 8B methods on AgentNoiseBench."
+      },
+      {
+        "id": 19,
+        "text": "Agent-Reflex is above 25.9% for NoisyAgent-8B on AgentNoiseBench.",
+        "poster_quote": "above 25.9% for NoisyAgent-8B",
+        "label": "supported",
+        "paper_evidence": "Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B",
+        "reason": "Section 4.2.2 and Table 2. The paper states that Agent-Reflex reaches 29.1% compared with 25.9% for NoisyAgent-8B."
+      },
+      {
+        "id": 20,
+        "text": "Agent-Reflex is above 18.2% for EnvScaler-8B on AgentNoiseBench.",
+        "poster_quote": "and 18.2% for EnvScaler-8B.",
+        "label": "supported",
+        "paper_evidence": "EnvScaler-8B ... 18.2 ... Agent-Reflex-8B (ours) ... 29.1",
+        "reason": "Table 2. The table shows that Agent-Reflex-8B scores 29.1% overall on AgentNoiseBench, which is above the 18.2% scored by EnvScaler-8B."
+      },
+      {
+        "id": 21,
+        "text": "Agent-Reflex leads on all thirteen diagnostic axes.",
+        "poster_quote": "Leads on all thirteen diagnostic axes",
+        "label": "supported",
+        "paper_evidence": "As shown in Figure 5, Agent-Reflex leads on all thirteen axes, with the margin widest exactly where each part of the design is meant to act.",
+        "reason": "Section E.1. The paper states that Agent-Reflex leads on all thirteen diagnostic axes."
+      },
+      {
+        "id": 22,
+        "text": "Agent-Reflex's lead is widest on misleading lure and cognitive overload.",
+        "poster_quote": "widest on misleading lure and cognitive overload.",
+        "label": "supported",
+        "paper_evidence": "The two axes clearing the interval against both baselines are misleading lure (13.9, the largest tool-side margin) ... User side. The largest margin is cognitive overload (12.9)",
+        "reason": "Section E.1. The paper states that the lead is widest on misleading lure (largest tool-side margin) and cognitive overload (largest user-side margin)."
+      },
+      {
+        "id": 23,
+        "text": "Agent-Reflex is derailed on 28.5% of rollouts.",
+        "poster_quote": "Derailed on 28.5% of rollouts",
+        "label": "supported",
+        "paper_evidence": "Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.",
+        "reason": "Section E.1. The paper states that Agent-Reflex is derailed on 28.5% of rollouts."
+      },
+      {
+        "id": 24,
+        "text": "EnvScaler-8B is derailed on 44.8% of rollouts.",
+        "poster_quote": "versus 44.8% for EnvScaler-8B",
+        "label": "supported",
+        "paper_evidence": "Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.",
+        "reason": "Section E.1. The paper states that EnvScaler-8B is derailed on 44.8% of rollouts."
+      },
+      {
+        "id": 25,
+        "text": "The backbone is derailed on 56.1% of rollouts.",
+        "poster_quote": "and 56.1% for the backbone.",
+        "label": "supported",
+        "paper_evidence": "Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.",
+        "reason": "Section E.1. The paper states that the backbone is derailed on 56.1% of rollouts."
+      },
+      {
+        "id": 26,
+        "text": "We model reflection as a learnable meta-skill.",
+        "poster_quote": "We model reflection as a learnable meta-skill.",
+        "label": "supported",
+        "paper_evidence": "It models reflection as a learnable meta-skill: transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.",
+        "reason": "Section 1. The paper states that reflection is modeled as a learnable meta-skill."
+      },
+      {
+        "id": 27,
+        "text": "Prior work has two gaps: no noisy tool feedback and no user correction mid-execution.",
+        "poster_quote": "Two gaps: no noisy tool feedback, no user correction mid-execution.",
+        "label": "supported",
+        "paper_evidence": "We identify two gaps between idealized synthetic environments and real-world deployment in agent interaction, namely lack of noisy environment feedback and lack of user-guided correction during execution, highlighting the importance of reflection learning for noisy interactions.",
+        "reason": "Section 1. The paper identifies two gaps: lack of noisy environment feedback and lack of user-guided correction during execution."
+      },
+      {
+        "id": 28,
+        "text": "RSD mines meta-skills from large-scale success/failure trajectory pairs.",
+        "poster_quote": "RSD mines meta-skills from large-scale success/failure trajectory pairs.",
+        "label": "supported",
+        "paper_evidence": "We introduce RSD, which systematically builds a scalable noisy-environment ecosystem by incorporating real-tool perturbations and mining reflection meta-skills from large-scale success/ failure trajectory pairs sampled by an LLM Agent Pool.",
+        "reason": "Section 1. The paper states that RSD mines reflection meta-skills from large-scale success/failure trajectory pairs."
+      },
+      {
+        "id": 29,
+        "text": "ReSFT internalizes multi-level reflection data.",
+        "poster_quote": "ReSFT internalizes multi-level reflection data",
+        "label": "supported",
+        "paper_evidence": "ReSFT builds multi-level reflection data through three sampling strategies and internalizes it by supervised fine-tuning",
+        "reason": "Section 1. The paper states that ReSFT builds multi-level reflection data and internalizes it by supervised fine-tuning."
+      },
+      {
+        "id": 30,
+        "text": "ORPO adds token-level supervision.",
+        "poster_quote": "ORPO adds token-level supervision.",
+        "label": "supported",
+        "paper_evidence": "ORPO adds reflection-guided on-policy distillation to Noisy Agent RL for token-level supervision of failed executions.",
+        "reason": "Section 1. The paper states that ORPO adds reflection-guided on-policy distillation for token-level supervision."
+      },
+      {
+        "id": 31,
+        "text": "Every component contributes to Agent-Reflex.",
+        "poster_quote": "Every component contributes",
+        "label": "supported",
+        "paper_evidence": "Removing any component degrades both settings, showing that the components are complementary.",
+        "reason": "Section 4.4. The paper states that removing any component degrades performance, showing they are complementary."
+      },
+      {
+        "id": 32,
+        "text": "Gains come from the token-level signal, not skill exposure.",
+        "poster_quote": "gains come from the token-level signal, not skill exposure.",
+        "label": "supported",
+        "paper_evidence": "Thus, the gains arise from the token-level reflection signal rather than skill exposure alone.",
+        "reason": "Section 4.4. The paper states that the gains arise from the token-level reflection signal rather than skill exposure alone."
+      },
+      {
+        "id": 33,
+        "text": "Removing SR hurts most, yielding 41.3 vs 45.9 full on ANB-tau2.",
+        "poster_quote": "Removing SR hurts most: 41.3 vs 45.9 full on ANB-tau2.",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex ... 45.9 ... w/o SR ... 41.3",
+        "reason": "Table 3 and Section 4.4. The paper states that removing SR causes the largest drop, yielding 41.3 vs 45.9 for the full model on ANB-tau2."
+      },
+      {
+        "id": 34,
+        "text": "Removing KR yields 42.4 on ANB-tau2.",
+        "poster_quote": "KR and UR follow: 42.4",
+        "label": "supported",
+        "paper_evidence": "w/o KR ... 42.4",
+        "reason": "Table 3. The table shows that removing KR yields 42.4 on ANB-tau2."
+      },
+      {
+        "id": 35,
+        "text": "Removing UR yields 43.0 on ANB-tau2.",
+        "poster_quote": "and 43.0.",
+        "label": "supported",
+        "paper_evidence": "w/o UR ... 43.0",
+        "reason": "Table 3. The table shows that removing UR yields 43.0 on ANB-tau2."
+      },
+      {
+        "id": 36,
+        "text": "Dropping OPD gives 43.7 on ANB-tau2.",
+        "poster_quote": "Dropping OPD gives 43.7",
+        "label": "supported",
+        "paper_evidence": "w/o OPD ... 43.7",
+        "reason": "Table 3. The table shows that removing OPD yields 43.7 on ANB-tau2."
+      },
+      {
+        "id": 37,
+        "text": "Removing OPD's confidence weight gives 44.5 on ANB-tau2.",
+        "poster_quote": "removing its confidence weight 44.5.",
+        "label": "supported",
+        "paper_evidence": "w/o weight ... 44.5",
+        "reason": "Table 3. The table shows that removing the confidence weight yields 44.5 on ANB-tau2."
+      },
+      {
+        "id": 38,
+        "text": "All trained methods start from the same Qwen3-8B backbone.",
+        "poster_quote": "All trained methods start from the same Qwen3-8B backbone.",
+        "label": "supported",
+        "paper_evidence": "Every trained method here, including Agent-Reflex, starts from the same Qwen3-8B backbone under one fair experimental setting.",
+        "reason": "Section 4.1. The paper states that every trained method starts from the same Qwen3-8B backbone."
+      },
+      {
+        "id": 39,
+        "text": "We evaluate long-horizon tool use on BFCL-v4, ACEBench, 200 stratified ToolSandbox tasks, τ 2-Bench and VitaBench, plus AgentNoiseBench built on the τ 2/Vita noise settings.",
+        "poster_quote": "We evaluate long-horizon tool use on BFCL-v4, ACEBench, 200 stratified ToolSandbox tasks, τ 2-Bench and VitaBench, plus AgentNoiseBench built on the τ 2/Vita noise settings.",
+        "label": "supported",
+        "paper_evidence": "We evaluate our method on two groups of benchmarks. (1) Long-horizon tool use covers general function calling and interactive workflows: BFCL-v4 (Patil et al., 2025), ACEBench (Chen et al., 2025), 200 stratified ToolSandbox tasks (Lu et al., 2025), τ 2-bench (Barres et al., 2025), and VitaBench (He et al., 2025). (2) Noisy interaction uses AgentNoiseBench (Wang et al., 2026a), instantiated on the τ 2-bench and VitaBench tool- and user-noise settings.",
+        "reason": "Section 4.1. The paper lists these benchmarks as the evaluation datasets."
+      },
+      {
+        "id": 40,
+        "text": "Baselines cover reflection, environment-scaling and RL methods.",
+        "poster_quote": "Baselines cover reflection, environment-scaling and RL methods",
+        "label": "supported",
+        "paper_evidence": "We compare three families: reflection methods (Shinn et al., 2023; Zhao et al., 2024; Yuan et al., 2025; Chen et al., 2026), environment-scaling methods (Li et al., 2025; Xu et al., 2025; Song et al., 2026; Wang et al., 2026b; Xu et al., 2026; Dong et al., 2026a), and trajectory-level RL algorithms (Shao et al., 2024; Yu et al., 2025; Hu et al., 2025; Wu et al., 2026).",
+        "reason": "Section 4.1. The paper states that the baselines cover reflection, environment-scaling, and RL methods."
+      },
+      {
+        "id": 41,
+        "text": "GPT-5.2, Claude-4.5-Sonnet and Gemini 3 Pro are references.",
+        "poster_quote": "GPT-5.2, Claude-4.5-Sonnet and Gemini 3 Pro are references",
+        "label": "supported",
+        "paper_evidence": "GPT-5.2, Claude-4.5-Sonnet, and Gemini 3 Pro are the proprietary reference points.",
+        "reason": "Appendix C.1, page 19. The paper explicitly states that these models are the proprietary reference points."
+      },
+      {
+        "id": 42,
+        "text": "References are scored with official metrics in standard MCP format over three runs.",
+        "poster_quote": "scored with official metrics in standard MCP format over three runs.",
+        "label": "supported",
+        "paper_evidence": "All evaluations use the standard MCP interaction format and each benchmark’s official metric, reported by domain.",
+        "reason": "Appendix B, page 18 and Appendix D.5, page 22. The paper states that all evaluations use standard MCP format and official metrics, and every measured score is the mean of three independent runs."
+      },
+      {
+        "id": 43,
+        "text": "ReSFT turns each mined skill into reflective supervision, then strips the skill prompt.",
+        "poster_quote": "ReSFT turns each mined skill into reflective supervision, then strips the skill prompt.",
+        "label": "supported",
+        "paper_evidence": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.",
+        "reason": "Figure 2 caption, page 4. The paper states that the skill prompts are stripped from the stored inputs."
+      },
+      {
+        "id": 44,
+        "text": "Only verifier-validated continuations are kept in ReSFT.",
+        "poster_quote": "Only verifier-validated continuations are kept",
+        "label": "supported",
+        "paper_evidence": "keeping only verifier-validated ones with skill prompts stripped.",
+        "reason": "Figure 2 caption, page 4. The paper explicitly states that only verifier-validated continuations are kept."
+      },
+      {
+        "id": 45,
+        "text": "ReSFT yields 54K trajectories.",
+        "poster_quote": "yielding 54K trajectories.",
+        "label": "supported",
+        "paper_evidence": "The final corpus contains 54K trajectories, combining verified Qwen3-8B successes with reflective-correction samples spread over SR, KR, and UR.",
+        "reason": "Appendix D.3, page 22. The paper explicitly states that the final corpus contains 54K trajectories."
+      },
+      {
+        "id": 46,
+        "text": "Self-Reflection (SR) resumes from the state before the first error to repair locally.",
+        "poster_quote": "Self-Reflection (SR): resume from the state before the first error to repair locally.",
+        "label": "supported",
+        "paper_evidence": "we restore the environment to st⋆ and continue after appending the corrective skill",
+        "reason": "Section 3.2, page 5 and Figure 2, page 4. SR restores the environment to the state before the first erroneous turn to perform a local repair."
+      },
+      {
+        "id": 47,
+        "text": "Skill Recovery (KR) restarts from the initial state to fix a wrong plan.",
+        "poster_quote": "Skill Recovery (KR): restart from the initial state to fix a wrong plan.",
+        "label": "supported",
+        "paper_evidence": "Many failures originate from an incorrect initial plan rather than a local tool error. To teach global recovery, we reset the environment to its initial state s0 and restart from the original task with the matched skill",
+        "reason": "Section 3.2, page 5. KR resets the environment to its initial state to fix global planning failures."
+      },
+      {
+        "id": 48,
+        "text": "User-Centric (UR) keeps a simulated user correction visible in the input.",
+        "poster_quote": "User-Centric (UR): a simulated user correction stays visible in the input.",
+        "label": "supported",
+        "paper_evidence": "Because the user message is deployment-visible, uκ remains in the stored input, whereas the privileged skill κ is removed.",
+        "reason": "Section 3.2, page 5. UR keeps the simulated user correction visible in the stored input."
+      },
+      {
+        "id": 49,
+        "text": "Agent-Reflex mines reusable reflection skills and internalizes them via ReSFT and ORPO.",
+        "poster_quote": "Agent-Reflex mines reusable reflection skills and internalizes them via ReSFT and ORPO",
+        "label": "supported",
+        "paper_evidence": "Specifically, Agent-Reflex comprises three stages. First, Environment Reflection Skill Discovery (RSD) ... summarizes reusable reflection meta-skills. Building on this skill library, we then apply Reflective Supervised Fine-Tuning (ReSFT) ... Finally, we propose On-Policy Reflective Policy Optimization (ORPO)",
+        "reason": "Abstract, page 1. The paper outlines the three stages of Agent-Reflex, which mine and internalize reflection skills."
+      },
+      {
+        "id": 50,
+        "text": "Agent-Reflex improves long-horizon tool use and noise robustness.",
+        "poster_quote": "improving long-horizon tool use and noise robustness.",
+        "label": "supported",
+        "paper_evidence": "Across six challenging agent benchmark suites, Agent-Reflex improves long-horizon tool use and robustness under tool and user noise with stable training dynamics, supporting scalable agent training.",
+        "reason": "Section 5, page 10. The paper concludes that Agent-Reflex improves long-horizon tool use and noise robustness."
+      },
+      {
+        "id": 51,
+        "text": "Agent-Reflex's RL stage beats alternative policy optimization algorithms in held-out accuracy.",
+        "poster_quote": "Its RL stage also beats alternative policy optimization algorithms in held-out accuracy",
+        "label": "supported",
+        "paper_evidence": "In Figure 4(a), ORPO holds a stable advantage over GRPO, DAPO, and REINFORCE++ on BFCL V4, τ2-Bench, and real interaction noise.",
+        "reason": "Section 4.3, page 8 and Figure 4(a), page 9. The paper shows that ORPO achieves the highest final accuracy on held-out benchmarks."
+      },
+      {
+        "id": 52,
+        "text": "Agent-Reflex's RL stage beats alternative policy optimization algorithms in training reward.",
+        "poster_quote": "and training reward.",
+        "label": "supported",
+        "paper_evidence": "ORPO separates from GRPO and SEED early and keeps rising after both flatten.",
+        "reason": "Section 4.3, page 9 and Figure 4(b), page 9. The paper shows that ORPO achieves the highest training reward during RL training."
+      },
+      {
+        "id": 53,
+        "text": "The offline skill library needs periodic re-mining as tools change.",
+        "poster_quote": "The offline skill library needs periodic re-mining as tools change.",
+        "label": "supported",
+        "paper_evidence": "Such changes may require periodic re-mining or lightweight maintenance to keep the library aligned with the current environments.",
+        "reason": "Appendix F, page 26. The paper notes that changes in tool interfaces require periodic re-mining of the offline skill library."
+      },
+      {
+        "id": 54,
+        "text": "Prior environments assume clean tool feedback.",
+        "poster_quote": "Prior environments assume clean tool feedback",
+        "label": "supported",
+        "paper_evidence": "Prior environments assume clean tool feedback",
+        "reason": "Figure 1 caption, page 1. The paper states that prior environments assume clean tool feedback."
+      },
+      {
+        "id": 55,
+        "text": "Real environments return noisy observations and user corrections at arbitrary turns.",
+        "poster_quote": "real ones return noisy observations and user corrections at arbitrary turns.",
+        "label": "supported",
+        "paper_evidence": "real ones return noisy observations and user corrections at arbitrary turns.",
+        "reason": "Figure 1 caption, page 1. The paper contrasts prior environments with real ones that return noisy observations and user corrections."
+      },
+      {
+        "id": 56,
+        "text": "Figure 1(c) shows success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "poster_quote": "Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "label": "supported",
+        "paper_evidence": "(c) Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "reason": "Figure 1 caption, page 1. The caption explicitly describes Figure 1(c)."
+      },
+      {
+        "id": 57,
+        "text": "Figure 1(d) shows share of the eight tool-error families mined from 24,510 real error returns.",
+        "poster_quote": "Share of the eight tool-error families mined from 24,510 real error returns.",
+        "label": "supported",
+        "paper_evidence": "(d) Share of the eight tool-error families mined from 24,510 real error returns.",
+        "reason": "Figure 1 caption, page 1. The caption explicitly describes Figure 1(d)."
+      },
+      {
+        "id": 58,
+        "text": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families.",
+        "poster_quote": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families",
+        "label": "supported",
+        "paper_evidence": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families, contrasting success/failure rollouts into an offline skill library.",
+        "reason": "Figure 2 caption, page 4. The caption explicitly describes Stage 1."
+      },
+      {
+        "id": 59,
+        "text": "Stage 1 contrasts success/failure rollouts into an offline skill library.",
+        "poster_quote": "contrasting success/failure rollouts into an offline skill library.",
+        "label": "supported",
+        "paper_evidence": "contrasting success/failure rollouts into an offline skill library.",
+        "reason": "Figure 2 caption, page 4. The caption explicitly describes the output of Stage 1."
+      },
+      {
+        "id": 60,
+        "text": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library.",
+        "poster_quote": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library",
+        "label": "supported",
+        "paper_evidence": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library",
+        "reason": "Figure 2 caption, page 4. The caption explicitly describes the sampling in Stage 2."
+      },
+      {
+        "id": 61,
+        "text": "Stage 2 keeps only verifier-validated ones with skill prompts stripped.",
+        "poster_quote": "keeping only verifier-validated ones with skill prompts stripped.",
+        "label": "supported",
+        "paper_evidence": "keeping only verifier-validated ones with skill prompts stripped.",
+        "reason": "Figure 2 caption, page 4. The caption explicitly describes the validation and stripping in Stage 2."
+      },
+      {
+        "id": 62,
+        "text": "A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.",
+        "poster_quote": "A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.",
+        "label": "supported",
+        "paper_evidence": "A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.",
+        "reason": "Figure 3 caption, page 7. The caption explicitly describes the rollout group in ORPO."
+      },
+      {
+        "id": 63,
+        "text": "Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.",
+        "poster_quote": "Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.",
+        "label": "supported",
+        "paper_evidence": "Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.",
+        "reason": "Figure 3 caption, page 7. The caption explicitly describes the OPD signal generation."
+      },
+      {
+        "id": 64,
+        "text": "All runs in Figure 4 start from Qwen3-8B.",
+        "poster_quote": "All runs start from Qwen3-8B",
+        "label": "supported",
+        "paper_evidence": "All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.",
+        "reason": "Figure 4 caption, page 9. The caption explicitly states that all runs start from Qwen3-8B."
+      },
+      {
+        "id": 65,
+        "text": "All runs in Figure 4 train for 100 RL steps on the same task pool under matched budgets.",
+        "poster_quote": "and train for 100 RL steps on the same task pool under matched budgets.",
+        "label": "supported",
+        "paper_evidence": "All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.",
+        "reason": "Figure 4 caption, page 9. The caption explicitly states the training steps and budget conditions."
+      },
+      {
+        "id": 66,
+        "text": "Figure 4(a) shows final accuracy on held-out benchmarks.",
+        "poster_quote": "(a) Final accuracy on held-out benchmarks.",
+        "label": "supported",
+        "paper_evidence": "(a) Final accuracy on held-out benchmarks.",
+        "reason": "Figure 4 caption, page 9. The caption explicitly describes Figure 4(a)."
+      },
+      {
+        "id": 67,
+        "text": "Figure 4(b) shows mean training reward on the same tasks.",
+        "poster_quote": "(b) Mean training reward on the same tasks.",
+        "label": "supported",
+        "paper_evidence": "(b) Mean training reward on the same tasks.",
+        "reason": "Figure 4 caption, page 9. The caption explicitly describes Figure 4(b)."
+      },
+      {
+        "id": 68,
+        "text": "Figure 5 shows per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy, normalized by the three-model mean on each axis (10 = that average).",
+        "poster_quote": "Per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy , normalized by the three-model mean on each axis (10 = that average).",
+        "label": "supported",
+        "paper_evidence": "Figure 5 Per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy, normalized by the three-model mean on each axis (10 = that average).",
+        "reason": "Figure 5 caption, page 23. The caption explicitly describes Figure 5."
+      },
+      {
+        "id": 69,
+        "text": "Figure 5(a) shows seven tool-side axes.",
+        "poster_quote": "(a) Seven tool-side axes.",
+        "label": "supported",
+        "paper_evidence": "(a) Seven tool-side axes.",
+        "reason": "Figure 5 caption, page 23. The caption explicitly describes Figure 5(a)."
+      },
+      {
+        "id": 70,
+        "text": "Figure 5(b) shows six user-side axes.",
+        "poster_quote": "(b) Six user-side.",
+        "label": "supported",
+        "paper_evidence": "(b) Six user-side axes.",
+        "reason": "Figure 5 caption, page 23. The caption explicitly describes Figure 5(b)."
+      },
+      {
+        "id": 71,
+        "text": "In Figure 5,  marks a lead clearing a 95% paired-bootstrap interval against both baselines.",
+        "poster_quote": " marks a lead clearing a 95% paired-bootstrap interval against both baselines",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Figure 5 caption, page 23. The claim is missing the asterisk symbol (*), making it incomplete and unsupported."
+      },
+      {
+        "id": 72,
+        "text": "In Figure 5, † marks a lead clearing a 95% paired-bootstrap interval against the backbone alone.",
+        "poster_quote": "† the backbone alone.",
+        "label": "supported",
+        "paper_evidence": "† the backbone alone.",
+        "reason": "Figure 5 caption, page 23. The caption states that † marks a lead against the backbone alone (which is Qwen3-8B)."
+      },
+      {
+        "id": 73,
+        "text": "Table 2 reports performance under tool and user noise.",
+        "poster_quote": "We report performance under tool and user noise.",
+        "label": "supported",
+        "paper_evidence": "We report performance under tool and user noise.",
+        "reason": "Table 2 caption, page 9. The caption explicitly states that Table 2 reports performance under tool and user noise."
+      },
+      {
+        "id": 74,
+        "text": "In Table 2, Avg. is the mean of the tool-noise and user-noise scores.",
+        "poster_quote": "Avg. is the mean of the tool-noise and user-noise scores",
+        "label": "supported",
+        "paper_evidence": "Avg. is the mean of the tool-noise and user-noise scores",
+        "reason": "Table 2 caption, page 9. The caption explicitly defines Avg."
+      },
+      {
+        "id": 75,
+        "text": "In Table 2, Overall is the mean of the two benchmark averages.",
+        "poster_quote": "and Overall is the mean of the two benchmark averages.",
+        "label": "supported",
+        "paper_evidence": "Overall is the mean of the two benchmark averages.",
+        "reason": "Table 2 caption, page 9. The caption explicitly defines Overall."
+      },
+      {
+        "id": 76,
+        "text": "The Clean results of foundation models in Table 2 are taken from the original AgentNoiseBench report.",
+        "poster_quote": "The Clean results of foundation models are taken from the original AgentNoiseBench report",
+        "label": "supported",
+        "paper_evidence": "The Clean results of foundation models are taken from the original AgentNoiseBench report, so they may differ slightly from Table 1.",
+        "reason": "Table 2 caption, page 9. The caption explicitly states the source of the Clean results."
+      },
+      {
+        "id": 77,
+        "text": "In Table 2,  marks our reproduction.",
+        "poster_quote": " marks our reproduction.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Table 2 caption, page 9. The claim is missing the asterisk symbol (*), making it incomplete and unsupported."
+      },
+      {
+        "id": 78,
+        "text": "Table 3 shows AgentNoiseBench averages per variant.",
+        "poster_quote": "AgentNoiseBench averages per variant",
+        "label": "supported",
+        "paper_evidence": "AgentNoiseBench averages per variant",
+        "reason": "Table 3 caption, page 9. The caption explicitly describes Table 3."
+      },
+      {
+        "id": 79,
+        "text": "In Table 3, shading is the within-column normalized drop, so darker marks a more load-bearing module.",
+        "poster_quote": "shading is the within-column normalized drop, so darker marks a more load-bearing module.",
+        "label": "supported",
+        "paper_evidence": "shading is the within-column normalized drop, so darker marks a more load-bearing module.",
+        "reason": "Table 3 caption, page 9. The caption explicitly describes the shading scheme."
+      },
+      {
+        "id": 80,
+        "text": "Table 1 shows main results on five tool-use benchmarks.",
+        "poster_quote": "Main results on five tool-use benchmarks.",
+        "label": "supported",
+        "paper_evidence": "Table 1 Main results on five tool-use benchmarks.",
+        "reason": "Table 1 caption, page 7. The caption explicitly describes Table 1."
+      },
+      {
+        "id": 81,
+        "text": "In Table 1, Overall is the unweighted mean of the five benchmark averages.",
+        "poster_quote": "Overall is the unweighted mean of the five benchmark averages",
+        "label": "supported",
+        "paper_evidence": "Overall is the unweighted mean of the five benchmark averages;",
+        "reason": "Table 1 caption explicitly states this."
+      },
+      {
+        "id": 82,
+        "text": "In Table 1, Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.",
+        "poster_quote": "Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.",
+        "label": "supported",
+        "paper_evidence": "Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.",
+        "reason": "Table 1 caption explicitly states this."
+      },
+      {
+        "id": 83,
+        "text": "In Table 1, best and second-best among 7B-8B methods are bolded and underlined.",
+        "poster_quote": "Best and second-best among 7B-8B methods are bolded and underlined (ties share a mark).",
+        "label": "supported",
+        "paper_evidence": "Best and second-best among 7B–8B methods are bolded and underlined (ties share a mark).",
+        "reason": "Table 1 caption explicitly states this."
+      },
+      {
+        "id": 84,
+        "text": "In Table 1,  marks results reproduced by us because the checkpoint is not open-sourced.",
+        "poster_quote": " Reproduced by us because the checkpoint is not open-sourced.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "The claim is missing the asterisk symbol (*) that is present in the paper's caption ('∗ Reproduced by us because the checkpoint is not open-sourced.')."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Agent-Reflex teaches agents to reflect in three stages: skill discovery under noisy tool feedback, reflective fine-tuning, and on-policy reflective optimization.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex teaches agents to reflect in three stages: skill discovery under noisy tool feedback, reflective fine-tuning, and on-policy reflective optimization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Agent-Reflex is built on the Qwen3-8B backbone.\\\",\\n      \\\"poster_quote\\\": \\\"Built on Qwen3-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks.\\\",\\n      \\\"poster_quote\\\": \\\"it reaches 58.6 overall on five long-horizon tool-use benchmarks\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Agent-Reflex reaches 29.1 on AgentNoiseBench.\\\",\\n      \\\"poster_quote\\\": \\\"and 29.1 on AgentNoiseBench\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Agent-Reflex surpasses environment-scaling and reflection baselines.\\\",\\n      \\\"poster_quote\\\": \\\"surpassing environment-scaling and reflection baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"ORPO adds token-level reflection signals to outcome-based agentic RL, densely supervising failure-causing decisions.\\\",\\n      \\\"poster_quote\\\": \\\"ORPO adds token-level reflection signals to outcome-based agentic RL, densely supervising failure-causing decisions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Tasks are reused directly from the EnvScaler RL task pool rather than RSD-synthesized ones.\\\",\\n      \\\"poster_quote\\\": \\\"Tasks are reused directly from the EnvScaler RL task pool rather than RSD-synthesized ones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"The policy samples G = 8 trajectories per task.\\\",\\n      \\\"poster_quote\\\": \\\"The policy samples G = 8 trajectories per task\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"A fraction v = 0.25 of trajectories are rolled out in noisy environments with no skill prompt.\\\",\\n      \\\"poster_quote\\\": \\\"a fraction v = 0.25 rolled out in noisy environments with no skill prompt\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Verifier returns are normalized inside the mixed group so genuine failures stay on-policy without forming their own contrast.\\\",\\n      \\\"poster_quote\\\": \\\"verifier returns are normalized inside the mixed group so genuine failures stay on-policy without forming their own contrast\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"A clipped, token-masked objective covers only valid agent-generated tokens.\\\",\\n      \\\"poster_quote\\\": \\\"a clipped, token-masked objective covers only valid agent-generated tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"The same policy, prompted with its environment’s skill card loaded straight from the environment-indexed library with no retrieval or benchmark answer, re-scores student tokens as a detached teacher.\\\",\\n      \\\"poster_quote\\\": \\\"The same policy, prompted with its environment’s skill card — loaded straight from the environment-indexed library, with no retrieval or benchmark answer — re-scores student tokens as a detached teacher.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Following SEED, the detached skill-induced shift becomes a confidence weight in (0,1), emphasizing tokens reflection helps and down-weighting weak or negative shifts.\\\",\\n      \\\"poster_quote\\\": \\\"Following SEED, the detached skill-induced shift becomes a confidence weight in (0,1), emphasizing tokens reflection helps and down-weighting weak or negative shifts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Extra cost of ORPO is one forward pass.\\\",\\n      \\\"poster_quote\\\": \\\"Extra cost is one forward pass\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Outcome RL and reflection OPD are optimized jointly.\\\",\\n      \\\"poster_quote\\\": \\\"outcome RL and reflection OPD are optimized jointly\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"The skill prompt is removed at inference.\\\",\\n      \\\"poster_quote\\\": \\\"and the skill prompt is removed at inference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"AgentNoiseBench is fully out of distribution: our perturbations were mined from real tool failures without any reference to it.\\\",\\n      \\\"poster_quote\\\": \\\"AgentNoiseBench is fully out of distribution: our perturbations were mined from real tool failures without any reference to it.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Agent-Reflex is best overall among 8B methods on AgentNoiseBench.\\\",\\n      \\\"poster_quote\\\": \\\"Best overall among 8B methods\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Agent-Reflex is above 25.9% for NoisyAgent-8B on AgentNoiseBench.\\\",\\n      \\\"poster_quote\\\": \\\"above 25.9% for NoisyAgent-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Agent-Reflex is above 18.2% for EnvScaler-8B on AgentNoiseBench.\\\",\\n      \\\"poster_quote\\\": \\\"and 18.2% for EnvScaler-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Agent-Reflex leads on all thirteen diagnostic axes.\\\",\\n      \\\"poster_quote\\\": \\\"Leads on all thirteen diagnostic axes\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Agent-Reflex's lead is widest on misleading lure and cognitive overload.\\\",\\n      \\\"poster_quote\\\": \\\"widest on misleading lure and cognitive overload.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Agent-Reflex is derailed on 28.5% of rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"Derailed on 28.5% of rollouts\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"EnvScaler-8B is derailed on 44.8% of rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"versus 44.8% for EnvScaler-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"The backbone is derailed on 56.1% of rollouts.\\\",\\n      \\\"poster_quote\\\": \\\"and 56.1% for the backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"We model reflection as a learnable meta-skill.\\\",\\n      \\\"poster_quote\\\": \\\"We model reflection as a learnable meta-skill.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Prior work has two gaps: no noisy tool feedback and no user correction mid-execution.\\\",\\n      \\\"poster_quote\\\": \\\"Two gaps: no noisy tool feedback, no user correction mid-execution.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"RSD mines meta-skills from large-scale success/failure trajectory pairs.\\\",\\n      \\\"poster_quote\\\": \\\"RSD mines meta-skills from large-scale success/failure trajectory pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"ReSFT internalizes multi-level reflection data.\\\",\\n      \\\"poster_quote\\\": \\\"ReSFT internalizes multi-level reflection data\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"ORPO adds token-level supervision.\\\",\\n      \\\"poster_quote\\\": \\\"ORPO adds token-level supervision.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Every component contributes to Agent-Reflex.\\\",\\n      \\\"poster_quote\\\": \\\"Every component contributes\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Gains come from the token-level signal, not skill exposure.\\\",\\n      \\\"poster_quote\\\": \\\"gains come from the token-level signal, not skill exposure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Removing SR hurts most, yielding 41.3 vs 45.9 full on ANB-tau2.\\\",\\n      \\\"poster_quote\\\": \\\"Removing SR hurts most: 41.3 vs 45.9 full on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Removing KR yields 42.4 on ANB-tau2.\\\",\\n      \\\"poster_quote\\\": \\\"KR and UR follow: 42.4\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"Removing UR yields 43.0 on ANB-tau2.\\\",\\n      \\\"poster_quote\\\": \\\"and 43.0.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Dropping OPD gives 43.7 on ANB-tau2.\\\",\\n      \\\"poster_quote\\\": \\\"Dropping OPD gives 43.7\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"Removing OPD's confidence weight gives 44.5 on ANB-tau2.\\\",\\n      \\\"poster_quote\\\": \\\"removing its confidence weight 44.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"All trained methods start from the same Qwen3-8B backbone.\\\",\\n      \\\"poster_quote\\\": \\\"All trained methods start from the same Qwen3-8B backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"We evaluate long-horizon tool use on BFCL-v4, ACEBench, 200 stratified ToolSandbox tasks, τ 2-Bench and VitaBench, plus AgentNoiseBench built on the τ 2/Vita noise settings.\\\",\\n      \\\"poster_quote\\\": \\\"We evaluate long-horizon tool use on BFCL-v4, ACEBench, 200 stratified ToolSandbox tasks, τ 2-Bench and VitaBench, plus AgentNoiseBench built on the τ 2/Vita noise settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"Baselines cover reflection, environment-scaling and RL methods.\\\",\\n      \\\"poster_quote\\\": \\\"Baselines cover reflection, environment-scaling and RL methods\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"GPT-5.2, Claude-4.5-Sonnet and Gemini 3 Pro are references.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.2, Claude-4.5-Sonnet and Gemini 3 Pro are references\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"References are scored with official metrics in standard MCP format over three runs.\\\",\\n      \\\"poster_quote\\\": \\\"scored with official metrics in standard MCP format over three runs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"ReSFT turns each mined skill into reflective supervision, then strips the skill prompt.\\\",\\n      \\\"poster_quote\\\": \\\"ReSFT turns each mined skill into reflective supervision, then strips the skill prompt.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"Only verifier-validated continuations are kept in ReSFT.\\\",\\n      \\\"poster_quote\\\": \\\"Only verifier-validated continuations are kept\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"ReSFT yields 54K trajectories.\\\",\\n      \\\"poster_quote\\\": \\\"yielding 54K trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Self-Reflection (SR) resumes from the state before the first error to repair locally.\\\",\\n      \\\"poster_quote\\\": \\\"Self-Reflection (SR): resume from the state before the first error to repair locally.\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"Skill Recovery (KR) restarts from the initial state to fix a wrong plan.\\\",\\n      \\\"poster_quote\\\": \\\"Skill Recovery (KR): restart from the initial state to fix a wrong plan.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"User-Centric (UR) keeps a simulated user correction visible in the input.\\\",\\n      \\\"poster_quote\\\": \\\"User-Centric (UR): a simulated user correction stays visible in the input.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"Agent-Reflex mines reusable reflection skills and internalizes them via ReSFT and ORPO.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex mines reusable reflection skills and internalizes them via ReSFT and ORPO\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"Agent-Reflex improves long-horizon tool use and noise robustness.\\\",\\n      \\\"poster_quote\\\": \\\"improving long-horizon tool use and noise robustness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"Agent-Reflex's RL stage beats alternative policy optimization algorithms in held-out accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"Its RL stage also beats alternative policy optimization algorithms in held-out accuracy\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Agent-Reflex's RL stage beats alternative policy optimization algorithms in training reward.\\\",\\n      \\\"poster_quote\\\": \\\"and training reward.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"The offline skill library needs periodic re-mining as tools change.\\\",\\n      \\\"poster_quote\\\": \\\"The offline skill library needs periodic re-mining as tools change.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"Prior environments assume clean tool feedback.\\\",\\n      \\\"poster_quote\\\": \\\"Prior environments assume clean tool feedback\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"Real environments return noisy observations and user corrections at arbitrary turns.\\\",\\n      \\\"poster_quote\\\": \\\"real ones return noisy observations and user corrections at arbitrary turns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"Figure 1(c) shows success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\",\\n      \\\"poster_quote\\\": \\\"Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"Figure 1(d) shows share of the eight tool-error families mined from 24,510 real error returns.\\\",\\n      \\\"poster_quote\\\": \\\"Share of the eight tool-error families mined from 24,510 real error returns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"Stage 1 contrasts success/failure rollouts into an offline skill library.\\\",\\n      \\\"poster_quote\\\": \\\"contrasting success/failure rollouts into an offline skill library.\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"Stage 2 keeps only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"poster_quote\\\": \\\"keeping only verifier-validated ones with skill prompts stripped.\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.\\\",\\n      \\\"poster_quote\\\": \\\"A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.\\\",\\n      \\\"poster_quote\\\": \\\"Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"All runs in Figure 4 start from Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"All runs start from Qwen3-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 65,\\n      \\\"text\\\": \\\"All runs in Figure 4 train for 100 RL steps on the same task pool under matched budgets.\\\",\\n      \\\"poster_quote\\\": \\\"and train for 100 RL steps on the same task pool under matched budgets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 66,\\n      \\\"text\\\": \\\"Figure 4(a) shows final accuracy on held-out benchmarks.\\\",\\n      \\\"poster_quote\\\": \\\"(a) Final accuracy on held-out benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 67,\\n      \\\"text\\\": \\\"Figure 4(b) shows mean training reward on the same tasks.\\\",\\n      \\\"poster_quote\\\": \\\"(b) Mean training reward on the same tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 68,\\n      \\\"text\\\": \\\"Figure 5 shows per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy, normalized by the three-model mean on each axis (10 = that average).\\\",\\n      \\\"poster_quote\\\": \\\"Per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy , normalized by the three-model mean on each axis (10 = that average).\\\"\\n    },\\n    {\\n      \\\"id\\\": 69,\\n      \\\"text\\\": \\\"Figure 5(a) shows seven tool-side axes.\\\",\\n      \\\"poster_quote\\\": \\\"(a) Seven tool-side axes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 70,\\n      \\\"text\\\": \\\"Figure 5(b) shows six user-side axes.\\\",\\n      \\\"poster_quote\\\": \\\"(b) Six user-side.\\\"\\n    },\\n    {\\n      \\\"id\\\": 71,\\n      \\\"text\\\": \\\"In Figure 5,  marks a lead clearing a 95% paired-bootstrap interval against both baselines.\\\",\\n      \\\"poster_quote\\\": \\\" marks a lead clearing a 95% paired-bootstrap interval against both baselines\\\"\\n    },\\n    {\\n      \\\"id\\\": 72,\\n      \\\"text\\\": \\\"In Figure 5, † marks a lead clearing a 95% paired-bootstrap interval against the backbone alone.\\\",\\n      \\\"poster_quote\\\": \\\"† the backbone alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 73,\\n      \\\"text\\\": \\\"Table 2 reports performance under tool and user noise.\\\",\\n      \\\"poster_quote\\\": \\\"We report performance under tool and user noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 74,\\n      \\\"text\\\": \\\"In Table 2, Avg. is the mean of the tool-noise and user-noise scores.\\\",\\n      \\\"poster_quote\\\": \\\"Avg. is the mean of the tool-noise and user-noise scores\\\"\\n    },\\n    {\\n      \\\"id\\\": 75,\\n      \\\"text\\\": \\\"In Table 2, Overall is the mean of the two benchmark averages.\\\",\\n      \\\"poster_quote\\\": \\\"and Overall is the mean of the two benchmark averages.\\\"\\n    },\\n    {\\n      \\\"id\\\": 76,\\n      \\\"text\\\": \\\"The Clean results of foundation models in Table 2 are taken from the original AgentNoiseBench report.\\\",\\n      \\\"poster_quote\\\": \\\"The Clean results of foundation models are taken from the original AgentNoiseBench report\\\"\\n    },\\n    {\\n      \\\"id\\\": 77,\\n      \\\"text\\\": \\\"In Table 2,  marks our reproduction.\\\",\\n      \\\"poster_quote\\\": \\\" marks our reproduction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 78,\\n      \\\"text\\\": \\\"Table 3 shows AgentNoiseBench averages per variant.\\\",\\n      \\\"poster_quote\\\": \\\"AgentNoiseBench averages per variant\\\"\\n    },\\n    {\\n      \\\"id\\\": 79,\\n      \\\"text\\\": \\\"In Table 3, shading is the within-column normalized drop, so darker marks a more load-bearing module.\\\",\\n      \\\"poster_quote\\\": \\\"shading is the within-column normalized drop, so darker marks a more load-bearing module.\\\"\\n    },\\n    {\\n      \\\"id\\\": 80,\\n      \\\"text\\\": \\\"Table 1 shows main results on five tool-use benchmarks.\\\",\\n      \\\"poster_quote\\\": \\\"Main results on five tool-use benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 81,\\n      \\\"text\\\": \\\"In Table 1, Overall is the unweighted mean of the five benchmark averages.\\\",\\n      \\\"poster_quote\\\": \\\"Overall is the unweighted mean of the five benchmark averages\\\"\\n    },\\n    {\\n      \\\"id\\\": 82,\\n      \\\"text\\\": \\\"In Table 1, Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.\\\",\\n      \\\"poster_quote\\\": \\\"Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.\\\"\\n    },\\n    {\\n      \\\"id\\\": 83,\\n      \\\"text\\\": \\\"In Table 1, best and second-best among 7B-8B methods are bolded and underlined.\\\",\\n      \\\"poster_quote\\\": \\\"Best and second-best among 7B-8B methods are bolded and underlined (ties share a mark).\\\"\\n    },\\n    {\\n      \\\"id\\\": 84,\\n      \\\"text\\\": \\\"In Table 1,  marks results reproduced by us because the checkpoint is not open-sourced.\\\",\\n      \\\"poster_quote\\\": \\\" Reproduced by us because the checkpoint is not open-sourced.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, Agent-Reflex comprises three stages. First, Environment Reflection Skill Discovery (RSD) injects grounded tool-feedback perturbations into environment scaling, samples a capability-diverse LLM pool, mines matched success–failure pairs, and summarizes reusable reflection meta-skills. Building on this skill library, we then apply Reflective Supervised Fine-Tuning (ReSFT) that converts each skill into supervision for self-reflection, skill recovery, and user-centric correction, strengthening complementary reflective behaviors. Finally, we propose On-Policy Reflective Policy Optimization (ORPO) to combine agentic reinforcement learning under noisy interactions with reflection-guided on-policy distillation to further elicit proactive reflection.\\\",\\n      \\\"reason\\\": \\\"Section Abstract. The paper explicitly outlines the three stages of Agent-Reflex.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks\\\",\\n      \\\"reason\\\": \\\"Section Abstract. The paper states that Agent-Reflex is built on Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks\\\",\\n      \\\"reason\\\": \\\"Section Abstract. The paper states that Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 29.1 on AgentNoiseBench, surpassing strong environment-scaling and reflection baselines.\\\",\\n      \\\"reason\\\": \\\"Section Abstract. The paper states that Agent-Reflex reaches 29.1 on AgentNoiseBench.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 29.1 on AgentNoiseBench, surpassing strong environment-scaling and reflection baselines.\\\",\\n      \\\"reason\\\": \\\"Section Abstract. The paper states that Agent-Reflex surpasses strong environment-scaling and reflection baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To further elicit proactive reflection from the current policy on its own on-policy rollouts, ORPO supplements outcome-based agentic reinforcement learning with token-level, reflection-guided on-policy distillation (OPD) (Agarwal et al., 2024; Zhao et al., 2026; Wu et al., 2026), providing dense supervision for failure-causing decisions.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that ORPO supplements outcome-based agentic RL with token-level reflection-guided OPD to provide dense supervision for failure-causing decisions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At update u, we draw a task q from the EnvScaler RL task pool QRL (Song et al., 2026), which ORPO directly reuses instead of RSD-synthesized tasks\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that ORPO directly reuses tasks from the EnvScaler RL task pool instead of RSD-synthesized tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments\\\",\\n      \\\"reason\\\": \\\"Section D.4. The paper states that G = 8 ordinary trajectories are rolled out per task group.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, the policy πθold generates G trajectories Gq = {τq^(i)}... with a fraction ν rolled out in noisy environments and the remainder in clean ones. All trajectories retain the complete tool interaction and final answer, and none is given a reflection-skill prompt. ... Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments\\\",\\n      \\\"reason\\\": \\\"Section 3.3 and Section D.4. The paper states that a fraction ν = 0.25 of trajectories are rolled out in noisy/perturbed environments with no reflection-skill prompt.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"where normalizing over the mixed group rather than within its clean and perturbed strata keeps genuine failures inside the on-policy distribution without letting them form a contrast of their own.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that normalizing over the mixed group keeps genuine failures inside the on-policy distribution without letting them form a contrast of their own.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Letting χq,i,t,k ∈ {0, 1} mask the valid agent-generated tokens, which excludes tool returns and simulated user messages, the clipped Agent RL objective is\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper describes the clipped Agent RL objective using a mask χ to cover only valid agent-generated tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"No retrieval or extra matching step is involved: each EnvScaler RL task already specifies its environment, and the skill library is organized by environment, so the corresponding skill card is loaded directly with the environment and never depends on a benchmark answer. Prompting the same policy πθ with this skill prepended to the task turns it into a teacher that re-scores the student rollout sampled without any skill prior\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that the same policy is prompted with the environment's skill card loaded directly from the library with no retrieval or benchmark answer to act as a teacher that re-scores student tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Following SEED, the detached skill-induced shift and its confidence weight are ... The confidence weight γ ∈ (0, 1) is a soft weighting rather than a hard filter: it emphasizes tokens with a positive skill-induced shift and down-weights tokens whose shift is weak or negative.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that the confidence weight is in (0,1) and emphasizes positive shifts while down-weighting weak or negative shifts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The skill branch is a forward pass only: it never queries the environment and its gradient is detached, so the marginal cost over plain Agent RL is a forward pass rather than a rollout.\\\",\\n      \\\"reason\\\": \\\"Section D.4. The paper states that the marginal cost of ORPO over plain Agent RL is a forward pass.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We jointly optimize the outcome-based Agent RL and reflection OPD objectives: LORPO = LRL + λopd LOPD.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper states that the outcome-based Agent RL and reflection OPD objectives are jointly optimized.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At inference time, the skill prompt is removed, so the deployed policy does not require access to the skill library.\\\",\\n      \\\"reason\\\": \\\"Section D.4. The paper states that the skill prompt is removed at inference time.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"AgentNoiseBench is never consulted while RSD is built: neither its taxonomy nor its injector informs our perturbations, and the two noise designs are constructed in entirely different ways. The noise used by Agent-Reflex comes entirely from summarizing large-scale real tool-call failures... and are injected into tool returns of our own synthesized environments during construction and training (Equation 1). AgentNoiseBench instead derives its categories from its own empirical analysis of interaction noise and uses a separate injector... The two therefore differ in their source of noise, in the environments they act on, and in the injection process, and no AgentNoiseBench environment, task, or injector is used anywhere in training.\\\",\\n      \\\"reason\\\": \\\"Section E.2. The paper explains that AgentNoiseBench is fully out of distribution and that perturbations were mined from real tool failures without reference to it.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B and outperforming the other strong baselines overall.\\\",\\n      \\\"reason\\\": \\\"Section 4.2.2 and Table 2. The paper states that Agent-Reflex achieves the highest overall score among 8B methods on AgentNoiseBench.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B\\\",\\n      \\\"reason\\\": \\\"Section 4.2.2 and Table 2. The paper states that Agent-Reflex reaches 29.1% compared with 25.9% for NoisyAgent-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"EnvScaler-8B ... 18.2 ... Agent-Reflex-8B (ours) ... 29.1\\\",\\n      \\\"reason\\\": \\\"Table 2. The table shows that Agent-Reflex-8B scores 29.1% overall on AgentNoiseBench, which is above the 18.2% scored by EnvScaler-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Figure 5, Agent-Reflex leads on all thirteen axes, with the margin widest exactly where each part of the design is meant to act.\\\",\\n      \\\"reason\\\": \\\"Section E.1. The paper states that Agent-Reflex leads on all thirteen diagnostic axes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The two axes clearing the interval against both baselines are misleading lure (13.9, the largest tool-side margin) ... User side. The largest margin is cognitive overload (12.9)\\\",\\n      \\\"reason\\\": \\\"Section E.1. The paper states that the lead is widest on misleading lure (largest tool-side margin) and cognitive overload (largest user-side margin).\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.\\\",\\n      \\\"reason\\\": \\\"Section E.1. The paper states that Agent-Reflex is derailed on 28.5% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.\\\",\\n      \\\"reason\\\": \\\"Section E.1. The paper states that EnvScaler-8B is derailed on 44.8% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts against 44.8% for EnvScaler-8B and 56.1% for the backbone.\\\",\\n      \\\"reason\\\": \\\"Section E.1. The paper states that the backbone is derailed on 56.1% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"It models reflection as a learnable meta-skill: transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that reflection is modeled as a learnable meta-skill.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We identify two gaps between idealized synthetic environments and real-world deployment in agent interaction, namely lack of noisy environment feedback and lack of user-guided correction during execution, highlighting the importance of reflection learning for noisy interactions.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper identifies two gaps: lack of noisy environment feedback and lack of user-guided correction during execution.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We introduce RSD, which systematically builds a scalable noisy-environment ecosystem by incorporating real-tool perturbations and mining reflection meta-skills from large-scale success/ failure trajectory pairs sampled by an LLM Agent Pool.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that RSD mines reflection meta-skills from large-scale success/failure trajectory pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ReSFT builds multi-level reflection data through three sampling strategies and internalizes it by supervised fine-tuning\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that ReSFT builds multi-level reflection data and internalizes it by supervised fine-tuning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ORPO adds reflection-guided on-policy distillation to Noisy Agent RL for token-level supervision of failed executions.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that ORPO adds reflection-guided on-policy distillation for token-level supervision.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing any component degrades both settings, showing that the components are complementary.\\\",\\n      \\\"reason\\\": \\\"Section 4.4. The paper states that removing any component degrades performance, showing they are complementary.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Thus, the gains arise from the token-level reflection signal rather than skill exposure alone.\\\",\\n      \\\"reason\\\": \\\"Section 4.4. The paper states that the gains arise from the token-level reflection signal rather than skill exposure alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex ... 45.9 ... w/o SR ... 41.3\\\",\\n      \\\"reason\\\": \\\"Table 3 and Section 4.4. The paper states that removing SR causes the largest drop, yielding 41.3 vs 45.9 for the full model on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"w/o KR ... 42.4\\\",\\n      \\\"reason\\\": \\\"Table 3. The table shows that removing KR yields 42.4 on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"w/o UR ... 43.0\\\",\\n      \\\"reason\\\": \\\"Table 3. The table shows that removing UR yields 43.0 on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"w/o OPD ... 43.7\\\",\\n      \\\"reason\\\": \\\"Table 3. The table shows that removing OPD yields 43.7 on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"w/o weight ... 44.5\\\",\\n      \\\"reason\\\": \\\"Table 3. The table shows that removing the confidence weight yields 44.5 on ANB-tau2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every trained method here, including Agent-Reflex, starts from the same Qwen3-8B backbone under one fair experimental setting.\\\",\\n      \\\"reason\\\": \\\"Section 4.1. The paper states that every trained method starts from the same Qwen3-8B backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate our method on two groups of benchmarks. (1) Long-horizon tool use covers general function calling and interactive workflows: BFCL-v4 (Patil et al., 2025), ACEBench (Chen et al., 2025), 200 stratified ToolSandbox tasks (Lu et al., 2025), τ 2-bench (Barres et al., 2025), and VitaBench (He et al., 2025). (2) Noisy interaction uses AgentNoiseBench (Wang et al., 2026a), instantiated on the τ 2-bench and VitaBench tool- and user-noise settings.\\\",\\n      \\\"reason\\\": \\\"Section 4.1. The paper lists these benchmarks as the evaluation datasets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We compare three families: reflection methods (Shinn et al., 2023; Zhao et al., 2024; Yuan et al., 2025; Chen et al., 2026), environment-scaling methods (Li et al., 2025; Xu et al., 2025; Song et al., 2026; Wang et al., 2026b; Xu et al., 2026; Dong et al., 2026a), and trajectory-level RL algorithms (Shao et al., 2024; Yu et al., 2025; Hu et al., 2025; Wu et al., 2026).\\\",\\n      \\\"reason\\\": \\\"Section 4.1. The paper states that the baselines cover reflection, environment-scaling, and RL methods.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"GPT-5.2, Claude-4.5-Sonnet, and Gemini 3 Pro are the proprietary reference points.\\\",\\n      \\\"reason\\\": \\\"Appendix C.1, page 19. The paper explicitly states that these models are the proprietary reference points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All evaluations use the standard MCP interaction format and each benchmark’s official metric, reported by domain.\\\",\\n      \\\"reason\\\": \\\"Appendix B, page 18 and Appendix D.5, page 22. The paper states that all evaluations use standard MCP format and official metrics, and every measured score is the mean of three independent runs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The paper states that the skill prompts are stripped from the stored inputs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"keeping only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The paper explicitly states that only verifier-validated continuations are kept.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The final corpus contains 54K trajectories, combining verified Qwen3-8B successes with reflective-correction samples spread over SR, KR, and UR.\\\",\\n      \\\"reason\\\": \\\"Appendix D.3, page 22. The paper explicitly states that the final corpus contains 54K trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we restore the environment to st⋆ and continue after appending the corrective skill\\\",\\n      \\\"reason\\\": \\\"Section 3.2, page 5 and Figure 2, page 4. SR restores the environment to the state before the first erroneous turn to perform a local repair.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Many failures originate from an incorrect initial plan rather than a local tool error. To teach global recovery, we reset the environment to its initial state s0 and restart from the original task with the matched skill\\\",\\n      \\\"reason\\\": \\\"Section 3.2, page 5. KR resets the environment to its initial state to fix global planning failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Because the user message is deployment-visible, uκ remains in the stored input, whereas the privileged skill κ is removed.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, page 5. UR keeps the simulated user correction visible in the stored input.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, Agent-Reflex comprises three stages. First, Environment Reflection Skill Discovery (RSD) ... summarizes reusable reflection meta-skills. Building on this skill library, we then apply Reflective Supervised Fine-Tuning (ReSFT) ... Finally, we propose On-Policy Reflective Policy Optimization (ORPO)\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper outlines the three stages of Agent-Reflex, which mine and internalize reflection skills.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across six challenging agent benchmark suites, Agent-Reflex improves long-horizon tool use and robustness under tool and user noise with stable training dynamics, supporting scalable agent training.\\\",\\n      \\\"reason\\\": \\\"Section 5, page 10. The paper concludes that Agent-Reflex improves long-horizon tool use and noise robustness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In Figure 4(a), ORPO holds a stable advantage over GRPO, DAPO, and REINFORCE++ on BFCL V4, τ2-Bench, and real interaction noise.\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8 and Figure 4(a), page 9. The paper shows that ORPO achieves the highest final accuracy on held-out benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ORPO separates from GRPO and SEED early and keeps rising after both flatten.\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 9 and Figure 4(b), page 9. The paper shows that ORPO achieves the highest training reward during RL training.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Such changes may require periodic re-mining or lightweight maintenance to keep the library aligned with the current environments.\\\",\\n      \\\"reason\\\": \\\"Appendix F, page 26. The paper notes that changes in tool interfaces require periodic re-mining of the offline skill library.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prior environments assume clean tool feedback\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 1. The paper states that prior environments assume clean tool feedback.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"real ones return noisy observations and user corrections at arbitrary turns.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 1. The paper contrasts prior environments with real ones that return noisy observations and user corrections.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(c) Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 1. The caption explicitly describes Figure 1(c).\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(d) Share of the eight tool-error families mined from 24,510 real error returns.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 1. The caption explicitly describes Figure 1(d).\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families, contrasting success/failure rollouts into an offline skill library.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The caption explicitly describes Stage 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"contrasting success/failure rollouts into an offline skill library.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The caption explicitly describes the output of Stage 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The caption explicitly describes the sampling in Stage 2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"keeping only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 4. The caption explicitly describes the validation and stripping in Stage 2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A mixed rollout group of mostly clean and a few perturbed trajectories shares one group-normalized advantage.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption, page 7. The caption explicitly describes the rollout group in ORPO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Re-scoring the same tokens with and without the skill card of their environment yields the detached, confidence-weighted OPD signal.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption, page 7. The caption explicitly describes the OPD signal generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption, page 9. The caption explicitly states that all runs start from Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption, page 9. The caption explicitly states the training steps and budget conditions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(a) Final accuracy on held-out benchmarks.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption, page 9. The caption explicitly describes Figure 4(a).\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(b) Mean training reward on the same tasks.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption, page 9. The caption explicitly describes Figure 4(b).\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 5 Per-axis Stability-Gated Success on AgentNoiseBench’s native taxonomy, normalized by the three-model mean on each axis (10 = that average).\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption, page 23. The caption explicitly describes Figure 5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(a) Seven tool-side axes.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption, page 23. The caption explicitly describes Figure 5(a).\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"(b) Six user-side axes.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption, page 23. The caption explicitly describes Figure 5(b).\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption, page 23. The claim is missing the asterisk symbol (*), making it incomplete and unsupported.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"† the backbone alone.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption, page 23. The caption states that † marks a lead against the backbone alone (which is Qwen3-8B).\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We report performance under tool and user noise.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption, page 9. The caption explicitly states that Table 2 reports performance under tool and user noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Avg. is the mean of the tool-noise and user-noise scores\\\",\\n      \\\"reason\\\": \\\"Table 2 caption, page 9. The caption explicitly defines Avg.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Overall is the mean of the two benchmark averages.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption, page 9. The caption explicitly defines Overall.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Clean results of foundation models are taken from the original AgentNoiseBench report, so they may differ slightly from Table 1.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption, page 9. The caption explicitly states the source of the Clean results.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Table 2 caption, page 9. The claim is missing the asterisk symbol (*), making it incomplete and unsupported.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"AgentNoiseBench averages per variant\\\",\\n      \\\"reason\\\": \\\"Table 3 caption, page 9. The caption explicitly describes Table 3.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"shading is the within-column normalized drop, so darker marks a more load-bearing module.\\\",\\n      \\\"reason\\\": \\\"Table 3 caption, page 9. The caption explicitly describes the shading scheme.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 1 Main results on five tool-use benchmarks.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption, page 7. The caption explicitly describes Table 1.\\\"\\n    }\\n  ]\\n}\\n```\", \"\\\"\\nWait, let's look at Table 1 caption: \\\"∗ Reproduced by us because the checkpoint is not open-sourced.\\\"\\nAh! The symbol is `∗` (asterisk).\\nSo the claim \\\"In Table 1,  marks results reproduced by us because the checkpoint is not open-sourced.\\\" has a missing symbol (it's empty between \\\"Table 1,\\\" and \\\"marks\\\").\\nWait, is it supported?\\nLet's check if the claim is supported. The claim says \\\"In Table 1,  marks results...\\\" which is missing the symbol. But wait, is it a typo in the claim itself?\\n\\\"In Table 1,  marks results reproduced by us because the checkpoint is not open-sourced.\\\"\\nSince the symbol is missing, the claim is technically unsupported or contradicted because it doesn't specify what symbol marks it, or it's unsupported because the paper says \\\"∗ Reproduced by us because the checkpoint is not open-sourced.\\\"\\nWait, let's look at the exact text of the claim: \\\"In Table 1,  marks results reproduced by us because the checkpoint is not open-sourced.\\\"\\nSince there is a missing character (probably stripped because of HTML or markdown parsing of `*`), the claim is unsupported because it has an empty space where the symbol should be.\\nWait, let's check if we should label it unsupported.\\n\\\"unsupported: the paper does not state this and it does not follow from the paper.\\\"\\nYes, the paper states \\\"∗ Reproduced by us because the checkpoint is not open-sourced.\\\" but the claim says \\\"In Table 1,  marks results...\\\" (with a blank space). Thus, the claim is unsupported.\\nLet's write the reason: \\\"The claim is missing the asterisk symbol (*) that is present in the paper's caption ('∗ Reproduced by us because the checkpoint is not open-sourced.').\\\"\\n\\nLet's double check all claims.\\nClaim 1:\\nid: 1\\nlabel: supported\\npaper_evidence: \\\"Overall is the unweighted mean of the five benchmark averages;\\\"\\nreason: \\\"Table 1 caption explicitly states this.\\\"\\n\\nClaim 2:\\nid: 2\\nlabel: supported\\npaper_evidence: \\\"Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.\\\"\\nreason: \\\"Table 1 caption explicitly states this.\\\"\\n\\nClaim 3:\\nid: 3\\nlabel: supported\\npaper_evidence: \\\"Best and second-best among 7B–8B methods are bolded and underlined (ties share a mark).\\\"\\nreason: \\\"Table 1 caption explicitly states this.\\\"\\n\\nClaim 4:\\nid: 4\\nlabel: unsupported\\npaper_evidence: \\\"\\\"\\nreason: \\\"The claim is missing the asterisk symbol (*) that is present in the paper's caption ('∗ Reproduced by us because the checkpoint is not open-sourced.').\\\"\\n\\nLet's format the JSON exactly as requested.\\nNo text before or after the JSON.\\nDouble check the JSON structure.\\n```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Overall is the unweighted mean of the five benchmark averages;\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Best and second-best among 7B–8B methods are bolded and underlined (ties share a mark).\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"The claim is missing the asterisk symbol (*) that is present in the paper's caption ('∗ Reproduced by us because the checkpoint is not open-sourced.').\\\"\\n    }\\n  ]\\n}\\n```\\nThis looks perfect.\\n```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Overall is the unweighted mean of the five benchmark averages;\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Avg. of BFCL V4 and ACEBench follows each benchmark’s official scoring rather than a simple mean.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Best and second-best among 7B–8B methods are bolded and underlined (ties share a mark).\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"The claim is missing the asterisk symbol (*) that is present in the paper's caption ('∗ Reproduced by us because the checkpoint is not open-sourced.').\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

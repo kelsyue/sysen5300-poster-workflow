@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 4930,
+  "tokens_out": 948,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Women’s health is chronically under-researched: only 1% of R&D funding targets non-cancer women’s health. PCOS affects 6-20% of premenopausal women and is screened by ultrasound, while pelvic fracture carries a mortality rate above 13%. Public data is scarce: PCOSGen holds 4,668 images and PXR150 only 150 radiographs.",
+        "reason": "The poster accurately identifies the scarcity of public, well-annotated benchmark data for pelvic pathologies in women's health, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "PelviNeXt is a modality-agnostic hybrid network applied unchanged to pelvic ultrasound and X-ray. It combines a dense convolutional extractor, H-CBAM, a multi-scale fusion module and talking-heads self-attention.",
+        "reason": "The poster describes PelviNeXt's architecture and components, aligning with the reference's description of the method."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Table 1. PCOSGen dataset composition before and after deduplication. Original PCOSGen: 4,668 images. After deduplication: 225 images. PXR150: 150 radiographs.",
+        "reason": "The poster specifies the deduplicated PCOSGen dataset (225 images) and the PXR150 dataset (150 radiographs), matching the reference."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not provide details about the training setup, such as the optimizer, batch size, epochs, or cross-validation protocol mentioned in the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "On PXR150, PelviNeXt reaches 87.33% accuracy, 89.00% recall, 87.00% specificity, 0.8920 AUROC and F1 of 0.8774. On the deduplicated PCOSGen, PelviNeXt leads all five metrics with 92.00% accuracy and 0.9051 AUROC.",
+        "reason": "The poster reports the primary results for both datasets, including accuracy, recall, specificity, and AUROC, consistent with the reference."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Removing MSFM causes the largest AUROC drop on both tasks (PCOS: 0.9051 → 0.8735; fracture: 0.8920 → 0.8576), identifying multi-scale fusion as the most critical component for global discriminative performance.",
+        "reason": "The poster includes ablation results showing the impact of removing MSFM, matching one of the reference's secondary findings."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "On PXR150, PelviNeXt exceeds the strongest prior result, Patch Ensemble, on every reported metric. The best model under our protocol, ViT-B/16, trails by 6.66 points in accuracy and 0.0710 in AUROC.",
+        "reason": "The poster identifies baselines such as Patch Ensemble and ViT-B/16, consistent with the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "One unmodified architecture — dense feature extraction, H-CBAM, MSFM and TH-MHSA — handles ultrasound and X-ray, and its audit-based PCOSGen baseline plus PXR150 state of the art support reliable tools for under-researched women’s pelvic health.",
+        "reason": "The poster concludes that PelviNeXt is a reliable, modality-agnostic foundation for pelvic imaging, consistent with the reference."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Data remains scarce: the deduplicated PCOS set has 225 images and PXR150 has 150, limiting statistical power despite cross-validation with 95% confidence intervals.",
+        "reason": "The poster acknowledges the small dataset sizes as a limitation, consistent with the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Women’s health is chronically under-researched: only 1% of R&D funding targets non-cancer women’s health. PCOS affects 6-20% of premenopausal women and is screened by ultrasound, while pelvic fracture carries a mortality rate above 13%. Public data is scarce: PCOSGen holds 4,668 images and PXR150 only 150 radiographs.\",\n      \"reason\": \"The poster accurately identifies the scarcity of public, well-annotated benchmark data for pelvic pathologies in women's health, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"PelviNeXt is a modality-agnostic hybrid network applied unchanged to pelvic ultrasound and X-ray. It combines a dense convolutional extractor, H-CBAM, a multi-scale fusion module and talking-heads self-attention.\",\n      \"reason\": \"The poster describes PelviNeXt's architecture and components, aligning with the reference's description of the method.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Table 1. PCOSGen dataset composition before and after deduplication. Original PCOSGen: 4,668 images. After deduplication: 225 images. PXR150: 150 radiographs.\",\n      \"reason\": \"The poster specifies the deduplicated PCOSGen dataset (225 images) and the PXR150 dataset (150 radiographs), matching the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not provide details about the training setup, such as the optimizer, batch size, epochs, or cross-validation protocol mentioned in the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On PXR150, PelviNeXt reaches 87.33% accuracy, 89.00% recall, 87.00% specificity, 0.8920 AUROC and F1 of 0.8774. On the deduplicated PCOSGen, PelviNeXt leads all five metrics with 92.00% accuracy and 0.9051 AUROC.\",\n      \"reason\": \"The poster reports the primary results for both datasets, including accuracy, recall, specificity, and AUROC, consistent with the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Removing MSFM causes the largest AUROC drop on both tasks (PCOS: 0.9051 → 0.8735; fracture: 0.8920 → 0.8576), identifying multi-scale fusion as the most critical component for global discriminative performance.\",\n      \"reason\": \"The poster includes ablation results showing the impact of removing MSFM, matching one of the reference's secondary findings.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On PXR150, PelviNeXt exceeds the strongest prior result, Patch Ensemble, on every reported metric. The best model under our protocol, ViT-B/16, trails by 6.66 points in accuracy and 0.0710 in AUROC.\",\n      \"reason\": \"The poster identifies baselines such as Patch Ensemble and ViT-B/16, consistent with the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"One unmodified architecture — dense feature extraction, H-CBAM, MSFM and TH-MHSA — handles ultrasound and X-ray, and its audit-based PCOSGen baseline plus PXR150 state of the art support reliable tools for under-researched women’s pelvic health.\",\n      \"reason\": \"The poster concludes that PelviNeXt is a reliable, modality-agnostic foundation for pelvic imaging, consistent with the reference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Data remains scarce: the deduplicated PCOS set has 225 images and PXR150 has 150, limiting statistical power despite cross-validation with 95% confidence intervals.\",\n      \"reason\": \"The poster acknowledges the small dataset sizes as a limitation, consistent with the reference.\"\n    }\n  }\n}\n```"
+}

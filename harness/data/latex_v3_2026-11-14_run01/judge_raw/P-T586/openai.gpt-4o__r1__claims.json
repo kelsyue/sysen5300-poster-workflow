@@ -1,0 +1,168 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 13054,
+  "tokens_out": 2856,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Medication mentions in notes vs. EHRs differ due to context, not just errors.",
+        "poster_quote": "Medication mentions in notes vs. EHRs differ due to context, not just errors.",
+        "label": "supported",
+        "paper_evidence": "Medication information relevant to treatment decisions appears in both structured medication records and narrative clinic notes. Outpatient notes often record medication starts, stops, holds, regimen changes, and formulation details that may not appear in the structured medication list at the same time.",
+        "reason": "Section I Introduction explains that differences between notes and EHRs arise from context, such as timing and documentation practices, not just errors."
+      },
+      {
+        "id": 2,
+        "text": "Deterministic normalization boosted exact agreement from 0.7226 to 0.8429.",
+        "poster_quote": "Deterministic normalization boosted exact agreement from 0.7226 to 0.8429.",
+        "label": "supported",
+        "paper_evidence": "On 5,403 held-out mention rows, exact canonical agreement improved from 0.7226 with surface-exact matching to 0.8429 after lexical cleanup and curated alias mapping.",
+        "reason": "Section III Results, subsection C, explicitly states the improvement in exact agreement from 0.7226 to 0.8429 due to deterministic normalization."
+      },
+      {
+        "id": 3,
+        "text": "Safe decomposition added no value.",
+        "poster_quote": "Fig. 2 shows gains from lexical cleanup and alias mapping; safe decomposition added no value.",
+        "label": "supported",
+        "paper_evidence": "The full deterministic pipeline remained at 0.8429, indicating that safe decomposition did not provide additional measurable gain on unseen patients.",
+        "reason": "Section III Results, subsection C, confirms that safe decomposition added no measurable value to the deterministic pipeline."
+      },
+      {
+        "id": 4,
+        "text": "Most mismatches reflect semantic or temporal gaps, not undocumented use.",
+        "poster_quote": "Most mismatches reflect semantic or temporal gaps, not undocumented use.",
+        "label": "supported",
+        "paper_evidence": "Most apparent disagreement was not strict separation between the two documentation sources; instead, it decomposed into same-visit category relatedness and short-window temporal overlap.",
+        "reason": "Section III Results, subsection D, explains that mismatches often reflect semantic or temporal gaps rather than undocumented use."
+      },
+      {
+        "id": 5,
+        "text": "80% of no-overlap cases were note-side mapping failures.",
+        "poster_quote": "Fig. 3 shows note-EHR evidence is connected, not interchangeable—80% of no-overlap cases were note-side mapping failures.",
+        "label": "supported",
+        "paper_evidence": "Manual review of 100 examples from the final OMOP-backed no-overlap bucket further clarified the remaining error surface. Of these reviewed rows, 80 were judged to reflect note-side mapping failure.",
+        "reason": "Section III Results, subsection D, explicitly states that 80% of no-overlap cases were due to note-side mapping failures."
+      },
+      {
+        "id": 6,
+        "text": "Random audit showed 0.9210 canonical agreement.",
+        "poster_quote": "Random audit: 0.9210 canonical agreement, but only 0.5326 for treatment actions",
+        "label": "supported",
+        "paper_evidence": "Among the 1,000 reviewed rows, 582 were adjudicated as valid medication mentions with acceptable spans and therefore entered the primary canonical-label reliability analysis. Within this evaluable subset, 536 of 582 rows were canonically correct, yielding canonical agreement of 0.9210.",
+        "reason": "Section III Results, subsection B, provides the random audit result of 0.9210 canonical agreement."
+      },
+      {
+        "id": 7,
+        "text": "Random audit showed 0.5326 agreement for treatment actions.",
+        "poster_quote": "Random audit: 0.9210 canonical agreement, but only 0.5326 for treatment actions",
+        "label": "supported",
+        "paper_evidence": "Action correctness among evaluable valid rows was lower at 310/582 = 0.5326 (Wilson 95% confidence interval 0.4920 to 0.5728), indicating that treatment-action attribution is a harder secondary task than canonical-label assignment.",
+        "reason": "Section III Results, subsection B, explicitly states the random audit result of 0.5326 agreement for treatment actions."
+      },
+      {
+        "id": 8,
+        "text": "Semantic-temporal analysis showed 16.44% exact same-visit overlap.",
+        "poster_quote": "Semantic-temporal: 16.44% exact same-visit overlap, 90.34% within ±30 days",
+        "label": "supported",
+        "paper_evidence": "Same-visit exact overlap remained uncommon at 4,563/27,752 = 16.44%.",
+        "reason": "Section III Results, subsection D, provides the semantic-temporal analysis result of 16.44% exact same-visit overlap."
+      },
+      {
+        "id": 9,
+        "text": "Semantic-temporal analysis showed 90.34% overlap within ±30 days.",
+        "poster_quote": "Semantic-temporal: 16.44% exact same-visit overlap, 90.34% within ±30 days",
+        "label": "supported",
+        "paper_evidence": "Cumulatively, 55.17% of note-derived mention rows had same-visit semantic overlap, 90.34% had same-visit or ±30-day overlap.",
+        "reason": "Section III Results, subsection D, explicitly states the semantic-temporal analysis result of 90.34% overlap within ±30 days."
+      },
+      {
+        "id": 10,
+        "text": "Residual errors were 89.32% from missing aliases (e.g., acetaminophen, oxycodone).",
+        "poster_quote": "Residual errors: 89.32% from missing aliases (e.g., acetaminophen, oxycodone)",
+        "label": "supported",
+        "paper_evidence": "Among 4,280 unresolved rows after the full deterministic pipeline, missing alias accounted for 3,823 (89.32%). The unresolved raw mentions were also dominated by a small recurring set of medication names: the ten most frequent unresolved terms, led by acetaminophen, oxycodone, ondansetron, dexamethasone, and gabapentin, accounted for 3,751 of 4,280 residual rows (87.64%).",
+        "reason": "Section III Results, subsection F, explicitly states that 89.32% of residual errors were due to missing aliases, with examples provided."
+      },
+      {
+        "id": 11,
+        "text": "LLMs aided reference building but weren’t final labels.",
+        "poster_quote": "LLMs aided reference building but weren’t final labels; deterministic pipeline was key",
+        "label": "supported",
+        "paper_evidence": "We constructed the reference resource with LLM assistance and targeted and random human review, but did not manually annotate every row.",
+        "reason": "Section IV Discussion confirms that LLMs were used to assist in reference building but were not used for final labels."
+      },
+      {
+        "id": 12,
+        "text": "Deterministic pipeline was key.",
+        "poster_quote": "LLMs aided reference building but weren’t final labels; deterministic pipeline was key",
+        "label": "supported",
+        "paper_evidence": "The technical implication is that transparent normalization remains a high-yield intervention for clinical text pipelines. On held-out patients, the measurable gain came almost entirely from lexical cleanup and curated alias coverage.",
+        "reason": "Section IV Discussion emphasizes the importance of the deterministic pipeline for achieving normalization improvements."
+      },
+      {
+        "id": 13,
+        "text": "11,812 visits and 31,282 mentions were processed using Qwen2.5-32B-Instruct and deterministic normalization.",
+        "poster_quote": "We processed 11,812 visits and 31,282 mentions using Qwen2.5-32B-Instruct and deterministic normalization.",
+        "label": "supported",
+        "paper_evidence": "The frozen cohort run included 11,812 eligible visits, 22,483 manifest notes, 10,543 packet notes, 31,282 packet mentions, and 27,752 reference mention rows with non-empty canonical labels.",
+        "reason": "Section III Results, subsection A, provides the cohort size and the number of mentions processed."
+      },
+      {
+        "id": 14,
+        "text": "Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review.",
+        "poster_quote": "Fig. 1. Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review.",
+        "label": "supported",
+        "paper_evidence": "Reference mention rows were constructed from clinic-note context through an LLM-bootstrapped, note-grounded workflow. For each packeted clinic-note context, Qwen2.5-32B-Instruct [13], deployed locally through vLLM [14], generated schema-constrained JSON output under deterministic decoding (temperature = 0).",
+        "reason": "Section II Materials and Methods, subsection A, describes the process of converting clinic-note packets into a note-grounded reference set using Qwen2.5-32B-Instruct and human review."
+      },
+      {
+        "id": 15,
+        "text": "Deterministic canonicalization is evaluated on held-out test patients.",
+        "poster_quote": "Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.",
+        "label": "supported",
+        "paper_evidence": "We evaluated the deterministic canonicalization pipeline and its calibration comparators on the held-out test split of 5,403 reference mention rows with non-empty project-specific canonical medication labels.",
+        "reason": "Section II Materials and Methods, subsection B, confirms that deterministic canonicalization was evaluated on held-out test patients."
+      },
+      {
+        "id": 16,
+        "text": "Note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.",
+        "poster_quote": "Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.",
+        "label": "supported",
+        "paper_evidence": "We used a semantic-temporal ladder to compare each note-derived medication row with structured medication history.",
+        "reason": "Section II Materials and Methods, subsection C, describes the semantic-temporal characterization of note-derived labels compared with structured medication history."
+      },
+      {
+        "id": 17,
+        "text": "Our framework improves exact agreement to 0.8429.",
+        "poster_quote": "Our framework improves exact agreement to 0.8429 and reveals mismatches are mostly resolvable.",
+        "label": "supported",
+        "paper_evidence": "On 5,403 held-out mention rows, exact canonical agreement improved from 0.7226 with surface-exact matching to 0.8429 after lexical cleanup and curated alias mapping.",
+        "reason": "Section III Results, subsection C, explicitly states that the framework improved exact agreement to 0.8429."
+      },
+      {
+        "id": 18,
+        "text": "Mismatches are mostly resolvable.",
+        "poster_quote": "Our framework improves exact agreement to 0.8429 and reveals mismatches are mostly resolvable.",
+        "label": "supported",
+        "paper_evidence": "This pattern indicates that much of the apparent residual mismatch was driven by note-side mapping coverage rather than by irreducible cross-source discordance.",
+        "reason": "Section III Results, subsection D, supports the claim that mismatches are mostly resolvable, as many are due to note-side mapping issues."
+      },
+      {
+        "id": 19,
+        "text": "Context-aware normalization is high-yield for clinical NLP.",
+        "poster_quote": "Avoid binary match/mismatch—context-aware normalization is high-yield for clinical NLP.",
+        "label": "supported",
+        "paper_evidence": "The technical implication is that transparent normalization remains a high-yield intervention for clinical text pipelines.",
+        "reason": "Section IV Discussion explicitly states that context-aware normalization is a high-yield intervention for clinical NLP."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Medication mentions in notes vs. EHRs differ due to context, not just errors.\\\", \\\"poster_quote\\\": \\\"Medication mentions in notes vs. EHRs differ due to context, not just errors.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Deterministic normalization boosted exact agreement from 0.7226 to 0.8429.\\\", \\\"poster_quote\\\": \\\"Deterministic normalization boosted exact agreement from 0.7226 to 0.8429.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Safe decomposition added no value.\\\", \\\"poster_quote\\\": \\\"Fig. 2 shows gains from lexical cleanup and alias mapping; safe decomposition added no value.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Most mismatches reflect semantic or temporal gaps, not undocumented use.\\\", \\\"poster_quote\\\": \\\"Most mismatches reflect semantic or temporal gaps, not undocumented use.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"80% of no-overlap cases were note-side mapping failures.\\\", \\\"poster_quote\\\": \\\"Fig. 3 shows note-EHR evidence is connected, not interchangeable—80% of no-overlap cases were note-side mapping failures.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Random audit showed 0.9210 canonical agreement.\\\", \\\"poster_quote\\\": \\\"Random audit: 0.9210 canonical agreement, but only 0.5326 for treatment actions\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Random audit showed 0.5326 agreement for treatment actions.\\\", \\\"poster_quote\\\": \\\"Random audit: 0.9210 canonical agreement, but only 0.5326 for treatment actions\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Semantic-temporal analysis showed 16.44% exact same-visit overlap.\\\", \\\"poster_quote\\\": \\\"Semantic-temporal: 16.44% exact same-visit overlap, 90.34% within ±30 days\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Semantic-temporal analysis showed 90.34% overlap within ±30 days.\\\", \\\"poster_quote\\\": \\\"Semantic-temporal: 16.44% exact same-visit overlap, 90.34% within ±30 days\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Residual errors were 89.32% from missing aliases (e.g., acetaminophen, oxycodone).\\\", \\\"poster_quote\\\": \\\"Residual errors: 89.32% from missing aliases (e.g., acetaminophen, oxycodone)\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"LLMs aided reference building but weren’t final labels.\\\", \\\"poster_quote\\\": \\\"LLMs aided reference building but weren’t final labels; deterministic pipeline was key\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Deterministic pipeline was key.\\\", \\\"poster_quote\\\": \\\"LLMs aided reference building but weren’t final labels; deterministic pipeline was key\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"11,812 visits and 31,282 mentions were processed using Qwen2.5-32B-Instruct and deterministic normalization.\\\", \\\"poster_quote\\\": \\\"We processed 11,812 visits and 31,282 mentions using Qwen2.5-32B-Instruct and deterministic normalization.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review.\\\", \\\"poster_quote\\\": \\\"Fig. 1. Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Deterministic canonicalization is evaluated on held-out test patients.\\\", \\\"poster_quote\\\": \\\"Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.\\\", \\\"poster_quote\\\": \\\"Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Our framework improves exact agreement to 0.8429.\\\", \\\"poster_quote\\\": \\\"Our framework improves exact agreement to 0.8429 and reveals mismatches are mostly resolvable.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Mismatches are mostly resolvable.\\\", \\\"poster_quote\\\": \\\"Our framework improves exact agreement to 0.8429 and reveals mismatches are mostly resolvable.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Context-aware normalization is high-yield for clinical NLP.\\\", \\\"poster_quote\\\": \\\"Avoid binary match/mismatch—context-aware normalization is high-yield for clinical NLP.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Medication information relevant to treatment decisions appears in both structured medication records and narrative clinic notes. Outpatient notes often record medication starts, stops, holds, regimen changes, and formulation details that may not appear in the structured medication list at the same time.\\\",\\n      \\\"reason\\\": \\\"Section I Introduction explains that differences between notes and EHRs arise from context, such as timing and documentation practices, not just errors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On 5,403 held-out mention rows, exact canonical agreement improved from 0.7226 with surface-exact matching to 0.8429 after lexical cleanup and curated alias mapping.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection C, explicitly states the improvement in exact agreement from 0.7226 to 0.8429 due to deterministic normalization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full deterministic pipeline remained at 0.8429, indicating that safe decomposition did not provide additional measurable gain on unseen patients.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection C, confirms that safe decomposition added no measurable value to the deterministic pipeline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Most apparent disagreement was not strict separation between the two documentation sources; instead, it decomposed into same-visit category relatedness and short-window temporal overlap.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection D, explains that mismatches often reflect semantic or temporal gaps rather than undocumented use.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Manual review of 100 examples from the final OMOP-backed no-overlap bucket further clarified the remaining error surface. Of these reviewed rows, 80 were judged to reflect note-side mapping failure.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection D, explicitly states that 80% of no-overlap cases were due to note-side mapping failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Among the 1,000 reviewed rows, 582 were adjudicated as valid medication mentions with acceptable spans and therefore entered the primary canonical-label reliability analysis. Within this evaluable subset, 536 of 582 rows were canonically correct, yielding canonical agreement of 0.9210.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection B, provides the random audit result of 0.9210 canonical agreement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Action correctness among evaluable valid rows was lower at 310/582 = 0.5326 (Wilson 95% confidence interval 0.4920 to 0.5728), indicating that treatment-action attribution is a harder secondary task than canonical-label assignment.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection B, explicitly states the random audit result of 0.5326 agreement for treatment actions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Same-visit exact overlap remained uncommon at 4,563/27,752 = 16.44%.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection D, provides the semantic-temporal analysis result of 16.44% exact same-visit overlap.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Cumulatively, 55.17% of note-derived mention rows had same-visit semantic overlap, 90.34% had same-visit or ±30-day overlap.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection D, explicitly states the semantic-temporal analysis result of 90.34% overlap within ±30 days.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Among 4,280 unresolved rows after the full deterministic pipeline, missing alias accounted for 3,823 (89.32%). The unresolved raw mentions were also dominated by a small recurring set of medication names: the ten most frequent unresolved terms, led by acetaminophen, oxycodone, ondansetron, dexamethasone, and gabapentin, accounted for 3,751 of 4,280 residual rows (87.64%).\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection F, explicitly states that 89.32% of residual errors were due to missing aliases, with examples provided.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We constructed the reference resource with LLM assistance and targeted and random human review, but did not manually annotate every row.\\\",\\n      \\\"reason\\\": \\\"Section IV Discussion confirms that LLMs were used to assist in reference building but were not used for final labels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The technical implication is that transparent normalization remains a high-yield intervention for clinical text pipelines. On held-out patients, the measurable gain came almost entirely from lexical cleanup and curated alias coverage.\\\",\\n      \\\"reason\\\": \\\"Section IV Discussion emphasizes the importance of the deterministic pipeline for achieving normalization improvements.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The frozen cohort run included 11,812 eligible visits, 22,483 manifest notes, 10,543 packet notes, 31,282 packet mentions, and 27,752 reference mention rows with non-empty canonical labels.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection A, provides the cohort size and the number of mentions processed.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Reference mention rows were constructed from clinic-note context through an LLM-bootstrapped, note-grounded workflow. For each packeted clinic-note context, Qwen2.5-32B-Instruct [13], deployed locally through vLLM [14], generated schema-constrained JSON output under deterministic decoding (temperature = 0).\\\",\\n      \\\"reason\\\": \\\"Section II Materials and Methods, subsection A, describes the process of converting clinic-note packets into a note-grounded reference set using Qwen2.5-32B-Instruct and human review.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluated the deterministic canonicalization pipeline and its calibration comparators on the held-out test split of 5,403 reference mention rows with non-empty project-specific canonical medication labels.\\\",\\n      \\\"reason\\\": \\\"Section II Materials and Methods, subsection B, confirms that deterministic canonicalization was evaluated on held-out test patients.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We used a semantic-temporal ladder to compare each note-derived medication row with structured medication history.\\\",\\n      \\\"reason\\\": \\\"Section II Materials and Methods, subsection C, describes the semantic-temporal characterization of note-derived labels compared with structured medication history.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On 5,403 held-out mention rows, exact canonical agreement improved from 0.7226 with surface-exact matching to 0.8429 after lexical cleanup and curated alias mapping.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection C, explicitly states that the framework improved exact agreement to 0.8429.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This pattern indicates that much of the apparent residual mismatch was driven by note-side mapping coverage rather than by irreducible cross-source discordance.\\\",\\n      \\\"reason\\\": \\\"Section III Results, subsection D, supports the claim that mismatches are mostly resolvable, as many are due to note-side mapping issues.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The technical implication is that transparent normalization remains a high-yield intervention for clinical text pipelines.\\\",\\n      \\\"reason\\\": \\\"Section IV Discussion explicitly states that context-aware normalization is a high-yield intervention for clinical NLP.\\\"\\n    }\\n  ]\\n}\"]"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7557,
+  "tokens_out": 3935,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Medication information appears in both structured records and narrative clinic notes, with overlapping but different aspects.",
+        "reason": "The poster's Introduction and Figure 1 panel C accurately describe the problem of mismatch/disagreement between clinic notes and structured EHR medication history due to terminology, timing, and normalization."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review. Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.",
+        "reason": "This caption from Figure 1 accurately describes the note-grounded approach combining LLM-assisted reference construction, human review, deterministic normalization, and semantic-temporal comparisons."
+      },
+      "chk_data": {
+        "label": "missing",
+        "poster_evidence": "We evaluated treatment-context medication normalization using 11,812 visits and 22,483 notes",
+        "reason": "The poster mentions the number of visits and notes, but omits the patient count (761 patients) required by the reference."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster mentions evaluation on 'held-out test patients' but does not specify the size of the test set (5,403 reference mention rows) or the patient-level split protocol."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Exact canonical agreement improved from 0.7226 to 0.8429 after lexical cleanup and curated alias mapping.",
+        "reason": "The poster accurately reports the primary quantitative finding of exact canonical agreement improving from 0.7226 to 0.8429."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Only 16.44% of note-derived rows had same-visit exact overlap with structured medication history\n55.17% had same-visit semantic overlap",
+        "reason": "The poster accurately reports these secondary findings under the Results section, which match the reference values."
+      },
+      "chk_baseline": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster mentions a 'surface exact baseline' in Figure 1 but fails to include the other required baselines such as generic lexical retrieval or MedXN."
+      },
+      "chk_conclusion": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster's conclusion is a generic summary of the framework's performance and does not state the paper's substantive conclusion regarding evidence characterization preceding downstream clinical inference."
+      },
+      "chk_limitation": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention any limitations, such as the single-center cohort, project-specific label space, or non-exhaustive manual annotation."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Medication information appears in both structured records and narrative clinic notes, with overlapping but different aspects.\",\n      \"reason\": \"The poster's Introduction and Figure 1 panel C accurately describe the problem of mismatch/disagreement between clinic notes and structured EHR medication history due to terminology, timing, and normalization.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Clinic-note packets are converted into an auditable note-grounded reference set through Qwen2.5-32B-Instruct bootstrap output and human review. Deterministic canonicalization is then evaluated on held-out test patients, after which note-derived labels are compared with structured medication history through downstream semantic-temporal characterization.\",\n      \"reason\": \"This caption from Figure 1 accurately describes the note-grounded approach combining LLM-assisted reference construction, human review, deterministic normalization, and semantic-temporal comparisons.\"\n    },\n    \"chk_data\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"We evaluated treatment-context medication normalization using 11,812 visits and 22,483 notes\",\n      \"reason\": \"The poster mentions the number of visits and notes, but omits the patient count (761 patients) required by the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster mentions evaluation on 'held-out test patients' but does not specify the size of the test set (5,403 reference mention rows) or the patient-level split protocol.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Exact canonical agreement improved from 0.7226 to 0.8429 after lexical cleanup and curated alias mapping.\",\n      \"reason\": \"The poster accurately reports the primary quantitative finding of exact canonical agreement improving from 0.7226 to 0.8429.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Only 16.44% of note-derived rows had same-visit exact overlap with structured medication history\\n55.17% had same-visit semantic overlap\",\n      \"reason\": \"The poster accurately reports these secondary findings under the Results section, which match the reference values.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster mentions a 'surface exact baseline' in Figure 1 but fails to include the other required baselines such as generic lexical retrieval or MedXN.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster's conclusion is a generic summary of the framework's performance and does not state the paper's substantive conclusion regarding evidence characterization preceding downstream clinical inference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention any limitations, such as the single-center cohort, project-specific label space, or non-exhaustive manual annotation.\"\n    }\n  }\n}\n```"
+}

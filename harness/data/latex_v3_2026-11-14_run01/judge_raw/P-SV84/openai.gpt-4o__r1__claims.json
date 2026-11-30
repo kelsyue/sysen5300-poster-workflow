@@ -1,0 +1,344 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 47809,
+  "tokens_out": 6247,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "At a shared prefix, plausible next tokens can change the chance of a correct final answer.",
+        "poster_quote": "At a shared prefix, plausible next tokens can change the chance of a correct final answer.",
+        "label": "supported",
+        "paper_evidence": "Large reasoning models generate reasoning trajectories token by token. At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.",
+        "reason": "Section 1 Introduction explicitly states that plausible next tokens can differ in their chances of leading to the correct answer."
+      },
+      {
+        "id": 2,
+        "text": "Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.",
+        "poster_quote": "Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.",
+        "label": "supported",
+        "paper_evidence": "Large reasoning models tackle complex tasks, such as mathematical problem solving, by autoregressively generating extended chains of reasoning.",
+        "reason": "Section 1 Introduction confirms that reasoning models build trajectories token by token, with local choices shaping subsequent reasoning."
+      },
+      {
+        "id": 3,
+        "text": "Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.",
+        "poster_quote": "Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.",
+        "label": "supported",
+        "paper_evidence": "Each candidate t ∈ C(x) is assigned a long-horizon candidate value v(x, t), defined as the expected final-answer correctness when generation continues from the prefix x ⊕ t.",
+        "reason": "Section 3.1 Relative Long-Horizon Candidate Value defines long-horizon value as expected final-answer correctness after generation continues with the token."
+      },
+      {
+        "id": 4,
+        "text": "Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.",
+        "poster_quote": "Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.",
+        "label": "supported",
+        "paper_evidence": "The mean of all plausible candidates serves as a prefix-specific reference. The relative long-horizon candidate value is defined as ∆v(x, t) = v(x, t) − (1/|C(x)|) Σt′∈C(x) v(x, t′).",
+        "reason": "Section 3.1 Relative Long-Horizon Candidate Value defines relative value as the difference from the candidate-set mean, fixing context."
+      },
+      {
+        "id": 5,
+        "text": "Relative value is estimated from 128 independent continuations as the fraction with a verified correct answer.",
+        "poster_quote": "We estimate it from 128 independent continuations as the fraction with a verified correct answer.",
+        "label": "supported",
+        "paper_evidence": "Given K sampled continuations {y(j)}Kj=1 ∼ πθ(· | x ⊕ t), ... the empirical long-horizon value is defined as v̂(x, t) = (1/K) Σj=1^K 1[Ans(y(j)) = a⋆].",
+        "reason": "Section 3.1 Relative Long-Horizon Candidate Value describes estimating relative value from 128 independent continuations as the fraction with a verified correct answer."
+      },
+      {
+        "id": 6,
+        "text": "A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.",
+        "poster_quote": "A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.",
+        "label": "supported",
+        "paper_evidence": "We use M17 with k = 4, one of the high-performing sparse configurations identified in the offline analysis. At each intervention opportunity, the strategy selects the candidate with the highest predicted relative value.",
+        "reason": "Section J.1 Intervention Setup confirms that a four-dimension layer-17 probe trained on 400 problems guides token choices on 100 held-out problems."
+      },
+      {
+        "id": 7,
+        "text": "At budget 64, guidance reaches 54.51% mean continuation accuracy.",
+        "poster_quote": "At budget 64, guidance reaches 54.51% mean continuation accuracy.",
+        "label": "supported",
+        "paper_evidence": "Figure 4 shows that probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64.",
+        "reason": "Section J.2 Additional Intervention Results and Figure 4 confirm that guidance reaches 54.51% mean continuation accuracy at budget 64."
+      },
+      {
+        "id": 8,
+        "text": "Standard sampling reaches 50.21% mean continuation accuracy.",
+        "poster_quote": "Standard sampling reaches 50.21%; guidance gains +4.30 points with 95% CI [+0.60, +8.28].",
+        "label": "supported",
+        "paper_evidence": "Standard sampling reaches 50.21% mean continuation accuracy.",
+        "reason": "Table 17 confirms that standard sampling reaches 50.21% mean continuation accuracy."
+      },
+      {
+        "id": 9,
+        "text": "Guidance gains +4.30 percentage points over standard sampling with 95% CI [+0.60, +8.28].",
+        "poster_quote": "Standard sampling reaches 50.21%; guidance gains +4.30 points with 95% CI [+0.60, +8.28].",
+        "label": "supported",
+        "paper_evidence": "Probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64. This represents a gain of 4.30 percentage points over standard sampling, with a paired 95% bootstrap confidence interval of [+0.60, +8.28].",
+        "reason": "Section J.2 Additional Intervention Results confirms the gain of +4.30 percentage points over standard sampling with the stated confidence interval."
+      },
+      {
+        "id": 10,
+        "text": "Uniform selection reaches 51.84% mean continuation accuracy.",
+        "poster_quote": "Uniform selection reaches 51.84%, while top-probability selection reaches 50.56%.",
+        "label": "supported",
+        "paper_evidence": "Uniform selection reaches 51.84% mean continuation accuracy.",
+        "reason": "Table 17 confirms that uniform selection reaches 51.84% mean continuation accuracy."
+      },
+      {
+        "id": 11,
+        "text": "Top-probability selection reaches 50.56% mean continuation accuracy.",
+        "poster_quote": "Uniform selection reaches 51.84%, while top-probability selection reaches 50.56%.",
+        "label": "supported",
+        "paper_evidence": "Top-probability selection reaches 50.56% mean continuation accuracy.",
+        "reason": "Table 17 confirms that top-probability selection reaches 50.56% mean continuation accuracy."
+      },
+      {
+        "id": 12,
+        "text": "Guidance gains +3.96 percentage points over top-probability selection with 95% CI [+0.63, +7.62].",
+        "poster_quote": "Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62]; Pass@k improves across all budgets and k.",
+        "label": "supported",
+        "paper_evidence": "At B = 64, probe-guided interventions improve accuracy by 4.30 percentage points over standard sampling and 3.96 percentage points over top-probability selection, with both paired 95% bootstrap confidence intervals excluding zero.",
+        "reason": "Section J.2 Additional Intervention Results confirms the gain of +3.96 percentage points over top-probability selection with the stated confidence interval."
+      },
+      {
+        "id": 13,
+        "text": "Pass@k improves across all budgets and k.",
+        "poster_quote": "Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62]; Pass@k improves across all budgets and k.",
+        "label": "supported",
+        "paper_evidence": "Probe-guided interventions achieve higher Pass@k than standard sampling at all evaluated budgets and values of k.",
+        "reason": "Table 16 confirms that Pass@k improves across all budgets and k."
+      },
+      {
+        "id": 14,
+        "text": "Relative candidate value is a within-prefix measure comparing plausible candidates by their chances of eventual success.",
+        "poster_quote": "Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.",
+        "label": "supported",
+        "paper_evidence": "We define relative long-horizon candidate value to quantify within-prefix differences.",
+        "reason": "Section 1 Introduction confirms that relative candidate value is a within-prefix measure comparing plausible candidates by their chances of eventual success."
+      },
+      {
+        "id": 15,
+        "text": "RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values.",
+        "poster_quote": "RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.",
+        "label": "supported",
+        "paper_evidence": "We construct the Reasoning Candidate-Token Value (RCTV) dataset to study differences in long-horizon candidate value among plausible next-token candidates during reasoning.",
+        "reason": "Section 3.2 Dataset Construction confirms that RCTV pairs reasoning prefixes and candidate tokens with empirical long-horizon values."
+      },
+      {
+        "id": 16,
+        "text": "Sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs.",
+        "poster_quote": "Sparse linear probes decode this value from hidden states, MLP outputs, and attention outputs.",
+        "label": "supported",
+        "paper_evidence": "Experiments show that relative long-horizon candidate value is linearly decodable from internal representations. Probes on hidden states achieve higher pairwise AUC mainly in middle-to-late layers, and probes on MLP outputs achieve high pairwise AUC with only a few selected dimensions.",
+        "reason": "Section 4.4 Linear Decodability of Candidate Value confirms that sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs."
+      },
+      {
+        "id": 17,
+        "text": "Tests span three models and two entropy regimes.",
+        "poster_quote": "Tests span three models and two entropy regimes.",
+        "label": "supported",
+        "paper_evidence": "Experiments on additional models and an intermediate-entropy subset also show above-chance probing performance.",
+        "reason": "Section 4.6 Linear Decodability Across Models and Entropy Regimes confirms that tests span three models and two entropy regimes."
+      },
+      {
+        "id": 18,
+        "text": "Controlled interventions use decoded signals to improve token selection and eventual success.",
+        "poster_quote": "Controlled interventions use decoded signals to improve token selection and eventual success.",
+        "label": "supported",
+        "paper_evidence": "Controlled online interventions show gains in both continuation accuracy and prefix-conditioned Pass@k under probe guidance.",
+        "reason": "Section 4.7 Probe-Guided Online Token Interventions confirms that controlled interventions use decoded signals to improve token selection and eventual success."
+      },
+      {
+        "id": 19,
+        "text": "RCTV spans 1,400 prefixes across three models and two entropy regimes.",
+        "poster_quote": "Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.",
+        "label": "supported",
+        "paper_evidence": "We construct four variants of RCTV, covering two entropy thresholds and three models across two model families. In total, the dataset comprises 1,400 samples across all variants.",
+        "reason": "Section 3.2 Dataset Construction confirms that RCTV spans 1,400 prefixes across three models and two entropy regimes."
+      },
+      {
+        "id": 20,
+        "text": "Core, Qwen8B, and InterEnt use 500 problems each.",
+        "poster_quote": "Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Core serves as our primary dataset for our main experiments. RCTV-InterEnt varies the entropy range, while RCTV-Qwen8B and RCTV-Llama8B vary the generation model. Each subset uses 500 problems.",
+        "reason": "Section 3.2 Dataset Construction confirms that Core, Qwen8B, and InterEnt use 500 problems each."
+      },
+      {
+        "id": 21,
+        "text": "Llama8B uses 200 problems.",
+        "poster_quote": "Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Llama8B uses 200 problems.",
+        "reason": "Section 3.2 Dataset Construction confirms that Llama8B uses 200 problems."
+      },
+      {
+        "id": 22,
+        "text": "Core, Qwen3-1.7B includes 2,715 candidates and 347,520 rollouts.",
+        "poster_quote": "Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Core serves as our primary dataset for our main experiments. It includes 2,715 candidates and 347,520 rollouts.",
+        "reason": "Table 1 confirms that Core includes 2,715 candidates and 347,520 rollouts."
+      },
+      {
+        "id": 23,
+        "text": "Qwen8B includes 3,152 candidates and 403,456 rollouts.",
+        "poster_quote": "Qwen8B: 3,152 candidates and 403,456 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Qwen8B includes 3,152 candidates and 403,456 rollouts.",
+        "reason": "Table 1 confirms that Qwen8B includes 3,152 candidates and 403,456 rollouts."
+      },
+      {
+        "id": 24,
+        "text": "Llama8B includes 3,051 candidates and 390,528 rollouts.",
+        "poster_quote": "Llama8B: 3,051 candidates and 390,528 rollouts.",
+        "label": "supported",
+        "paper_evidence": "RCTV-Llama8B includes 3,051 candidates and 390,528 rollouts.",
+        "reason": "Table 1 confirms that Llama8B includes 3,051 candidates and 390,528 rollouts."
+      },
+      {
+        "id": 25,
+        "text": "InterEnt, Qwen3-1.7B includes 1,678 candidates and 214,784 rollouts.",
+        "poster_quote": "InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.",
+        "label": "supported",
+        "paper_evidence": "RCTV-InterEnt includes 1,678 candidates and 214,784 rollouts.",
+        "reason": "Table 1 confirms that InterEnt includes 1,678 candidates and 214,784 rollouts."
+      },
+      {
+        "id": 26,
+        "text": "Core’s mean gap is 7.3 percentage points.",
+        "poster_quote": "InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.",
+        "label": "supported",
+        "paper_evidence": "We further quantify the within-prefix value gaps in RCTV-Core. For each problem, the value gap is defined as the difference between the maximum and minimum long-horizon value among its candidate tokens. Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points.",
+        "reason": "Section 3.2 Dataset Construction and Appendix Figure 7 confirm that Core’s mean gap is 7.3 percentage points."
+      },
+      {
+        "id": 27,
+        "text": "Core’s gap reaches 14.1 percentage points at the 90th percentile.",
+        "poster_quote": "InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.",
+        "label": "supported",
+        "paper_evidence": "Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.",
+        "reason": "Appendix Figure 7 confirms that Core’s gap reaches 14.1 percentage points at the 90th percentile."
+      },
+      {
+        "id": 28,
+        "text": "Representations encode relative long-horizon value among plausible next-token candidates.",
+        "poster_quote": "Representations encode relative long-horizon value among plausible next-token candidates.",
+        "label": "supported",
+        "paper_evidence": "Experiments show that relative long-horizon candidate value is linearly decodable from internal representations.",
+        "reason": "Section 4.4 Linear Decodability of Candidate Value confirms that representations encode relative long-horizon value among plausible next-token candidates."
+      },
+      {
+        "id": 29,
+        "text": "The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "poster_quote": "The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.",
+        "label": "supported",
+        "paper_evidence": "MLP outputs exhibit peaks with very few selected dimensions, particularly near layers 9 and 17. Sparse linear probes can outperform probability-, rank- and embedding-based baselines.",
+        "reason": "Section 4.4 Linear Decodability of Candidate Value confirms that the signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines."
+      },
+      {
+        "id": 30,
+        "text": "The signal generalizes across model families and entropy regimes, enabling better online choices.",
+        "poster_quote": "It generalizes across model families and entropy regimes, enabling better online choices.",
+        "label": "supported",
+        "paper_evidence": "Experiments on additional models and an intermediate-entropy subset also show above-chance probing performance.",
+        "reason": "Section 4.6 Linear Decodability Across Models and Entropy Regimes confirms that the signal generalizes across model families and entropy regimes, enabling better online choices."
+      },
+      {
+        "id": 31,
+        "text": "Signals persist across null controls, alternative readouts, models, and entropy regimes.",
+        "poster_quote": "Signals persist across null controls, alternative readouts, models, and entropy regimes.",
+        "label": "supported",
+        "paper_evidence": "Control experiments yield near-chance performance. We apply random-dimension and permuted-label controls to the four candidate-value readouts. Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.",
+        "reason": "Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that signals persist across null controls, alternative readouts, models, and entropy regimes."
+      },
+      {
+        "id": 32,
+        "text": "Random-dimension and permuted-label controls stay near 50% pairwise AUC.",
+        "poster_quote": "Random-dimension and permuted-label controls stay near 50% pairwise AUC; strong MLP readouts remain near 58%.",
+        "label": "supported",
+        "paper_evidence": "Control experiments yield near-chance performance. We apply random-dimension and permuted-label controls to the four candidate-value readouts. Both controls yield pairwise AUC close to 50% across all four configurations.",
+        "reason": "Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that random-dimension and permuted-label controls stay near 50% pairwise AUC."
+      },
+      {
+        "id": 33,
+        "text": "Strong MLP readouts remain near 58% pairwise AUC.",
+        "poster_quote": "Random-dimension and permuted-label controls stay near 50% pairwise AUC; strong MLP readouts remain near 58%.",
+        "label": "supported",
+        "paper_evidence": "The candidate-value readouts achieve approximately 58%.",
+        "reason": "Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that strong MLP readouts remain near 58% pairwise AUC."
+      },
+      {
+        "id": 34,
+        "text": "Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.",
+        "poster_quote": "Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.",
+        "label": "supported",
+        "paper_evidence": "Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.",
+        "reason": "Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834."
+      },
+      {
+        "id": 35,
+        "text": "Best MLP readouts reach 62.0 ± 2.6 pairwise AUC in Qwen3-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M20) achieves 62.0 ± 2.6 pairwise AUC.",
+        "reason": "Table 11 confirms that best MLP readouts reach 62.0 ± 2.6 pairwise AUC in Qwen3-8B."
+      },
+      {
+        "id": 36,
+        "text": "Best MLP readouts reach 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "poster_quote": "Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.",
+        "label": "supported",
+        "paper_evidence": "MLP (M7) achieves 62.3 ± 1.8 pairwise AUC.",
+        "reason": "Table 12 confirms that best MLP readouts reach 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B."
+      },
+      {
+        "id": 37,
+        "text": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC.",
+        "poster_quote": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.",
+        "label": "supported",
+        "paper_evidence": "At M17, the two dimensions 1834 and 312 support above-chance discrimination across all three readouts. Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively.",
+        "reason": "Section I Candidate-Value Readout in the Intermediate-Entropy Setting confirms that at intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC."
+      },
+      {
+        "id": 38,
+        "text": "At intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC.",
+        "poster_quote": "At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.",
+        "label": "supported",
+        "paper_evidence": "At M17, the two dimensions 1834 and 312 support above-chance discrimination across all three readouts. Ridge, signed-sum, and correlation-weighted readouts achieve mean tier AUCs of 56.1%, 58.4%, and 57.2%, respectively.",
+        "reason": "Section I Candidate-Value Readout in the Intermediate-Entropy Setting confirms that at intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC."
+      },
+      {
+        "id": 39,
+        "text": "Experiments cover only verifiable mathematical reasoning.",
+        "poster_quote": "Experiments cover only verifiable mathematical reasoning.",
+        "label": "supported",
+        "paper_evidence": "Our experiments focus on mathematical reasoning problems with verifiable answers.",
+        "reason": "Section Limitations confirms that experiments cover only verifiable mathematical reasoning."
+      },
+      {
+        "id": 40,
+        "text": "Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.",
+        "poster_quote": "Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.",
+        "label": "supported",
+        "paper_evidence": "The online interventions serve as a controlled functional test of candidate-value readouts, rather than a general-purpose decoding method.",
+        "reason": "Section Limitations confirms that interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope."
+      },
+      {
+        "id": 41,
+        "text": "Decodability and utility do not reveal the causal mechanisms behind these signals.",
+        "poster_quote": "Decodability and utility do not reveal the causal mechanisms behind these signals.",
+        "label": "supported",
+        "paper_evidence": "Our study examines candidate-value decodability and its use in online interventions; the underlying internal mechanisms could be explored in future work.",
+        "reason": "The paper explicitly states that the study focuses on decodability and utility of candidate-value signals and does not explore the underlying causal mechanisms, which supports the claim."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"At a shared prefix, plausible next tokens can change the chance of a correct final answer.\\\", \\\"poster_quote\\\": \\\"At a shared prefix, plausible next tokens can change the chance of a correct final answer.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.\\\", \\\"poster_quote\\\": \\\"Reasoning models build trajectories token by token, so each local choice can shape the remainder of the reasoning process.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.\\\", \\\"poster_quote\\\": \\\"Given prefix x, a plausible candidate’s long-horizon value is expected final-answer correctness after generation continues with that token.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.\\\", \\\"poster_quote\\\": \\\"Relative value subtracts the candidate-set mean, fixing context to isolate token-choice differences.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Relative value is estimated from 128 independent continuations as the fraction with a verified correct answer.\\\", \\\"poster_quote\\\": \\\"We estimate it from 128 independent continuations as the fraction with a verified correct answer.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.\\\", \\\"poster_quote\\\": \\\"A four-dimension layer-17 probe, trained on 400 problems, guides high-entropy token choices on 100 held-out problems.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"At budget 64, guidance reaches 54.51% mean continuation accuracy.\\\", \\\"poster_quote\\\": \\\"At budget 64, guidance reaches 54.51% mean continuation accuracy.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Standard sampling reaches 50.21% mean continuation accuracy.\\\", \\\"poster_quote\\\": \\\"Standard sampling reaches 50.21%; guidance gains +4.30 points with 95% CI [+0.60, +8.28].\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Guidance gains +4.30 percentage points over standard sampling with 95% CI [+0.60, +8.28].\\\", \\\"poster_quote\\\": \\\"Standard sampling reaches 50.21%; guidance gains +4.30 points with 95% CI [+0.60, +8.28].\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Uniform selection reaches 51.84% mean continuation accuracy.\\\", \\\"poster_quote\\\": \\\"Uniform selection reaches 51.84%, while top-probability selection reaches 50.56%.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Top-probability selection reaches 50.56% mean continuation accuracy.\\\", \\\"poster_quote\\\": \\\"Uniform selection reaches 51.84%, while top-probability selection reaches 50.56%.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Guidance gains +3.96 percentage points over top-probability selection with 95% CI [+0.63, +7.62].\\\", \\\"poster_quote\\\": \\\"Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62]; Pass@k improves across all budgets and k.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Pass@k improves across all budgets and k.\\\", \\\"poster_quote\\\": \\\"Against top probability, guidance gains +3.96 points with 95% CI [+0.63, +7.62]; Pass@k improves across all budgets and k.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Relative candidate value is a within-prefix measure comparing plausible candidates by their chances of eventual success.\\\", \\\"poster_quote\\\": \\\"Relative value is a within-prefix measure comparing plausible candidates by their chances of eventual success.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values.\\\", \\\"poster_quote\\\": \\\"RCTV pairs mathematical reasoning prefixes and candidate tokens with empirical long-horizon values, connecting local candidate representations to final outcomes before continuations are generated.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs.\\\", \\\"poster_quote\\\": \\\"Sparse linear probes decode this value from hidden states, MLP outputs, and attention outputs.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Tests span three models and two entropy regimes.\\\", \\\"poster_quote\\\": \\\"Tests span three models and two entropy regimes.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Controlled interventions use decoded signals to improve token selection and eventual success.\\\", \\\"poster_quote\\\": \\\"Controlled interventions use decoded signals to improve token selection and eventual success.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"RCTV spans 1,400 prefixes across three models and two entropy regimes.\\\", \\\"poster_quote\\\": \\\"Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Core, Qwen8B, and InterEnt use 500 problems each.\\\", \\\"poster_quote\\\": \\\"Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Llama8B uses 200 problems.\\\", \\\"poster_quote\\\": \\\"Across 1,400 prefixes, RCTV spans three models and two entropy regimes; Core, Qwen8B, and InterEnt use 500 problems each, while Llama8B uses 200.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Core, Qwen3-1.7B includes 2,715 candidates and 347,520 rollouts.\\\", \\\"poster_quote\\\": \\\"Core, Qwen3-1.7B: 2,715 candidates and 347,520 rollouts.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Qwen8B includes 3,152 candidates and 403,456 rollouts.\\\", \\\"poster_quote\\\": \\\"Qwen8B: 3,152 candidates and 403,456 rollouts.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Llama8B includes 3,051 candidates and 390,528 rollouts.\\\", \\\"poster_quote\\\": \\\"Llama8B: 3,051 candidates and 390,528 rollouts.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"InterEnt, Qwen3-1.7B includes 1,678 candidates and 214,784 rollouts.\\\", \\\"poster_quote\\\": \\\"InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Core’s mean gap is 7.3 percentage points.\\\", \\\"poster_quote\\\": \\\"InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Core’s gap reaches 14.1 percentage points at the 90th percentile.\\\", \\\"poster_quote\\\": \\\"InterEnt, Qwen3-1.7B: 1,678 candidates and 214,784 rollouts; Core’s mean gap is 7.3 percentage points, reaching 14.1 points at the 90th percentile.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Representations encode relative long-horizon value among plausible next-token candidates.\\\", \\\"poster_quote\\\": \\\"Representations encode relative long-horizon value among plausible next-token candidates.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\", \\\"poster_quote\\\": \\\"The signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"The signal generalizes across model families and entropy regimes, enabling better online choices.\\\", \\\"poster_quote\\\": \\\"It generalizes across model families and entropy regimes, enabling better online choices.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Signals persist across null controls, alternative readouts, models, and entropy regimes.\\\", \\\"poster_quote\\\": \\\"Signals persist across null controls, alternative readouts, models, and entropy regimes.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Random-dimension and permuted-label controls stay near 50% pairwise AUC.\\\", \\\"poster_quote\\\": \\\"Random-dimension and permuted-label controls stay near 50% pairwise AUC; strong MLP readouts remain near 58%.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Strong MLP readouts remain near 58% pairwise AUC.\\\", \\\"poster_quote\\\": \\\"Random-dimension and permuted-label controls stay near 50% pairwise AUC; strong MLP readouts remain near 58%.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\", \\\"poster_quote\\\": \\\"Several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 pairwise AUC in Qwen3-8B.\\\", \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Best MLP readouts reach 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\", \\\"poster_quote\\\": \\\"Best MLP readouts reach 62.0 ± 2.6 in Qwen3-8B and 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC.\\\", \\\"poster_quote\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC.\\\", \\\"poster_quote\\\": \\\"At intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC and 58.4% tier AUC.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Experiments cover only verifiable mathematical reasoning.\\\", \\\"poster_quote\\\": \\\"Experiments cover only verifiable mathematical reasoning.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.\\\", \\\"poster_quote\\\": \\\"Interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Decodability and utility do not reveal the causal mechanisms behind these signals.\\\", \\\"poster_quote\\\": \\\"Decodability and utility do not reveal the causal mechanisms behind these signals.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Large reasoning models generate reasoning trajectories token by token. At a given prefix, multiple next-token candidates may be plausible, yet shape subsequent reasoning and differ in their chances of leading to the correct answer.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that plausible next tokens can differ in their chances of leading to the correct answer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Large reasoning models tackle complex tasks, such as mathematical problem solving, by autoregressively generating extended chains of reasoning.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction confirms that reasoning models build trajectories token by token, with local choices shaping subsequent reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each candidate t ∈ C(x) is assigned a long-horizon candidate value v(x, t), defined as the expected final-answer correctness when generation continues from the prefix x ⊕ t.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 Relative Long-Horizon Candidate Value defines long-horizon value as expected final-answer correctness after generation continues with the token.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The mean of all plausible candidates serves as a prefix-specific reference. The relative long-horizon candidate value is defined as ∆v(x, t) = v(x, t) − (1/|C(x)|) Σt′∈C(x) v(x, t′).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 Relative Long-Horizon Candidate Value defines relative value as the difference from the candidate-set mean, fixing context.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Given K sampled continuations {y(j)}Kj=1 ∼ πθ(· | x ⊕ t), ... the empirical long-horizon value is defined as v̂(x, t) = (1/K) Σj=1^K 1[Ans(y(j)) = a⋆].\\\",\\n      \\\"reason\\\": \\\"Section 3.1 Relative Long-Horizon Candidate Value describes estimating relative value from 128 independent continuations as the fraction with a verified correct answer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use M17 with k = 4, one of the high-performing sparse configurations identified in the offline analysis. At each intervention opportunity, the strategy selects the candidate with the highest predicted relative value.\\\",\\n      \\\"reason\\\": \\\"Section J.1 Intervention Setup confirms that a four-dimension layer-17 probe trained on 400 problems guides token choices on 100 held-out problems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 4 shows that probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64.\\\",\\n      \\\"reason\\\": \\\"Section J.2 Additional Intervention Results and Figure 4 confirm that guidance reaches 54.51% mean continuation accuracy at budget 64.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Standard sampling reaches 50.21% mean continuation accuracy.\\\",\\n      \\\"reason\\\": \\\"Table 17 confirms that standard sampling reaches 50.21% mean continuation accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Probe-guided continuation accuracy increases with the intervention budget, reaching 54.51% at B = 64. This represents a gain of 4.30 percentage points over standard sampling, with a paired 95% bootstrap confidence interval of [+0.60, +8.28].\\\",\\n      \\\"reason\\\": \\\"Section J.2 Additional Intervention Results confirms the gain of +4.30 percentage points over standard sampling with the stated confidence interval.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Uniform selection reaches 51.84% mean continuation accuracy.\\\",\\n      \\\"reason\\\": \\\"Table 17 confirms that uniform selection reaches 51.84% mean continuation accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Top-probability selection reaches 50.56% mean continuation accuracy.\\\",\\n      \\\"reason\\\": \\\"Table 17 confirms that top-probability selection reaches 50.56% mean continuation accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At B = 64, probe-guided interventions improve accuracy by 4.30 percentage points over standard sampling and 3.96 percentage points over top-probability selection, with both paired 95% bootstrap confidence intervals excluding zero.\\\",\\n      \\\"reason\\\": \\\"Section J.2 Additional Intervention Results confirms the gain of +3.96 percentage points over top-probability selection with the stated confidence interval.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Probe-guided interventions achieve higher Pass@k than standard sampling at all evaluated budgets and values of k.\\\",\\n      \\\"reason\\\": \\\"Table 16 confirms that Pass@k improves across all budgets and k.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We define relative long-horizon candidate value to quantify within-prefix differences.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction confirms that relative candidate value is a within-prefix measure comparing plausible candidates by their chances of eventual success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We construct the Reasoning Candidate-Token Value (RCTV) dataset to study differences in long-horizon candidate value among plausible next-token candidates during reasoning.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 Dataset Construction confirms that RCTV pairs reasoning prefixes and candidate tokens with empirical long-horizon values.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments show that relative long-horizon candidate value is linearly decodable from internal representations. Probes on hidden states achieve higher pairwise AUC mainly in middle-to-late layers, and probes on MLP outputs achieve high pairwise AUC with only a few selected dimensions.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 Linear Decodability of Candidate Value confirms that sparse linear probes decode relative candidate value from hidden states, MLP outputs, and attention outputs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments on additional models and an intermediate-entropy subset also show above-chance probing performance.\\\",\\n      \\\"reason\\\": \\\"Section 4.6 Linear Decodability Across Models and Entropy Regimes confirms that tests span three models and two entropy regimes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Controlled online interventions show gains in both continuation accuracy and prefix-conditioned Pass@k under probe guidance.\\\",\\n      \\\"reason\\\": \\\"Section 4.7 Probe-Guided Online Token Interventions confirms that controlled interventions use decoded signals to improve token selection and eventual success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We construct four variants of RCTV, covering two entropy thresholds and three models across two model families. In total, the dataset comprises 1,400 samples across all variants.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 Dataset Construction confirms that RCTV spans 1,400 prefixes across three models and two entropy regimes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Core serves as our primary dataset for our main experiments. RCTV-InterEnt varies the entropy range, while RCTV-Qwen8B and RCTV-Llama8B vary the generation model. Each subset uses 500 problems.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 Dataset Construction confirms that Core, Qwen8B, and InterEnt use 500 problems each.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Llama8B uses 200 problems.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 Dataset Construction confirms that Llama8B uses 200 problems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Core serves as our primary dataset for our main experiments. It includes 2,715 candidates and 347,520 rollouts.\\\",\\n      \\\"reason\\\": \\\"Table 1 confirms that Core includes 2,715 candidates and 347,520 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Qwen8B includes 3,152 candidates and 403,456 rollouts.\\\",\\n      \\\"reason\\\": \\\"Table 1 confirms that Qwen8B includes 3,152 candidates and 403,456 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-Llama8B includes 3,051 candidates and 390,528 rollouts.\\\",\\n      \\\"reason\\\": \\\"Table 1 confirms that Llama8B includes 3,051 candidates and 390,528 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RCTV-InterEnt includes 1,678 candidates and 214,784 rollouts.\\\",\\n      \\\"reason\\\": \\\"Table 1 confirms that InterEnt includes 1,678 candidates and 214,784 rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further quantify the within-prefix value gaps in RCTV-Core. For each problem, the value gap is defined as the difference between the maximum and minimum long-horizon value among its candidate tokens. Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 Dataset Construction and Appendix Figure 7 confirm that Core’s mean gap is 7.3 percentage points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Appendix Figure 7 shows the distribution of value gaps, with a mean of 7.3 percentage points and a 90th percentile of 14.1 percentage points.\\\",\\n      \\\"reason\\\": \\\"Appendix Figure 7 confirms that Core’s gap reaches 14.1 percentage points at the 90th percentile.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments show that relative long-horizon candidate value is linearly decodable from internal representations.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 Linear Decodability of Candidate Value confirms that representations encode relative long-horizon value among plausible next-token candidates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP outputs exhibit peaks with very few selected dimensions, particularly near layers 9 and 17. Sparse linear probes can outperform probability-, rank- and embedding-based baselines.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 Linear Decodability of Candidate Value confirms that the signal varies across layers, concentrates in few MLP dimensions, and beats probability, rank, token-identity, and activation-magnitude baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments on additional models and an intermediate-entropy subset also show above-chance probing performance.\\\",\\n      \\\"reason\\\": \\\"Section 4.6 Linear Decodability Across Models and Entropy Regimes confirms that the signal generalizes across model families and entropy regimes, enabling better online choices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Control experiments yield near-chance performance. We apply random-dimension and permuted-label controls to the four candidate-value readouts. Both controls yield pairwise AUC close to 50% across all four configurations, whereas the candidate-value readouts achieve approximately 58%.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that signals persist across null controls, alternative readouts, models, and entropy regimes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Control experiments yield near-chance performance. We apply random-dimension and permuted-label controls to the four candidate-value readouts. Both controls yield pairwise AUC close to 50% across all four configurations.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that random-dimension and permuted-label controls stay near 50% pairwise AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The candidate-value readouts achieve approximately 58%.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that strong MLP readouts remain near 58% pairwise AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Several dimensions recur across fold assignments: dimension 432 at M9 is selected in 45 of 50 folds, and dimension 1834 at M17 in 47. The frequently selected dimensions have consistent training-fold correlation signs whenever selected.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 Further Analysis of Candidate Value in MLP Outputs confirms that several MLP dimensions recur across folds with perfectly consistent signs, including dimension 432 and dimension 1834.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M20) achieves 62.0 ± 2.6 pairwise AUC.\\\",\\n      \\\"reason\\\": \\\"Table 11 confirms that best MLP readouts reach 62.0 ± 2.6 pairwise AUC in Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MLP (M7) achieves 62.3 ± 1.8 pairwise AUC.\\\",\\n      \\\"reason\\\": \\\"Table 12 confirms that best MLP readouts reach 62.3 ± 1.8 pairwise AUC in DeepSeek-R1-Distill-Llama-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At M17, the two dimensions 1834 and 312 support above-chance discrimination across all three readouts. Ridge, signed-sum, and correlation-weighted readouts achieve mean pairwise AUCs of 57.3%, 60.5%, and 58.7%, respectively.\\\",\\n      \\\"reason\\\": \\\"Section I Candidate-Value Readout in the Intermediate-Entropy Setting confirms that at intermediate entropy, two fixed layer-17 dimensions reach 60.5% pairwise AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At M17, the two dimensions 1834 and 312 support above-chance discrimination across all three readouts. Ridge, signed-sum, and correlation-weighted readouts achieve mean tier AUCs of 56.1%, 58.4%, and 57.2%, respectively.\\\",\\n      \\\"reason\\\": \\\"Section I Candidate-Value Readout in the Intermediate-Entropy Setting confirms that at intermediate entropy, two fixed layer-17 dimensions reach 58.4% tier AUC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our experiments focus on mathematical reasoning problems with verifiable answers.\\\",\\n      \\\"reason\\\": \\\"Section Limitations confirms that experiments cover only verifiable mathematical reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The online interventions serve as a controlled functional test of candidate-value readouts, rather than a general-purpose decoding method.\\\",\\n      \\\"reason\\\": \\\"Section Limitations confirms that interventions are controlled tests, not general-purpose decoding; efficiency and deployment remain outside scope.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our study examines candidate-value decodability and its use in online interventions; the underlying internal mechanisms could be explored in future work.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the study focuses on decodability and utility of candidate-value signals and does not explore the underlying causal mechanisms, which supports the claim.\\\"\\n    }\\n  ]\\n}\"]"
+}

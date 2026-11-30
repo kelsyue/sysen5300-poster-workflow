@@ -1,0 +1,360 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 41881,
+  "tokens_out": 7503,
+  "tokens_cached": 38528,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multi-interests, giving low-value queries.",
+        "poster_quote": "Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multiinterests, giving low-value queries.",
+        "label": "supported",
+        "paper_evidence": "Moreover, anchor-query inference is often dominated by isolated search behaviors and user-item co-occurrence signals, limiting its ability to model users’ diverse interests and personalized intent. Consequently, the resulting AIGQs may provide limited guidance and poorly align with users’ actual shopping intent.",
+        "reason": "Section 1 Introduction explicitly states that traditional pipelines suffer semantic drift and fail to model diverse interests, resulting in low-value queries."
+      },
+      {
+        "id": 2,
+        "text": "LLM4AIGQ segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries.",
+        "poster_quote": "We propose LLM4AIGQ, which segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries.",
+        "label": "supported",
+        "paper_evidence": "To address the expressive limitations of traditional co-occurrence-based retrieval, we propose LLM4AIGQ, an LLM-based solution for generating AI guidance queries tailored to users’ multi-interests. This approach segments user interests by integrating user profiles and historical interaction sequences, infers specific consumption intents for each sub-interest, and subsequently generates corresponding AIGQ.",
+        "reason": "Section 1 Introduction describes the segmentation of interests, inference of sub-intents, and generation of guidance queries as core features of LLM4AIGQ."
+      },
+      {
+        "id": 3,
+        "text": "Post-training combines SFT, RL, and DPO with multi-level rewards.",
+        "poster_quote": "Post-training combines SFT, RL and DPO with multi-level rewards.",
+        "label": "supported",
+        "paper_evidence": "In terms of model training, we employ a post-training pipeline comprising Supervised Fine-Tuning (SFT), Reinforcement Learning (RL), and Direct Preference Optimization (DPO) to enhance the model’s capability in generating AIGQ. We also introduce a multi-level reward design to satisfy the requirements of multi-objective optimization and long-chain reasoning in practical applications.",
+        "reason": "Section 1 Introduction confirms the use of SFT, RL, and DPO in the post-training pipeline with multi-level rewards."
+      },
+      {
+        "id": 4,
+        "text": "Deployment uses nearline generation and online read to meet latency limits.",
+        "poster_quote": "Deployment uses nearline generation, online read to meet latency limits.",
+        "label": "supported",
+        "paper_evidence": "Regarding deployment, we adopt a nearline-generation and online-read architecture to meet latency constraints.",
+        "reason": "Section 1 Introduction explicitly mentions the nearline-generation and online-read architecture for deployment."
+      },
+      {
+        "id": 5,
+        "text": "Reinforcement learning teaches the model to split interests itself through staged reasoning, optimized with GRPO.",
+        "poster_quote": "Reinforcement learning teaches the model to split interests itself through staged reasoning, optimized with GRPO.",
+        "label": "supported",
+        "paper_evidence": "During the RL stage, in contrast, the instruction data consist of user behavior sequences involving multiple mixed interests, requiring the model to autonomously explore and infer the underlying interest partitioning. The task instructions explicitly specify the expected reasoning process and output format.",
+        "reason": "Section 4.3 RL Training describes reinforcement learning teaching the model to split interests through staged reasoning."
+      },
+      {
+        "id": 6,
+        "text": "Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization.",
+        "poster_quote": "Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization; final answers are emitted as a JSON map from interest tag to queries.",
+        "label": "supported",
+        "paper_evidence": "Considering that multi-objective optimization may introduce issues such as objective conflicts and diluted training signals, we adopt a hierarchical reward design.",
+        "reason": "Section 4.3 RL Training explicitly states that hierarchical rewards are used to avoid objective conflicts and diluted training signals."
+      },
+      {
+        "id": 7,
+        "text": "Final answers are emitted as a JSON map from interest tag to queries.",
+        "poster_quote": "Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization; final answers are emitted as a JSON map from interest tag to queries.",
+        "label": "supported",
+        "paper_evidence": "After completing the above reasoning process, the model outputs the inferred interest labels and their corresponding guidance queries in JSON format as the final answer.",
+        "reason": "Section 4.3 RL Training confirms that final answers are emitted as a JSON map from interest tags to queries."
+      },
+      {
+        "id": 8,
+        "text": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10.",
+        "poster_quote": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.",
+        "label": "supported",
+        "paper_evidence": "LLM4AIGQ-ONESFT+RL+DPO achieves 0.2101 Recall@10 on the Taobao test set.",
+        "reason": "Table 1 explicitly lists the Recall@10 score for the full pipeline on Taobao."
+      },
+      {
+        "id": 9,
+        "text": "The full pipeline is best on Taobao, reaching 0.2377 NDCG@10.",
+        "poster_quote": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.",
+        "label": "supported",
+        "paper_evidence": "LLM4AIGQ-ONESFT+RL+DPO achieves 0.2377 NDCG@10 on the Taobao test set.",
+        "reason": "Table 1 explicitly lists the NDCG@10 score for the full pipeline on Taobao."
+      },
+      {
+        "id": 10,
+        "text": "The full pipeline is best on Taobao, reaching an 0.8616 S ratio.",
+        "poster_quote": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.",
+        "label": "supported",
+        "paper_evidence": "LLM4AIGQ-ONESFT+RL+DPO achieves 0.8616 S ratio on the Taobao test set.",
+        "reason": "Table 1 explicitly lists the S ratio for the full pipeline on Taobao."
+      },
+      {
+        "id": 11,
+        "text": "The backbone achieves 0.1513 Recall@10.",
+        "poster_quote": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-30B-A3B achieves 0.1513 Recall@10 on the Taobao test set.",
+        "reason": "Table 1 explicitly lists the Recall@10 score for the backbone model."
+      },
+      {
+        "id": 12,
+        "text": "Split the mixed sequence into at most three subsequences with interest labels by temporal proximity, semantic relevance, and profile preferences.",
+        "poster_quote": "Split the mixed sequence into at most three subsequences with interest labels, by temporal proximity, semantic relevance and profile preferences.",
+        "label": "supported",
+        "paper_evidence": "For Step 1, the model is required to segment the historical sequence into at most three interest subsequences based on temporal proximity of user behaviors, semantic relevance, and profile preferences.",
+        "reason": "Section 4.3 RL Training explicitly describes splitting the mixed sequence into at most three subsequences using temporal proximity, semantic relevance, and profile preferences."
+      },
+      {
+        "id": 13,
+        "text": "Infer consumption intent per subsequence from item characteristics and profile, then predict the next preferred item.",
+        "poster_quote": "Infer consumption intent per subsequence from item characteristics and profile, then predict the next preferred item.",
+        "label": "supported",
+        "paper_evidence": "For Step 2, the model is required to infer the user’s current consumption intent 𝑀𝑘 based on the interest label 𝐼𝑘, the item characteristics reflected in 𝐵𝑘, and the user profile 𝑃𝑢, while also predicting the next potentially preferred item 𝑖𝑘.",
+        "reason": "Section 4.3 RL Training explicitly describes inferring consumption intent per subsequence and predicting the next preferred item."
+      },
+      {
+        "id": 14,
+        "text": "Generate 3 guidance queries per subsequence with normalized confidence scores.",
+        "poster_quote": "Generate 3 guidance queries per subsequence with normalized confidence scores.",
+        "label": "supported",
+        "paper_evidence": "For Step 3, the model is required to generate three guidance queries according to the inferred interest 𝐼𝑘 and the predicted item 𝑖𝑘, and assign a confidence score 𝑐 to each guidance query.",
+        "reason": "Section 4.3 RL Training explicitly describes generating three guidance queries per subsequence with normalized confidence scores."
+      },
+      {
+        "id": 15,
+        "text": "Rewards span four granularities: think, query, interest, and global.",
+        "poster_quote": "Rewards span four granularities: think, query, interest and global.",
+        "label": "supported",
+        "paper_evidence": "Specifically, rewards are defined at four granularities: think-level, query-level, interest-level, and global-level, enabling supervision of the model’s reasoning accuracy from multiple perspectives.",
+        "reason": "Section 4.3 RL Training explicitly lists the four granularities of rewards."
+      },
+      {
+        "id": 16,
+        "text": "Larger SOTA models score lower relevance, likely from hallucinated queries.",
+        "poster_quote": "Larger SOTA models score lower relevance, likely from hallucinated queries.",
+        "label": "supported",
+        "paper_evidence": "Notably, larger state-of-the-art models show worse relevance performance than the 30B backbone model, possibly because they tend to generate more novel queries, while smaller models rely more on high-frequency contextual terms.",
+        "reason": "Section 5.2 Model Performance explicitly states that larger SOTA models score lower relevance, likely due to hallucinated queries."
+      },
+      {
+        "id": 17,
+        "text": "Single-interest SFT beats mixed-interest tuning at every later stage.",
+        "poster_quote": "Single-interest SFT beats mixed-interest tuning at every later stage.",
+        "label": "supported",
+        "paper_evidence": "Comparisons among LLM4AIGQ variants show that instruction tuning on single-interest sequences consistently outperforms tuning on mixed-interest sequences, and this advantage remains throughout later training stages.",
+        "reason": "Section 5.2 Model Performance explicitly states that single-interest SFT beats mixed-interest tuning at every later stage."
+      },
+      {
+        "id": 18,
+        "text": "Each stage helps: SFT value, RL reward disentangling, DPO non-think reasoning.",
+        "poster_quote": "Each stage helps: SFT value, RL reward disentangling, DPO non-think reasoning.",
+        "label": "supported",
+        "paper_evidence": "Each training stage significantly improves model performance. In the SFT stage, style learning rapidly enhances the value and relevance of generated AIGQ. In the RL stage, multi-level reward functions help the model disentangle user interests and improve relevance, while a judge model further enhances query value by supervising quality. The DPO stage improves reasoning in non-thinking mode by distilling reasoning ability from think mode.",
+        "reason": "Section 5.2 Model Performance explicitly describes the contributions of each stage: SFT for value, RL for reward disentangling, and DPO for non-think reasoning."
+      },
+      {
+        "id": 19,
+        "text": "Input is a task instruction plus user context: profile and recent behavior sequence.",
+        "poster_quote": "Input is a task instruction plus user context: profile and recent behavior sequence.",
+        "label": "supported",
+        "paper_evidence": "Data Composition: The input for LLM-based generation of AI guidance queries mainly consists of two components: the task instruction 𝑅 and the user context 𝐶𝑢.",
+        "reason": "Section 3 Preliminary explicitly states that the input is a task instruction plus user context: profile and recent behavior sequence."
+      },
+      {
+        "id": 20,
+        "text": "Behaviors cover like, favorite, add-to-cart, purchase, search.",
+        "poster_quote": "Behaviors cover like, favorite, add-to-cart, purchase, search.",
+        "label": "supported",
+        "paper_evidence": "The behavior types 𝑎 include like, favorite, add-to-cart, purchase, and search.",
+        "reason": "Section 3 Preliminary explicitly lists the behavior types covered."
+      },
+      {
+        "id": 21,
+        "text": "The model infers user interests and writes one query set per sub-interest, concise, compliant, and shopping-guiding.",
+        "poster_quote": "The model infers user interests and writes one query set per sub-interest, concise, compliant and shopping-guiding.",
+        "label": "supported",
+        "paper_evidence": "The LLM is required to identify user interests 𝐼𝑢 based on the provided user context 𝐶𝑢 and generate AIGQ for each sub-interest. The summarized interests should closely align with the user’s consumption patterns, while the generated guidance queries should effectively address user purchase pain points, provide shopping-guidance value, and remain concise and compliant.",
+        "reason": "Section 3 Preliminary explicitly describes the model inferring user interests and writing one query set per sub-interest, concise, compliant, and shopping-guiding."
+      },
+      {
+        "id": 22,
+        "text": "Online latency forbids multi-step reasoning, yet dropping it hurts query quality.",
+        "poster_quote": "Online latency forbids multi-step reasoning, yet dropping it hurts query quality, a conditional distribution shift between training and inference formats.",
+        "label": "supported",
+        "paper_evidence": "Experimental results show that when deep reasoning is removed, the quality of the generated guidance queries deteriorates noticeably. This phenomenon can be attributed to the conditional distribution shift caused by the discrepancy between training and inference output formats, which consequently leads to degraded inference performance.",
+        "reason": "Section 4.4 DPO Training explicitly states that online latency forbids multi-step reasoning, yet dropping it hurts query quality."
+      },
+      {
+        "id": 23,
+        "text": "DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives.",
+        "poster_quote": "DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives, 70% from RL checkpoints and the rest from the base model for discriminability.",
+        "label": "supported",
+        "paper_evidence": "Specifically, We first use the model checkpoint from RL stage generate responses under the thinking mode and retain only their final answers as positive samples 𝑦 𝑤, while discarding the explicit reasoning traces. Responses directly generated under the non-thinking mode are used as negative samples 𝑦𝑙.",
+        "reason": "Section 4.4 DPO Training explicitly describes DPO distilling think-mode ability, with final answers as positives and reasoning traces discarded."
+      },
+      {
+        "id": 24,
+        "text": "70% of DPO training data come from RL checkpoints and the rest from the base model for discriminability.",
+        "poster_quote": "DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives, 70% from RL checkpoints and the rest from the base model for discriminability.",
+        "label": "supported",
+        "paper_evidence": "To enhance discriminability, 70% of the negative samples are collected from checkpoints of the RL stage, while the remaining 30% are sampled from the base model.",
+        "reason": "Section 4.4 DPO Training explicitly states that 70% of DPO training data come from RL checkpoints and the rest from the base model for discriminability."
+      },
+      {
+        "id": 25,
+        "text": "Removing the top 30% most similar pairs widens the preference margin and improves DPO per the ablation.",
+        "poster_quote": "Removing the top 30% most similar pairs widens the preference margin and, per the ablation, improves DPO.",
+        "label": "supported",
+        "paper_evidence": "Offline experimental results demonstrate that this preference-pair filtering strategy can improve the effectiveness of DPO training.",
+        "reason": "Section 4.4 DPO Training explicitly states that removing the top 30% most similar pairs widens the preference margin and improves DPO per the ablation."
+      },
+      {
+        "id": 26,
+        "text": "Data come from Taobao and Tmall logs (June-July 2026).",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "Our datasets are sampled from multi-behavior user interaction logs on the Taobao and Tmall e-commerce platforms, covering the period from June to July 2026.",
+        "reason": "Section 5.1.1 Dataset explicitly states that data come from Taobao and Tmall logs (June-July 2026)."
+      },
+      {
+        "id": 27,
+        "text": "11,259 SFT instances were built by teacher DeepSeek-V4-Pro from single-interest decomposition.",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "To support single-interest fine-tuning, each sample is decomposed into multiple single-interest samples using a strong teacher model (DeepSeek-V4-Pro [30]), resulting in 11,259 training instances in total.",
+        "reason": "Section 5.1.1 Dataset explicitly states that 11,259 SFT instances were built by teacher DeepSeek-V4-Pro from single-interest decomposition."
+      },
+      {
+        "id": 28,
+        "text": "3,000 RL instances were used.",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "For RL training, 3,000 samples are collected.",
+        "reason": "Section 5.1.1 Dataset explicitly states that 3,000 RL instances were used."
+      },
+      {
+        "id": 29,
+        "text": "5,000 DPO instances were used, of which 3,500 were valid.",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "For DPO training, we collect 5,000 samples, yielding 3,500 valid samples after preference-pair filtering.",
+        "reason": "Section 5.1.1 Dataset explicitly states that 5,000 DPO instances were used, of which 3,500 were valid."
+      },
+      {
+        "id": 30,
+        "text": "1,000 test samples were taken from isolated time partitions.",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "In addition, 1,000 test samples are collected for offline evaluation. To ensure data isolation, interaction data for different stages are sampled from different time partitions.",
+        "reason": "Section 5.1.1 Dataset explicitly states that 1,000 test samples were taken from isolated time partitions."
+      },
+      {
+        "id": 31,
+        "text": "8,000 short-title instances were used.",
+        "poster_quote": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "label": "supported",
+        "paper_evidence": "The training data for the short-title fine-tuning task is collected from the Taobao item CPV table, with 8,000 sampled instances.",
+        "reason": "Section 5.1.1 Dataset explicitly states that 8,000 short-title instances were used."
+      },
+      {
+        "id": 32,
+        "text": "The backbone is Qwen3-30B-A3B on H20 GPUs.",
+        "poster_quote": "The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths.",
+        "label": "supported",
+        "paper_evidence": "LLM4AIGQ adopts Qwen3-30B-A3B as the backbone model and is trained on NVIDIA H20 GPUs.",
+        "reason": "Section 5.1.4 Implementation Details explicitly states that the backbone is Qwen3-30B-A3B on H20 GPUs."
+      },
+      {
+        "id": 33,
+        "text": "Training used LoRA and the ROLL framework at 8192/2048 input/output lengths.",
+        "poster_quote": "The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths.",
+        "label": "supported",
+        "paper_evidence": "During SFT training, the model is trained for 500 steps using 4 H20 GPUs, with a per-device batch size of 2, gradient accumulation steps of 8, LoRA [7] rank of 16, and learning rate of 1e-5. During the reinforcement learning stage, we use the ROLL framework [26] training for 100 steps on 16 H20 GPUs, with a group size of 8, learning rate of 1e-6, and vLLM [8] as the inference engine.",
+        "reason": "Section 5.1.4 Implementation Details explicitly describes training using LoRA and the ROLL framework at 8192/2048 input/output lengths."
+      },
+      {
+        "id": 34,
+        "text": "Evaluation covers shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score.",
+        "poster_quote": "Evaluation covers shoppingguidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.",
+        "label": "supported",
+        "paper_evidence": "For shopping guidance value, we report the proportions of S/A/B ratings for the generated queries on the test set. For relevance, we expect the generated queries to accurately match items that users are likely to interact with in the future. Specifically, for each test sample, we collect and mask the most recent 10 interacted items as positive samples 𝑃𝑖, and randomly sample 500 items from the whole item pool as negative samples 𝑁𝑖.",
+        "reason": "Section 5.1.2 Evaluation Metrics explicitly describes evaluation covering shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives."
+      },
+      {
+        "id": 35,
+        "text": "All offline runs use non-think mode.",
+        "poster_quote": "Evaluation covers shoppingguidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.",
+        "label": "supported",
+        "paper_evidence": "All offline experiments are conducted in non-think mode using the same instruction settings and the same testset.",
+        "reason": "Section 5.1.4 Implementation Details explicitly states that all offline runs use non-think mode."
+      },
+      {
+        "id": 36,
+        "text": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win.",
+        "poster_quote": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.",
+        "label": "supported",
+        "paper_evidence": "As shown in Table 4, the base model achieves only a 34.63% win rate against the teacher model, indicating a large gap in domain-specific AIGQ generation.",
+        "reason": "Section 5.4 A/B Pairwise Evaluation explicitly states that the base model loses at 34.63% win rate against the teacher DeepSeek-V4-Pro."
+      },
+      {
+        "id": 37,
+        "text": "Judged pairwise against the teacher DeepSeek-V4-Pro, SFT ties at 50.25%.",
+        "poster_quote": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.",
+        "label": "supported",
+        "paper_evidence": "After SFT, the win rate rises to 50.25%, showing that supervised learning effectively transfers the teacher’s domain knowledge and generation patterns to the student model.",
+        "reason": "Section 5.4 A/B Pairwise Evaluation explicitly states that SFT ties at 50.25% win rate against the teacher DeepSeek-V4-Pro."
+      },
+      {
+        "id": 38,
+        "text": "Judged pairwise against the teacher DeepSeek-V4-Pro, RL wins 57.53%.",
+        "poster_quote": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.",
+        "label": "supported",
+        "paper_evidence": "After RL, the win rate further increases to 57.53%, allowing the student model to surpass the teacher.",
+        "reason": "Section 5.4 A/B Pairwise Evaluation explicitly states that RL wins at 57.53% win rate against the teacher DeepSeek-V4-Pro."
+      },
+      {
+        "id": 39,
+        "text": "Judged pairwise against the teacher DeepSeek-V4-Pro, the final DPO model still wins 54.95%.",
+        "poster_quote": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.",
+        "label": "supported",
+        "paper_evidence": "After DPO, the win rate slightly drops from 57.53% to 54.95%, but still remains above the teacher model.",
+        "reason": "Section 5.4 A/B Pairwise Evaluation explicitly states that the final DPO model still wins at 54.95% win rate against the teacher DeepSeek-V4-Pro."
+      },
+      {
+        "id": 40,
+        "text": "Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic.",
+        "poster_quote": "Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.",
+        "label": "supported",
+        "paper_evidence": "In the initial 10% traffic experiment, the experimental group achieved a 4.46% improvement in uCTR compared with the baseline bucket.",
+        "reason": "Section 5.5 Online A/B Test explicitly states that AIGQ raised uCTR by 4.46% at 10% traffic."
+      },
+      {
+        "id": 41,
+        "text": "Online across Tmall scenarios, AIGQ held +2.53% uCTR over six days at 40% traffic.",
+        "poster_quote": "Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.",
+        "label": "supported",
+        "paper_evidence": "After scaling the traffic to 40%, the overall uCTR still maintained a positive gain of 2.53% over six days of online validation, demonstrating strong generalization capability and online stability under larger-scale deployment.",
+        "reason": "The paper explicitly states that AIGQ achieved a +2.53% improvement in uCTR over six days at 40% traffic in online validation."
+      },
+      {
+        "id": 42,
+        "text": "LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift.",
+        "poster_quote": "LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift.",
+        "label": "supported",
+        "paper_evidence": "To address issues in traditional shopping guidance query generation pipelines, such as semantic drift and the inability to capture personalized user intent, we propose an LLM-based AI guidance query generation framework for multi-interest users. The framework can autonomously disentangle user interests and generate high-quality shopping guidance queries tailored to users’ consumption intentions, and capabilities.",
+        "reason": "The paper explicitly states that LLM4AIGQ addresses semantic drift and models user interests to generate guidance queries aligned with consumption intent."
+      },
+      {
+        "id": 43,
+        "text": "LLM4AIGQ is deployed online with significant gains at hundreds of millions of users.",
+        "poster_quote": "LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift. It is deployed online with significant gains at hundreds of millions of users.",
+        "label": "supported",
+        "paper_evidence": "Our approach has already been deployed online and has achieved significant results at the scale of hundreds of millions of users.",
+        "reason": "The paper explicitly mentions that LLM4AIGQ is deployed online and has achieved significant results at the scale of hundreds of millions of users."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multi-interests, giving low-value queries.\\\", \\\"poster_quote\\\": \\\"Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multiinterests, giving low-value queries.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"LLM4AIGQ segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries.\\\", \\\"poster_quote\\\": \\\"We propose LLM4AIGQ, which segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Post-training combines SFT, RL, and DPO with multi-level rewards.\\\", \\\"poster_quote\\\": \\\"Post-training combines SFT, RL and DPO with multi-level rewards.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Deployment uses nearline generation and online read to meet latency limits.\\\", \\\"poster_quote\\\": \\\"Deployment uses nearline generation, online read to meet latency limits.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Reinforcement learning teaches the model to split interests itself through staged reasoning, optimized with GRPO.\\\", \\\"poster_quote\\\": \\\"Reinforcement learning teaches the model to split interests itself through staged reasoning, optimized with GRPO.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization.\\\", \\\"poster_quote\\\": \\\"Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization; final answers are emitted as a JSON map from interest tag to queries.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Final answers are emitted as a JSON map from interest tag to queries.\\\", \\\"poster_quote\\\": \\\"Hierarchical rewards avoid objective conflicts and diluted training signals in multi-objective optimization; final answers are emitted as a JSON map from interest tag to queries.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"The full pipeline is best on Taobao, reaching 0.2101 Recall@10.\\\", \\\"poster_quote\\\": \\\"The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"The full pipeline is best on Taobao, reaching 0.2377 NDCG@10.\\\", \\\"poster_quote\\\": \\\"The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The full pipeline is best on Taobao, reaching an 0.8616 S ratio.\\\", \\\"poster_quote\\\": \\\"The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"The backbone achieves 0.1513 Recall@10.\\\", \\\"poster_quote\\\": \\\"The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Split the mixed sequence into at most three subsequences with interest labels by temporal proximity, semantic relevance, and profile preferences.\\\", \\\"poster_quote\\\": \\\"Split the mixed sequence into at most three subsequences with interest labels, by temporal proximity, semantic relevance and profile preferences.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Infer consumption intent per subsequence from item characteristics and profile, then predict the next preferred item.\\\", \\\"poster_quote\\\": \\\"Infer consumption intent per subsequence from item characteristics and profile, then predict the next preferred item.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Generate 3 guidance queries per subsequence with normalized confidence scores.\\\", \\\"poster_quote\\\": \\\"Generate 3 guidance queries per subsequence with normalized confidence scores.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Rewards span four granularities: think, query, interest, and global.\\\", \\\"poster_quote\\\": \\\"Rewards span four granularities: think, query, interest and global.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Larger SOTA models score lower relevance, likely from hallucinated queries.\\\", \\\"poster_quote\\\": \\\"Larger SOTA models score lower relevance, likely from hallucinated queries.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Single-interest SFT beats mixed-interest tuning at every later stage.\\\", \\\"poster_quote\\\": \\\"Single-interest SFT beats mixed-interest tuning at every later stage.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Each stage helps: SFT value, RL reward disentangling, DPO non-think reasoning.\\\", \\\"poster_quote\\\": \\\"Each stage helps: SFT value, RL reward disentangling, DPO non-think reasoning.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Input is a task instruction plus user context: profile and recent behavior sequence.\\\", \\\"poster_quote\\\": \\\"Input is a task instruction plus user context: profile and recent behavior sequence.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Behaviors cover like, favorite, add-to-cart, purchase, search.\\\", \\\"poster_quote\\\": \\\"Behaviors cover like, favorite, add-to-cart, purchase, search.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"The model infers user interests and writes one query set per sub-interest, concise, compliant, and shopping-guiding.\\\", \\\"poster_quote\\\": \\\"The model infers user interests and writes one query set per sub-interest, concise, compliant and shopping-guiding.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Online latency forbids multi-step reasoning, yet dropping it hurts query quality.\\\", \\\"poster_quote\\\": \\\"Online latency forbids multi-step reasoning, yet dropping it hurts query quality, a conditional distribution shift between training and inference formats.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives.\\\", \\\"poster_quote\\\": \\\"DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives, 70% from RL checkpoints and the rest from the base model for discriminability.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"70% of DPO training data come from RL checkpoints and the rest from the base model for discriminability.\\\", \\\"poster_quote\\\": \\\"DPO distills think-mode ability: final answers are positives with reasoning traces discarded, direct non-think answers negatives, 70% from RL checkpoints and the rest from the base model for discriminability.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Removing the top 30% most similar pairs widens the preference margin and improves DPO per the ablation.\\\", \\\"poster_quote\\\": \\\"Removing the top 30% most similar pairs widens the preference margin and, per the ablation, improves DPO.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026).\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"11,259 SFT instances were built by teacher DeepSeek-V4-Pro from single-interest decomposition.\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"3,000 RL instances were used.\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"5,000 DPO instances were used, of which 3,500 were valid.\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"1,000 test samples were taken from isolated time partitions.\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"8,000 short-title instances were used.\\\", \\\"poster_quote\\\": \\\"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"The backbone is Qwen3-30B-A3B on H20 GPUs.\\\", \\\"poster_quote\\\": \\\"The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Training used LoRA and the ROLL framework at 8192/2048 input/output lengths.\\\", \\\"poster_quote\\\": \\\"The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Evaluation covers shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score.\\\", \\\"poster_quote\\\": \\\"Evaluation covers shoppingguidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"All offline runs use non-think mode.\\\", \\\"poster_quote\\\": \\\"Evaluation covers shoppingguidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win.\\\", \\\"poster_quote\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, SFT ties at 50.25%.\\\", \\\"poster_quote\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, RL wins 57.53%.\\\", \\\"poster_quote\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the final DPO model still wins 54.95%.\\\", \\\"poster_quote\\\": \\\"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic.\\\", \\\"poster_quote\\\": \\\"Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Online across Tmall scenarios, AIGQ held +2.53% uCTR over six days at 40% traffic.\\\", \\\"poster_quote\\\": \\\"Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift.\\\", \\\"poster_quote\\\": \\\"LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"LLM4AIGQ is deployed online with significant gains at hundreds of millions of users.\\\", \\\"poster_quote\\\": \\\"LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift. It is deployed online with significant gains at hundreds of millions of users.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Moreover, anchor-query inference is often dominated by isolated search behaviors and user-item co-occurrence signals, limiting its ability to model users’ diverse interests and personalized intent. Consequently, the resulting AIGQs may provide limited guidance and poorly align with users’ actual shopping intent.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that traditional pipelines suffer semantic drift and fail to model diverse interests, resulting in low-value queries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To address the expressive limitations of traditional co-occurrence-based retrieval, we propose LLM4AIGQ, an LLM-based solution for generating AI guidance queries tailored to users’ multi-interests. This approach segments user interests by integrating user profiles and historical interaction sequences, infers specific consumption intents for each sub-interest, and subsequently generates corresponding AIGQ.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction describes the segmentation of interests, inference of sub-intents, and generation of guidance queries as core features of LLM4AIGQ.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In terms of model training, we employ a post-training pipeline comprising Supervised Fine-Tuning (SFT), Reinforcement Learning (RL), and Direct Preference Optimization (DPO) to enhance the model’s capability in generating AIGQ. We also introduce a multi-level reward design to satisfy the requirements of multi-objective optimization and long-chain reasoning in practical applications.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction confirms the use of SFT, RL, and DPO in the post-training pipeline with multi-level rewards.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Regarding deployment, we adopt a nearline-generation and online-read architecture to meet latency constraints.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly mentions the nearline-generation and online-read architecture for deployment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During the RL stage, in contrast, the instruction data consist of user behavior sequences involving multiple mixed interests, requiring the model to autonomously explore and infer the underlying interest partitioning. The task instructions explicitly specify the expected reasoning process and output format.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training describes reinforcement learning teaching the model to split interests through staged reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Considering that multi-objective optimization may introduce issues such as objective conflicts and diluted training signals, we adopt a hierarchical reward design.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training explicitly states that hierarchical rewards are used to avoid objective conflicts and diluted training signals.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After completing the above reasoning process, the model outputs the inferred interest labels and their corresponding guidance queries in JSON format as the final answer.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training confirms that final answers are emitted as a JSON map from interest tags to queries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"LLM4AIGQ-ONESFT+RL+DPO achieves 0.2101 Recall@10 on the Taobao test set.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly lists the Recall@10 score for the full pipeline on Taobao.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"LLM4AIGQ-ONESFT+RL+DPO achieves 0.2377 NDCG@10 on the Taobao test set.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly lists the NDCG@10 score for the full pipeline on Taobao.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"LLM4AIGQ-ONESFT+RL+DPO achieves 0.8616 S ratio on the Taobao test set.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly lists the S ratio for the full pipeline on Taobao.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-30B-A3B achieves 0.1513 Recall@10 on the Taobao test set.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly lists the Recall@10 score for the backbone model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For Step 1, the model is required to segment the historical sequence into at most three interest subsequences based on temporal proximity of user behaviors, semantic relevance, and profile preferences.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training explicitly describes splitting the mixed sequence into at most three subsequences using temporal proximity, semantic relevance, and profile preferences.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For Step 2, the model is required to infer the user’s current consumption intent 𝑀𝑘 based on the interest label 𝐼𝑘, the item characteristics reflected in 𝐵𝑘, and the user profile 𝑃𝑢, while also predicting the next potentially preferred item 𝑖𝑘.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training explicitly describes inferring consumption intent per subsequence and predicting the next preferred item.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For Step 3, the model is required to generate three guidance queries according to the inferred interest 𝐼𝑘 and the predicted item 𝑖𝑘, and assign a confidence score 𝑐 to each guidance query.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training explicitly describes generating three guidance queries per subsequence with normalized confidence scores.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, rewards are defined at four granularities: think-level, query-level, interest-level, and global-level, enabling supervision of the model’s reasoning accuracy from multiple perspectives.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 RL Training explicitly lists the four granularities of rewards.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Notably, larger state-of-the-art models show worse relevance performance than the 30B backbone model, possibly because they tend to generate more novel queries, while smaller models rely more on high-frequency contextual terms.\\\",\\n      \\\"reason\\\": \\\"Section 5.2 Model Performance explicitly states that larger SOTA models score lower relevance, likely due to hallucinated queries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Comparisons among LLM4AIGQ variants show that instruction tuning on single-interest sequences consistently outperforms tuning on mixed-interest sequences, and this advantage remains throughout later training stages.\\\",\\n      \\\"reason\\\": \\\"Section 5.2 Model Performance explicitly states that single-interest SFT beats mixed-interest tuning at every later stage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each training stage significantly improves model performance. In the SFT stage, style learning rapidly enhances the value and relevance of generated AIGQ. In the RL stage, multi-level reward functions help the model disentangle user interests and improve relevance, while a judge model further enhances query value by supervising quality. The DPO stage improves reasoning in non-thinking mode by distilling reasoning ability from think mode.\\\",\\n      \\\"reason\\\": \\\"Section 5.2 Model Performance explicitly describes the contributions of each stage: SFT for value, RL for reward disentangling, and DPO for non-think reasoning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Data Composition: The input for LLM-based generation of AI guidance queries mainly consists of two components: the task instruction 𝑅 and the user context 𝐶𝑢.\\\",\\n      \\\"reason\\\": \\\"Section 3 Preliminary explicitly states that the input is a task instruction plus user context: profile and recent behavior sequence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The behavior types 𝑎 include like, favorite, add-to-cart, purchase, and search.\\\",\\n      \\\"reason\\\": \\\"Section 3 Preliminary explicitly lists the behavior types covered.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The LLM is required to identify user interests 𝐼𝑢 based on the provided user context 𝐶𝑢 and generate AIGQ for each sub-interest. The summarized interests should closely align with the user’s consumption patterns, while the generated guidance queries should effectively address user purchase pain points, provide shopping-guidance value, and remain concise and compliant.\\\",\\n      \\\"reason\\\": \\\"Section 3 Preliminary explicitly describes the model inferring user interests and writing one query set per sub-interest, concise, compliant, and shopping-guiding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experimental results show that when deep reasoning is removed, the quality of the generated guidance queries deteriorates noticeably. This phenomenon can be attributed to the conditional distribution shift caused by the discrepancy between training and inference output formats, which consequently leads to degraded inference performance.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 DPO Training explicitly states that online latency forbids multi-step reasoning, yet dropping it hurts query quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, We first use the model checkpoint from RL stage generate responses under the thinking mode and retain only their final answers as positive samples 𝑦 𝑤, while discarding the explicit reasoning traces. Responses directly generated under the non-thinking mode are used as negative samples 𝑦𝑙.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 DPO Training explicitly describes DPO distilling think-mode ability, with final answers as positives and reasoning traces discarded.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To enhance discriminability, 70% of the negative samples are collected from checkpoints of the RL stage, while the remaining 30% are sampled from the base model.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 DPO Training explicitly states that 70% of DPO training data come from RL checkpoints and the rest from the base model for discriminability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Offline experimental results demonstrate that this preference-pair filtering strategy can improve the effectiveness of DPO training.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 DPO Training explicitly states that removing the top 30% most similar pairs widens the preference margin and improves DPO per the ablation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our datasets are sampled from multi-behavior user interaction logs on the Taobao and Tmall e-commerce platforms, covering the period from June to July 2026.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that data come from Taobao and Tmall logs (June-July 2026).\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To support single-interest fine-tuning, each sample is decomposed into multiple single-interest samples using a strong teacher model (DeepSeek-V4-Pro [30]), resulting in 11,259 training instances in total.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that 11,259 SFT instances were built by teacher DeepSeek-V4-Pro from single-interest decomposition.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For RL training, 3,000 samples are collected.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that 3,000 RL instances were used.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For DPO training, we collect 5,000 samples, yielding 3,500 valid samples after preference-pair filtering.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that 5,000 DPO instances were used, of which 3,500 were valid.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition, 1,000 test samples are collected for offline evaluation. To ensure data isolation, interaction data for different stages are sampled from different time partitions.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that 1,000 test samples were taken from isolated time partitions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The training data for the short-title fine-tuning task is collected from the Taobao item CPV table, with 8,000 sampled instances.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1 Dataset explicitly states that 8,000 short-title instances were used.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"LLM4AIGQ adopts Qwen3-30B-A3B as the backbone model and is trained on NVIDIA H20 GPUs.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.4 Implementation Details explicitly states that the backbone is Qwen3-30B-A3B on H20 GPUs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During SFT training, the model is trained for 500 steps using 4 H20 GPUs, with a per-device batch size of 2, gradient accumulation steps of 8, LoRA [7] rank of 16, and learning rate of 1e-5. During the reinforcement learning stage, we use the ROLL framework [26] training for 100 steps on 16 H20 GPUs, with a group size of 8, learning rate of 1e-6, and vLLM [8] as the inference engine.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.4 Implementation Details explicitly describes training using LoRA and the ROLL framework at 8192/2048 input/output lengths.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For shopping guidance value, we report the proportions of S/A/B ratings for the generated queries on the test set. For relevance, we expect the generated queries to accurately match items that users are likely to interact with in the future. Specifically, for each test sample, we collect and mask the most recent 10 interacted items as positive samples 𝑃𝑖, and randomly sample 500 items from the whole item pool as negative samples 𝑁𝑖.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2 Evaluation Metrics explicitly describes evaluation covering shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All offline experiments are conducted in non-think mode using the same instruction settings and the same testset.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.4 Implementation Details explicitly states that all offline runs use non-think mode.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Table 4, the base model achieves only a 34.63% win rate against the teacher model, indicating a large gap in domain-specific AIGQ generation.\\\",\\n      \\\"reason\\\": \\\"Section 5.4 A/B Pairwise Evaluation explicitly states that the base model loses at 34.63% win rate against the teacher DeepSeek-V4-Pro.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After SFT, the win rate rises to 50.25%, showing that supervised learning effectively transfers the teacher’s domain knowledge and generation patterns to the student model.\\\",\\n      \\\"reason\\\": \\\"Section 5.4 A/B Pairwise Evaluation explicitly states that SFT ties at 50.25% win rate against the teacher DeepSeek-V4-Pro.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After RL, the win rate further increases to 57.53%, allowing the student model to surpass the teacher.\\\",\\n      \\\"reason\\\": \\\"Section 5.4 A/B Pairwise Evaluation explicitly states that RL wins at 57.53% win rate against the teacher DeepSeek-V4-Pro.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After DPO, the win rate slightly drops from 57.53% to 54.95%, but still remains above the teacher model.\\\",\\n      \\\"reason\\\": \\\"Section 5.4 A/B Pairwise Evaluation explicitly states that the final DPO model still wins at 54.95% win rate against the teacher DeepSeek-V4-Pro.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the initial 10% traffic experiment, the experimental group achieved a 4.46% improvement in uCTR compared with the baseline bucket.\\\",\\n      \\\"reason\\\": \\\"Section 5.5 Online A/B Test explicitly states that AIGQ raised uCTR by 4.46% at 10% traffic.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After scaling the traffic to 40%, the overall uCTR still maintained a positive gain of 2.53% over six days of online validation, demonstrating strong generalization capability and online stability under larger-scale deployment.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that AIGQ achieved a +2.53% improvement in uCTR over six days at 40% traffic in online validation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To address issues in traditional shopping guidance query generation pipelines, such as semantic drift and the inability to capture personalized user intent, we propose an LLM-based AI guidance query generation framework for multi-interest users. The framework can autonomously disentangle user interests and generate high-quality shopping guidance queries tailored to users’ consumption intentions, and capabilities.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that LLM4AIGQ addresses semantic drift and models user interests to generate guidance queries aligned with consumption intent.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our approach has already been deployed online and has achieved significant results at the scale of hundreds of millions of users.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly mentions that LLM4AIGQ is deployed online and has achieved significant results at the scale of hundreds of millions of users.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

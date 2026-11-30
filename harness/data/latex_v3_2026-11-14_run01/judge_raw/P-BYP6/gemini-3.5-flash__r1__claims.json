@@ -1,0 +1,448 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 69051,
+  "tokens_out": 18634,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Agent-Reflex learns reflection as a meta-skill, converting verified failures into reusable knowledge.",
+        "poster_quote": "Agent-Reflex learns reflection as a meta-skill, converting verified failures into reusable knowledge before errors propagate.",
+        "label": "supported",
+        "paper_evidence": "It models reflection as a learnable meta-skill: transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.",
+        "reason": "Section 1. The paper explicitly states that Agent-Reflex models reflection as a learnable meta-skill mined from execution failures."
+      },
+      {
+        "id": 2,
+        "text": "ORPO starts from ReSFT, mixing clean rollouts with a quarter generated in noisy environments.",
+        "poster_quote": "ORPO starts from ReSFT, mixing clean rollouts with a quarter generated in noisy environments.",
+        "label": "supported",
+        "paper_evidence": "Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments",
+        "reason": "Appendix D.4. The paper states that ORPO starts from the ReSFT checkpoint and rolls out trajectories with a fraction of 0.25 (one quarter) in perturbed/noisy environments."
+      },
+      {
+        "id": 3,
+        "text": "The same action tokens are rescored with privileged skills, providing confidence-weighted guidance alongside trajectory success.",
+        "poster_quote": "The same action tokens are rescored with privileged skills, providing confidence-weighted guidance alongside trajectory success.",
+        "label": "supported",
+        "paper_evidence": "The same action tokens are then re-scored under a privileged skill context, and a confidence-weighted OPD objective (Wu et al., 2026) turns this contrast into dense supervision for reflection decisions.",
+        "reason": "Section 1. The paper states that action tokens are re-scored under a privileged skill context with confidence-weighted OPD alongside trajectory-level outcome learning."
+      },
+      {
+        "id": 4,
+        "text": "Skills are removed at inference.",
+        "poster_quote": "Skills are removed at inference.",
+        "label": "supported",
+        "paper_evidence": "At inference time, the skill prompt is removed, so the deployed policy does not require access to the skill library.",
+        "reason": "Appendix D.4. The paper explicitly states that the skill prompt is removed at inference time."
+      },
+      {
+        "id": 5,
+        "text": "Each task loads its environment skill card, but the ordinary policy receives no skill prompt.",
+        "poster_quote": "Each task loads its environment skill card, but the ordinary policy receives no skill prompt.",
+        "label": "supported",
+        "paper_evidence": "each EnvScaler RL task already specifies its environment, and the skill library is organized by environment, so the corresponding skill card is loaded directly with the environment and never depends on a benchmark answer.",
+        "reason": "Section 3.3. The paper explains that each task loads its environment's skill card, and in Section 3.3 under Noisy Agentic Reinforcement Learning, it states that 'none is given a reflection-skill prompt' for the ordinary policy rollouts."
+      },
+      {
+        "id": 6,
+        "text": "The skill-conditioned minus ordinary token score supplies a dense signal for supported actions.",
+        "poster_quote": "The skill-conditioned minus ordinary token score supplies a dense signal for supported actions; gradients flow only through the ordinary branch, emphasizing positive shifts while down-weighting weak or negative ones.",
+        "label": "supported",
+        "paper_evidence": "To turn the sparse outcome signal into dense supervision over reflective decisions, we condition on the reflection meta-skills",
+        "reason": "Section 3.3. The paper explains that the difference between the skill-conditioned and ordinary token scores (Equation 10) provides a dense signal for supported actions."
+      },
+      {
+        "id": 7,
+        "text": "Gradients flow only through the ordinary branch.",
+        "poster_quote": "The skill-conditioned minus ordinary token score supplies a dense signal for supported actions; gradients flow only through the ordinary branch, emphasizing positive shifts while down-weighting weak or negative ones.",
+        "label": "supported",
+        "paper_evidence": "the skill branch only scores tokens as a training-time privileged teacher, and gradients flow through the ordinary branch alone.",
+        "reason": "Section 3.3. The paper explicitly states that gradients flow through the ordinary branch alone."
+      },
+      {
+        "id": 8,
+        "text": "Agent-Reflex leads the compared 8B methods on AgentNoiseBench and across every diagnostic axis.",
+        "poster_quote": "Agent-Reflex leads the compared 8B methods on AgentNoiseBench and across every diagnostic axis.",
+        "label": "supported",
+        "paper_evidence": "Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B and outperforming the other strong baselines overall.",
+        "reason": "Section 4.2.2 and Appendix E.1. The paper states that Agent-Reflex achieves the highest overall score among 8B methods on AgentNoiseBench and leads on all thirteen diagnostic axes (Figure 5)."
+      },
+      {
+        "id": 9,
+        "text": "Agent-Reflex overall score on AgentNoiseBench is 29.1%.",
+        "poster_quote": "Overall: 29.1%",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex-8B (ours) ... 29.1",
+        "reason": "Table 2, row Agent-Reflex-8B, column Overall. The overall score of Agent-Reflex on AgentNoiseBench is 29.1%."
+      },
+      {
+        "id": 10,
+        "text": "NoisyAgent-8B overall score on AgentNoiseBench is 25.9%.",
+        "poster_quote": "versus 25.9% for NoisyAgent-8B",
+        "label": "supported",
+        "paper_evidence": "NoisyAgent-8B ... 25.9",
+        "reason": "Table 2, row NoisyAgent-8B, column Overall. The overall score of NoisyAgent-8B on AgentNoiseBench is 25.9%."
+      },
+      {
+        "id": 11,
+        "text": "EnvScaler-8B overall score on AgentNoiseBench is 18.2%.",
+        "poster_quote": "18.2% for EnvScaler-8B",
+        "label": "supported",
+        "paper_evidence": "EnvScaler-8B ... 18.2",
+        "reason": "Table 2, row EnvScaler-8B, column Overall. The overall score of EnvScaler-8B on AgentNoiseBench is 18.2%."
+      },
+      {
+        "id": 12,
+        "text": "Qwen3-8B overall score on AgentNoiseBench is 12.3%.",
+        "poster_quote": "and 12.3% for Qwen3-8B.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-8B ... 12.3",
+        "reason": "Table 2, row Qwen3-8B, column Overall. The overall score of Qwen3-8B on AgentNoiseBench is 12.3%."
+      },
+      {
+        "id": 13,
+        "text": "Agent-Reflex τ 2-based score is 38.4% under tool noise.",
+        "poster_quote": "τ 2-based: 38.4% under tool noise",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex-8B (ours) ... 38.4",
+        "reason": "Table 2, row Agent-Reflex-8B, column AgentNoiseBench-τ2 Tool Noise. The score is 38.4%."
+      },
+      {
+        "id": 14,
+        "text": "Agent-Reflex τ 2-based score is 53.4% under user noise.",
+        "poster_quote": "and 53.4% under user noise.",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex-8B (ours) ... 53.4",
+        "reason": "Table 2, row Agent-Reflex-8B, column AgentNoiseBench-τ2 User Noise. The score is 53.4%."
+      },
+      {
+        "id": 15,
+        "text": "Agent-Reflex VitaBench-based score is 9.4% under tool noise.",
+        "poster_quote": "VitaBench-based: 9.4% under tool noise",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex-8B (ours) ... 9.4",
+        "reason": "Table 2, row Agent-Reflex-8B, column AgentNoiseBench-Vita Tool Noise. The score is 9.4%."
+      },
+      {
+        "id": 16,
+        "text": "Agent-Reflex VitaBench-based score is 15.2% under user noise.",
+        "poster_quote": "and 15.2% under user noise.",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex-8B (ours) ... 15.2",
+        "reason": "Table 2, row Agent-Reflex-8B, column AgentNoiseBench-Vita User Noise. The score is 15.2%."
+      },
+      {
+        "id": 17,
+        "text": "Noise derails 28.5% of rollouts for Agent-Reflex.",
+        "poster_quote": "Noise derails 28.5% of rollouts",
+        "label": "supported",
+        "paper_evidence": "Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts",
+        "reason": "Appendix E.1. The paper states that Agent-Reflex is derailed on 28.5% of rollouts."
+      },
+      {
+        "id": 18,
+        "text": "Noise derails 44.8% of rollouts for EnvScaler-8B.",
+        "poster_quote": "versus 44.8% for EnvScaler-8B",
+        "label": "supported",
+        "paper_evidence": "against 44.8% for EnvScaler-8B",
+        "reason": "Appendix E.1. The paper states that EnvScaler-8B is derailed on 44.8% of rollouts."
+      },
+      {
+        "id": 19,
+        "text": "Noise derails 56.1% of rollouts for the backbone.",
+        "poster_quote": "and 56.1% for the backbone.",
+        "label": "supported",
+        "paper_evidence": "and 56.1% for the backbone.",
+        "reason": "Appendix E.1. The paper states that the backbone is derailed on 56.1% of rollouts."
+      },
+      {
+        "id": 20,
+        "text": "Figure 1 shows the success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "poster_quote": "Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "label": "supported",
+        "paper_evidence": "Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.",
+        "reason": "Figure 1 caption. The caption explicitly states that Figure 1(c) shows this success rate."
+      },
+      {
+        "id": 21,
+        "text": "Figure 1 shows the share of the eight tool-error families mined from 24,510 real error returns.",
+        "poster_quote": "Share of the eight tool-error families mined from 24,510 real error returns.",
+        "label": "supported",
+        "paper_evidence": "Share of the eight tool-error families mined from 24,510 real error returns.",
+        "reason": "Figure 1 caption. The caption explicitly states that Figure 1(d) shows this share."
+      },
+      {
+        "id": 22,
+        "text": "Skill discovery builds 60 verifier-backed tasks in each environment.",
+        "poster_quote": "Skill discovery builds 60 verifier-backed tasks",
+        "label": "supported",
+        "paper_evidence": "with 60 verifier-backed tasks per topic",
+        "reason": "Section 3.1.1. The paper states that each environment topic has 60 verifier-backed tasks."
+      },
+      {
+        "id": 23,
+        "text": "There are 557 environments used in skill discovery.",
+        "poster_quote": "in each of 557 environments.",
+        "label": "supported",
+        "paper_evidence": "we select 557 high-usage MCP server specifications from Smithery1, each defining an environment topic m ∈ M.",
+        "reason": "Section 3.1.1. The paper states that 557 environment topics are selected."
+      },
+      {
+        "id": 24,
+        "text": "Replays across nine benchmarks yield 177,700 tool returns.",
+        "poster_quote": "Replays across nine benchmarks yield 177,700 tool returns",
+        "label": "supported",
+        "paper_evidence": "Running agents across the nine public benchmarks listed below yields 177,700 tool returns",
+        "reason": "Appendix D.2. The paper states that replays across nine benchmarks yield 177,700 tool returns."
+      },
+      {
+        "id": 25,
+        "text": "Replays yield 24,510 errors.",
+        "poster_quote": "including 24,510 errors",
+        "label": "supported",
+        "paper_evidence": "of which 24,510 are error returns",
+        "reason": "Section 3.1.1. The paper states that 24,510 of the tool returns are error returns."
+      },
+      {
+        "id": 26,
+        "text": "Errors are grouped into eight actionable families.",
+        "poster_quote": "grouped into eight actionable families.",
+        "label": "supported",
+        "paper_evidence": "group them by surface form into eight actionable failure families",
+        "reason": "Section 3.1.1. The paper states that the error returns are grouped into eight actionable failure families."
+      },
+      {
+        "id": 27,
+        "text": "Verified successes and failures are contrasted from nine models.",
+        "poster_quote": "Contrasting verified successes and failures from nine models",
+        "label": "supported",
+        "paper_evidence": "We therefore sample trajectories from a capability-diverse LLM pool Πpool of nine models spanning five families",
+        "reason": "Section 3.1.2. The paper states that trajectories are sampled from a pool of nine models and paired into success/failure pairs."
+      },
+      {
+        "id": 28,
+        "text": "The nine models span 4B–284B parameters.",
+        "poster_quote": "spanning 4B–284B",
+        "label": "supported",
+        "paper_evidence": "nine models spanning five families, ranging from 4B to 284B parameters",
+        "reason": "Section 3.1.2. The paper states that the nine models range from 4B to 284B parameters."
+      },
+      {
+        "id": 29,
+        "text": "Contrasting verified successes and failures produces 1,170 reusable meta-skills.",
+        "poster_quote": "produces 1,170 reusable meta-skills.",
+        "label": "supported",
+        "paper_evidence": "matched success/failure pairs are then mined into 1,170 reflection meta-skills across 557 environments.",
+        "reason": "Section 1. The paper states that 1,170 reflection meta-skills are mined across 557 environments."
+      },
+      {
+        "id": 30,
+        "text": "Agent-Reflex is built on Qwen3-8B.",
+        "poster_quote": "Built on Qwen3-8B",
+        "label": "supported",
+        "paper_evidence": "Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall",
+        "reason": "Section 1. The paper states that Agent-Reflex is built on Qwen3-8B."
+      },
+      {
+        "id": 31,
+        "text": "Agent-Reflex is evaluated across six benchmark suites.",
+        "poster_quote": "Agent-Reflex is evaluated across six benchmark suites.",
+        "label": "supported",
+        "paper_evidence": "Experiments on six challenging agent benchmark suites demonstrate the effectiveness of Agent-Reflex.",
+        "reason": "Section 1. The paper states that experiments are conducted on six challenging agent benchmark suites."
+      },
+      {
+        "id": 32,
+        "text": "Five benchmark suites test long-horizon tool use.",
+        "poster_quote": "Five test long-horizon tool use",
+        "label": "supported",
+        "paper_evidence": "Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks",
+        "reason": "Section 1. The paper states that five of the benchmarks are long-horizon tool-use benchmarks."
+      },
+      {
+        "id": 33,
+        "text": "AgentNoiseBench tests unseen tool and user perturbations.",
+        "poster_quote": "AgentNoiseBench tests unseen tool and user perturbations.",
+        "label": "supported",
+        "paper_evidence": "The benchmark is out of distribution for us: our perturbations are summarized entirely from large-scale real tool-call failures, were designed without any reference to AgentNoiseBench, and are injected by a different process; no AgentNoiseBench environment is used in training.",
+        "reason": "Appendix B.3. The paper states that AgentNoiseBench tests unseen perturbations that are out of distribution."
+      },
+      {
+        "id": 34,
+        "text": "Training and evaluation environments are separated.",
+        "poster_quote": "Training and evaluation environments are separated",
+        "label": "supported",
+        "paper_evidence": "no AgentNoiseBench environment is used in training.",
+        "reason": "Appendix B.3. The paper states that training and evaluation environments are separated (no AgentNoiseBench environment is used in training)."
+      },
+      {
+        "id": 35,
+        "text": "ORPO reuses 2,500 EnvScaler tasks.",
+        "poster_quote": "ORPO reuses 2,500 EnvScaler tasks.",
+        "label": "supported",
+        "paper_evidence": "ORPO directly reuses 2.5K EnvScaler RL tasks (Song et al., 2026) rather than RSD-synthesized tasks",
+        "reason": "Appendix D.4. The paper states that ORPO reuses 2.5K (2,500) EnvScaler tasks."
+      },
+      {
+        "id": 36,
+        "text": "AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training.",
+        "poster_quote": "AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training",
+        "label": "supported",
+        "paper_evidence": "AgentNoiseBench is never consulted while RSD is built: neither its taxonomy nor its injector informs our perturbations, and the two noise designs are constructed in entirely different ways.",
+        "reason": "Appendix E.2. The paper states that AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training."
+      },
+      {
+        "id": 37,
+        "text": "Agent-Reflex turns execution failures into reusable policy knowledge.",
+        "poster_quote": "Agent-Reflex turns execution failures into reusable policy knowledge.",
+        "label": "supported",
+        "paper_evidence": "transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.",
+        "reason": "Section 1. The paper states that Agent-Reflex turns execution failures into reusable policy knowledge."
+      },
+      {
+        "id": 38,
+        "text": "Agent-Reflex identifies missing noisy feedback and user-guided correction in synthetic training.",
+        "poster_quote": "Identifies missing noisy feedback and user-guided correction in synthetic training.",
+        "label": "supported",
+        "paper_evidence": "We identify two gaps between idealized synthetic environments and real-world deployment in agent interaction, namely lack of noisy environment feedback and lack of user-guided correction during execution",
+        "reason": "Section 1. The paper states that Agent-Reflex identifies these two gaps between idealized synthetic environments and real-world deployment."
+      },
+      {
+        "id": 39,
+        "text": "Agent-Reflex builds grounded perturbations and mines skills from matched success–failure trajectories.",
+        "poster_quote": "Builds grounded perturbations and mines skills from matched success–failure trajectories.",
+        "label": "supported",
+        "paper_evidence": "incorporating real-tool perturbations and mining reflection meta-skills from large-scale success/ failure trajectory pairs sampled by an LLM Agent Pool.",
+        "reason": "Section 1. The paper states that RSD incorporates real-tool perturbations and mines skills from matched success-failure trajectory pairs."
+      },
+      {
+        "id": 40,
+        "text": "Agent-Reflex combines verifier-backed ReSFT with ORPO noisy reinforcement learning and token-level distillation.",
+        "poster_quote": "Combines verifier-backed ReSFT with ORPO noisy reinforcement learning and token-level distillation.",
+        "label": "supported",
+        "paper_evidence": "ReSFT builds multi-level reflection data through three sampling strategies and internalizes it by supervised fine-tuning; ORPO adds reflection-guided on-policy distillation to Noisy Agent RL for token-level supervision of failed executions.",
+        "reason": "Section 1. The paper states that Agent-Reflex combines ReSFT with ORPO noisy reinforcement learning and token-level distillation."
+      },
+      {
+        "id": 41,
+        "text": "Table 4 shows the fraction of non-exclusive pattern hits over 24,510 candidate error returns.",
+        "poster_quote": "Share is the fraction of non-exclusive pattern hits over 24,510 candidate error returns",
+        "label": "supported",
+        "paper_evidence": "Share is the fraction of non-exclusive pattern hits over 24,510 candidate error returns, matching Figure 1(d).",
+        "reason": "Table 4 caption. The paper explicitly states that the share column represents the fraction of non-exclusive pattern hits over 24,510 candidate error returns."
+      },
+      {
+        "id": 42,
+        "text": "All training trajectories come from Qwen3-8B.",
+        "poster_quote": "all training trajectories come from Qwen3-8B.",
+        "label": "supported",
+        "paper_evidence": "all training trajectories come from Qwen3-8B.",
+        "reason": "Table 5 caption. The paper explicitly states that all training trajectories are generated by Qwen3-8B."
+      },
+      {
+        "id": 43,
+        "text": "ReSFT retains only verifier-accepted episodes.",
+        "poster_quote": "ReSFT retains only verifier-accepted episodes",
+        "label": "supported",
+        "paper_evidence": "A sample enters the dataset only if the environment verifier accepts the resulting episode.",
+        "reason": "Section D.3. The paper states that only verifier-accepted episodes are retained in the dataset."
+      },
+      {
+        "id": 44,
+        "text": "ReSFT creates 54,000 trajectories.",
+        "poster_quote": "creating 54,000 trajectories",
+        "label": "supported",
+        "paper_evidence": "The final corpus contains 54K trajectories, combining verified Qwen3-8B successes with reflective-correction samples spread over SR, KR, and UR.",
+        "reason": "Section D.3. The paper states that the final ReSFT corpus contains 54K (54,000) trajectories."
+      },
+      {
+        "id": 45,
+        "text": "Privileged skills are removed from stored inputs in ReSFT.",
+        "poster_quote": "with privileged skills removed from stored inputs.",
+        "label": "supported",
+        "paper_evidence": "The skill text is removed from the stored input in SR and KR, and in UR it never enters the context at all, since the simulator rewrites it into a natural user message uκ",
+        "reason": "Section D.3. The paper confirms that privileged skills are removed from the stored inputs during ReSFT."
+      },
+      {
+        "id": 46,
+        "text": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families.",
+        "poster_quote": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families",
+        "label": "supported",
+        "paper_evidence": "Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families, contrasting success/failure rollouts into an offline skill library.",
+        "reason": "Figure 2 caption. The paper explicitly states that Stage 1 perturbs tool returns of 557 MCP-anchored executable environments."
+      },
+      {
+        "id": 47,
+        "text": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.",
+        "poster_quote": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.",
+        "label": "supported",
+        "paper_evidence": "Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.",
+        "reason": "Figure 2 caption. The paper explicitly states that Stage 2 samples SR, KR, and UR continuations, keeping only verifier-validated ones with skill prompts stripped."
+      },
+      {
+        "id": 48,
+        "text": "All runs in Figure 4 start from Qwen3-8B.",
+        "poster_quote": "All runs start from Qwen3-8B",
+        "label": "supported",
+        "paper_evidence": "All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.",
+        "reason": "Figure 4 caption. The paper states that all runs in Figure 4 start from Qwen3-8B."
+      },
+      {
+        "id": 49,
+        "text": "All runs in Figure 4 train for 100 RL steps.",
+        "poster_quote": "train for 100 RL steps",
+        "label": "supported",
+        "paper_evidence": "All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.",
+        "reason": "Figure 4 caption. The paper states that all runs in Figure 4 train for 100 RL steps."
+      },
+      {
+        "id": 50,
+        "text": "Agent-Reflex reaches 58.6 overall on five tool-use benchmarks.",
+        "poster_quote": "it reaches 58.6 overall on five tool-use benchmarks",
+        "label": "supported",
+        "paper_evidence": "Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks",
+        "reason": "Abstract. The paper states that Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks."
+      },
+      {
+        "id": 51,
+        "text": "Agent-Reflex reaches 29.1 overall on AgentNoiseBench.",
+        "poster_quote": "and 29.1 on AgentNoiseBench.",
+        "label": "supported",
+        "paper_evidence": "and 29.1 on AgentNoiseBench",
+        "reason": "Abstract. The paper states that Agent-Reflex reaches 29.1 overall on AgentNoiseBench."
+      },
+      {
+        "id": 52,
+        "text": "Self-Reflection repairs locally from the state before the first wrong action.",
+        "poster_quote": "Self-Reflection repairs locally from the state before the first wrong action.",
+        "label": "supported",
+        "paper_evidence": "For an erroneous trajectory τ −, let t⋆ be its first erroneous turn, st⋆ the environment-state snapshot taken before that turn is executed... we restore the environment to st⋆ and continue after appending the corrective skill",
+        "reason": "Section 3.2. The paper explains that Self-Reflection (SR) restores the environment to the state before the first erroneous turn (local repair)."
+      },
+      {
+        "id": 53,
+        "text": "Skill Recovery restarts globally when the initial plan was wrong.",
+        "poster_quote": "Skill Recovery restarts globally when the initial plan was wrong.",
+        "label": "supported",
+        "paper_evidence": "Many failures originate from an incorrect initial plan rather than a local tool error. To teach global recovery, we reset the environment to its initial state s0 and restart from the original task with the matched skill",
+        "reason": "Section 3.2. The paper explains that Skill Recovery (KR) resets the environment to its initial state and restarts globally when the initial plan was wrong."
+      },
+      {
+        "id": 54,
+        "text": "User-Centric Reflection inserts visible corrections.",
+        "poster_quote": "User-Centric Reflection inserts visible corrections",
+        "label": "supported",
+        "paper_evidence": "Because the user message is deployment-visible, uκ remains in the stored input, whereas the privileged skill κ is removed.",
+        "reason": "Section 3.2. The paper explains that User-Centric Reflection (UR) inserts a deployment-visible user correction message."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Agent-Reflex learns reflection as a meta-skill, converting verified failures into reusable knowledge.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex learns reflection as a meta-skill, converting verified failures into reusable knowledge before errors propagate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"ORPO starts from ReSFT, mixing clean rollouts with a quarter generated in noisy environments.\\\",\\n      \\\"poster_quote\\\": \\\"ORPO starts from ReSFT, mixing clean rollouts with a quarter generated in noisy environments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"The same action tokens are rescored with privileged skills, providing confidence-weighted guidance alongside trajectory success.\\\",\\n      \\\"poster_quote\\\": \\\"The same action tokens are rescored with privileged skills, providing confidence-weighted guidance alongside trajectory success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Skills are removed at inference.\\\",\\n      \\\"poster_quote\\\": \\\"Skills are removed at inference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Each task loads its environment skill card, but the ordinary policy receives no skill prompt.\\\",\\n      \\\"poster_quote\\\": \\\"Each task loads its environment skill card, but the ordinary policy receives no skill prompt.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"The skill-conditioned minus ordinary token score supplies a dense signal for supported actions.\\\",\\n      \\\"poster_quote\\\": \\\"The skill-conditioned minus ordinary token score supplies a dense signal for supported actions; gradients flow only through the ordinary branch, emphasizing positive shifts while down-weighting weak or negative ones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Gradients flow only through the ordinary branch.\\\",\\n      \\\"poster_quote\\\": \\\"The skill-conditioned minus ordinary token score supplies a dense signal for supported actions; gradients flow only through the ordinary branch, emphasizing positive shifts while down-weighting weak or negative ones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Agent-Reflex leads the compared 8B methods on AgentNoiseBench and across every diagnostic axis.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex leads the compared 8B methods on AgentNoiseBench and across every diagnostic axis.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Agent-Reflex overall score on AgentNoiseBench is 29.1%.\\\",\\n      \\\"poster_quote\\\": \\\"Overall: 29.1%\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"NoisyAgent-8B overall score on AgentNoiseBench is 25.9%.\\\",\\n      \\\"poster_quote\\\": \\\"versus 25.9% for NoisyAgent-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"EnvScaler-8B overall score on AgentNoiseBench is 18.2%.\\\",\\n      \\\"poster_quote\\\": \\\"18.2% for EnvScaler-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Qwen3-8B overall score on AgentNoiseBench is 12.3%.\\\",\\n      \\\"poster_quote\\\": \\\"and 12.3% for Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Agent-Reflex τ 2-based score is 38.4% under tool noise.\\\",\\n      \\\"poster_quote\\\": \\\"τ 2-based: 38.4% under tool noise\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Agent-Reflex τ 2-based score is 53.4% under user noise.\\\",\\n      \\\"poster_quote\\\": \\\"and 53.4% under user noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Agent-Reflex VitaBench-based score is 9.4% under tool noise.\\\",\\n      \\\"poster_quote\\\": \\\"VitaBench-based: 9.4% under tool noise\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Agent-Reflex VitaBench-based score is 15.2% under user noise.\\\",\\n      \\\"poster_quote\\\": \\\"and 15.2% under user noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Noise derails 28.5% of rollouts for Agent-Reflex.\\\",\\n      \\\"poster_quote\\\": \\\"Noise derails 28.5% of rollouts\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Noise derails 44.8% of rollouts for EnvScaler-8B.\\\",\\n      \\\"poster_quote\\\": \\\"versus 44.8% for EnvScaler-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Noise derails 56.1% of rollouts for the backbone.\\\",\\n      \\\"poster_quote\\\": \\\"and 56.1% for the backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Figure 1 shows the success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\",\\n      \\\"poster_quote\\\": \\\"Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Figure 1 shows the share of the eight tool-error families mined from 24,510 real error returns.\\\",\\n      \\\"poster_quote\\\": \\\"Share of the eight tool-error families mined from 24,510 real error returns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Skill discovery builds 60 verifier-backed tasks in each environment.\\\",\\n      \\\"poster_quote\\\": \\\"Skill discovery builds 60 verifier-backed tasks\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"There are 557 environments used in skill discovery.\\\",\\n      \\\"poster_quote\\\": \\\"in each of 557 environments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Replays across nine benchmarks yield 177,700 tool returns.\\\",\\n      \\\"poster_quote\\\": \\\"Replays across nine benchmarks yield 177,700 tool returns\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Replays yield 24,510 errors.\\\",\\n      \\\"poster_quote\\\": \\\"including 24,510 errors\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Errors are grouped into eight actionable families.\\\",\\n      \\\"poster_quote\\\": \\\"grouped into eight actionable families.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Verified successes and failures are contrasted from nine models.\\\",\\n      \\\"poster_quote\\\": \\\"Contrasting verified successes and failures from nine models\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"The nine models span 4B–284B parameters.\\\",\\n      \\\"poster_quote\\\": \\\"spanning 4B–284B\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"Contrasting verified successes and failures produces 1,170 reusable meta-skills.\\\",\\n      \\\"poster_quote\\\": \\\"produces 1,170 reusable meta-skills.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Agent-Reflex is built on Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"Built on Qwen3-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Agent-Reflex is evaluated across six benchmark suites.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex is evaluated across six benchmark suites.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Five benchmark suites test long-horizon tool use.\\\",\\n      \\\"poster_quote\\\": \\\"Five test long-horizon tool use\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"AgentNoiseBench tests unseen tool and user perturbations.\\\",\\n      \\\"poster_quote\\\": \\\"AgentNoiseBench tests unseen tool and user perturbations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Training and evaluation environments are separated.\\\",\\n      \\\"poster_quote\\\": \\\"Training and evaluation environments are separated\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"ORPO reuses 2,500 EnvScaler tasks.\\\",\\n      \\\"poster_quote\\\": \\\"ORPO reuses 2,500 EnvScaler tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training.\\\",\\n      \\\"poster_quote\\\": \\\"AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"Agent-Reflex turns execution failures into reusable policy knowledge.\\\",\\n      \\\"poster_quote\\\": \\\"Agent-Reflex turns execution failures into reusable policy knowledge.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"Agent-Reflex identifies missing noisy feedback and user-guided correction in synthetic training.\\\",\\n      \\\"poster_quote\\\": \\\"Identifies missing noisy feedback and user-guided correction in synthetic training.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"Agent-Reflex builds grounded perturbations and mines skills from matched success–failure trajectories.\\\",\\n      \\\"poster_quote\\\": \\\"Builds grounded perturbations and mines skills from matched success–failure trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"Agent-Reflex combines verifier-backed ReSFT with ORPO noisy reinforcement learning and token-level distillation.\\\",\\n      \\\"poster_quote\\\": \\\"Combines verifier-backed ReSFT with ORPO noisy reinforcement learning and token-level distillation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Table 4 shows the fraction of non-exclusive pattern hits over 24,510 candidate error returns.\\\",\\n      \\\"poster_quote\\\": \\\"Share is the fraction of non-exclusive pattern hits over 24,510 candidate error returns\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"All training trajectories come from Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"all training trajectories come from Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"ReSFT retains only verifier-accepted episodes.\\\",\\n      \\\"poster_quote\\\": \\\"ReSFT retains only verifier-accepted episodes\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"ReSFT creates 54,000 trajectories.\\\",\\n      \\\"poster_quote\\\": \\\"creating 54,000 trajectories\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"Privileged skills are removed from stored inputs in ReSFT.\\\",\\n      \\\"poster_quote\\\": \\\"with privileged skills removed from stored inputs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"All runs in Figure 4 start from Qwen3-8B.\\\",\\n      \\\"poster_quote\\\": \\\"All runs start from Qwen3-8B\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"All runs in Figure 4 train for 100 RL steps.\\\",\\n      \\\"poster_quote\\\": \\\"train for 100 RL steps\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"Agent-Reflex reaches 58.6 overall on five tool-use benchmarks.\\\",\\n      \\\"poster_quote\\\": \\\"it reaches 58.6 overall on five tool-use benchmarks\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"Agent-Reflex reaches 29.1 overall on AgentNoiseBench.\\\",\\n      \\\"poster_quote\\\": \\\"and 29.1 on AgentNoiseBench.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Self-Reflection repairs locally from the state before the first wrong action.\\\",\\n      \\\"poster_quote\\\": \\\"Self-Reflection repairs locally from the state before the first wrong action.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"Skill Recovery restarts globally when the initial plan was wrong.\\\",\\n      \\\"poster_quote\\\": \\\"Skill Recovery restarts globally when the initial plan was wrong.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"User-Centric Reflection inserts visible corrections.\\\",\\n      \\\"poster_quote\\\": \\\"User-Centric Reflection inserts visible corrections\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"It models reflection as a learnable meta-skill: transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper explicitly states that Agent-Reflex models reflection as a learnable meta-skill mined from execution failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each update samples a task group, rolls out G = 8 ordinary trajectories of which a fraction ν = 0.25 runs in perturbed environments\\\",\\n      \\\"reason\\\": \\\"Appendix D.4. The paper states that ORPO starts from the ReSFT checkpoint and rolls out trajectories with a fraction of 0.25 (one quarter) in perturbed/noisy environments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The same action tokens are then re-scored under a privileged skill context, and a confidence-weighted OPD objective (Wu et al., 2026) turns this contrast into dense supervision for reflection decisions.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that action tokens are re-scored under a privileged skill context with confidence-weighted OPD alongside trajectory-level outcome learning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At inference time, the skill prompt is removed, so the deployed policy does not require access to the skill library.\\\",\\n      \\\"reason\\\": \\\"Appendix D.4. The paper explicitly states that the skill prompt is removed at inference time.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"each EnvScaler RL task already specifies its environment, and the skill library is organized by environment, so the corresponding skill card is loaded directly with the environment and never depends on a benchmark answer.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper explains that each task loads its environment's skill card, and in Section 3.3 under Noisy Agentic Reinforcement Learning, it states that 'none is given a reflection-skill prompt' for the ordinary policy rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To turn the sparse outcome signal into dense supervision over reflective decisions, we condition on the reflection meta-skills\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper explains that the difference between the skill-conditioned and ordinary token scores (Equation 10) provides a dense signal for supported actions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"the skill branch only scores tokens as a training-time privileged teacher, and gradients flow through the ordinary branch alone.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The paper explicitly states that gradients flow through the ordinary branch alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2 shows that Agent-Reflex achieves the highest Overall score among the compared 8B methods, reaching 29.1% compared with 25.9% for NoisyAgent-8B and outperforming the other strong baselines overall.\\\",\\n      \\\"reason\\\": \\\"Section 4.2.2 and Appendix E.1. The paper states that Agent-Reflex achieves the highest overall score among 8B methods on AgentNoiseBench and leads on all thirteen diagnostic axes (Figure 5).\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex-8B (ours) ... 29.1\\\",\\n      \\\"reason\\\": \\\"Table 2, row Agent-Reflex-8B, column Overall. The overall score of Agent-Reflex on AgentNoiseBench is 29.1%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"NoisyAgent-8B ... 25.9\\\",\\n      \\\"reason\\\": \\\"Table 2, row NoisyAgent-8B, column Overall. The overall score of NoisyAgent-8B on AgentNoiseBench is 25.9%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"EnvScaler-8B ... 18.2\\\",\\n      \\\"reason\\\": \\\"Table 2, row EnvScaler-8B, column Overall. The overall score of EnvScaler-8B on AgentNoiseBench is 18.2%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-8B ... 12.3\\\",\\n      \\\"reason\\\": \\\"Table 2, row Qwen3-8B, column Overall. The overall score of Qwen3-8B on AgentNoiseBench is 12.3%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex-8B (ours) ... 38.4\\\",\\n      \\\"reason\\\": \\\"Table 2, row Agent-Reflex-8B, column AgentNoiseBench-τ2 Tool Noise. The score is 38.4%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex-8B (ours) ... 53.4\\\",\\n      \\\"reason\\\": \\\"Table 2, row Agent-Reflex-8B, column AgentNoiseBench-τ2 User Noise. The score is 53.4%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex-8B (ours) ... 9.4\\\",\\n      \\\"reason\\\": \\\"Table 2, row Agent-Reflex-8B, column AgentNoiseBench-Vita Tool Noise. The score is 9.4%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex-8B (ours) ... 15.2\\\",\\n      \\\"reason\\\": \\\"Table 2, row Agent-Reflex-8B, column AgentNoiseBench-Vita User Noise. The score is 15.2%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Pooled over both sides, Agent-Reflex is derailed on 28.5% of rollouts\\\",\\n      \\\"reason\\\": \\\"Appendix E.1. The paper states that Agent-Reflex is derailed on 28.5% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"against 44.8% for EnvScaler-8B\\\",\\n      \\\"reason\\\": \\\"Appendix E.1. The paper states that EnvScaler-8B is derailed on 44.8% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 56.1% for the backbone.\\\",\\n      \\\"reason\\\": \\\"Appendix E.1. The paper states that the backbone is derailed on 56.1% of rollouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Success rate of GPT-5.2 and Claude-4.5-Sonnet under no, user, and tool noise.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption explicitly states that Figure 1(c) shows this success rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Share of the eight tool-error families mined from 24,510 real error returns.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption explicitly states that Figure 1(d) shows this share.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"with 60 verifier-backed tasks per topic\\\",\\n      \\\"reason\\\": \\\"Section 3.1.1. The paper states that each environment topic has 60 verifier-backed tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we select 557 high-usage MCP server specifications from Smithery1, each defining an environment topic m ∈ M.\\\",\\n      \\\"reason\\\": \\\"Section 3.1.1. The paper states that 557 environment topics are selected.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Running agents across the nine public benchmarks listed below yields 177,700 tool returns\\\",\\n      \\\"reason\\\": \\\"Appendix D.2. The paper states that replays across nine benchmarks yield 177,700 tool returns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"of which 24,510 are error returns\\\",\\n      \\\"reason\\\": \\\"Section 3.1.1. The paper states that 24,510 of the tool returns are error returns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"group them by surface form into eight actionable failure families\\\",\\n      \\\"reason\\\": \\\"Section 3.1.1. The paper states that the error returns are grouped into eight actionable failure families.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We therefore sample trajectories from a capability-diverse LLM pool Πpool of nine models spanning five families\\\",\\n      \\\"reason\\\": \\\"Section 3.1.2. The paper states that trajectories are sampled from a pool of nine models and paired into success/failure pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"nine models spanning five families, ranging from 4B to 284B parameters\\\",\\n      \\\"reason\\\": \\\"Section 3.1.2. The paper states that the nine models range from 4B to 284B parameters.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"matched success/failure pairs are then mined into 1,170 reflection meta-skills across 557 environments.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that 1,170 reflection meta-skills are mined across 557 environments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that Agent-Reflex is built on Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments on six challenging agent benchmark suites demonstrate the effectiveness of Agent-Reflex.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that experiments are conducted on six challenging agent benchmark suites.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that five of the benchmarks are long-horizon tool-use benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The benchmark is out of distribution for us: our perturbations are summarized entirely from large-scale real tool-call failures, were designed without any reference to AgentNoiseBench, and are injected by a different process; no AgentNoiseBench environment is used in training.\\\",\\n      \\\"reason\\\": \\\"Appendix B.3. The paper states that AgentNoiseBench tests unseen perturbations that are out of distribution.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"no AgentNoiseBench environment is used in training.\\\",\\n      \\\"reason\\\": \\\"Appendix B.3. The paper states that training and evaluation environments are separated (no AgentNoiseBench environment is used in training).\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ORPO directly reuses 2.5K EnvScaler RL tasks (Song et al., 2026) rather than RSD-synthesized tasks\\\",\\n      \\\"reason\\\": \\\"Appendix D.4. The paper states that ORPO reuses 2.5K (2,500) EnvScaler tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"AgentNoiseBench is never consulted while RSD is built: neither its taxonomy nor its injector informs our perturbations, and the two noise designs are constructed in entirely different ways.\\\",\\n      \\\"reason\\\": \\\"Appendix E.2. The paper states that AgentNoiseBench environments, tasks, taxonomy, and injector are excluded from training.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"transferable meta-skills are explicitly mined from execution failures and progressively internalized into the policy through verifiable reflection learning.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that Agent-Reflex turns execution failures into reusable policy knowledge.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We identify two gaps between idealized synthetic environments and real-world deployment in agent interaction, namely lack of noisy environment feedback and lack of user-guided correction during execution\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that Agent-Reflex identifies these two gaps between idealized synthetic environments and real-world deployment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"incorporating real-tool perturbations and mining reflection meta-skills from large-scale success/ failure trajectory pairs sampled by an LLM Agent Pool.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that RSD incorporates real-tool perturbations and mines skills from matched success-failure trajectory pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ReSFT builds multi-level reflection data through three sampling strategies and internalizes it by supervised fine-tuning; ORPO adds reflection-guided on-policy distillation to Noisy Agent RL for token-level supervision of failed executions.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that Agent-Reflex combines ReSFT with ORPO noisy reinforcement learning and token-level distillation.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Share is the fraction of non-exclusive pattern hits over 24,510 candidate error returns, matching Figure 1(d).\\\",\\n      \\\"reason\\\": \\\"Table 4 caption. The paper explicitly states that the share column represents the fraction of non-exclusive pattern hits over 24,510 candidate error returns.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"all training trajectories come from Qwen3-8B.\\\",\\n      \\\"reason\\\": \\\"Table 5 caption. The paper explicitly states that all training trajectories are generated by Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A sample enters the dataset only if the environment verifier accepts the resulting episode.\\\",\\n      \\\"reason\\\": \\\"Section D.3. The paper states that only verifier-accepted episodes are retained in the dataset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The final corpus contains 54K trajectories, combining verified Qwen3-8B successes with reflective-correction samples spread over SR, KR, and UR.\\\",\\n      \\\"reason\\\": \\\"Section D.3. The paper states that the final ReSFT corpus contains 54K (54,000) trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The skill text is removed from the stored input in SR and KR, and in UR it never enters the context at all, since the simulator rewrites it into a natural user message uκ\\\",\\n      \\\"reason\\\": \\\"Section D.3. The paper confirms that privileged skills are removed from the stored inputs during ReSFT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 1 perturbs tool returns of 557 MCP-anchored executable environments with mined failure families, contrasting success/failure rollouts into an offline skill library.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper explicitly states that Stage 1 perturbs tool returns of 557 MCP-anchored executable environments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 2 samples local-repair (SR), global-recovery (KR), and user-correction (UR) continuations from that library, keeping only verifier-validated ones with skill prompts stripped.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper explicitly states that Stage 2 samples SR, KR, and UR continuations, keeping only verifier-validated ones with skill prompts stripped.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The paper states that all runs in Figure 4 start from Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All runs start from Qwen3-8B and train for 100 RL steps on the same task pool under matched budgets.\\\",\\n      \\\"reason\\\": \\\"Figure 4 caption. The paper states that all runs in Figure 4 train for 100 RL steps.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Built on Qwen3-8B, Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that Agent-Reflex reaches 58.6 overall on five long-horizon tool-use benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 29.1 on AgentNoiseBench\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that Agent-Reflex reaches 29.1 overall on AgentNoiseBench.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For an erroneous trajectory τ −, let t⋆ be its first erroneous turn, st⋆ the environment-state snapshot taken before that turn is executed... we restore the environment to st⋆ and continue after appending the corrective skill\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper explains that Self-Reflection (SR) restores the environment to the state before the first erroneous turn (local repair).\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Many failures originate from an incorrect initial plan rather than a local tool error. To teach global recovery, we reset the environment to its initial state s0 and restart from the original task with the matched skill\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper explains that Skill Recovery (KR) resets the environment to its initial state and restarts globally when the initial plan was wrong.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Because the user message is deployment-visible, uκ remains in the stored input, whereas the privileged skill κ is removed.\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper explains that User-Centric Reflection (UR) inserts a deployment-visible user correction message.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

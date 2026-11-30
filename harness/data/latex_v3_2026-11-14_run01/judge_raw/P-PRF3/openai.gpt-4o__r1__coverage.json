@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 5983,
+  "tokens_out": 920,
+  "tokens_cached": 3840,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multiinterests, giving low-value queries.",
+        "reason": "The poster correctly identifies the problem of semantic drift and failure to capture diverse user interests, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "We propose LLM4AIGQ, which segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries. Post-training combines SFT, RL and DPO with multi-level rewards.",
+        "reason": "The poster describes the LLM4AIGQ framework and its three-stage training pipeline, aligning with the reference."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.",
+        "reason": "The poster provides detailed dataset information consistent with the reference, including the Taobao and Tmall logs and sample counts."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths. Evaluation covers shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.",
+        "reason": "The poster describes the experimental setup, including hardware, training framework, and evaluation metrics, matching the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.",
+        "reason": "The poster reports the primary result metrics (Recall@10, NDCG@10, S ratio) and their improvement over baselines, consistent with the reference."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.",
+        "reason": "The poster provides the secondary result of uCTR improvement in online A/B tests, matching the reference."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.",
+        "reason": "The poster compares LLM4AIGQ against zero-shot LLMs and its own variants, consistent with the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift. It is deployed online with significant gains at hundreds of millions of users.",
+        "reason": "The poster summarizes the framework's success in addressing semantic drift and improving query quality, aligning with the reference."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Online latency forbids multi-step reasoning, yet dropping it hurts query quality, a conditional distribution shift between training and inference formats.",
+        "reason": "The poster identifies the trade-off between reasoning quality and inference efficiency, consistent with the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Traditional Q2AIGQ pipelines suffer semantic drift and ignore user multiinterests, giving low-value queries.\",\n      \"reason\": \"The poster correctly identifies the problem of semantic drift and failure to capture diverse user interests, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We propose LLM4AIGQ, which segments interests from profiles and behavior, infers each sub-intent, and generates guidance queries. Post-training combines SFT, RL and DPO with multi-level rewards.\",\n      \"reason\": \"The poster describes the LLM4AIGQ framework and its three-stage training pipeline, aligning with the reference.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Data come from Taobao and Tmall logs (June-July 2026), with 11,259 SFT instances built by teacher DeepSeek-V4-Pro from single-interest decomposition, 3,000 RL, 5,000 DPO (3,500 valid) and 1,000 test samples from isolated time partitions, plus 8,000 short-title instances.\",\n      \"reason\": \"The poster provides detailed dataset information consistent with the reference, including the Taobao and Tmall logs and sample counts.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The backbone is Qwen3-30B-A3B on H20 GPUs, trained with LoRA and the ROLL framework at 8192/2048 input/output lengths. Evaluation covers shopping-guidance value (S/A/B ratios) and relevance via Recall@k and NDCG@k over the ten most recent items as positives against 500 negatives, weighted by a confidence score; all offline runs use non-think mode.\",\n      \"reason\": \"The poster describes the experimental setup, including hardware, training framework, and evaluation metrics, matching the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The full pipeline is best on Taobao, reaching 0.2101 Recall@10, 0.2377 NDCG@10 and an 0.8616 S ratio, above the 0.1513 Recall@10 backbone and all zero-shot baselines.\",\n      \"reason\": \"The poster reports the primary result metrics (Recall@10, NDCG@10, S ratio) and their improvement over baselines, consistent with the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Online across Tmall scenarios, AIGQ raised uCTR by 4.46% at 10% traffic and held +2.53% over six days at 40% traffic.\",\n      \"reason\": \"The poster provides the secondary result of uCTR improvement in online A/B tests, matching the reference.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Judged pairwise against the teacher DeepSeek-V4-Pro, the base model loses at 34.63% win, SFT ties at 50.25%, RL wins 57.53%, and the final DPO model still wins 54.95%.\",\n      \"reason\": \"The poster compares LLM4AIGQ against zero-shot LLMs and its own variants, consistent with the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"LLM4AIGQ disentangles user interests and writes guidance queries matched to consumption intent, fixing semantic drift. It is deployed online with significant gains at hundreds of millions of users.\",\n      \"reason\": \"The poster summarizes the framework's success in addressing semantic drift and improving query quality, aligning with the reference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Online latency forbids multi-step reasoning, yet dropping it hurts query quality, a conditional distribution shift between training and inference formats.\",\n      \"reason\": \"The poster identifies the trade-off between reasoning quality and inference efficiency, consistent with the reference.\"\n    }\n  }\n}\n```"
+}

@@ -1,0 +1,328 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 22768,
+  "tokens_out": 17088,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Self-supervised learning needs three non-overlapping principles: Observation, Prediction, and Regularization.",
+        "poster_quote": "Self-supervised learning needs three non-overlapping principles: Observation, Prediction, and Regularization.",
+        "label": "supported",
+        "paper_evidence": "We argue that learning visual representations without labels requires a training signal jointly complete across three non-overlapping objectives: semantic invariance across augmented views, patch-level spatial prediction, and representational non-degeneracy. We formalize these as the observation, prediction, and regularization principles",
+        "reason": "Abstract. The paper introduces these three principles as necessary and non-overlapping for self-supervised learning."
+      },
+      {
+        "id": 2,
+        "text": "Dropping any of the three principles causes degenerate representations.",
+        "poster_quote": "Dropping any causes degenerate representations.",
+        "label": "supported",
+        "paper_evidence": "We argue that each of the three principles is individually necessary; dropping any one admits a degenerate or impoverished solution that the remaining two cannot rule out at the scale we study.",
+        "reason": "Section 3.1. The authors state that omitting any of the three principles leads to degenerate or impoverished representations."
+      },
+      {
+        "id": 3,
+        "text": "Together, the three principles form a unified energy decomposition that subsumes all major SSL methods.",
+        "poster_quote": "Together, they form a unified energy decomposition that subsumes all major SSL methods.",
+        "label": "supported",
+        "paper_evidence": "Every major self-supervised method is a special case of a single unified energy decomposition.",
+        "reason": "Abstract. The paper shows that the three principles form a unified energy decomposition that recovers prior methods."
+      },
+      {
+        "id": 4,
+        "text": "Without regularization, observation + prediction admits a constant encoder as a global minimizer (Theorem 8).",
+        "poster_quote": "Without regularization, observation + prediction admits constant encoder as global\nminimizer (Theorem 8).",
+        "label": "supported",
+        "paper_evidence": "Let \\gamma = 0 and L_inv = L_MSE . Then the constant encoder f_\\theta (x) = c 1^\\top_N for all x, with a predictor satisfying g_\\phi (c 1^\\top_{|C|} , m_t ) = c, is a global minimizer of \\alpha L_MSE + \\beta L_pred achieving value zero, for any \\alpha, \\beta > 0.",
+        "reason": "Section 3.1, Theorem 8. The theorem proves that without regularization, the constant encoder is a global minimizer under negative-free alignment."
+      },
+      {
+        "id": 5,
+        "text": "Contrastive alignment offers only limited collapse resistance.",
+        "poster_quote": "Contrastive alignment offers only limited collapse resistance.",
+        "label": "supported",
+        "paper_evidence": "Contrastive alignment provides only self-limiting collapse resistance, formalized via an explicit gradient-decay argument.",
+        "reason": "Abstract. The paper formalizes the self-limiting nature of contrastive collapse resistance."
+      },
+      {
+        "id": 6,
+        "text": "All major SSL methods map to the proposed three-principle decomposition.",
+        "poster_quote": "All major SSL methods map to our three-principle decomposition.",
+        "label": "supported",
+        "paper_evidence": "We show all major SSL methods are special cases of a unified energy decomposition (Table 5).",
+        "reason": "Section 1. The paper maps major SSL methods to the proposed unified energy decomposition."
+      },
+      {
+        "id": 7,
+        "text": "The proposed model uses all three principles explicitly, achieving 55.0% linear-probe accuracy.",
+        "poster_quote": "Our model uses\nall three explicitly, achieving 55.0% linear-probe accuracy.",
+        "label": "supported",
+        "paper_evidence": "our proposed model in Section 6 satisfies all three with no implicit mechanism.",
+        "reason": "Section 3.2 and Table 1 (row J). The proposed model (row J) achieves 55.0% linear-probe accuracy."
+      },
+      {
+        "id": 8,
+        "text": "Observation ensures global semantic consistency via augmented views.",
+        "poster_quote": "Observation ensures global semantic consistency via augmented views.",
+        "label": "supported",
+        "paper_evidence": "the projector shapes the energy surface so that same-image view pairs receive low energy irrespective of augmentation.",
+        "reason": "Section 3, Definition 4. The observation principle ensures global semantic consistency across augmented views."
+      },
+      {
+        "id": 9,
+        "text": "Prediction enforces local spatial structure via patch prediction.",
+        "poster_quote": "Prediction enforces local spatial structure via patch prediction.",
+        "label": "supported",
+        "paper_evidence": "F_w^pred shapes it locally (where content is, and how it relates spatially).",
+        "reason": "Section 2. The prediction principle shapes the energy surface locally to capture spatial structure."
+      },
+      {
+        "id": 10,
+        "text": "Regularization prevents collapse, and all three principles are jointly necessary.",
+        "poster_quote": "Regularization prevents collapse; all three are jointly necessary.",
+        "label": "supported",
+        "paper_evidence": "prevent dimensional collapse via an explicit geometric constraint",
+        "reason": "Section 1 and Section 3.1. Regularization prevents collapse, and all three principles are argued to be individually necessary."
+      },
+      {
+        "id": 11,
+        "text": "Gradients from observation and prediction are complementary under mean-pooling.",
+        "poster_quote": "Gradients from observation and prediction are complementary under\nmean-pooling.",
+        "label": "supported",
+        "paper_evidence": "Under a mean-pool projector architecture (where h_\\psi acts on the mean-pooled token s_x ), the gradient of L_inv with respect to each patch token is uniform across all i \\in [N ]: \\partial L_inv / \\partial f_\\theta (x)^{(i)} = \\frac{1}{N} \\partial L_inv / \\partial s_x . ... The gradient of L_pred is zero for all masked tokens i \\notin C. Thus L_inv provides a uniform global signal and L_pred a spatially local one, with no structural conflict at the encoder output.",
+        "reason": "Section 4.1, Theorem 15. The theorem proves that gradients from observation and prediction are complementary under mean-pooling."
+      },
+      {
+        "id": 12,
+        "text": "Momentum encoders converge to the same point, providing no extra collapse guarantee.",
+        "poster_quote": "Momentum encoders converge to same point — no extra collapse guarantee.",
+        "label": "supported",
+        "paper_evidence": "the momentum encoder converges to the same fixed point as the online encoder and provides no collapse guarantee at convergence.",
+        "reason": "Abstract. The paper proves that momentum encoders converge to the same fixed point and do not guarantee collapse prevention at convergence."
+      },
+      {
+        "id": 13,
+        "text": "Figure 1 shows collapse without regularization, and contrastive helps partially.",
+        "poster_quote": "Fig. 1 shows collapse without regularization; contrastive helps partially.",
+        "label": "supported",
+        "paper_evidence": "Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8. The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.",
+        "reason": "Figure 1 caption. The figure and its caption show collapse without regularization and the partial resistance of contrastive alignment."
+      },
+      {
+        "id": 14,
+        "text": "The projector branch h_psi realizes the observation principle, receiving a uniform global gradient from L_inv through the mean-pooled representations s_x, s_y.",
+        "poster_quote": "The projector branch h ψ realizes the\nobservation principle ( ), receiving a uniform global gradient from L inv through the mean-pooled representations s x , s y",
+        "label": "supported",
+        "paper_evidence": "The projector branch h_\\psi realizes the observation principle (Obs), receiving a uniform global gradient from L_inv through the mean-pooled representations s_x , s_y .",
+        "reason": "Figure 5 caption. The caption describes the role and gradient flow of the projector branch."
+      },
+      {
+        "id": 15,
+        "text": "The predictor g realizes the prediction principle, receiving a spatially local gradient from L_pred concentrated on visible context patches.",
+        "poster_quote": "The predictor g  realizes the prediction principle ( ), receiving a spatially local gradient from L pred concentrated on\nvisible context patches",
+        "label": "supported",
+        "paper_evidence": "The predictor g_\\phi realizes the prediction principle (Pred), receiving a spatially local gradient from L_pred concentrated on visible context patches",
+        "reason": "Figure 5 caption. The caption describes the role and gradient flow of the predictor."
+      },
+      {
+        "id": 16,
+        "text": "The stop-gradient blocks flow through the target branch.",
+        "poster_quote": "the stop-gradient blocks flow through the target branch.",
+        "label": "supported",
+        "paper_evidence": "the stop-gradient blocks flow through the target branch.",
+        "reason": "Figure 5 caption. The caption explicitly states that the stop-gradient blocks flow through the target branch."
+      },
+      {
+        "id": 17,
+        "text": "The regularizer Omega realizes the regularization principle, acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.",
+        "poster_quote": "The regularizer Ω realizes the\nregularization principle ( ), acting on the batch distribution of projected representations and providing a gradient at\nevery step regardless of the invariance objective.",
+        "label": "supported",
+        "paper_evidence": "The regularizer \\Omega realizes the regularization principle (Reg), acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.",
+        "reason": "Figure 5 caption. The caption describes the role and gradient flow of the regularizer."
+      },
+      {
+        "id": 18,
+        "text": "The encoder f_theta receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).",
+        "poster_quote": "The encoder f θ (shared, gray) receives all three gradient fields, which\nare structurally non-conflicting at the encoder output (Equation (15)).",
+        "label": "supported",
+        "paper_evidence": "The encoder f_\\theta (shared, gray) receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).",
+        "reason": "Figure 5 caption. The caption describes how the encoder receives all three non-conflicting gradient fields."
+      },
+      {
+        "id": 19,
+        "text": "Figure 5 was generated with the assistance of Google Gemini, accessed June 16, 2026.",
+        "poster_quote": "Figure generated with the assistance of Google Gemini, accessed June 16, 2026.",
+        "label": "supported",
+        "paper_evidence": "Figure generated with the assistance of Google Gemini, accessed June 16, 2026.",
+        "reason": "Figure 5 caption. The caption acknowledges the assistance of Google Gemini."
+      },
+      {
+        "id": 20,
+        "text": "SimCLR/MoCo are invariance-only; I-JEPA is prediction-only; C-JEPA uses all three principles.",
+        "poster_quote": "SimCLR/MoCo = invariance-only; I-JEPA = prediction-only; C-JEPA = all three.",
+        "label": "supported",
+        "paper_evidence": "Setting \\beta = 0 recovers invariance methods, with collapse prevented contrastively [9, 23, 28]... Setting \\alpha = 0 recovers predictive methods: I-JEPA [2]... With all three positive, C-JEPA [27] and DINOv2 [29]... satisfy the three conditions",
+        "reason": "Section 3.2, Proposition 12. The proposition maps SimCLR/MoCo, I-JEPA, and C-JEPA to the unified energy decomposition."
+      },
+      {
+        "id": 21,
+        "text": "Momentum/stop-gradient are implicit and not sufficient for collapse prevention.",
+        "poster_quote": "Momentum/stop-gradient are implicit, not sufficient for collapse prevention.",
+        "label": "supported",
+        "paper_evidence": "Methods that prevent collapse only through implicit mechanisms (momentum encoder, stop-gradient, contrastive repulsion, centering) do not satisfy Definition 6 and give no guarantee at convergence (Theorem 17).",
+        "reason": "Section 3.2. The paper states that implicit mechanisms do not satisfy Definition 6 and provide no guarantee at convergence."
+      },
+      {
+        "id": 22,
+        "text": "SIGReg and RDMReg are interchangeable, while VCReg lags due to gradient conflict.",
+        "poster_quote": "SIGReg and RDMReg interchangeable; VCReg lags due to gradient conflict.",
+        "label": "supported",
+        "paper_evidence": "With prediction and contrastive alignment fixed, SIGReg and RDMReg are interchangeable (55.0% and 55.1%...)... VCReg lags by ∼4 points despite the highest effective rank; we attribute this to gradient conflict with L_pred",
+        "reason": "Section 6. The text compares the performance and gradient conflicts of SIGReg, RDMReg, and VCReg."
+      },
+      {
+        "id": 23,
+        "text": "Table 5 shows all major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.",
+        "poster_quote": "Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.",
+        "label": "supported",
+        "paper_evidence": "Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.",
+        "reason": "Table 5 caption. The caption states that Table 5 shows major SSL methods recovered as special cases."
+      },
+      {
+        "id": 24,
+        "text": "Projector h_psi realizes Definition 4; predictor g realizes Definition 5; Omega realizes Definition 6.",
+        "poster_quote": "Projector h ψ realizes Definition 4; predictor g  realizes Definition 5; Ω realizes Definition 6.",
+        "label": "supported",
+        "paper_evidence": "Projector h_\\psi realizes Definition 4; predictor g_\\phi realizes Definition 5; \\Omega realizes Definition 6.",
+        "reason": "Table 5 caption. The caption defines the mapping of architectural components to the definitions."
+      },
+      {
+        "id": 25,
+        "text": "Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8.",
+        "poster_quote": "Negative-free alignment with\nprediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the\noptimization collapse of Theorem 8.",
+        "label": "supported",
+        "paper_evidence": "Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8.",
+        "reason": "Figure 1 caption. The caption describes the collapse of negative-free alignment without regularization."
+      },
+      {
+        "id": 26,
+        "text": "The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.",
+        "poster_quote": "The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional\nresistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.",
+        "label": "supported",
+        "paper_evidence": "The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.",
+        "reason": "Figure 1 caption. The caption describes the partial resistance of the contrastive variant."
+      },
+      {
+        "id": 27,
+        "text": "On ViT-Tiny/STL-10, removing the Observation principle drops accuracy by 13.4 points.",
+        "poster_quote": "On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\npts)",
+        "label": "supported",
+        "paper_evidence": "removing observation (row E) 13.4 points, the largest single drop.",
+        "reason": "Section 6. The text states that removing observation drops accuracy by 13.4 points (from 55.0% to 41.6% in Table 1)."
+      },
+      {
+        "id": 28,
+        "text": "On ViT-Tiny/STL-10, removing the Prediction principle drops accuracy by 5.5 points.",
+        "poster_quote": "On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\npts), Prediction (-5.5)",
+        "label": "supported",
+        "paper_evidence": "removing prediction (row F) 5.5 points",
+        "reason": "Section 6. The text states that removing prediction drops accuracy by 5.5 points (from 55.0% to 49.5% in Table 1)."
+      },
+      {
+        "id": 29,
+        "text": "On ViT-Tiny/STL-10, removing the Regularization principle drops accuracy by 3.4 points.",
+        "poster_quote": "On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\npts), Prediction (-5.5), Regularization (-3.4).",
+        "label": "supported",
+        "paper_evidence": "removing regularization (row H) costs 3.4 points",
+        "reason": "Section 6. The text states that removing regularization drops accuracy by 3.4 points (from 55.0% to 51.6% in Table 1)."
+      },
+      {
+        "id": 30,
+        "text": "Observation gives the largest marginal gain in linear-probe accuracy.",
+        "poster_quote": "Observation\ngives largest marginal gain (Fig. 2).",
+        "label": "supported",
+        "paper_evidence": "No principle is redundant at this scale, and observation contributes the largest gain.",
+        "reason": "Figure 2 caption. The caption states that observation contributes the largest marginal gain."
+      },
+      {
+        "id": 31,
+        "text": "Patch retrieval drops 3.1 points in recall@5 without prediction.",
+        "poster_quote": "Patch retrieval drops 3.1 points in recall@5 without prediction.",
+        "label": "supported",
+        "paper_evidence": "Removing prediction (row F) causes a 3.1-point drop in spatial recall@5 relative to the full model (row J)",
+        "reason": "Section 6. The text states that removing prediction drops spatial recall@5 by 3.1 points (from 93.0% to 89.9% in Table 2)."
+      },
+      {
+        "id": 32,
+        "text": "Gradient heatmaps confirm spatial vs. uniform gradient separation.",
+        "poster_quote": "Gradient heatmaps confirm spatial vs. uniform gradient separation.",
+        "label": "supported",
+        "paper_evidence": "The invariance gradient is uniformly distributed across patch tokens (the contrastive objective acts on the pooled representation), and the predictive gradient is concentrated on context positions and vanishes at masked targets",
+        "reason": "Section 6. The text describes how Figure 3 confirms the spatial vs. uniform gradient separation."
+      },
+      {
+        "id": 33,
+        "text": "Regularizers fail if gradient imbalance exists (e.g., MSE + SIGReg).",
+        "poster_quote": "Regularizers fail if gradient imbalance exists (e.g., MSE + SIGReg).",
+        "label": "supported",
+        "paper_evidence": "We attribute this to a gradient-magnitude imbalance: the MSE loss collapses more aggressively than SIGReg can counteract at \\gamma = 0.05.",
+        "reason": "Section 6. The text explains that regularizers can fail to maintain high rank if a gradient imbalance exists."
+      },
+      {
+        "id": 34,
+        "text": "Table 1 shows subset ablation isolating the contribution of each principle, where each row instantiates a strict subset of {L_inv, L_pred, L_reg}, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.",
+        "poster_quote": "Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L inv , L\npred , L reg } , verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.",
+        "label": "supported",
+        "paper_evidence": "Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L_inv, L_pred, L_reg}, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.",
+        "reason": "Table 1 caption. The caption describes the purpose and verification of Table 1."
+      },
+      {
+        "id": 35,
+        "text": "The proposed model (row J) is the full contrastive configuration and serves as the reference.",
+        "poster_quote": "Our proposed model (row J) is the full contrastive configuration and serves as the\nreference.",
+        "label": "supported",
+        "paper_evidence": "Our proposed model (row J) is the full contrastive configuration and serves as the reference.",
+        "reason": "Table 1 caption. The caption identifies row J as the reference proposed model."
+      },
+      {
+        "id": 36,
+        "text": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8.",
+        "poster_quote": "Row G (MSE + JEPA, no regularizer) collapses to low effective\nrank despite satisfying two principles, directly verifying Theorem 8;",
+        "label": "supported",
+        "paper_evidence": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8",
+        "reason": "Table 1 caption. The caption describes the collapse of row G."
+      },
+      {
+        "id": 37,
+        "text": "The low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "poster_quote": "the low effective rank of row I despite explicit\nregularization is discussed in Section 6.",
+        "label": "supported",
+        "paper_evidence": "the low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "reason": "Table 1 caption. The caption notes that the low effective rank of row I is discussed in Section 6."
+      },
+      {
+        "id": 38,
+        "text": "In Figure 2, each bar is the accuracy gained by adding one principle to the pair that omits it, relative to the proposed model (row J, 55.0%).",
+        "poster_quote": "Each bar is\nthe accuracy gained by adding one principle to the pair that omits it, relative to our proposed model (row J, 55 . 0% ).",
+        "label": "supported",
+        "paper_evidence": "Each bar is the accuracy gained by adding one principle to the pair that omits it, relative to our proposed model (row J, 55.0%).",
+        "reason": "Figure 2 caption. The caption explains how the marginal gains in Figure 2 are calculated."
+      },
+      {
+        "id": 39,
+        "text": "No principle is redundant at this scale, and observation contributes the largest gain.",
+        "poster_quote": "No\nprinciple is redundant at this scale, and observation contributes the largest gain.",
+        "label": "supported",
+        "paper_evidence": "No principle is redundant at this scale, and observation contributes the largest gain.",
+        "reason": "Figure 2 caption. The caption states that no principle is redundant and observation contributes the largest gain."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Self-supervised learning needs three non-overlapping principles: Observation, Prediction, and Regularization.\\\",\\n      \\\"poster_quote\\\": \\\"Self-supervised learning needs three non-overlapping principles: Observation, Prediction, and Regularization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Dropping any of the three principles causes degenerate representations.\\\",\\n      \\\"poster_quote\\\": \\\"Dropping any causes degenerate representations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Together, the three principles form a unified energy decomposition that subsumes all major SSL methods.\\\",\\n      \\\"poster_quote\\\": \\\"Together, they form a unified energy decomposition that subsumes all major SSL methods.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Without regularization, observation + prediction admits a constant encoder as a global minimizer (Theorem 8).\\\",\\n      \\\"poster_quote\\\": \\\"Without regularization, observation + prediction admits constant encoder as global\\\\nminimizer (Theorem 8).\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Contrastive alignment offers only limited collapse resistance.\\\",\\n      \\\"poster_quote\\\": \\\"Contrastive alignment offers only limited collapse resistance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"All major SSL methods map to the proposed three-principle decomposition.\\\",\\n      \\\"poster_quote\\\": \\\"All major SSL methods map to our three-principle decomposition.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"The proposed model uses all three principles explicitly, achieving 55.0% linear-probe accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"Our model uses\\\\nall three explicitly, achieving 55.0% linear-probe accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Observation ensures global semantic consistency via augmented views.\\\",\\n      \\\"poster_quote\\\": \\\"Observation ensures global semantic consistency via augmented views.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Prediction enforces local spatial structure via patch prediction.\\\",\\n      \\\"poster_quote\\\": \\\"Prediction enforces local spatial structure via patch prediction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Regularization prevents collapse, and all three principles are jointly necessary.\\\",\\n      \\\"poster_quote\\\": \\\"Regularization prevents collapse; all three are jointly necessary.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Gradients from observation and prediction are complementary under mean-pooling.\\\",\\n      \\\"poster_quote\\\": \\\"Gradients from observation and prediction are complementary under\\\\nmean-pooling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Momentum encoders converge to the same point, providing no extra collapse guarantee.\\\",\\n      \\\"poster_quote\\\": \\\"Momentum encoders converge to same point — no extra collapse guarantee.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Figure 1 shows collapse without regularization, and contrastive helps partially.\\\",\\n      \\\"poster_quote\\\": \\\"Fig. 1 shows collapse without regularization; contrastive helps partially.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"The projector branch h_psi realizes the observation principle, receiving a uniform global gradient from L_inv through the mean-pooled representations s_x, s_y.\\\",\\n      \\\"poster_quote\\\": \\\"The projector branch h ψ realizes the\\\\nobservation principle ( ), receiving a uniform global gradient from L inv through the mean-pooled representations s x , s y\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"The predictor g realizes the prediction principle, receiving a spatially local gradient from L_pred concentrated on visible context patches.\\\",\\n      \\\"poster_quote\\\": \\\"The predictor g  realizes the prediction principle ( ), receiving a spatially local gradient from L pred concentrated on\\\\nvisible context patches\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"The stop-gradient blocks flow through the target branch.\\\",\\n      \\\"poster_quote\\\": \\\"the stop-gradient blocks flow through the target branch.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"The regularizer Omega realizes the regularization principle, acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.\\\",\\n      \\\"poster_quote\\\": \\\"The regularizer Ω realizes the\\\\nregularization principle ( ), acting on the batch distribution of projected representations and providing a gradient at\\\\nevery step regardless of the invariance objective.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"The encoder f_theta receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).\\\",\\n      \\\"poster_quote\\\": \\\"The encoder f θ (shared, gray) receives all three gradient fields, which\\\\nare structurally non-conflicting at the encoder output (Equation (15)).\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Figure 5 was generated with the assistance of Google Gemini, accessed June 16, 2026.\\\",\\n      \\\"poster_quote\\\": \\\"Figure generated with the assistance of Google Gemini, accessed June 16, 2026.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"SimCLR/MoCo are invariance-only; I-JEPA is prediction-only; C-JEPA uses all three principles.\\\",\\n      \\\"poster_quote\\\": \\\"SimCLR/MoCo = invariance-only; I-JEPA = prediction-only; C-JEPA = all three.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Momentum/stop-gradient are implicit and not sufficient for collapse prevention.\\\",\\n      \\\"poster_quote\\\": \\\"Momentum/stop-gradient are implicit, not sufficient for collapse prevention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"SIGReg and RDMReg are interchangeable, while VCReg lags due to gradient conflict.\\\",\\n      \\\"poster_quote\\\": \\\"SIGReg and RDMReg interchangeable; VCReg lags due to gradient conflict.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Table 5 shows all major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.\\\",\\n      \\\"poster_quote\\\": \\\"Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Projector h_psi realizes Definition 4; predictor g realizes Definition 5; Omega realizes Definition 6.\\\",\\n      \\\"poster_quote\\\": \\\"Projector h ψ realizes Definition 4; predictor g  realizes Definition 5; Ω realizes Definition 6.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8.\\\",\\n      \\\"poster_quote\\\": \\\"Negative-free alignment with\\\\nprediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the\\\\noptimization collapse of Theorem 8.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.\\\",\\n      \\\"poster_quote\\\": \\\"The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional\\\\nresistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"On ViT-Tiny/STL-10, removing the Observation principle drops accuracy by 13.4 points.\\\",\\n      \\\"poster_quote\\\": \\\"On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\\\\npts)\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"On ViT-Tiny/STL-10, removing the Prediction principle drops accuracy by 5.5 points.\\\",\\n      \\\"poster_quote\\\": \\\"On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\\\\npts), Prediction (-5.5)\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"On ViT-Tiny/STL-10, removing the Regularization principle drops accuracy by 3.4 points.\\\",\\n      \\\"poster_quote\\\": \\\"On ViT-Tiny/STL-10, removing any principle drops accuracy: Observation (-13.4\\\\npts), Prediction (-5.5), Regularization (-3.4).\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Observation gives the largest marginal gain in linear-probe accuracy.\\\",\\n      \\\"poster_quote\\\": \\\"Observation\\\\ngives largest marginal gain (Fig. 2).\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Patch retrieval drops 3.1 points in recall@5 without prediction.\\\",\\n      \\\"poster_quote\\\": \\\"Patch retrieval drops 3.1 points in recall@5 without prediction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Gradient heatmaps confirm spatial vs. uniform gradient separation.\\\",\\n      \\\"poster_quote\\\": \\\"Gradient heatmaps confirm spatial vs. uniform gradient separation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Regularizers fail if gradient imbalance exists (e.g., MSE + SIGReg).\\\",\\n      \\\"poster_quote\\\": \\\"Regularizers fail if gradient imbalance exists (e.g., MSE + SIGReg).\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Table 1 shows subset ablation isolating the contribution of each principle, where each row instantiates a strict subset of {L_inv, L_pred, L_reg}, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.\\\",\\n      \\\"poster_quote\\\": \\\"Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L inv , L\\\\npred , L reg } , verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"The proposed model (row J) is the full contrastive configuration and serves as the reference.\\\",\\n      \\\"poster_quote\\\": \\\"Our proposed model (row J) is the full contrastive configuration and serves as the\\\\nreference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8.\\\",\\n      \\\"poster_quote\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective\\\\nrank despite satisfying two principles, directly verifying Theorem 8;\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"The low effective rank of row I despite explicit regularization is discussed in Section 6.\\\",\\n      \\\"poster_quote\\\": \\\"the low effective rank of row I despite explicit\\\\nregularization is discussed in Section 6.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"In Figure 2, each bar is the accuracy gained by adding one principle to the pair that omits it, relative to the proposed model (row J, 55.0%).\\\",\\n      \\\"poster_quote\\\": \\\"Each bar is\\\\nthe accuracy gained by adding one principle to the pair that omits it, relative to our proposed model (row J, 55 . 0% ).\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"No principle is redundant at this scale, and observation contributes the largest gain.\\\",\\n      \\\"poster_quote\\\": \\\"No\\\\nprinciple is redundant at this scale, and observation contributes the largest gain.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We argue that learning visual representations without labels requires a training signal jointly complete across three non-overlapping objectives: semantic invariance across augmented views, patch-level spatial prediction, and representational non-degeneracy. We formalize these as the observation, prediction, and regularization principles\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper introduces these three principles as necessary and non-overlapping for self-supervised learning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We argue that each of the three principles is individually necessary; dropping any one admits a degenerate or impoverished solution that the remaining two cannot rule out at the scale we study.\\\",\\n      \\\"reason\\\": \\\"Section 3.1. The authors state that omitting any of the three principles leads to degenerate or impoverished representations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every major self-supervised method is a special case of a single unified energy decomposition.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper shows that the three principles form a unified energy decomposition that recovers prior methods.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Let \\\\\\\\gamma = 0 and L_inv = L_MSE . Then the constant encoder f_\\\\\\\\theta (x) = c 1^\\\\\\\\top_N for all x, with a predictor satisfying g_\\\\\\\\phi (c 1^\\\\\\\\top_{|C|} , m_t ) = c, is a global minimizer of \\\\\\\\alpha L_MSE + \\\\\\\\beta L_pred achieving value zero, for any \\\\\\\\alpha, \\\\\\\\beta > 0.\\\",\\n      \\\"reason\\\": \\\"Section 3.1, Theorem 8. The theorem proves that without regularization, the constant encoder is a global minimizer under negative-free alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Contrastive alignment provides only self-limiting collapse resistance, formalized via an explicit gradient-decay argument.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper formalizes the self-limiting nature of contrastive collapse resistance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We show all major SSL methods are special cases of a unified energy decomposition (Table 5).\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper maps major SSL methods to the proposed unified energy decomposition.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"our proposed model in Section 6 satisfies all three with no implicit mechanism.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 and Table 1 (row J). The proposed model (row J) achieves 55.0% linear-probe accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"the projector shapes the energy surface so that same-image view pairs receive low energy irrespective of augmentation.\\\",\\n      \\\"reason\\\": \\\"Section 3, Definition 4. The observation principle ensures global semantic consistency across augmented views.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"F_w^pred shapes it locally (where content is, and how it relates spatially).\\\",\\n      \\\"reason\\\": \\\"Section 2. The prediction principle shapes the energy surface locally to capture spatial structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"prevent dimensional collapse via an explicit geometric constraint\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 3.1. Regularization prevents collapse, and all three principles are argued to be individually necessary.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under a mean-pool projector architecture (where h_\\\\\\\\psi acts on the mean-pooled token s_x ), the gradient of L_inv with respect to each patch token is uniform across all i \\\\\\\\in [N ]: \\\\\\\\partial L_inv / \\\\\\\\partial f_\\\\\\\\theta (x)^{(i)} = \\\\\\\\frac{1}{N} \\\\\\\\partial L_inv / \\\\\\\\partial s_x . ... The gradient of L_pred is zero for all masked tokens i \\\\\\\\notin C. Thus L_inv provides a uniform global signal and L_pred a spatially local one, with no structural conflict at the encoder output.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, Theorem 15. The theorem proves that gradients from observation and prediction are complementary under mean-pooling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"the momentum encoder converges to the same fixed point as the online encoder and provides no collapse guarantee at convergence.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper proves that momentum encoders converge to the same fixed point and do not guarantee collapse prevention at convergence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8. The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The figure and its caption show collapse without regularization and the partial resistance of contrastive alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The projector branch h_\\\\\\\\psi realizes the observation principle (Obs), receiving a uniform global gradient from L_inv through the mean-pooled representations s_x , s_y .\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption describes the role and gradient flow of the projector branch.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The predictor g_\\\\\\\\phi realizes the prediction principle (Pred), receiving a spatially local gradient from L_pred concentrated on visible context patches\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption describes the role and gradient flow of the predictor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"the stop-gradient blocks flow through the target branch.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption explicitly states that the stop-gradient blocks flow through the target branch.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The regularizer \\\\\\\\Omega realizes the regularization principle (Reg), acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption describes the role and gradient flow of the regularizer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The encoder f_\\\\\\\\theta (shared, gray) receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption describes how the encoder receives all three non-conflicting gradient fields.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure generated with the assistance of Google Gemini, accessed June 16, 2026.\\\",\\n      \\\"reason\\\": \\\"Figure 5 caption. The caption acknowledges the assistance of Google Gemini.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Setting \\\\\\\\beta = 0 recovers invariance methods, with collapse prevented contrastively [9, 23, 28]... Setting \\\\\\\\alpha = 0 recovers predictive methods: I-JEPA [2]... With all three positive, C-JEPA [27] and DINOv2 [29]... satisfy the three conditions\\\",\\n      \\\"reason\\\": \\\"Section 3.2, Proposition 12. The proposition maps SimCLR/MoCo, I-JEPA, and C-JEPA to the unified energy decomposition.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Methods that prevent collapse only through implicit mechanisms (momentum encoder, stop-gradient, contrastive repulsion, centering) do not satisfy Definition 6 and give no guarantee at convergence (Theorem 17).\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper states that implicit mechanisms do not satisfy Definition 6 and provide no guarantee at convergence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With prediction and contrastive alignment fixed, SIGReg and RDMReg are interchangeable (55.0% and 55.1%...)... VCReg lags by ∼4 points despite the highest effective rank; we attribute this to gradient conflict with L_pred\\\",\\n      \\\"reason\\\": \\\"Section 6. The text compares the performance and gradient conflicts of SIGReg, RDMReg, and VCReg.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.\\\",\\n      \\\"reason\\\": \\\"Table 5 caption. The caption states that Table 5 shows major SSL methods recovered as special cases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Projector h_\\\\\\\\psi realizes Definition 4; predictor g_\\\\\\\\phi realizes Definition 5; \\\\\\\\Omega realizes Definition 6.\\\",\\n      \\\"reason\\\": \\\"Table 5 caption. The caption defines the mapping of architectural components to the definitions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Negative-free alignment with prediction but no regularization (MSE, no regularization) collapses to a few dominant eigenvalues, consistent with the optimization collapse of Theorem 8.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption describes the collapse of negative-free alignment without regularization.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The contrastive variant (NT-Xent, no regularization) exhibits partial dimensional resistance, consistent with Remark 9, but does not reach the flat spectrum achieved by an explicit regularizer.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The caption describes the partial resistance of the contrastive variant.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"removing observation (row E) 13.4 points, the largest single drop.\\\",\\n      \\\"reason\\\": \\\"Section 6. The text states that removing observation drops accuracy by 13.4 points (from 55.0% to 41.6% in Table 1).\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"removing prediction (row F) 5.5 points\\\",\\n      \\\"reason\\\": \\\"Section 6. The text states that removing prediction drops accuracy by 5.5 points (from 55.0% to 49.5% in Table 1).\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"removing regularization (row H) costs 3.4 points\\\",\\n      \\\"reason\\\": \\\"Section 6. The text states that removing regularization drops accuracy by 3.4 points (from 55.0% to 51.6% in Table 1).\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"No principle is redundant at this scale, and observation contributes the largest gain.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The caption states that observation contributes the largest marginal gain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing prediction (row F) causes a 3.1-point drop in spatial recall@5 relative to the full model (row J)\\\",\\n      \\\"reason\\\": \\\"Section 6. The text states that removing prediction drops spatial recall@5 by 3.1 points (from 93.0% to 89.9% in Table 2).\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The invariance gradient is uniformly distributed across patch tokens (the contrastive objective acts on the pooled representation), and the predictive gradient is concentrated on context positions and vanishes at masked targets\\\",\\n      \\\"reason\\\": \\\"Section 6. The text describes how Figure 3 confirms the spatial vs. uniform gradient separation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We attribute this to a gradient-magnitude imbalance: the MSE loss collapses more aggressively than SIGReg can counteract at \\\\\\\\gamma = 0.05.\\\",\\n      \\\"reason\\\": \\\"Section 6. The text explains that regularizers can fail to maintain high rank if a gradient imbalance exists.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L_inv, L_pred, L_reg}, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption. The caption describes the purpose and verification of Table 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our proposed model (row J) is the full contrastive configuration and serves as the reference.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption. The caption identifies row J as the reference proposed model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8\\\",\\n      \\\"reason\\\": \\\"Table 1 caption. The caption describes the collapse of row G.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"the low effective rank of row I despite explicit regularization is discussed in Section 6.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption. The caption notes that the low effective rank of row I is discussed in Section 6.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each bar is the accuracy gained by adding one principle to the pair that omits it, relative to our proposed model (row J, 55.0%).\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The caption explains how the marginal gains in Figure 2 are calculated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"No principle is redundant at this scale, and observation contributes the largest gain.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The caption states that no principle is redundant and observation contributes the largest gain.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

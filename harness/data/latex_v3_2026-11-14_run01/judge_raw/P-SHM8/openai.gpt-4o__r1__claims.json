@@ -1,0 +1,456 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 27759,
+  "tokens_out": 7627,
+  "tokens_cached": 13184,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Lyric editing must replace words while preserving timing, melody, singer identity, and naturalness.",
+        "poster_quote": "Lyric editing must replace words while preserving timing, melody, singer identity, and naturalness.",
+        "label": "supported",
+        "paper_evidence": "Melody-preserving lyric editing changes the words of a singing performance while retaining its melody, timing, singer identity, and naturalness.",
+        "reason": "Introduction section explicitly states that lyric editing must replace words while preserving timing, melody, singer identity, and naturalness."
+      },
+      {
+        "id": 2,
+        "text": "Reference-only editing avoids score annotations but creates selective preservation: retain performance cues while rejecting source lyrics.",
+        "poster_quote": "Reference-only editing avoids score annotations but creates selective preservation: retain performance cues while rejecting source lyrics.",
+        "label": "supported",
+        "paper_evidence": "Reference-conditioned lyric editing instead accepts a singing recording and revised lyrics directly... the model must retain the performance characteristics carried by the reference while rejecting its source lyrics.",
+        "reason": "Introduction section explains that reference-only editing avoids score annotations and creates a selective preservation problem of retaining performance cues while rejecting source lyrics."
+      },
+      {
+        "id": 3,
+        "text": "Training sees matching content, yet inference introduces conflicting lyrics whose errors can compound autoregressively.",
+        "poster_quote": "Training sees matching content, yet inference introduces conflicting lyrics whose errors can compound autoregressively.",
+        "label": "supported",
+        "paper_evidence": "This mismatch is especially severe in singing... revised lyrics create this unseen conflict, and one patch that follows the source lyrics can bias later AR history.",
+        "reason": "Introduction section describes how training sees matching content, but inference introduces conflicting lyrics, and errors can propagate autoregressively."
+      },
+      {
+        "id": 4,
+        "text": "CLASVS targets the zero-paired-edit gap without counterfactual recordings.",
+        "poster_quote": "CLASVS targets this zero-paired-edit gap without counterfactual recordings.",
+        "label": "supported",
+        "paper_evidence": "We therefore train on same-recording tuples whose reference, transcript, and acoustic target come from one performance... success requires following revised lyrics despite residual source-lyric-correlated evidence, rather than fitting edit templates.",
+        "reason": "Training methodology explicitly avoids paired counterfactual recordings, targeting the zero-paired-edit gap."
+      },
+      {
+        "id": 5,
+        "text": "CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus.",
+        "poster_quote": "CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus.",
+        "label": "supported",
+        "paper_evidence": "We evaluate two Mandarin benchmarks under a common automatic-input protocol using reference audio and target lyrics. Vevo2 is the primary comparator... YingMusic+ is the complementary continuous-NAR comparator.",
+        "reason": "Evaluation section confirms CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus."
+      },
+      {
+        "id": 6,
+        "text": "SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity.",
+        "poster_quote": "SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity.",
+        "label": "supported",
+        "paper_evidence": "CLASVS generates 64-D continuous AudioVAE latent patches every 100 ms... This separates global lyric planning from local acoustic continuity.",
+        "reason": "Method section explicitly states that SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity."
+      },
+      {
+        "id": 7,
+        "text": "Target lyrics and melody tokens persist in the causal planner cache.",
+        "poster_quote": "Control: target lyrics and melody tokens persist in the causal planner cache.",
+        "label": "supported",
+        "paper_evidence": "Lyric and melody tokens prefill a Qwen3-0.6B causal planner... The cache retains the full controls and all earlier feedback.",
+        "reason": "Method section confirms that target lyrics and melody tokens persist in the causal planner cache."
+      },
+      {
+        "id": 8,
+        "text": "Frozen semantic feedback tracks realized phonetic progress across all later steps.",
+        "poster_quote": "State: frozen semantic feedback tracks realized phonetic progress across all later steps.",
+        "label": "supported",
+        "paper_evidence": "A frozen causal semantic encoder returns feedback on realized phonetic progress as recurrent State... semantic feedback persists in the planner cache for all later steps.",
+        "reason": "Method section explicitly states that frozen semantic feedback tracks realized phonetic progress across all later steps."
+      },
+      {
+        "id": 9,
+        "text": "Only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias.",
+        "poster_quote": "Transition: only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias.",
+        "label": "supported",
+        "paper_evidence": "Latent patches never re-enter the causal planner, preserving continuity without biasing lyric planning.",
+        "reason": "Method section confirms that only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias."
+      },
+      {
+        "id": 10,
+        "text": "Training uses about 8,000 hours of Mandarin singing.",
+        "poster_quote": "Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.",
+        "label": "supported",
+        "paper_evidence": "Training audio comprises about 8,000 hours of permission-documented Mandarin singing.",
+        "reason": "Experiments section explicitly states that training uses about 8,000 hours of Mandarin singing."
+      },
+      {
+        "id": 11,
+        "text": "Training uses 2,000 hours of Mandarin speech.",
+        "poster_quote": "Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.",
+        "label": "supported",
+        "paper_evidence": "Training audio comprises... 2,000 hours of Mandarin Emilia speech.",
+        "reason": "Experiments section explicitly states that training uses 2,000 hours of Mandarin speech."
+      },
+      {
+        "id": 12,
+        "text": "Training uses 300 hours of curated singing.",
+        "poster_quote": "Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.",
+        "label": "supported",
+        "paper_evidence": "Training audio comprises... 300 hours of curated open-source singing.",
+        "reason": "Experiments section explicitly states that training uses 300 hours of curated singing."
+      },
+      {
+        "id": 13,
+        "text": "CLA-LyricEdit-320 contains 320 edits across four operations, 160 excerpts, 80 songs, and 40 singers.",
+        "poster_quote": "CLA-LyricEdit-320 contains 320 edits across four operations, 160 excerpts, 80 songs, and 40 singers.",
+        "label": "supported",
+        "paper_evidence": "CLA-LyricEdit-320 contains 320 edits from 160 excerpts spanning 80 songs and 40 singers, balanced across partial-line substitution (PSub), full-line substitution (FSub), deletion, and insertion.",
+        "reason": "Experiments section explicitly describes the composition of CLA-LyricEdit-320."
+      },
+      {
+        "id": 14,
+        "text": "Three 120K-update runs train 0.765B parameters within a 2.115B total generative stack.",
+        "poster_quote": "Three 120K-update runs train 0.765B parameters within a 2.115B total generative stack.",
+        "label": "supported",
+        "paper_evidence": "Three 120K-update seeds use BF16, ZeRO-2, AdamW, and global batch 128. The checkpoint has 0.765B trainable/2.115B total parameters.",
+        "reason": "Experiments section confirms three 120K-update runs train 0.765B parameters within a 2.115B total generative stack."
+      },
+      {
+        "id": 15,
+        "text": "Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.",
+        "poster_quote": "Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.",
+        "label": "supported",
+        "paper_evidence": "Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.",
+        "reason": "Experiments section explicitly states that evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits."
+      },
+      {
+        "id": 16,
+        "text": "Cross-lingual editing, long edits, cache compression, and broader validation remain open.",
+        "poster_quote": "Cross-lingual editing, long edits, cache compression, and broader validation remain open; parallel generation is faster.",
+        "label": "supported",
+        "paper_evidence": "Evaluation uses one recognizer and reference-timing metrics on Mandarin 2–6-syllable edits; cross-lingual and long-edit validation remain open.",
+        "reason": "Limitations section explicitly states that cross-lingual editing, long edits, cache compression, and broader validation remain open."
+      },
+      {
+        "id": 17,
+        "text": "Parallel generation is faster.",
+        "poster_quote": "Cross-lingual editing, long edits, cache compression, and broader validation remain open; parallel generation is faster.",
+        "label": "supported",
+        "paper_evidence": "YingMusic+ remains stronger on substitution, global duration, and steady-tail speed.",
+        "reason": "Editing Accuracy, Quality, and Identity section confirms that parallel generation (YingMusic+) is faster."
+      },
+      {
+        "id": 18,
+        "text": "Governance requires permissions, opt-outs, identity-authorized access, provenance, and misuse response.",
+        "poster_quote": "Governance requires permissions, opt-outs, identity-authorized access, provenance, and misuse response.",
+        "label": "supported",
+        "paper_evidence": "Source-level permissions, opt-out and removal procedures, identity-authorized access, and localized provenance therefore govern data use, checkpoint release, and responses to misuse reports.",
+        "reason": "Ethics section explicitly states governance requirements, including permissions, opt-outs, identity-authorized access, provenance, and misuse response."
+      },
+      {
+        "id": 19,
+        "text": "Planned reproducibility materials include configurations, per-item scores, benchmark annotations, permitted audio, and identity-authorized inference checkpoints.",
+        "poster_quote": "Planned reproducibility materials include configurations, per-item scores, benchmark annotations, permitted audio, and identity-authorized inference checkpoints.",
+        "label": "supported",
+        "paper_evidence": "Upon publication, we will release training, inference, and evaluation code/configurations, per-item scores, CLA-LyricEdit-320 annotations and permitted audio, plus identity-authorized inference checkpoints.",
+        "reason": "Limitations section explicitly lists planned reproducibility materials."
+      },
+      {
+        "id": 20,
+        "text": "One candidate per item/run on 320 Mandarin edits.",
+        "poster_quote": "Table 4: One candidate per item/run on 320 Mandarin edits.",
+        "label": "supported",
+        "paper_evidence": "One candidate per item/run on 320 Mandarin edits.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly states one candidate per item/run on 320 Mandarin edits."
+      },
+      {
+        "id": 21,
+        "text": "RefDur is DUR-A/R1 absolute output/reference duration deviation.",
+        "poster_quote": "RefDur is DUR-A/R1 absolute output/reference duration deviation; Onset is voiced-onset MAE.",
+        "label": "supported",
+        "paper_evidence": "RefDur is DUR-A/R1 absolute output/reference duration deviation.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly defines RefDur as DUR-A/R1 absolute output/reference duration deviation."
+      },
+      {
+        "id": 22,
+        "text": "Onset is voiced-onset MAE.",
+        "poster_quote": "RefDur is DUR-A/R1 absolute output/reference duration deviation; Onset is voiced-onset MAE.",
+        "label": "supported",
+        "paper_evidence": "Onset is voiced-onset MAE.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly defines Onset as voiced-onset MAE."
+      },
+      {
+        "id": 23,
+        "text": "CLASVS intervals resample songs and three training runs.",
+        "poster_quote": "CLASVS intervals resample songs and three training runs; released comparators condition on one checkpoint.",
+        "label": "supported",
+        "paper_evidence": "CLASVS intervals resample songs and three training runs.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly states that CLASVS intervals resample songs and three training runs."
+      },
+      {
+        "id": 24,
+        "text": "Released comparators condition on one checkpoint.",
+        "poster_quote": "CLASVS intervals resample songs and three training runs; released comparators condition on one checkpoint.",
+        "label": "supported",
+        "paper_evidence": "Released comparators condition on one checkpoint.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly states that released comparators condition on one checkpoint."
+      },
+      {
+        "id": 25,
+        "text": "C/S is cold-start/steady-tail RTF.",
+        "poster_quote": "C/S is cold-start/steady-tail RTF; ∆ GiB is incremental peak memory in a separate runtime benchmark.",
+        "label": "supported",
+        "paper_evidence": "C/S is cold-start/steady-tail RTF.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly defines C/S as cold-start/steady-tail RTF."
+      },
+      {
+        "id": 26,
+        "text": "∆ GiB is incremental peak memory in a separate runtime benchmark.",
+        "poster_quote": "C/S is cold-start/steady-tail RTF; ∆ GiB is incremental peak memory in a separate runtime benchmark.",
+        "label": "supported",
+        "paper_evidence": "∆GiB is incremental peak memory in a separate runtime benchmark.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly defines ∆GiB as incremental peak memory in a separate runtime benchmark."
+      },
+      {
+        "id": 27,
+        "text": "The counterfactual audit shows outputs follow revised lyrics rather than reference words.",
+        "poster_quote": "The counterfactual audit shows outputs follow revised lyrics rather than reference words.",
+        "label": "supported",
+        "paper_evidence": "Low target NED and positive margins reject simple source copying while remaining sensitive to additional errors.",
+        "reason": "SCT Control Audit section confirms that the counterfactual audit shows outputs follow revised lyrics rather than reference words."
+      },
+      {
+        "id": 28,
+        "text": "Output-target NED is 0.0365.",
+        "poster_quote": "Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.",
+        "label": "supported",
+        "paper_evidence": "Output–target NED is low in every operation (.0252–.0490)... overall .0365.",
+        "reason": "SCT Control Audit section explicitly states that output-target NED is 0.0365."
+      },
+      {
+        "id": 29,
+        "text": "Output-source NED is 0.4050.",
+        "poster_quote": "Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.",
+        "label": "supported",
+        "paper_evidence": "Output–source NED closely tracks the required target–source change overall (.4050 versus .3965).",
+        "reason": "SCT Control Audit section explicitly states that output-source NED is 0.4050."
+      },
+      {
+        "id": 30,
+        "text": "Required target-source change is 0.3965.",
+        "poster_quote": "Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.",
+        "label": "supported",
+        "paper_evidence": "Output–source NED closely tracks the required target–source change overall (.4050 versus .3965).",
+        "reason": "SCT Control Audit section explicitly states that the required target-source change is 0.3965."
+      },
+      {
+        "id": 31,
+        "text": "The target-preference margin is 0.3685 overall and positive across all operations.",
+        "poster_quote": "The target-preference margin is 0.3685 overall and positive across all operations.",
+        "label": "supported",
+        "paper_evidence": "All four target-preference margins are positive (.2248–.7209; overall .3685).",
+        "reason": "SCT Control Audit section explicitly states that the target-preference margin is 0.3685 overall and positive across all operations."
+      },
+      {
+        "id": 32,
+        "text": "Budget-hit and premature-stop rates peak at 1.25%.",
+        "poster_quote": "Budget-hit and premature-stop rates peak at 1.25%; delayed stops remain at or below 2.50%, rejecting truncation.",
+        "label": "supported",
+        "paper_evidence": "Budget-hit rates are 0/0/0/1.25% for PSub/FSub/Del/Ins.",
+        "reason": "PSCG and Inference Diagnostics section confirms that budget-hit rates peak at 1.25%."
+      },
+      {
+        "id": 33,
+        "text": "Delayed stops remain at or below 2.50%, rejecting truncation.",
+        "poster_quote": "Budget-hit and premature-stop rates peak at 1.25%; delayed stops remain at or below 2.50%, rejecting truncation.",
+        "label": "supported",
+        "paper_evidence": "Premature/delayed-stop rates never exceed 1.25/2.50%.",
+        "reason": "PSCG and Inference Diagnostics section confirms that delayed stops remain at or below 2.50%, rejecting truncation."
+      },
+      {
+        "id": 34,
+        "text": "CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing.",
+        "poster_quote": "CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing.",
+        "label": "supported",
+        "paper_evidence": "CLASVS establishes continuous-latent autoregression for melody-preserving Mandarin lyric editing without manual score annotations.",
+        "reason": "Conclusion section explicitly states that CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing."
+      },
+      {
+        "id": 35,
+        "text": "SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.",
+        "poster_quote": "SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.",
+        "label": "supported",
+        "paper_evidence": "SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.",
+        "reason": "Conclusion section explicitly describes SCT as keeping lyrics and melody global, tracking phonetic progress semantically, and confining latent history to local transitions."
+      },
+      {
+        "id": 36,
+        "text": "PSCG learns this routing without paired counterfactual edits.",
+        "poster_quote": "PSCG learns this routing without paired counterfactual edits.",
+        "label": "supported",
+        "paper_evidence": "PSCG grounds this routing through content-consistent reconstruction. State Grounding pretrains then freezes the semantic encoder, Control Grounding perturbs melody cues and the previous latent patch, and Task Grounding transfers Mandarin coverage to curated singing.",
+        "reason": "Method section explicitly states that PSCG learns this routing without paired counterfactual edits."
+      },
+      {
+        "id": 37,
+        "text": "CLASVS achieves the lowest macro-PER.",
+        "poster_quote": "CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.",
+        "label": "supported",
+        "paper_evidence": "CLASVS reduces macro-PER by 46.2% versus discrete-AR Vevo2 across two Mandarin benchmarks.",
+        "reason": "Abstract and Editing Accuracy, Quality, and Identity sections confirm that CLASVS achieves the lowest macro-PER."
+      },
+      {
+        "id": 38,
+        "text": "CLASVS improves every operation over Vevo2.",
+        "poster_quote": "CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.",
+        "label": "supported",
+        "paper_evidence": "CLASVS improves all four operations over Vevo2.",
+        "reason": "Abstract and Editing Accuracy, Quality, and Identity sections confirm that CLASVS improves every operation over Vevo2."
+      },
+      {
+        "id": 39,
+        "text": "CLASVS outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.",
+        "poster_quote": "CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.",
+        "label": "supported",
+        "paper_evidence": "CLASVS improves N-MOS by +.48 [+.34, +.62] and L-MOS by +.32 [+.20, +.44] over YingMusic+.",
+        "reason": "Editing Accuracy, Quality, and Identity section confirms that CLASVS outperforms the continuous-NAR comparator on naturalness and lyric intelligibility."
+      },
+      {
+        "id": 40,
+        "text": "CLASVS preserves melody and singer identity.",
+        "poster_quote": "It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.",
+        "label": "supported",
+        "paper_evidence": "CLASVS preserves melody and singer identity while improving naturalness and lyric intelligibility over the continuous-NAR comparator.",
+        "reason": "Editing Accuracy, Quality, and Identity section explicitly states that CLASVS preserves melody and singer identity."
+      },
+      {
+        "id": 41,
+        "text": "CLASVS has especially strong deletion and insertion results.",
+        "poster_quote": "It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.",
+        "label": "supported",
+        "paper_evidence": "CLASVS improves every Vevo2 operation, especially length-changing edits. Against YingMusic+ it leads deletion/insertion but trails substitution; the same profile recurs on the public benchmark under matched evaluation.",
+        "reason": "The paper explicitly states that CLASVS has strong results for deletion and insertion operations, both in comparison to Vevo2 and YingMusic+."
+      },
+      {
+        "id": 42,
+        "text": "Parallel generation remains faster and stronger on substitution.",
+        "poster_quote": "It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.",
+        "label": "supported",
+        "paper_evidence": "YingMusic+ remains stronger on substitution, global RefDur, and steady-tail RTF, while Vevo2 has the lowest cold-start RTF.",
+        "reason": "The paper explicitly states that parallel generation (YingMusic+) is faster and stronger on substitution compared to CLASVS."
+      },
+      {
+        "id": 43,
+        "text": "PSCG learns the routing contract through three progressive grounding stages.",
+        "poster_quote": "PSCG learns the routing contract through three progressive grounding stages.",
+        "label": "supported",
+        "paper_evidence": "PSCG grounds the SCT editing contract (Figure 2). State Grounding pretrains the semantic encoder... Control Grounding applies history dropout... Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.",
+        "reason": "The paper describes PSCG as learning the routing contract through three progressive grounding stages: State Grounding, Control Grounding, and Task Grounding."
+      },
+      {
+        "id": 44,
+        "text": "State Grounding pretrains and freezes a semantic encoder for realized phonetic progress.",
+        "poster_quote": "State Grounding pretrains and freezes a semantic encoder for realized phonetic progress.",
+        "label": "supported",
+        "paper_evidence": "State Grounding pretrains the causal semantic encoder with Lstate = LASR + 5LMSMel before freezing it, so semantic feedback tracks realized content rather than copying acoustics.",
+        "reason": "The paper explicitly states that State Grounding involves pretraining and freezing a semantic encoder for realized phonetic progress."
+      },
+      {
+        "id": 45,
+        "text": "Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics.",
+        "poster_quote": "Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics.",
+        "label": "supported",
+        "paper_evidence": "Control Grounding applies history dropout (ph = .10) to the teacher-forced previous latent patch and masks reference-melody spans (pm = .15), forcing recovery from imperfect local evidence while retaining both controls.",
+        "reason": "The paper explicitly states that Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics."
+      },
+      {
+        "id": 46,
+        "text": "Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.",
+        "poster_quote": "Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.",
+        "label": "supported",
+        "paper_evidence": "Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates, supplying coverage before editing fidelity.",
+        "reason": "The paper explicitly states the update schedule for Task Grounding as 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates."
+      },
+      {
+        "id": 47,
+        "text": "SCT and PSCG routes make complementary contributions.",
+        "poster_quote": "SCT and PSCG routes make complementary contributions.",
+        "label": "supported",
+        "paper_evidence": "The route removals are complementary rather than interchangeable: removing semantic feedback most strongly harms lyric accuracy and target following, whereas removing the previous latent patch most strongly harms melody preservation.",
+        "reason": "The paper explicitly states that SCT and PSCG routes make complementary contributions, with each addressing different aspects of the task."
+      },
+      {
+        "id": 48,
+        "text": "Full SCT+PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.",
+        "poster_quote": "Full SCT+PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.",
+        "label": "supported",
+        "paper_evidence": "Full SCT + PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.",
+        "reason": "The paper explicitly provides these metrics for the full SCT+PSCG configuration."
+      },
+      {
+        "id": 49,
+        "text": "Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion.",
+        "poster_quote": "Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion; removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.",
+        "label": "supported",
+        "paper_evidence": "Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion.",
+        "reason": "The paper explicitly provides these metrics for the configuration without semantic feedback."
+      },
+      {
+        "id": 50,
+        "text": "Removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.",
+        "poster_quote": "Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion; removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.",
+        "label": "supported",
+        "paper_evidence": "Removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.",
+        "reason": "The paper explicitly provides these metrics for the configuration without latent-patch routing."
+      },
+      {
+        "id": 51,
+        "text": "Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.",
+        "poster_quote": "Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.",
+        "label": "supported",
+        "paper_evidence": "Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.",
+        "reason": "The paper explicitly provides these metrics for the unified-context AR configuration."
+      },
+      {
+        "id": 52,
+        "text": "Removing State Grounding raises PER to 0.0511.",
+        "poster_quote": "Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.",
+        "label": "supported",
+        "paper_evidence": "Without State Grounding, the semantic encoder is randomly initialized and trained jointly for all 120K updates... PER is .0511.",
+        "reason": "The paper explicitly states that removing State Grounding raises PER to 0.0511."
+      },
+      {
+        "id": 53,
+        "text": "Removing Control Grounding raises PER to 0.0468.",
+        "poster_quote": "Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.",
+        "label": "supported",
+        "paper_evidence": "History-dropout, melody-mask, joint-corruption, and curriculum-order removals yield PER .0441/.0419/.0468/.0415.",
+        "reason": "The paper explicitly states that removing Control Grounding raises PER to 0.0468."
+      },
+      {
+        "id": 54,
+        "text": "Removing Task Grounding raises PER to 0.0439.",
+        "poster_quote": "Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.",
+        "label": "supported",
+        "paper_evidence": "History-dropout, melody-mask, joint-corruption, and curriculum-order removals yield PER .0441/.0419/.0468/.0415.",
+        "reason": "The paper explicitly states that removing Task Grounding raises PER to 0.0439."
+      },
+      {
+        "id": 55,
+        "text": "Removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.",
+        "poster_quote": "Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.",
+        "label": "supported",
+        "paper_evidence": "Removing Ltext raises PER to .0458 and SrcRev to .137, further connecting target organization in the causal planner to generated audio.",
+        "reason": "The paper explicitly states that removing the target-text regularizer yields 0.0458 PER and 0.137 reversion."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Lyric editing must replace words while preserving timing, melody, singer identity, and naturalness.\\\", \\\"poster_quote\\\": \\\"Lyric editing must replace words while preserving timing, melody, singer identity, and naturalness.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Reference-only editing avoids score annotations but creates selective preservation: retain performance cues while rejecting source lyrics.\\\", \\\"poster_quote\\\": \\\"Reference-only editing avoids score annotations but creates selective preservation: retain performance cues while rejecting source lyrics.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Training sees matching content, yet inference introduces conflicting lyrics whose errors can compound autoregressively.\\\", \\\"poster_quote\\\": \\\"Training sees matching content, yet inference introduces conflicting lyrics whose errors can compound autoregressively.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"CLASVS targets the zero-paired-edit gap without counterfactual recordings.\\\", \\\"poster_quote\\\": \\\"CLASVS targets this zero-paired-edit gap without counterfactual recordings.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus.\\\", \\\"poster_quote\\\": \\\"CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity.\\\", \\\"poster_quote\\\": \\\"SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Target lyrics and melody tokens persist in the causal planner cache.\\\", \\\"poster_quote\\\": \\\"Control: target lyrics and melody tokens persist in the causal planner cache.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Frozen semantic feedback tracks realized phonetic progress across all later steps.\\\", \\\"poster_quote\\\": \\\"State: frozen semantic feedback tracks realized phonetic progress across all later steps.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias.\\\", \\\"poster_quote\\\": \\\"Transition: only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Training uses about 8,000 hours of Mandarin singing.\\\", \\\"poster_quote\\\": \\\"Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Training uses 2,000 hours of Mandarin speech.\\\", \\\"poster_quote\\\": \\\"Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Training uses 300 hours of curated singing.\\\", \\\"poster_quote\\\": \\\"Training uses about 8,000 hours of Mandarin singing, 2,000 hours of Mandarin speech, and 300 hours of curated singing.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"CLA-LyricEdit-320 contains 320 edits across four operations, 160 excerpts, 80 songs, and 40 singers.\\\", \\\"poster_quote\\\": \\\"CLA-LyricEdit-320 contains 320 edits across four operations, 160 excerpts, 80 songs, and 40 singers.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Three 120K-update runs train 0.765B parameters within a 2.115B total generative stack.\\\", \\\"poster_quote\\\": \\\"Three 120K-update runs train 0.765B parameters within a 2.115B total generative stack.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.\\\", \\\"poster_quote\\\": \\\"Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Cross-lingual editing, long edits, cache compression, and broader validation remain open.\\\", \\\"poster_quote\\\": \\\"Cross-lingual editing, long edits, cache compression, and broader validation remain open; parallel generation is faster.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Parallel generation is faster.\\\", \\\"poster_quote\\\": \\\"Cross-lingual editing, long edits, cache compression, and broader validation remain open; parallel generation is faster.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Governance requires permissions, opt-outs, identity-authorized access, provenance, and misuse response.\\\", \\\"poster_quote\\\": \\\"Governance requires permissions, opt-outs, identity-authorized access, provenance, and misuse response.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Planned reproducibility materials include configurations, per-item scores, benchmark annotations, permitted audio, and identity-authorized inference checkpoints.\\\", \\\"poster_quote\\\": \\\"Planned reproducibility materials include configurations, per-item scores, benchmark annotations, permitted audio, and identity-authorized inference checkpoints.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"One candidate per item/run on 320 Mandarin edits.\\\", \\\"poster_quote\\\": \\\"Table 4: One candidate per item/run on 320 Mandarin edits.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"RefDur is DUR-A/R1 absolute output/reference duration deviation.\\\", \\\"poster_quote\\\": \\\"RefDur is DUR-A/R1 absolute output/reference duration deviation; Onset is voiced-onset MAE.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Onset is voiced-onset MAE.\\\", \\\"poster_quote\\\": \\\"RefDur is DUR-A/R1 absolute output/reference duration deviation; Onset is voiced-onset MAE.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"CLASVS intervals resample songs and three training runs.\\\", \\\"poster_quote\\\": \\\"CLASVS intervals resample songs and three training runs; released comparators condition on one checkpoint.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Released comparators condition on one checkpoint.\\\", \\\"poster_quote\\\": \\\"CLASVS intervals resample songs and three training runs; released comparators condition on one checkpoint.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"C/S is cold-start/steady-tail RTF.\\\", \\\"poster_quote\\\": \\\"C/S is cold-start/steady-tail RTF; ∆ GiB is incremental peak memory in a separate runtime benchmark.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"∆ GiB is incremental peak memory in a separate runtime benchmark.\\\", \\\"poster_quote\\\": \\\"C/S is cold-start/steady-tail RTF; ∆ GiB is incremental peak memory in a separate runtime benchmark.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"The counterfactual audit shows outputs follow revised lyrics rather than reference words.\\\", \\\"poster_quote\\\": \\\"The counterfactual audit shows outputs follow revised lyrics rather than reference words.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Output-target NED is 0.0365.\\\", \\\"poster_quote\\\": \\\"Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Output-source NED is 0.4050.\\\", \\\"poster_quote\\\": \\\"Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Required target-source change is 0.3965.\\\", \\\"poster_quote\\\": \\\"Output-target NED is 0.0365, versus 0.4050 to source; required target-source change is 0.3965.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"The target-preference margin is 0.3685 overall and positive across all operations.\\\", \\\"poster_quote\\\": \\\"The target-preference margin is 0.3685 overall and positive across all operations.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Budget-hit and premature-stop rates peak at 1.25%.\\\", \\\"poster_quote\\\": \\\"Budget-hit and premature-stop rates peak at 1.25%; delayed stops remain at or below 2.50%, rejecting truncation.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Delayed stops remain at or below 2.50%, rejecting truncation.\\\", \\\"poster_quote\\\": \\\"Budget-hit and premature-stop rates peak at 1.25%; delayed stops remain at or below 2.50%, rejecting truncation.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing.\\\", \\\"poster_quote\\\": \\\"CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.\\\", \\\"poster_quote\\\": \\\"SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"PSCG learns this routing without paired counterfactual edits.\\\", \\\"poster_quote\\\": \\\"PSCG learns this routing without paired counterfactual edits.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"CLASVS achieves the lowest macro-PER.\\\", \\\"poster_quote\\\": \\\"CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"CLASVS improves every operation over Vevo2.\\\", \\\"poster_quote\\\": \\\"CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"CLASVS outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.\\\", \\\"poster_quote\\\": \\\"CLASVS achieves the lowest macro-PER, improves every operation over Vevo2, and outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"CLASVS preserves melody and singer identity.\\\", \\\"poster_quote\\\": \\\"It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"CLASVS has especially strong deletion and insertion results.\\\", \\\"poster_quote\\\": \\\"It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Parallel generation remains faster and stronger on substitution.\\\", \\\"poster_quote\\\": \\\"It also preserves melody and singer identity, with especially strong deletion and insertion results, though parallel generation remains faster and stronger on substitution.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"PSCG learns the routing contract through three progressive grounding stages.\\\", \\\"poster_quote\\\": \\\"PSCG learns the routing contract through three progressive grounding stages.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"State Grounding pretrains and freezes a semantic encoder for realized phonetic progress.\\\", \\\"poster_quote\\\": \\\"State Grounding pretrains and freezes a semantic encoder for realized phonetic progress.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics.\\\", \\\"poster_quote\\\": \\\"Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.\\\", \\\"poster_quote\\\": \\\"Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"SCT and PSCG routes make complementary contributions.\\\", \\\"poster_quote\\\": \\\"SCT and PSCG routes make complementary contributions.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Full SCT+PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.\\\", \\\"poster_quote\\\": \\\"Full SCT+PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion.\\\", \\\"poster_quote\\\": \\\"Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion; removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"Removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.\\\", \\\"poster_quote\\\": \\\"Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion; removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.\\\", \\\"poster_quote\\\": \\\"Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"Removing State Grounding raises PER to 0.0511.\\\", \\\"poster_quote\\\": \\\"Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"Removing Control Grounding raises PER to 0.0468.\\\", \\\"poster_quote\\\": \\\"Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"Removing Task Grounding raises PER to 0.0439.\\\", \\\"poster_quote\\\": \\\"Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\", \\\"poster_quote\\\": \\\"Removing State/Control/Task Grounding raises PER to 0.0511/0.0468/0.0439; removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Melody-preserving lyric editing changes the words of a singing performance while retaining its melody, timing, singer identity, and naturalness.\\\",\\n      \\\"reason\\\": \\\"Introduction section explicitly states that lyric editing must replace words while preserving timing, melody, singer identity, and naturalness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Reference-conditioned lyric editing instead accepts a singing recording and revised lyrics directly... the model must retain the performance characteristics carried by the reference while rejecting its source lyrics.\\\",\\n      \\\"reason\\\": \\\"Introduction section explains that reference-only editing avoids score annotations and creates a selective preservation problem of retaining performance cues while rejecting source lyrics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This mismatch is especially severe in singing... revised lyrics create this unseen conflict, and one patch that follows the source lyrics can bias later AR history.\\\",\\n      \\\"reason\\\": \\\"Introduction section describes how training sees matching content, but inference introduces conflicting lyrics, and errors can propagate autoregressively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We therefore train on same-recording tuples whose reference, transcript, and acoustic target come from one performance... success requires following revised lyrics despite residual source-lyric-correlated evidence, rather than fitting edit templates.\\\",\\n      \\\"reason\\\": \\\"Training methodology explicitly avoids paired counterfactual recordings, targeting the zero-paired-edit gap.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate two Mandarin benchmarks under a common automatic-input protocol using reference audio and target lyrics. Vevo2 is the primary comparator... YingMusic+ is the complementary continuous-NAR comparator.\\\",\\n      \\\"reason\\\": \\\"Evaluation section confirms CLASVS is evaluated under a shared automatic-input, one-candidate protocol against Vevo2 and YingMusic-Singer-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS generates 64-D continuous AudioVAE latent patches every 100 ms... This separates global lyric planning from local acoustic continuity.\\\",\\n      \\\"reason\\\": \\\"Method section explicitly states that SCT routing generates 64-D patches every 100 ms, separating global planning from local acoustic continuity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Lyric and melody tokens prefill a Qwen3-0.6B causal planner... The cache retains the full controls and all earlier feedback.\\\",\\n      \\\"reason\\\": \\\"Method section confirms that target lyrics and melody tokens persist in the causal planner cache.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A frozen causal semantic encoder returns feedback on realized phonetic progress as recurrent State... semantic feedback persists in the planner cache for all later steps.\\\",\\n      \\\"reason\\\": \\\"Method section explicitly states that frozen semantic feedback tracks realized phonetic progress across all later steps.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Latent patches never re-enter the causal planner, preserving continuity without biasing lyric planning.\\\",\\n      \\\"reason\\\": \\\"Method section confirms that only the previous latent patch enters the next Flow-DiT, limiting source-lyric bias.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Training audio comprises about 8,000 hours of permission-documented Mandarin singing.\\\",\\n      \\\"reason\\\": \\\"Experiments section explicitly states that training uses about 8,000 hours of Mandarin singing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Training audio comprises... 2,000 hours of Mandarin Emilia speech.\\\",\\n      \\\"reason\\\": \\\"Experiments section explicitly states that training uses 2,000 hours of Mandarin speech.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Training audio comprises... 300 hours of curated open-source singing.\\\",\\n      \\\"reason\\\": \\\"Experiments section explicitly states that training uses 300 hours of curated singing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLA-LyricEdit-320 contains 320 edits from 160 excerpts spanning 80 songs and 40 singers, balanced across partial-line substitution (PSub), full-line substitution (FSub), deletion, and insertion.\\\",\\n      \\\"reason\\\": \\\"Experiments section explicitly describes the composition of CLA-LyricEdit-320.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Three 120K-update seeds use BF16, ZeRO-2, AdamW, and global batch 128. The checkpoint has 0.765B trainable/2.115B total parameters.\\\",\\n      \\\"reason\\\": \\\"Experiments section confirms three 120K-update runs train 0.765B parameters within a 2.115B total generative stack.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.\\\",\\n      \\\"reason\\\": \\\"Experiments section explicitly states that evaluation is Mandarin-only, uses one recognizer, reference-timing metrics, and 2–6-syllable edits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Evaluation uses one recognizer and reference-timing metrics on Mandarin 2–6-syllable edits; cross-lingual and long-edit validation remain open.\\\",\\n      \\\"reason\\\": \\\"Limitations section explicitly states that cross-lingual editing, long edits, cache compression, and broader validation remain open.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"YingMusic+ remains stronger on substitution, global duration, and steady-tail speed.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section confirms that parallel generation (YingMusic+) is faster.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Source-level permissions, opt-out and removal procedures, identity-authorized access, and localized provenance therefore govern data use, checkpoint release, and responses to misuse reports.\\\",\\n      \\\"reason\\\": \\\"Ethics section explicitly states governance requirements, including permissions, opt-outs, identity-authorized access, provenance, and misuse response.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Upon publication, we will release training, inference, and evaluation code/configurations, per-item scores, CLA-LyricEdit-320 annotations and permitted audio, plus identity-authorized inference checkpoints.\\\",\\n      \\\"reason\\\": \\\"Limitations section explicitly lists planned reproducibility materials.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"One candidate per item/run on 320 Mandarin edits.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly states one candidate per item/run on 320 Mandarin edits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RefDur is DUR-A/R1 absolute output/reference duration deviation.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly defines RefDur as DUR-A/R1 absolute output/reference duration deviation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Onset is voiced-onset MAE.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly defines Onset as voiced-onset MAE.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS intervals resample songs and three training runs.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly states that CLASVS intervals resample songs and three training runs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Released comparators condition on one checkpoint.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly states that released comparators condition on one checkpoint.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"C/S is cold-start/steady-tail RTF.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly defines C/S as cold-start/steady-tail RTF.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"∆GiB is incremental peak memory in a separate runtime benchmark.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly defines ∆GiB as incremental peak memory in a separate runtime benchmark.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Low target NED and positive margins reject simple source copying while remaining sensitive to additional errors.\\\",\\n      \\\"reason\\\": \\\"SCT Control Audit section confirms that the counterfactual audit shows outputs follow revised lyrics rather than reference words.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Output–target NED is low in every operation (.0252–.0490)... overall .0365.\\\",\\n      \\\"reason\\\": \\\"SCT Control Audit section explicitly states that output-target NED is 0.0365.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Output–source NED closely tracks the required target–source change overall (.4050 versus .3965).\\\",\\n      \\\"reason\\\": \\\"SCT Control Audit section explicitly states that output-source NED is 0.4050.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Output–source NED closely tracks the required target–source change overall (.4050 versus .3965).\\\",\\n      \\\"reason\\\": \\\"SCT Control Audit section explicitly states that the required target-source change is 0.3965.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All four target-preference margins are positive (.2248–.7209; overall .3685).\\\",\\n      \\\"reason\\\": \\\"SCT Control Audit section explicitly states that the target-preference margin is 0.3685 overall and positive across all operations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Budget-hit rates are 0/0/0/1.25% for PSub/FSub/Del/Ins.\\\",\\n      \\\"reason\\\": \\\"PSCG and Inference Diagnostics section confirms that budget-hit rates peak at 1.25%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Premature/delayed-stop rates never exceed 1.25/2.50%.\\\",\\n      \\\"reason\\\": \\\"PSCG and Inference Diagnostics section confirms that delayed stops remain at or below 2.50%, rejecting truncation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS establishes continuous-latent autoregression for melody-preserving Mandarin lyric editing without manual score annotations.\\\",\\n      \\\"reason\\\": \\\"Conclusion section explicitly states that CLASVS introduces continuous-latent autoregression for score-annotation-free, melody-preserving Mandarin lyric editing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SCT keeps lyrics and melody global, tracks phonetic progress semantically, and confines latent history to local transitions.\\\",\\n      \\\"reason\\\": \\\"Conclusion section explicitly describes SCT as keeping lyrics and melody global, tracking phonetic progress semantically, and confining latent history to local transitions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PSCG grounds this routing through content-consistent reconstruction. State Grounding pretrains then freezes the semantic encoder, Control Grounding perturbs melody cues and the previous latent patch, and Task Grounding transfers Mandarin coverage to curated singing.\\\",\\n      \\\"reason\\\": \\\"Method section explicitly states that PSCG learns this routing without paired counterfactual edits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS reduces macro-PER by 46.2% versus discrete-AR Vevo2 across two Mandarin benchmarks.\\\",\\n      \\\"reason\\\": \\\"Abstract and Editing Accuracy, Quality, and Identity sections confirm that CLASVS achieves the lowest macro-PER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS improves all four operations over Vevo2.\\\",\\n      \\\"reason\\\": \\\"Abstract and Editing Accuracy, Quality, and Identity sections confirm that CLASVS improves every operation over Vevo2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS improves N-MOS by +.48 [+.34, +.62] and L-MOS by +.32 [+.20, +.44] over YingMusic+.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section confirms that CLASVS outperforms the continuous-NAR comparator on naturalness and lyric intelligibility.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS preserves melody and singer identity while improving naturalness and lyric intelligibility over the continuous-NAR comparator.\\\",\\n      \\\"reason\\\": \\\"Editing Accuracy, Quality, and Identity section explicitly states that CLASVS preserves melody and singer identity.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CLASVS improves every Vevo2 operation, especially length-changing edits. Against YingMusic+ it leads deletion/insertion but trails substitution; the same profile recurs on the public benchmark under matched evaluation.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that CLASVS has strong results for deletion and insertion operations, both in comparison to Vevo2 and YingMusic+.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"YingMusic+ remains stronger on substitution, global RefDur, and steady-tail RTF, while Vevo2 has the lowest cold-start RTF.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that parallel generation (YingMusic+) is faster and stronger on substitution compared to CLASVS.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PSCG grounds the SCT editing contract (Figure 2). State Grounding pretrains the semantic encoder... Control Grounding applies history dropout... Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.\\\",\\n      \\\"reason\\\": \\\"The paper describes PSCG as learning the routing contract through three progressive grounding stages: State Grounding, Control Grounding, and Task Grounding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"State Grounding pretrains the causal semantic encoder with Lstate = LASR + 5LMSMel before freezing it, so semantic feedback tracks realized content rather than copying acoustics.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that State Grounding involves pretraining and freezing a semantic encoder for realized phonetic progress.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Control Grounding applies history dropout (ph = .10) to the teacher-forced previous latent patch and masks reference-melody spans (pm = .15), forcing recovery from imperfect local evidence while retaining both controls.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that Control Grounding uses 0.10 history dropout and masks 0.15 of melody spans while retaining lyrics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Task Grounding schedules 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates, supplying coverage before editing fidelity.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states the update schedule for Task Grounding as 72K broad-singing, 24K speech-assisted, and 24K curated-singing updates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The route removals are complementary rather than interchangeable: removing semantic feedback most strongly harms lyric accuracy and target following, whereas removing the previous latent patch most strongly harms melody preservation.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that SCT and PSCG routes make complementary contributions, with each addressing different aspects of the task.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Full SCT + PSCG achieves PER 0.0376, pitch correlation 0.9410, and source reversion 0.081.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly provides these metrics for the full SCT+PSCG configuration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing semantic feedback gives 0.0564/0.9205/0.154 for PER/pitch-correlation/source-reversion.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly provides these metrics for the configuration without semantic feedback.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing latent-patch routing gives 0.0492/0.8896 for PER/pitch-correlation.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly provides these metrics for the configuration without latent-patch routing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unified-context AR gives 0.0447/0.9279/0.118 for PER/pitch-correlation/source-reversion.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly provides these metrics for the unified-context AR configuration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Without State Grounding, the semantic encoder is randomly initialized and trained jointly for all 120K updates... PER is .0511.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing State Grounding raises PER to 0.0511.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"History-dropout, melody-mask, joint-corruption, and curriculum-order removals yield PER .0441/.0419/.0468/.0415.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing Control Grounding raises PER to 0.0468.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"History-dropout, melody-mask, joint-corruption, and curriculum-order removals yield PER .0441/.0419/.0468/.0415.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing Task Grounding raises PER to 0.0439.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing Ltext raises PER to .0458 and SrcRev to .137, further connecting target organization in the causal planner to generated audio.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing the target-text regularizer yields 0.0458 PER and 0.137 reversion.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

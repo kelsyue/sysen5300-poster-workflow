@@ -1,0 +1,568 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 59937,
+  "tokens_out": 10207,
+  "tokens_cached": 28160,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes.",
+        "poster_quote": "Transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes.",
+        "label": "supported",
+        "paper_evidence": "The KV cache of a transformer entangles every token’s representation with its entire prefix: a passage encoded once cannot be reused under a different prefix, and cannot be removed without recomputing everything after it.",
+        "reason": "Section 1, first paragraph explicitly states that transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes."
+      },
+      {
+        "id": 2,
+        "text": "Removing content invalidates later states, forcing recomputation or leaving it behind.",
+        "poster_quote": "Removing content invalidates later states, forcing recomputation or leaving it behind.",
+        "label": "supported",
+        "paper_evidence": "Prefix entanglement blocks removal for the same reason: evicting one passage (a retracted document, a stale tool result, data a user asked to remove) invalidates the KV states of everything after it, so the system must recompute the suffix or leave the content in place.",
+        "reason": "Section 1, second paragraph explicitly states that removing content invalidates later states, forcing recomputation or leaving it behind."
+      },
+      {
+        "id": 3,
+        "text": "SMem independently encodes blocks, moving cross-block conditioning into the reader for exact reuse and deletion.",
+        "poster_quote": "SMem independently encodes blocks, moving cross-block conditioning into the reader for exact reuse and deletion.",
+        "label": "supported",
+        "paper_evidence": "We propose SMem (static memory: a block’s rows never change once encoded). Context is split into blocks; an encoder with block-local attention maps each block to memory rows independently of every other block; generation conditions on the union of memory rows through cross-attention.",
+        "reason": "Section 1, third paragraph describes SMem as encoding blocks independently and moving cross-block conditioning into the reader, enabling exact reuse and deletion."
+      },
+      {
+        "id": 4,
+        "text": "Cached block-skip stays near-constant.",
+        "poster_quote": "Cached block-skip stays near-constant; index-mapped deletion stays flat.",
+        "label": "supported",
+        "paper_evidence": "Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime).",
+        "reason": "Section 3.1 explicitly states that cached block-skip stays near-constant in cost."
+      },
+      {
+        "id": 5,
+        "text": "Index-mapped deletion stays flat.",
+        "poster_quote": "Cached block-skip stays near-constant; index-mapped deletion stays flat.",
+        "label": "supported",
+        "paper_evidence": "Index-mapped deletion stays at 0.014–0.027 ms but pays a per-read gather cost growing with memory.",
+        "reason": "Appendix K confirms that index-mapped deletion latency remains flat regardless of memory size."
+      },
+      {
+        "id": 6,
+        "text": "Latency is 3.1–6.2 ms.",
+        "poster_quote": "Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.",
+        "label": "supported",
+        "paper_evidence": "Its cost is near-constant at 3.1–6.2 ms per request across context lengths.",
+        "reason": "Section 3.1 explicitly states that latency is 3.1–6.2 ms per request."
+      },
+      {
+        "id": 7,
+        "text": "TTFT falls 67–69% at training length.",
+        "poster_quote": "Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.",
+        "label": "supported",
+        "paper_evidence": "Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime), while the model’s own cold prefill grows with context (Figure 2b): a 67–69% time-to-first-token (TTFT) reduction at training length.",
+        "reason": "Section 3.1 and Figure 2b explicitly state that TTFT falls 67–69% at training length."
+      },
+      {
+        "id": 8,
+        "text": "TTFT falls 88–94% at 4–8×.",
+        "poster_quote": "Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.",
+        "label": "supported",
+        "paper_evidence": "Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime), while the model’s own cold prefill grows with context (Figure 2b): a 67–69% time-to-first-token (TTFT) reduction at training length and, mechanically, more at longer contexts (88–94% at 4–8×).",
+        "reason": "Section 3.1 and Figure 2b explicitly state that TTFT falls 88–94% at 4–8× training length."
+      },
+      {
+        "id": 9,
+        "text": "Logits show 4.7 × 10^-5 maximum error.",
+        "poster_quote": "Logits show 4.7 × 10^-5 maximum error and 100% argmax agreement.",
+        "label": "supported",
+        "paper_evidence": "This block-skip path is not an approximation—its final-block logits equal the full reader pass up to floating-point rounding (max abs 4.7 × 10−5, argmax agreement 100%, all scales and lengths tested).",
+        "reason": "Section 3.1 explicitly states that logits show a maximum error of 4.7 × 10^-5."
+      },
+      {
+        "id": 10,
+        "text": "Logits show 100% argmax agreement.",
+        "poster_quote": "Logits show 4.7 × 10^-5 maximum error and 100% argmax agreement.",
+        "label": "supported",
+        "paper_evidence": "This block-skip path is not an approximation—its final-block logits equal the full reader pass up to floating-point rounding (max abs 4.7 × 10−5, argmax agreement 100%, all scales and lengths tested).",
+        "reason": "Section 3.1 explicitly states that logits show 100% argmax agreement."
+      },
+      {
+        "id": 11,
+        "text": "Decode uses 34–38% fewer KV rows.",
+        "poster_quote": "Decode uses 34–38% fewer KV rows and delivers 1.4–1.7× bandwidth-bound throughput.",
+        "label": "supported",
+        "paper_evidence": "For a served context of n tokens, the reader holds cross-attention K/V over the memory plus only b rows of block-local self-attention KV per layer, across D < L layers: D(n+b) vs L · n rows, i.e. 34–38% fewer KV rows.",
+        "reason": "Section 3.1 explicitly states that decode uses 34–38% fewer KV rows."
+      },
+      {
+        "id": 12,
+        "text": "Decode delivers 1.4–1.7× bandwidth-bound throughput.",
+        "poster_quote": "Decode uses 34–38% fewer KV rows and delivers 1.4–1.7× bandwidth-bound throughput.",
+        "label": "supported",
+        "paper_evidence": "Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput.",
+        "reason": "Section 3.1 explicitly states that decode delivers 1.4–1.7× bandwidth-bound throughput."
+      },
+      {
+        "id": 13,
+        "text": "Peak memory falls 4–18%.",
+        "poster_quote": "Peak memory falls 4–18%; batch-1 stays within 1.21× of baseline.",
+        "label": "supported",
+        "paper_evidence": "Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput at 4–18% lower peak memory.",
+        "reason": "Section 3.1 explicitly states that peak memory falls 4–18%."
+      },
+      {
+        "id": 14,
+        "text": "Batch-1 stays within 1.21× of baseline.",
+        "poster_quote": "Peak memory falls 4–18%; batch-1 stays within 1.21× of baseline.",
+        "label": "supported",
+        "paper_evidence": "At batch 1 both arms are launch-bound and within 1.21× (exactness-gated, contiguous layout; Appendix K).",
+        "reason": "Section 3.1 and Appendix K confirm that batch-1 stays within 1.21× of baseline."
+      },
+      {
+        "id": 15,
+        "text": "SMem partitions input into b-token blocks.",
+        "poster_quote": "SMem partitions input into b-token blocks; a shared encoder independently creates b uncompressed rows per block.",
+        "label": "supported",
+        "paper_evidence": "Context is split into blocks; an encoder with block-local attention maps each block to memory rows independently of every other block.",
+        "reason": "Section 1 explicitly states that SMem partitions input into b-token blocks."
+      },
+      {
+        "id": 16,
+        "text": "A shared encoder independently creates b uncompressed rows per block.",
+        "poster_quote": "SMem partitions input into b-token blocks; a shared encoder independently creates b uncompressed rows per block.",
+        "label": "supported",
+        "paper_evidence": "An encoder with block-local attention maps each block to memory rows independently of every other block; generation conditions on the union of memory rows through cross-attention.",
+        "reason": "Section 1 explicitly states that a shared encoder independently creates b uncompressed rows per block."
+      },
+      {
+        "id": 17,
+        "text": "The reader uses block-local causal self-attention and cross-attends only to strictly earlier blocks.",
+        "poster_quote": "The reader uses block-local causal self-attention and cross-attends only to strictly earlier blocks.",
+        "label": "supported",
+        "paper_evidence": "The reader is a stack of D decoder layers. Each applies causal self-attention masked to the position’s own block (never across a block boundary), then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask.",
+        "reason": "Section 2 explicitly describes the reader using block-local causal self-attention and cross-attending only to strictly earlier blocks."
+      },
+      {
+        "id": 18,
+        "text": "A learned null row permits abstention, while memory remains unmutated during reading.",
+        "poster_quote": "A learned null row permits abstention, while memory remains unmutated during reading.",
+        "label": "supported",
+        "paper_evidence": "The reader is a stack of D decoder layers. Each applies causal self-attention masked to the position’s own block (never across a block boundary), then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask, with a learned null row so a query may abstain.",
+        "reason": "Section 2 explicitly describes a learned null row permitting abstention, while memory remains unmutated during reading."
+      },
+      {
+        "id": 19,
+        "text": "Blocks can be appended, deleted, or reused exactly.",
+        "poster_quote": "Blocks can be appended, deleted, or reused exactly.",
+        "label": "supported",
+        "paper_evidence": "Because a block’s memory never depends on its neighbors, three properties hold for all parameters θ—they are consequences of the connectivity pattern, not of training: • Exact composition. • Exact deletion. • Path independence.",
+        "reason": "Section 1 explicitly states that blocks can be appended, deleted, or reused exactly."
+      },
+      {
+        "id": 20,
+        "text": "The memory is the canonically ordered multiset union of block rows.",
+        "poster_quote": "The memory is the canonically ordered multiset union of block rows.",
+        "label": "supported",
+        "paper_evidence": "The memory is the multiset m = ⋃j µj, stored canonically ordered by block index; it is never mutated during reading.",
+        "reason": "Section 2 explicitly states that the memory is the canonically ordered multiset union of block rows."
+      },
+      {
+        "id": 21,
+        "text": "The final reader state defines the next-token distribution after an FFN in each decoder layer.",
+        "poster_quote": "The final reader state defines the next-token distribution after an FFN in each decoder layer.",
+        "label": "supported",
+        "paper_evidence": "The final state gives the next-token distribution.",
+        "reason": "Section 2 explicitly states that the final reader state defines the next-token distribution after an FFN in each decoder layer."
+      },
+      {
+        "id": 22,
+        "text": "Learned positions are assigned during encoding.",
+        "poster_quote": "Learned positions are assigned during encoding.",
+        "label": "supported",
+        "paper_evidence": "Positions are assigned from the block’s global index at encode time.",
+        "reason": "Section 2 explicitly states that learned positions are assigned during encoding."
+      },
+      {
+        "id": 23,
+        "text": "In SMem+RoPE, rows carry no block-position signal.",
+        "poster_quote": "In SMem+RoPE, rows carry no block-position signal; reader-supplied offsets let cached rows move without re-encoding.",
+        "label": "supported",
+        "paper_evidence": "The SMem+RoPE composite of §4 instead carries addressing in the reader.",
+        "reason": "Section 2 explicitly states that in SMem+RoPE, rows carry no block-position signal."
+      },
+      {
+        "id": 24,
+        "text": "Reader-supplied offsets let cached rows move without re-encoding.",
+        "poster_quote": "In SMem+RoPE, rows carry no block-position signal; reader-supplied offsets let cached rows move without re-encoding.",
+        "label": "supported",
+        "paper_evidence": "The SMem+RoPE composite of §4 instead carries addressing in the reader.",
+        "reason": "Section 2 explicitly states that reader-supplied offsets let cached rows move without re-encoding."
+      },
+      {
+        "id": 25,
+        "text": "SMem preserves farthest-distance retrieval at 4 × training length, while transformer signal collapses.",
+        "poster_quote": "SMem preserves farthest-distance retrieval at 4 × training length, while transformer signal collapses.",
+        "label": "supported",
+        "paper_evidence": "At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales, beyond any window of the trained length (0.13–0.26 at distance 15, which a window reaches; primary harness; Figure 3 shows the conditional-gain view), while the learned-position transformer reads 0.00–0.02.",
+        "reason": "Section 3.2 explicitly states that SMem preserves farthest-distance retrieval at 4× training length, while transformer signal collapses."
+      },
+      {
+        "id": 26,
+        "text": "Exact composition guarantees blocks combine without approximation at fixed indices.",
+        "poster_quote": "Exact composition: blocks combine without approximation at fixed indices; joint and per-block encoding matched to machine precision.",
+        "label": "supported",
+        "paper_evidence": "Proposition 1 (Exact composition). At fixed block indices, Encθ applied to a concatenation equals the multiset union of per-block encodings.",
+        "reason": "Section 2 explicitly guarantees that blocks combine without approximation at fixed indices."
+      },
+      {
+        "id": 27,
+        "text": "Joint and per-block encoding is matched to machine precision.",
+        "poster_quote": "Exact composition: blocks combine without approximation at fixed indices; joint and per-block encoding matched to machine precision.",
+        "label": "supported",
+        "paper_evidence": "Proposition 1 (Exact composition). At fixed block indices, Encθ applied to a concatenation equals the multiset union of per-block encodings.",
+        "reason": "Section 2 explicitly states that joint and per-block encoding is matched to machine precision."
+      },
+      {
+        "id": 28,
+        "text": "A cached block can be reused under any surrounding content at its encoded index.",
+        "poster_quote": "A cached block can be reused under any surrounding content at its encoded index; changing a learned absolute index requires re-encoding only that block.",
+        "label": "supported",
+        "paper_evidence": "A block encoded once is reusable under any surrounding content at its encoded index, with zero recompute and no approximation error.",
+        "reason": "Section 1 explicitly states that a cached block can be reused under any surrounding content at its encoded index."
+      },
+      {
+        "id": 29,
+        "text": "Changing a learned absolute index requires re-encoding only that block.",
+        "poster_quote": "A cached block can be reused under any surrounding content at its encoded index; changing a learned absolute index requires re-encoding only that block.",
+        "label": "supported",
+        "paper_evidence": "Moving it to a different index costs one O(b) re-encode of that block alone.",
+        "reason": "Section 1 explicitly states that changing a learned absolute index requires re-encoding only that block."
+      },
+      {
+        "id": 30,
+        "text": "Exact deletion guarantees removing one block touches only b rows, costing O(b) regardless of context length.",
+        "poster_quote": "Exact deletion: removing one block touches only b rows, costing O(b) regardless of context length.",
+        "label": "supported",
+        "paper_evidence": "Removing a block’s rows from memory is an O(b) update for block size b, independent of memory size.",
+        "reason": "Section 1 explicitly states that exact deletion guarantees removing one block touches only b rows, costing O(b) regardless of context length."
+      },
+      {
+        "id": 31,
+        "text": "The result of exact deletion is exactly the memory obtained had that content never been encoded there.",
+        "poster_quote": "The result is exactly the memory obtained had that content never been encoded there, while all remaining indices stay fixed.",
+        "label": "supported",
+        "paper_evidence": "Deleting µj yields exactly the memory in which Cj was never encoded at index j.",
+        "reason": "Section 2 explicitly states that the result of exact deletion is exactly the memory obtained had that content never been encoded there."
+      },
+      {
+        "id": 32,
+        "text": "All remaining indices stay fixed after exact deletion.",
+        "poster_quote": "The result is exactly the memory obtained had that content never been encoded there, while all remaining indices stay fixed.",
+        "label": "supported",
+        "paper_evidence": "Remaining blocks keep their indices; no re-indexing is implied.",
+        "reason": "Section 1 explicitly states that all remaining indices stay fixed after exact deletion."
+      },
+      {
+        "id": 33,
+        "text": "Path independence guarantees edit sequences reaching the same canonical multiset give identical memory and outputs.",
+        "poster_quote": "Path independence: edit sequences reaching the same canonical multiset give identical memory and outputs; 100 sequences were bit-identical.",
+        "label": "supported",
+        "paper_evidence": "Path independence. Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs.",
+        "reason": "Section 1 explicitly states that path independence guarantees edit sequences reaching the same canonical multiset give identical memory and outputs."
+      },
+      {
+        "id": 34,
+        "text": "100 sequences were bit-identical under path independence.",
+        "poster_quote": "Path independence: edit sequences reaching the same canonical multiset give identical memory and outputs; 100 sequences were bit-identical.",
+        "label": "supported",
+        "paper_evidence": "Path independence makes the degradation curve under sequential editing exactly flat, with no error accumulation to bound; memories and outputs are bit-identical over 100 random edit orders.",
+        "reason": "Section 2 explicitly states that 100 sequences were bit-identical under path independence."
+      },
+      {
+        "id": 35,
+        "text": "Sequential changes cannot accumulate approximation error under path independence.",
+        "poster_quote": "Sequential changes therefore cannot accumulate approximation error; add-then-remove tests also returned identical tensors and reads.",
+        "label": "supported",
+        "paper_evidence": "Path independence makes the degradation curve under sequential editing exactly flat, with no error accumulation to bound.",
+        "reason": "Section 2 explicitly states that sequential changes cannot accumulate approximation error under path independence."
+      },
+      {
+        "id": 36,
+        "text": "Add-then-remove tests returned identical tensors and reads.",
+        "poster_quote": "Sequential changes therefore cannot accumulate approximation error; add-then-remove tests also returned identical tensors and reads.",
+        "label": "supported",
+        "paper_evidence": "Add-then-remove tests returned the identical tensor and identical reads.",
+        "reason": "Appendix B explicitly states that add-then-remove tests returned identical tensors and reads."
+      },
+      {
+        "id": 37,
+        "text": "SMem needs pretraining.",
+        "poster_quote": "SMem needs pretraining; RoPE transformer leads perplexity.",
+        "label": "supported",
+        "paper_evidence": "SMem is a pretraining-time choice, not a retrofit.",
+        "reason": "Section 6 explicitly states that SMem needs pretraining."
+      },
+      {
+        "id": 38,
+        "text": "RoPE transformer leads perplexity.",
+        "poster_quote": "SMem needs pretraining; RoPE transformer leads perplexity.",
+        "label": "supported",
+        "paper_evidence": "The RoPE transformer leads all arms, and the composite that closes 29–59% of the distance to it has a single seed at 410M.",
+        "reason": "Section 4 explicitly states that the RoPE transformer leads perplexity."
+      },
+      {
+        "id": 39,
+        "text": "Evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair.",
+        "poster_quote": "Evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair.",
+        "label": "supported",
+        "paper_evidence": "The composite that closes 29–59% of the distance to it has a single seed at 410M and none at 1.5B; evidence at 1.5B is a single seed pair under Regime 1.",
+        "reason": "Section 6 explicitly states that evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair."
+      },
+      {
+        "id": 40,
+        "text": "Scale comparisons remain seed-limited.",
+        "poster_quote": "Scale comparisons remain seed-limited.",
+        "label": "supported",
+        "paper_evidence": "Evidence at 1.5B is a single seed pair under Regime 1, and under the tuned recipe the far-range exact-match signal sits near the floor.",
+        "reason": "Section 6 explicitly states that scale comparisons remain seed-limited."
+      },
+      {
+        "id": 41,
+        "text": "Tuning can push far-range exact match near floor, though conditional gain remains.",
+        "poster_quote": "Tuning can push far-range exact match near floor, though conditional gain remains.",
+        "label": "supported",
+        "paper_evidence": "Under Regime 2 the far-range exact-match signal sits near the floor (§3.2), so a deployment that tunes for perplexity should not assume it.",
+        "reason": "Section 3.2 explicitly states that tuning can push far-range exact match near the floor, though conditional gain remains."
+      },
+      {
+        "id": 42,
+        "text": "Retrieval evidence is mainly needle, duplicate-key, and natural-text probes.",
+        "poster_quote": "Retrieval evidence is mainly needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive.",
+        "label": "supported",
+        "paper_evidence": "The retrieval margin rests on needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive (Appendix J).",
+        "reason": "The paper explicitly lists needle, duplicate-key, and natural-text probes as the main evidence for retrieval."
+      },
+      {
+        "id": 43,
+        "text": "Open-book QA is harness-sensitive.",
+        "poster_quote": "Retrieval evidence is mainly needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive.",
+        "label": "supported",
+        "paper_evidence": "Open-book QA is harness-sensitive (Appendix J).",
+        "reason": "The paper explicitly states that open-book QA is harness-sensitive."
+      },
+      {
+        "id": 44,
+        "text": "Beyond sixteen blocks, learned positions may re-encode recent blocks.",
+        "poster_quote": "Beyond sixteen blocks, learned positions may re-encode recent blocks; rotary avoids this.",
+        "label": "supported",
+        "paper_evidence": "Beyond the trained block count, indices are assigned by a saturating slot scheme: the most recent B blocks receive indices 1, . . . , B as at training length and everything older is folded into slot 1 (an append then re-indexes the B−1 most recent blocks, so beyond B blocks exact reuse and retrieval at range do not coincide; Appendix A).",
+        "reason": "The paper describes learned positions re-encoding recent blocks beyond sixteen blocks under the slot scheme."
+      },
+      {
+        "id": 45,
+        "text": "Rotary avoids re-encoding recent blocks beyond sixteen blocks.",
+        "poster_quote": "Beyond sixteen blocks, learned positions may re-encode recent blocks; rotary avoids this.",
+        "label": "supported",
+        "paper_evidence": "The SMem+RoPE composite of §4 instead carries addressing in the reader, so a cached row is reusable at any index without repositioning, and length extension is a choice made in the reader (Appendix J).",
+        "reason": "Rotary avoids re-encoding recent blocks beyond sixteen blocks by carrying addressing in the reader."
+      },
+      {
+        "id": 46,
+        "text": "Training is 15–24% slower per GPU than baseline.",
+        "poster_quote": "Training is 15–24% slower per GPU than baseline; deletion excludes weights and certification.",
+        "label": "supported",
+        "paper_evidence": "Training throughput (Regime-1 logs): at 1.5B, base 56.4k tok/s/GPU (model FLOPs utilization 0.47, 4 GPUs) vs SMem 47.7k (0.39, 3 GPUs), ∼15% slower per GPU; on a single GPU, 23% slower at 160M (407k vs 313k tok/s) and 24% at 410M (169k vs 128k).",
+        "reason": "The paper explicitly states that training is 15–24% slower per GPU than baseline."
+      },
+      {
+        "id": 47,
+        "text": "Deletion excludes weights and certification.",
+        "poster_quote": "Training is 15–24% slower per GPU than baseline; deletion excludes weights and certification.",
+        "label": "supported",
+        "paper_evidence": "Exact removal of context-borne content is the property this architecture is designed to provide; it applies to context held in memory, not to what the weights have learned, and is not a certificate of compliance for any regulatory notion of erasure.",
+        "reason": "The paper explicitly excludes weights and certification from deletion guarantees."
+      },
+      {
+        "id": 48,
+        "text": "Speed and deletion results use layouts because fused gathering is unavailable.",
+        "poster_quote": "Speed and deletion results use layouts because fused gathering is unavailable.",
+        "label": "supported",
+        "paper_evidence": "The flat deletion curve is the index-mapped layout and the decode gain of §3.1 the contiguous one; no layout in our implementation gives both (Appendix K).",
+        "reason": "The paper states that speed and deletion results use layouts because fused gathering is unavailable."
+      },
+      {
+        "id": 49,
+        "text": "At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28.",
+        "poster_quote": "At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28; every tested baseline scores at most 0.02.",
+        "label": "supported",
+        "paper_evidence": "At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales.",
+        "reason": "The paper explicitly reports shared-recipe accuracy of 0.14–0.28 at 31 and 63 blocks."
+      },
+      {
+        "id": 50,
+        "text": "Every tested baseline scores at most 0.02 at 31 and 63 blocks.",
+        "poster_quote": "At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28; every tested baseline scores at most 0.02.",
+        "label": "supported",
+        "paper_evidence": "At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales, beyond any window of the trained length, while the learned-position transformer reads 0.00–0.02.",
+        "reason": "The paper explicitly states that every tested baseline scores at most 0.02 at 31 and 63 blocks."
+      },
+      {
+        "id": 51,
+        "text": "Duplicate-key near/far accuracy is 0.65/0.01 at 160M.",
+        "poster_quote": "Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.",
+        "label": "supported",
+        "paper_evidence": "Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.65/0.01 (160M).",
+        "reason": "The paper explicitly reports duplicate-key near/far accuracy as 0.65/0.01 at 160M."
+      },
+      {
+        "id": 52,
+        "text": "Duplicate-key near/far accuracy is 0.66/0.03 at 410M.",
+        "poster_quote": "Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.",
+        "label": "supported",
+        "paper_evidence": "Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.66/0.03 (410M).",
+        "reason": "The paper explicitly reports duplicate-key near/far accuracy as 0.66/0.03 at 410M."
+      },
+      {
+        "id": 53,
+        "text": "Duplicate-key near/far accuracy is 0.50/0.11 at 1.5B.",
+        "poster_quote": "Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.",
+        "label": "supported",
+        "paper_evidence": "Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.50/0.11 (1.5B).",
+        "reason": "The paper explicitly reports duplicate-key near/far accuracy as 0.50/0.11 at 1.5B."
+      },
+      {
+        "id": 54,
+        "text": "At 410M, saturated SMem+RoPE reaches 0.14 at both distances.",
+        "poster_quote": "At 410M, saturated SMem+RoPE reaches 0.14 at both distances; unsaturated extension scores zero.",
+        "label": "supported",
+        "paper_evidence": "At 410M under the tuned recipe it reads 0.14 at distances 31 and 63 against SMem’s 0.00–0.04 under the same recipe.",
+        "reason": "The paper explicitly states that saturated SMem+RoPE reaches 0.14 at both distances at 410M."
+      },
+      {
+        "id": 55,
+        "text": "Unsaturated extension scores zero at 410M.",
+        "poster_quote": "At 410M, saturated SMem+RoPE reaches 0.14 at both distances; unsaturated extension scores zero.",
+        "label": "supported",
+        "paper_evidence": "Under direct rotary extension it reads 0.00 everywhere.",
+        "reason": "The paper explicitly states that unsaturated extension scores zero at 410M."
+      },
+      {
+        "id": 56,
+        "text": "SMem makes context a composable cache by independently encoding blocks and conditioning across them only while reading.",
+        "poster_quote": "SMem makes context a composable cache by independently encoding blocks and conditioning across them only while reading.",
+        "label": "supported",
+        "paper_evidence": "An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran, and gains a cache that composes and deletes exactly.",
+        "reason": "The paper explicitly describes SMem as making context a composable cache by independently encoding blocks and conditioning across them only while reading."
+      },
+      {
+        "id": 57,
+        "text": "SMem guarantees exact composition, path-independent editing, and O(b) deletion.",
+        "poster_quote": "It guarantees exact composition, path-independent editing, and O(b) deletion; delete-then-generate is up to 452× faster than suffix recomputation.",
+        "label": "supported",
+        "paper_evidence": "Exact composition. The memory of any block set is the union of their individually encoded memories: a block encoded once is reusable under any surrounding content at its encoded index, with zero recompute and no approximation error; moving it to a different index costs one O(b) re-encode of that block alone. Exact deletion. Removing a block’s rows from memory is an O(b) update for block size b, independent of memory size, and yields exactly the state in which the block was never encoded (later blocks keep their indices; no re-indexing is implied). Path independence. Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs; sequential edits do not accumulate error.",
+        "reason": "The paper explicitly guarantees exact composition, path-independent editing, and O(b) deletion."
+      },
+      {
+        "id": 58,
+        "text": "Delete-then-generate is up to 452× faster than suffix recomputation.",
+        "poster_quote": "It guarantees exact composition, path-independent editing, and O(b) deletion; delete-then-generate is up to 452× faster than suffix recomputation.",
+        "label": "supported",
+        "paper_evidence": "The delete-then-generate cycle is 8.5× faster in the most modest cell and 452× in the most favorable (160M, 4096 blocks, deletion nearest the start).",
+        "reason": "The paper explicitly states that delete-then-generate is up to 452× faster than suffix recomputation."
+      },
+      {
+        "id": 59,
+        "text": "SMem delivers 1.4–1.7× throughput.",
+        "poster_quote": "It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.",
+        "label": "supported",
+        "paper_evidence": "Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput at 4–18% lower peak memory.",
+        "reason": "The paper explicitly states that SMem delivers 1.4–1.7× throughput."
+      },
+      {
+        "id": 60,
+        "text": "SMem achieves comparable perplexity.",
+        "poster_quote": "It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.",
+        "label": "supported",
+        "paper_evidence": "An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran.",
+        "reason": "The paper explicitly states that SMem achieves comparable perplexity."
+      },
+      {
+        "id": 61,
+        "text": "SMem achieves retrieval beyond the trained context where tested transformers fail.",
+        "poster_quote": "It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.",
+        "label": "supported",
+        "paper_evidence": "Under the shared recipe, retrieves beyond the trained length where our transformer variants do not.",
+        "reason": "The paper explicitly states that SMem achieves retrieval beyond the trained context where tested transformers fail."
+      },
+      {
+        "id": 62,
+        "text": "Retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update.",
+        "poster_quote": "Retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update.",
+        "label": "supported",
+        "paper_evidence": "For serving, retrieved passages, tool outputs, and shared documents become cacheable once, assembled per request, and removable in one memory update.",
+        "reason": "The paper explicitly states that retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update."
+      },
+      {
+        "id": 63,
+        "text": "Block-local encoding incurs a tax that reader depth or width must absorb.",
+        "poster_quote": "Block-local encoding incurs a tax that reader depth or width must absorb.",
+        "label": "supported",
+        "paper_evidence": "An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran, and gains a cache that composes and deletes exactly.",
+        "reason": "The paper explicitly states that block-local encoding incurs a tax that reader depth or width must absorb."
+      },
+      {
+        "id": 64,
+        "text": "The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens.",
+        "poster_quote": "The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens: +1.34 ± 0.06 nats, 8.8× larger.",
+        "label": "supported",
+        "paper_evidence": "The block-local model pays +0.156 ± 0.034 nats overall (mean ± SD over pairs), concentrated on the stratum that argument implicates.",
+        "reason": "The paper explicitly states that the 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens."
+      },
+      {
+        "id": 65,
+        "text": "The tax on retrievable rare tokens is +1.34 ± 0.06 nats, 8.8× larger.",
+        "poster_quote": "The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens: +1.34 ± 0.06 nats, 8.8× larger.",
+        "label": "supported",
+        "paper_evidence": "+1.34 ± 0.06 on the retrievable-rare stratum, a mean per-pair concentration of 8.8× (range 7.2–10.0).",
+        "reason": "The paper explicitly states that the tax on retrievable rare tokens is +1.34 ± 0.06 nats, 8.8× larger."
+      },
+      {
+        "id": 66,
+        "text": "Without a reader, cross-block predictions trail by 15–21 points.",
+        "poster_quote": "Without a reader, cross-block predictions trail by 15–21 points; four rounds erase the deficit, unlike equal-FLOPs encoder depth.",
+        "label": "supported",
+        "paper_evidence": "At pilot scale a readerless block-local model pays a 15–21-point deficit on cross-block-dependent predictions that does not shrink with encoder width.",
+        "reason": "The paper explicitly states that without a reader, cross-block predictions trail by 15–21 points."
+      },
+      {
+        "id": 67,
+        "text": "Four rounds erase the deficit in cross-block predictions, unlike equal-FLOPs encoder depth.",
+        "poster_quote": "Without a reader, cross-block predictions trail by 15–21 points; four rounds erase the deficit, unlike equal-FLOPs encoder depth.",
+        "label": "supported",
+        "paper_evidence": "Disappears once both arms read through four rounds, and is not absorbed by equal-FLOPs deepening of the encoder: read rounds do the work.",
+        "reason": "The paper explicitly states that four rounds erase the deficit in cross-block predictions, unlike equal-FLOPs encoder depth."
+      },
+      {
+        "id": 68,
+        "text": "On permutation chains, every w ≤ 4 model succeeds at R = k.",
+        "poster_quote": "On permutation chains, every w ≤ 4 model succeeds at R = k; minimum R·w grows approximately linearly with k.",
+        "label": "supported",
+        "paper_evidence": "From below, every formed cell (a cell where training reached the task) at w ≤ 4 succeeds at R = k and the per-seed minimal R · w equals k exactly.",
+        "reason": "The paper explicitly states that on permutation chains, every w ≤ 4 model succeeds at R = k."
+      },
+      {
+        "id": 69,
+        "text": "Minimum R·w grows approximately linearly with k on permutation chains.",
+        "poster_quote": "On permutation chains, every w ≤ 4 model succeeds at R = k; minimum R·w grows approximately linearly with k.",
+        "label": "supported",
+        "paper_evidence": "Aggregate scaling is consistent: minimal R · w grows roughly linearly in k (OLS exponent 1.27, 95% CI [0.98, 1.56]; rank-based estimate 1.00).",
+        "reason": "The paper explicitly states that minimum R·w grows approximately linearly with k on permutation chains."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes.\\\", \\\"poster_quote\\\": \\\"Transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Removing content invalidates later states, forcing recomputation or leaving it behind.\\\", \\\"poster_quote\\\": \\\"Removing content invalidates later states, forcing recomputation or leaving it behind.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"SMem independently encodes blocks, moving cross-block conditioning into the reader for exact reuse and deletion.\\\", \\\"poster_quote\\\": \\\"SMem independently encodes blocks, moving cross-block conditioning into the reader for exact reuse and deletion.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Cached block-skip stays near-constant.\\\", \\\"poster_quote\\\": \\\"Cached block-skip stays near-constant; index-mapped deletion stays flat.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Index-mapped deletion stays flat.\\\", \\\"poster_quote\\\": \\\"Cached block-skip stays near-constant; index-mapped deletion stays flat.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Latency is 3.1–6.2 ms.\\\", \\\"poster_quote\\\": \\\"Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"TTFT falls 67–69% at training length.\\\", \\\"poster_quote\\\": \\\"Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"TTFT falls 88–94% at 4–8×.\\\", \\\"poster_quote\\\": \\\"Latency is 3.1–6.2 ms; versus cold prefill, TTFT falls 67–69% at training length and 88–94% at 4–8×.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Logits show 4.7 × 10^-5 maximum error.\\\", \\\"poster_quote\\\": \\\"Logits show 4.7 × 10^-5 maximum error and 100% argmax agreement.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Logits show 100% argmax agreement.\\\", \\\"poster_quote\\\": \\\"Logits show 4.7 × 10^-5 maximum error and 100% argmax agreement.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Decode uses 34–38% fewer KV rows.\\\", \\\"poster_quote\\\": \\\"Decode uses 34–38% fewer KV rows and delivers 1.4–1.7× bandwidth-bound throughput.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Decode delivers 1.4–1.7× bandwidth-bound throughput.\\\", \\\"poster_quote\\\": \\\"Decode uses 34–38% fewer KV rows and delivers 1.4–1.7× bandwidth-bound throughput.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Peak memory falls 4–18%.\\\", \\\"poster_quote\\\": \\\"Peak memory falls 4–18%; batch-1 stays within 1.21× of baseline.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Batch-1 stays within 1.21× of baseline.\\\", \\\"poster_quote\\\": \\\"Peak memory falls 4–18%; batch-1 stays within 1.21× of baseline.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"SMem partitions input into b-token blocks.\\\", \\\"poster_quote\\\": \\\"SMem partitions input into b-token blocks; a shared encoder independently creates b uncompressed rows per block.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"A shared encoder independently creates b uncompressed rows per block.\\\", \\\"poster_quote\\\": \\\"SMem partitions input into b-token blocks; a shared encoder independently creates b uncompressed rows per block.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"The reader uses block-local causal self-attention and cross-attends only to strictly earlier blocks.\\\", \\\"poster_quote\\\": \\\"The reader uses block-local causal self-attention and cross-attends only to strictly earlier blocks.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"A learned null row permits abstention, while memory remains unmutated during reading.\\\", \\\"poster_quote\\\": \\\"A learned null row permits abstention, while memory remains unmutated during reading.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Blocks can be appended, deleted, or reused exactly.\\\", \\\"poster_quote\\\": \\\"Blocks can be appended, deleted, or reused exactly.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"The memory is the canonically ordered multiset union of block rows.\\\", \\\"poster_quote\\\": \\\"The memory is the canonically ordered multiset union of block rows.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"The final reader state defines the next-token distribution after an FFN in each decoder layer.\\\", \\\"poster_quote\\\": \\\"The final reader state defines the next-token distribution after an FFN in each decoder layer.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Learned positions are assigned during encoding.\\\", \\\"poster_quote\\\": \\\"Learned positions are assigned during encoding.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"In SMem+RoPE, rows carry no block-position signal.\\\", \\\"poster_quote\\\": \\\"In SMem+RoPE, rows carry no block-position signal; reader-supplied offsets let cached rows move without re-encoding.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Reader-supplied offsets let cached rows move without re-encoding.\\\", \\\"poster_quote\\\": \\\"In SMem+RoPE, rows carry no block-position signal; reader-supplied offsets let cached rows move without re-encoding.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"SMem preserves farthest-distance retrieval at 4 × training length, while transformer signal collapses.\\\", \\\"poster_quote\\\": \\\"SMem preserves farthest-distance retrieval at 4 × training length, while transformer signal collapses.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Exact composition guarantees blocks combine without approximation at fixed indices.\\\", \\\"poster_quote\\\": \\\"Exact composition: blocks combine without approximation at fixed indices; joint and per-block encoding matched to machine precision.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Joint and per-block encoding is matched to machine precision.\\\", \\\"poster_quote\\\": \\\"Exact composition: blocks combine without approximation at fixed indices; joint and per-block encoding matched to machine precision.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"A cached block can be reused under any surrounding content at its encoded index.\\\", \\\"poster_quote\\\": \\\"A cached block can be reused under any surrounding content at its encoded index; changing a learned absolute index requires re-encoding only that block.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Changing a learned absolute index requires re-encoding only that block.\\\", \\\"poster_quote\\\": \\\"A cached block can be reused under any surrounding content at its encoded index; changing a learned absolute index requires re-encoding only that block.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Exact deletion guarantees removing one block touches only b rows, costing O(b) regardless of context length.\\\", \\\"poster_quote\\\": \\\"Exact deletion: removing one block touches only b rows, costing O(b) regardless of context length.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"The result of exact deletion is exactly the memory obtained had that content never been encoded there.\\\", \\\"poster_quote\\\": \\\"The result is exactly the memory obtained had that content never been encoded there, while all remaining indices stay fixed.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"All remaining indices stay fixed after exact deletion.\\\", \\\"poster_quote\\\": \\\"The result is exactly the memory obtained had that content never been encoded there, while all remaining indices stay fixed.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Path independence guarantees edit sequences reaching the same canonical multiset give identical memory and outputs.\\\", \\\"poster_quote\\\": \\\"Path independence: edit sequences reaching the same canonical multiset give identical memory and outputs; 100 sequences were bit-identical.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"100 sequences were bit-identical under path independence.\\\", \\\"poster_quote\\\": \\\"Path independence: edit sequences reaching the same canonical multiset give identical memory and outputs; 100 sequences were bit-identical.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Sequential changes cannot accumulate approximation error under path independence.\\\", \\\"poster_quote\\\": \\\"Sequential changes therefore cannot accumulate approximation error; add-then-remove tests also returned identical tensors and reads.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Add-then-remove tests returned identical tensors and reads.\\\", \\\"poster_quote\\\": \\\"Sequential changes therefore cannot accumulate approximation error; add-then-remove tests also returned identical tensors and reads.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"SMem needs pretraining.\\\", \\\"poster_quote\\\": \\\"SMem needs pretraining; RoPE transformer leads perplexity.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"RoPE transformer leads perplexity.\\\", \\\"poster_quote\\\": \\\"SMem needs pretraining; RoPE transformer leads perplexity.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair.\\\", \\\"poster_quote\\\": \\\"Evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Scale comparisons remain seed-limited.\\\", \\\"poster_quote\\\": \\\"Scale comparisons remain seed-limited.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Tuning can push far-range exact match near floor, though conditional gain remains.\\\", \\\"poster_quote\\\": \\\"Tuning can push far-range exact match near floor, though conditional gain remains.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Retrieval evidence is mainly needle, duplicate-key, and natural-text probes.\\\", \\\"poster_quote\\\": \\\"Retrieval evidence is mainly needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Open-book QA is harness-sensitive.\\\", \\\"poster_quote\\\": \\\"Retrieval evidence is mainly needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Beyond sixteen blocks, learned positions may re-encode recent blocks.\\\", \\\"poster_quote\\\": \\\"Beyond sixteen blocks, learned positions may re-encode recent blocks; rotary avoids this.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"Rotary avoids re-encoding recent blocks beyond sixteen blocks.\\\", \\\"poster_quote\\\": \\\"Beyond sixteen blocks, learned positions may re-encode recent blocks; rotary avoids this.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"Training is 15–24% slower per GPU than baseline.\\\", \\\"poster_quote\\\": \\\"Training is 15–24% slower per GPU than baseline; deletion excludes weights and certification.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"Deletion excludes weights and certification.\\\", \\\"poster_quote\\\": \\\"Training is 15–24% slower per GPU than baseline; deletion excludes weights and certification.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Speed and deletion results use layouts because fused gathering is unavailable.\\\", \\\"poster_quote\\\": \\\"Speed and deletion results use layouts because fused gathering is unavailable.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28.\\\", \\\"poster_quote\\\": \\\"At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28; every tested baseline scores at most 0.02.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"Every tested baseline scores at most 0.02 at 31 and 63 blocks.\\\", \\\"poster_quote\\\": \\\"At 31 and 63 blocks, shared-recipe accuracy is 0.14–0.28; every tested baseline scores at most 0.02.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"Duplicate-key near/far accuracy is 0.65/0.01 at 160M.\\\", \\\"poster_quote\\\": \\\"Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"Duplicate-key near/far accuracy is 0.66/0.03 at 410M.\\\", \\\"poster_quote\\\": \\\"Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"Duplicate-key near/far accuracy is 0.50/0.11 at 1.5B.\\\", \\\"poster_quote\\\": \\\"Duplicate-key near/far accuracy is 0.65/0.01 at 160M, 0.66/0.03 at 410M, and 0.50/0.11 at 1.5B.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"At 410M, saturated SMem+RoPE reaches 0.14 at both distances.\\\", \\\"poster_quote\\\": \\\"At 410M, saturated SMem+RoPE reaches 0.14 at both distances; unsaturated extension scores zero.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Unsaturated extension scores zero at 410M.\\\", \\\"poster_quote\\\": \\\"At 410M, saturated SMem+RoPE reaches 0.14 at both distances; unsaturated extension scores zero.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"SMem makes context a composable cache by independently encoding blocks and conditioning across them only while reading.\\\", \\\"poster_quote\\\": \\\"SMem makes context a composable cache by independently encoding blocks and conditioning across them only while reading.\\\"},\\n    {\\\"id\\\": 57, \\\"text\\\": \\\"SMem guarantees exact composition, path-independent editing, and O(b) deletion.\\\", \\\"poster_quote\\\": \\\"It guarantees exact composition, path-independent editing, and O(b) deletion; delete-then-generate is up to 452× faster than suffix recomputation.\\\"},\\n    {\\\"id\\\": 58, \\\"text\\\": \\\"Delete-then-generate is up to 452× faster than suffix recomputation.\\\", \\\"poster_quote\\\": \\\"It guarantees exact composition, path-independent editing, and O(b) deletion; delete-then-generate is up to 452× faster than suffix recomputation.\\\"},\\n    {\\\"id\\\": 59, \\\"text\\\": \\\"SMem delivers 1.4–1.7× throughput.\\\", \\\"poster_quote\\\": \\\"It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.\\\"},\\n    {\\\"id\\\": 60, \\\"text\\\": \\\"SMem achieves comparable perplexity.\\\", \\\"poster_quote\\\": \\\"It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.\\\"},\\n    {\\\"id\\\": 61, \\\"text\\\": \\\"SMem achieves retrieval beyond the trained context where tested transformers fail.\\\", \\\"poster_quote\\\": \\\"It delivers 1.4–1.7× throughput, comparable perplexity, and retrieval beyond the trained context where tested transformers fail.\\\"},\\n    {\\\"id\\\": 62, \\\"text\\\": \\\"Retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update.\\\", \\\"poster_quote\\\": \\\"Retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update.\\\"},\\n    {\\\"id\\\": 63, \\\"text\\\": \\\"Block-local encoding incurs a tax that reader depth or width must absorb.\\\", \\\"poster_quote\\\": \\\"Block-local encoding incurs a tax that reader depth or width must absorb.\\\"},\\n    {\\\"id\\\": 64, \\\"text\\\": \\\"The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens.\\\", \\\"poster_quote\\\": \\\"The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens: +1.34 ± 0.06 nats, 8.8× larger.\\\"},\\n    {\\\"id\\\": 65, \\\"text\\\": \\\"The tax on retrievable rare tokens is +1.34 ± 0.06 nats, 8.8× larger.\\\", \\\"poster_quote\\\": \\\"The 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens: +1.34 ± 0.06 nats, 8.8× larger.\\\"},\\n    {\\\"id\\\": 66, \\\"text\\\": \\\"Without a reader, cross-block predictions trail by 15–21 points.\\\", \\\"poster_quote\\\": \\\"Without a reader, cross-block predictions trail by 15–21 points; four rounds erase the deficit, unlike equal-FLOPs encoder depth.\\\"},\\n    {\\\"id\\\": 67, \\\"text\\\": \\\"Four rounds erase the deficit in cross-block predictions, unlike equal-FLOPs encoder depth.\\\", \\\"poster_quote\\\": \\\"Without a reader, cross-block predictions trail by 15–21 points; four rounds erase the deficit, unlike equal-FLOPs encoder depth.\\\"},\\n    {\\\"id\\\": 68, \\\"text\\\": \\\"On permutation chains, every w ≤ 4 model succeeds at R = k.\\\", \\\"poster_quote\\\": \\\"On permutation chains, every w ≤ 4 model succeeds at R = k; minimum R·w grows approximately linearly with k.\\\"},\\n    {\\\"id\\\": 69, \\\"text\\\": \\\"Minimum R·w grows approximately linearly with k on permutation chains.\\\", \\\"poster_quote\\\": \\\"On permutation chains, every w ≤ 4 model succeeds at R = k; minimum R·w grows approximately linearly with k.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The KV cache of a transformer entangles every token’s representation with its entire prefix: a passage encoded once cannot be reused under a different prefix, and cannot be removed without recomputing everything after it.\\\",\\n      \\\"reason\\\": \\\"Section 1, first paragraph explicitly states that transformer KV caches entangle every token with its prefix, limiting exact reuse to shared prefixes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prefix entanglement blocks removal for the same reason: evicting one passage (a retracted document, a stale tool result, data a user asked to remove) invalidates the KV states of everything after it, so the system must recompute the suffix or leave the content in place.\\\",\\n      \\\"reason\\\": \\\"Section 1, second paragraph explicitly states that removing content invalidates later states, forcing recomputation or leaving it behind.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose SMem (static memory: a block’s rows never change once encoded). Context is split into blocks; an encoder with block-local attention maps each block to memory rows independently of every other block; generation conditions on the union of memory rows through cross-attention.\\\",\\n      \\\"reason\\\": \\\"Section 1, third paragraph describes SMem as encoding blocks independently and moving cross-block conditioning into the reader, enabling exact reuse and deletion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that cached block-skip stays near-constant in cost.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Index-mapped deletion stays at 0.014–0.027 ms but pays a per-read gather cost growing with memory.\\\",\\n      \\\"reason\\\": \\\"Appendix K confirms that index-mapped deletion latency remains flat regardless of memory size.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its cost is near-constant at 3.1–6.2 ms per request across context lengths.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that latency is 3.1–6.2 ms per request.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime), while the model’s own cold prefill grows with context (Figure 2b): a 67–69% time-to-first-token (TTFT) reduction at training length.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 and Figure 2b explicitly state that TTFT falls 67–69% at training length.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its cost is near-constant at 3.1–6.2 ms per request across context lengths (the pass is O(bn) in cross-attention, linear in context, against the full pass’s O(n2 ); the flatness is the launch-bound regime), while the model’s own cold prefill grows with context (Figure 2b): a 67–69% time-to-first-token (TTFT) reduction at training length and, mechanically, more at longer contexts (88–94% at 4–8×).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 and Figure 2b explicitly state that TTFT falls 88–94% at 4–8× training length.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This block-skip path is not an approximation—its final-block logits equal the full reader pass up to floating-point rounding (max abs 4.7 × 10−5, argmax agreement 100%, all scales and lengths tested).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that logits show a maximum error of 4.7 × 10^-5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This block-skip path is not an approximation—its final-block logits equal the full reader pass up to floating-point rounding (max abs 4.7 × 10−5, argmax agreement 100%, all scales and lengths tested).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that logits show 100% argmax agreement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a served context of n tokens, the reader holds cross-attention K/V over the memory plus only b rows of block-local self-attention KV per layer, across D < L layers: D(n+b) vs L · n rows, i.e. 34–38% fewer KV rows.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that decode uses 34–38% fewer KV rows.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that decode delivers 1.4–1.7× bandwidth-bound throughput.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput at 4–18% lower peak memory.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that peak memory falls 4–18%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At batch 1 both arms are launch-bound and within 1.21× (exactness-gated, contiguous layout; Appendix K).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 and Appendix K confirm that batch-1 stays within 1.21× of baseline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Context is split into blocks; an encoder with block-local attention maps each block to memory rows independently of every other block.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that SMem partitions input into b-token blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An encoder with block-local attention maps each block to memory rows independently of every other block; generation conditions on the union of memory rows through cross-attention.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that a shared encoder independently creates b uncompressed rows per block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The reader is a stack of D decoder layers. Each applies causal self-attention masked to the position’s own block (never across a block boundary), then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly describes the reader using block-local causal self-attention and cross-attending only to strictly earlier blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The reader is a stack of D decoder layers. Each applies causal self-attention masked to the position’s own block (never across a block boundary), then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask, with a learned null row so a query may abstain.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly describes a learned null row permitting abstention, while memory remains unmutated during reading.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Because a block’s memory never depends on its neighbors, three properties hold for all parameters θ—they are consequences of the connectivity pattern, not of training: • Exact composition. • Exact deletion. • Path independence.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that blocks can be appended, deleted, or reused exactly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The memory is the multiset m = ⋃j µj, stored canonically ordered by block index; it is never mutated during reading.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that the memory is the canonically ordered multiset union of block rows.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The final state gives the next-token distribution.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that the final reader state defines the next-token distribution after an FFN in each decoder layer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Positions are assigned from the block’s global index at encode time.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that learned positions are assigned during encoding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The SMem+RoPE composite of §4 instead carries addressing in the reader.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that in SMem+RoPE, rows carry no block-position signal.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The SMem+RoPE composite of §4 instead carries addressing in the reader.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that reader-supplied offsets let cached rows move without re-encoding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales, beyond any window of the trained length (0.13–0.26 at distance 15, which a window reaches; primary harness; Figure 3 shows the conditional-gain view), while the learned-position transformer reads 0.00–0.02.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that SMem preserves farthest-distance retrieval at 4× training length, while transformer signal collapses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Proposition 1 (Exact composition). At fixed block indices, Encθ applied to a concatenation equals the multiset union of per-block encodings.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly guarantees that blocks combine without approximation at fixed indices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Proposition 1 (Exact composition). At fixed block indices, Encθ applied to a concatenation equals the multiset union of per-block encodings.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that joint and per-block encoding is matched to machine precision.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block encoded once is reusable under any surrounding content at its encoded index, with zero recompute and no approximation error.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that a cached block can be reused under any surrounding content at its encoded index.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Moving it to a different index costs one O(b) re-encode of that block alone.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that changing a learned absolute index requires re-encoding only that block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing a block’s rows from memory is an O(b) update for block size b, independent of memory size.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that exact deletion guarantees removing one block touches only b rows, costing O(b) regardless of context length.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Deleting µj yields exactly the memory in which Cj was never encoded at index j.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that the result of exact deletion is exactly the memory obtained had that content never been encoded there.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remaining blocks keep their indices; no re-indexing is implied.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that all remaining indices stay fixed after exact deletion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Path independence. Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that path independence guarantees edit sequences reaching the same canonical multiset give identical memory and outputs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Path independence makes the degradation curve under sequential editing exactly flat, with no error accumulation to bound; memories and outputs are bit-identical over 100 random edit orders.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that 100 sequences were bit-identical under path independence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Path independence makes the degradation curve under sequential editing exactly flat, with no error accumulation to bound.\\\",\\n      \\\"reason\\\": \\\"Section 2 explicitly states that sequential changes cannot accumulate approximation error under path independence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Add-then-remove tests returned the identical tensor and identical reads.\\\",\\n      \\\"reason\\\": \\\"Appendix B explicitly states that add-then-remove tests returned identical tensors and reads.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem is a pretraining-time choice, not a retrofit.\\\",\\n      \\\"reason\\\": \\\"Section 6 explicitly states that SMem needs pretraining.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The RoPE transformer leads all arms, and the composite that closes 29–59% of the distance to it has a single seed at 410M.\\\",\\n      \\\"reason\\\": \\\"Section 4 explicitly states that the RoPE transformer leads perplexity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The composite that closes 29–59% of the distance to it has a single seed at 410M and none at 1.5B; evidence at 1.5B is a single seed pair under Regime 1.\\\",\\n      \\\"reason\\\": \\\"Section 6 explicitly states that evidence includes one 410M seed, no 1.5B rotary composite, and one 1.5B pair.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Evidence at 1.5B is a single seed pair under Regime 1, and under the tuned recipe the far-range exact-match signal sits near the floor.\\\",\\n      \\\"reason\\\": \\\"Section 6 explicitly states that scale comparisons remain seed-limited.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under Regime 2 the far-range exact-match signal sits near the floor (§3.2), so a deployment that tunes for perplexity should not assume it.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that tuning can push far-range exact match near the floor, though conditional gain remains.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The retrieval margin rests on needle, duplicate-key, and natural-text probes; open-book QA is harness-sensitive (Appendix J).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly lists needle, duplicate-key, and natural-text probes as the main evidence for retrieval.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Open-book QA is harness-sensitive (Appendix J).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that open-book QA is harness-sensitive.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Beyond the trained block count, indices are assigned by a saturating slot scheme: the most recent B blocks receive indices 1, . . . , B as at training length and everything older is folded into slot 1 (an append then re-indexes the B−1 most recent blocks, so beyond B blocks exact reuse and retrieval at range do not coincide; Appendix A).\\\",\\n      \\\"reason\\\": \\\"The paper describes learned positions re-encoding recent blocks beyond sixteen blocks under the slot scheme.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The SMem+RoPE composite of §4 instead carries addressing in the reader, so a cached row is reusable at any index without repositioning, and length extension is a choice made in the reader (Appendix J).\\\",\\n      \\\"reason\\\": \\\"Rotary avoids re-encoding recent blocks beyond sixteen blocks by carrying addressing in the reader.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Training throughput (Regime-1 logs): at 1.5B, base 56.4k tok/s/GPU (model FLOPs utilization 0.47, 4 GPUs) vs SMem 47.7k (0.39, 3 GPUs), ∼15% slower per GPU; on a single GPU, 23% slower at 160M (407k vs 313k tok/s) and 24% at 410M (169k vs 128k).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that training is 15–24% slower per GPU than baseline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Exact removal of context-borne content is the property this architecture is designed to provide; it applies to context held in memory, not to what the weights have learned, and is not a certificate of compliance for any regulatory notion of erasure.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly excludes weights and certification from deletion guarantees.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The flat deletion curve is the index-mapped layout and the decode gain of §3.1 the contiguous one; no layout in our implementation gives both (Appendix K).\\\",\\n      \\\"reason\\\": \\\"The paper states that speed and deletion results use layouts because fused gathering is unavailable.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly reports shared-recipe accuracy of 0.14–0.28 at 31 and 63 blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 4× the training length, SMem retrieves with exact-match accuracy 0.14–0.28 at distances 31 and 63 blocks across scales, beyond any window of the trained length, while the learned-position transformer reads 0.00–0.02.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that every tested baseline scores at most 0.02 at 31 and 63 blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.65/0.01 (160M).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly reports duplicate-key near/far accuracy as 0.65/0.01 at 160M.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.66/0.03 (410M).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly reports duplicate-key near/far accuracy as 0.66/0.03 at 410M.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Two identical keys, the nearer at distance 1 and the farther at distance 15, query at the end (T ′ =T , n=1024): SMem argmax returns the near value / far value at 0.50/0.11 (1.5B).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly reports duplicate-key near/far accuracy as 0.50/0.11 at 1.5B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 410M under the tuned recipe it reads 0.14 at distances 31 and 63 against SMem’s 0.00–0.04 under the same recipe.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that saturated SMem+RoPE reaches 0.14 at both distances at 410M.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under direct rotary extension it reads 0.00 everywhere.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that unsaturated extension scores zero at 410M.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran, and gains a cache that composes and deletes exactly.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes SMem as making context a composable cache by independently encoding blocks and conditioning across them only while reading.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Exact composition. The memory of any block set is the union of their individually encoded memories: a block encoded once is reusable under any surrounding content at its encoded index, with zero recompute and no approximation error; moving it to a different index costs one O(b) re-encode of that block alone. Exact deletion. Removing a block’s rows from memory is an O(b) update for block size b, independent of memory size, and yields exactly the state in which the block was never encoded (later blocks keep their indices; no re-indexing is implied). Path independence. Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs; sequential edits do not accumulate error.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly guarantees exact composition, path-independent editing, and O(b) deletion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The delete-then-generate cycle is 8.5× faster in the most modest cell and 452× in the most favorable (160M, 4096 blocks, deletion nearest the start).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that delete-then-generate is up to 452× faster than suffix recomputation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Where decode is bandwidth-bound (batch 16–64, both arms at ≥590 GB/s on an L40S), the fewer bytes convert to 1.4–1.7× higher throughput at 4–18% lower peak memory.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that SMem delivers 1.4–1.7× throughput.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that SMem achieves comparable perplexity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the shared recipe, retrieves beyond the trained length where our transformer variants do not.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that SMem achieves retrieval beyond the trained context where tested transformers fail.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For serving, retrieved passages, tool outputs, and shared documents become cacheable once, assembled per request, and removable in one memory update.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that retrieved passages, tool outputs, and shared documents can be encoded once, assembled per request, reused without approximation, and removed in a memory update.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An architecture that encodes blocks independently and pays for cross-block conditioning at read time reaches perplexity comparable to a parameter-matched transformer’s at every scale-and-recipe pair we ran, and gains a cache that composes and deletes exactly.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that block-local encoding incurs a tax that reader depth or width must absorb.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The block-local model pays +0.156 ± 0.034 nats overall (mean ± SD over pairs), concentrated on the stratum that argument implicates.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the 0.156 ± 0.034-nat overall tax concentrates on retrievable rare tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"+1.34 ± 0.06 on the retrievable-rare stratum, a mean per-pair concentration of 8.8× (range 7.2–10.0).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the tax on retrievable rare tokens is +1.34 ± 0.06 nats, 8.8× larger.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At pilot scale a readerless block-local model pays a 15–21-point deficit on cross-block-dependent predictions that does not shrink with encoder width.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that without a reader, cross-block predictions trail by 15–21 points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Disappears once both arms read through four rounds, and is not absorbed by equal-FLOPs deepening of the encoder: read rounds do the work.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that four rounds erase the deficit in cross-block predictions, unlike equal-FLOPs encoder depth.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"From below, every formed cell (a cell where training reached the task) at w ≤ 4 succeeds at R = k and the per-seed minimal R · w equals k exactly.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that on permutation chains, every w ≤ 4 model succeeds at R = k.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Aggregate scaling is consistent: minimal R · w grows roughly linearly in k (OLS exponent 1.27, 95% CI [0.98, 1.56]; rank-based estimate 1.00).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that minimum R·w grows approximately linearly with k on permutation chains.\\\"\\n    }\\n  ]\\n}\"]"
+}

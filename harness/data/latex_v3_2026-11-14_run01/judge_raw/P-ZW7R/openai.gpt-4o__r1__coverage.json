@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 5879,
+  "tokens_out": 817,
+  "tokens_cached": 3712,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Benchmarks treat references as fixed, but they’re outputs of annotation pipelines. We invert this: vary the reference, hold output constant.",
+        "reason": "The poster correctly identifies the research problem as measuring how reference choice affects scores and model rankings in multilingual benchmarks."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "We fix one annotator’s output and score it against two references: delivered gold and reviewer gold. We use STRICT and RELAXED matching, bootstrap at prompt level, and decontaminate self-scoring cases.",
+        "reason": "The poster accurately describes the method of holding system output fixed and varying the reference to isolate the effect of reference choice."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "We study 24,939 PII prompts across six languages. Table 1 shows annotator agreement and how often the delivered gold copied Annotator A without adjudication.",
+        "reason": "The poster correctly identifies the dataset as the annotation record of a production multilingual benchmark covering six languages and 24,939 prompts."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Score movement: ∆ = F1(delivered gold) - F1(reviewer gold). Test ranking change via paired interaction, not separate tests. Report 95% CIs from 2,000 resamples, stratified by language.",
+        "reason": "The poster describes the evaluation setup, including scoring outputs against two references under STRICT and RELAXED matching rules, and reporting confidence intervals."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Holding output fixed, swapping references moves scores by 4.95 F1 and 2.00 F1 points. The ranking between outputs shifts by +2.95 points, changing Hindi’s margin outright.",
+        "reason": "The poster correctly reports the primary result of score movement by 4.95 F1 and 2.00 F1 points, consistent with the reference."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "The ranking interaction is +2.95 points, significant after correction. Hindi margin flips: A leads by 3.97 under delivered gold, trails by 1.30 under reviewer gold.",
+        "reason": "The poster accurately reports the secondary result of the paired interaction (+2.95 points) and the Hindi margin flip."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Delivered gold favors Annotator A by +7.3 points pooled. Swapping references moves scores up to 7.55 F1 in Hindi.",
+        "reason": "The poster compares scores obtained using delivered gold versus reviewer gold references, consistent with the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Reference choice alone moves scores by 2.00–4.95 F1 points. The ranking shifts by +2.95 points. Report a reference-sensitivity band — it costs no new annotation, only keeping records.",
+        "reason": "The poster correctly states the conclusion that benchmarks should report a reference-sensitivity band alongside scores."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Scores measure system + reference. The bias stems from an undocumented default. Table 7 confirms the ranking shift is robust across matching rules.",
+        "reason": "The poster identifies a limitation related to the bias from an aggregation default and the study being based on a single annotation record."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Benchmarks treat references as fixed, but they’re outputs of annotation pipelines. We invert this: vary the reference, hold output constant.\",\n      \"reason\": \"The poster correctly identifies the research problem as measuring how reference choice affects scores and model rankings in multilingual benchmarks.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We fix one annotator’s output and score it against two references: delivered gold and reviewer gold. We use STRICT and RELAXED matching, bootstrap at prompt level, and decontaminate self-scoring cases.\",\n      \"reason\": \"The poster accurately describes the method of holding system output fixed and varying the reference to isolate the effect of reference choice.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We study 24,939 PII prompts across six languages. Table 1 shows annotator agreement and how often the delivered gold copied Annotator A without adjudication.\",\n      \"reason\": \"The poster correctly identifies the dataset as the annotation record of a production multilingual benchmark covering six languages and 24,939 prompts.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Score movement: ∆ = F1(delivered gold) - F1(reviewer gold). Test ranking change via paired interaction, not separate tests. Report 95% CIs from 2,000 resamples, stratified by language.\",\n      \"reason\": \"The poster describes the evaluation setup, including scoring outputs against two references under STRICT and RELAXED matching rules, and reporting confidence intervals.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Holding output fixed, swapping references moves scores by 4.95 F1 and 2.00 F1 points. The ranking between outputs shifts by +2.95 points, changing Hindi’s margin outright.\",\n      \"reason\": \"The poster correctly reports the primary result of score movement by 4.95 F1 and 2.00 F1 points, consistent with the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The ranking interaction is +2.95 points, significant after correction. Hindi margin flips: A leads by 3.97 under delivered gold, trails by 1.30 under reviewer gold.\",\n      \"reason\": \"The poster accurately reports the secondary result of the paired interaction (+2.95 points) and the Hindi margin flip.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Delivered gold favors Annotator A by +7.3 points pooled. Swapping references moves scores up to 7.55 F1 in Hindi.\",\n      \"reason\": \"The poster compares scores obtained using delivered gold versus reviewer gold references, consistent with the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Reference choice alone moves scores by 2.00–4.95 F1 points. The ranking shifts by +2.95 points. Report a reference-sensitivity band — it costs no new annotation, only keeping records.\",\n      \"reason\": \"The poster correctly states the conclusion that benchmarks should report a reference-sensitivity band alongside scores.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Scores measure system + reference. The bias stems from an undocumented default. Table 7 confirms the ranking shift is robust across matching rules.\",\n      \"reason\": \"The poster identifies a limitation related to the bias from an aggregation default and the study being based on a single annotation record.\"\n    }\n  }\n}\n```"
+}

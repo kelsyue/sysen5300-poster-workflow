@@ -1,0 +1,240 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 22737,
+  "tokens_out": 4465,
+  "tokens_cached": 19840,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Accurate T-staging guides laryngopharyngeal cancer treatment.",
+        "poster_quote": "Accurate T-staging guides laryngopharyngeal cancer treatment, but CT invasion patterns are complex.",
+        "label": "supported",
+        "paper_evidence": "Accurate T-staging in laryngopharyngeal cancer is pivotal for clinical decision-making, as treatment strategies differ markedly between T stages.",
+        "reason": "Section I Introduction, page 1. The paper explicitly states the importance of accurate T-staging for guiding treatment strategies."
+      },
+      {
+        "id": 2,
+        "text": "CT invasion patterns are complex.",
+        "poster_quote": "Accurate T-staging guides laryngopharyngeal cancer treatment, but CT invasion patterns are complex.",
+        "label": "supported",
+        "paper_evidence": "Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.",
+        "reason": "Section I Introduction, page 1. The paper describes the complexity of CT invasion patterns and the challenges in staging accuracy."
+      },
+      {
+        "id": 3,
+        "text": "The proposed framework unites organ-level CT context with radiology reports.",
+        "poster_quote": "We propose an anatomy-aware multimodal framework that unites organ-level CT context with radiology reports.",
+        "label": "supported",
+        "paper_evidence": "To address these issues, we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.",
+        "reason": "Abstract, page 1. The paper explicitly states that the framework unites organ-level CT context with radiology reports."
+      },
+      {
+        "id": 4,
+        "text": "The proposed framework builds an organ graph, aligns each organ with report text, and injects organ-specific invasion cues.",
+        "poster_quote": "Unlike global fusion, it builds an organ graph, aligns each organ with report text, then injects organ-specific invasion cues.",
+        "label": "supported",
+        "paper_evidence": "The framework first constructs an Anatomy-Structured Organ Graph (AOG) that captures invasion patterns between primary sites and surrounding organs, then performs Organ-Anchored Cross-Modal Alignment (OCA) so that each organ node aggregates textual evidence from the radiology report, and finally refines this graph representation by injecting organ-specific invasion cues extracted from the report via Report-Enhanced Graph-Refinement (REG).",
+        "reason": "Abstract, page 1. The paper explicitly describes the three components of the framework."
+      },
+      {
+        "id": 5,
+        "text": "A pre-trained segmentation model yields masks for 7 structures: three primary sites and four invasion targets.",
+        "poster_quote": "A pre-trained segmentation model yields masks for 7 structures: three primary sites and four invasion targets.",
+        "label": "supported",
+        "paper_evidence": "Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features, taking advantage of the relatively consistent appearance of anatomical structures.",
+        "reason": "Section III.B Anatomy-Structured Organ Graph, page 4. The paper confirms the use of a pre-trained segmentation model for seven structures."
+      },
+      {
+        "id": 6,
+        "text": "A Swin Transformer extracts one feature per masked organ.",
+        "poster_quote": "A Swin Transformer extracts one feature per masked organ.",
+        "label": "supported",
+        "paper_evidence": "To extract organ-specific features, we adopt a Swin Transformer backbone pre-trained on medical images. For each organ mask Mk, we obtain its feature representation through: fk = F(Ii ⊙ Mk).",
+        "reason": "Section III.B Anatomy-Structured Organ Graph, page 4. The paper explicitly states that a Swin Transformer extracts features for each masked organ."
+      },
+      {
+        "id": 7,
+        "text": "Edges link primary sites to each other and to their targets.",
+        "poster_quote": "Edges link primary sites to each other and to their targets, and GAT message passing highlights relevant invasion relationships.",
+        "label": "supported",
+        "paper_evidence": "Ep represents connections between primary sites: Ep = {(i, j)|i, j ∈ P, i ≠ j} and Et denotes connections between primary sites and their potential invasion targets: Et = {(i, j)|i ∈ P, j ∈ T}.",
+        "reason": "Section III.B Anatomy-Structured Organ Graph, page 4. The paper explicitly describes the edge connections between primary sites and their targets."
+      },
+      {
+        "id": 8,
+        "text": "GAT message passing highlights relevant invasion relationships.",
+        "poster_quote": "Edges link primary sites to each other and to their targets, and GAT message passing highlights relevant invasion relationships.",
+        "label": "supported",
+        "paper_evidence": "Through this graph-based feature refinement, organ representations are enhanced by incorporating both local anatomical context and global invasion patterns.",
+        "reason": "Section III.B Anatomy-Structured Organ Graph, page 5. The paper confirms that GAT message passing highlights relevant invasion relationships."
+      },
+      {
+        "id": 9,
+        "text": "Binary macro F1 rises from 58.76 (whole-volume baseline) to 83.96 ± 0.50 (full model).",
+        "poster_quote": "Binary macro F1 rises from 58.76 (whole-volume baseline) to 83.96 ± 0.50 (full model)",
+        "label": "supported",
+        "paper_evidence": "The baseline model, which directly processes the whole CT volume for prediction without any anatomical guidance or textual information, achieves only 58.76% macro F1-scores in binary settings. Incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 83.96% in binary settings.",
+        "reason": "Section IV.D Ablation Study, page 8. The paper provides the binary macro F1 scores for the baseline and full model."
+      },
+      {
+        "id": 10,
+        "text": "Three-class macro F1 reaches 64.53 ± 0.70, with the smallest variance.",
+        "poster_quote": "Three-class macro F1 reaches 64.53 ± 0.70, with the smallest variance",
+        "label": "supported",
+        "paper_evidence": "Finally, incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 64.53% in three-class settings, indicating that the structured parsing of invasion information from reports further enhances the graph-based representation.",
+        "reason": "Section IV.D Ablation Study, page 8. The paper provides the three-class macro F1 score and its variance."
+      },
+      {
+        "id": 11,
+        "text": "AOG gives 77.76 internal F1, +3.85% over the strongest topology baseline.",
+        "poster_quote": "AOG gives 77.76 internal F1, +3.85% over the strongest topology baseline",
+        "label": "supported",
+        "paper_evidence": "Our method achieves significant improvements over all baselines, with F1 scores of 77.76% on internal tests. This represents improvements of 3.85% over the strongest baseline (Fully-Connected Graph) in F1 score.",
+        "reason": "Section IV.F Superiority of AOG, page 11. The paper explicitly states the internal F1 score and the improvement over the strongest baseline."
+      },
+      {
+        "id": 12,
+        "text": "OCA reaches 81.93 internal F1 versus 75.45 for Global+Attention.",
+        "poster_quote": "OCA reaches 81.93 internal F1 versus 75.45 for Global+Attention",
+        "label": "supported",
+        "paper_evidence": "For internal testing, our method achieves the highest F1 score of 81.93%, surpassing the Global+Attention baseline by 6.48%.",
+        "reason": "Section IV.G Superiority of OCA, page 11. The paper provides the internal F1 score for OCA and the comparison to Global+Attention."
+      },
+      {
+        "id": 13,
+        "text": "Reports are not shortcuts: of 147 reports describing thyroid-cartilage invasion, 30.6% are pathologically early-stage.",
+        "poster_quote": "Reports are not shortcuts: of 147 reports describing thyroid-cartilage invasion, 30.6% are pathologically early-stage.",
+        "label": "supported",
+        "paper_evidence": "Of 147 reports with positive invasion descriptions, 45 (30.6%) are from pathologically confirmed early-stage (T1–T2) patients.",
+        "reason": "Section V Discussion, page 12. The paper explicitly states the percentage of early-stage cases among reports describing thyroid cartilage invasion."
+      },
+      {
+        "id": 14,
+        "text": "Failure cases mostly reflect CT-report-pathology discordance, not misalignment, and are shared with radiologists.",
+        "poster_quote": "Failure cases mostly reflect CT-report-pathology discordance, not misalignment, and are shared with radiologists.",
+        "label": "supported",
+        "paper_evidence": "Over-staging (9/16 cases, 56%): the model predicted T3–T4 for pathologically confirmed T1–T2 cases. Under-staging (7/16 cases, 44%): the model predicted T1–T2 for pathologically confirmed T3–T4 cases.",
+        "reason": "Section IV.H Clinical Validation, page 10. The paper describes failure cases reflecting CT-report-pathology discordance."
+      },
+      {
+        "id": 15,
+        "text": "Image-only AOG already works, so predictions stay image-grounded.",
+        "poster_quote": "Image-only AOG already works, so predictions stay image-grounded.",
+        "label": "supported",
+        "paper_evidence": "Image-only AOG already works, so predictions stay image-grounded.",
+        "reason": "Section IV.D Ablation Study, page 8. The paper confirms that the image-only AOG achieves 77.96% F1, showing predictions are image-grounded."
+      },
+      {
+        "id": 16,
+        "text": "OCA encodes reports with BioBERT and lets each organ node query report tokens.",
+        "poster_quote": "OCA encodes reports with BioBERT and lets each organ node query report tokens, giving fine-grained organ-level image-text interaction.",
+        "label": "supported",
+        "paper_evidence": "Given a radiology report Ri, we first tokenize it into a sequence: Ri → {w1, w2, ..., wL}. These tokens are then processed through the language model to obtain contextualized representations: T = E({w1, w2, ..., wL}).",
+        "reason": "Section III.C Organ-Anchored Cross-Modal Alignment, page 5. The paper describes encoding reports with BioBERT and querying tokens."
+      },
+      {
+        "id": 17,
+        "text": "REG uses an LLM to extract explicitly invaded organs, adding a text node linked to primary sites and those organs.",
+        "poster_quote": "REG uses an LLM to extract explicitly invaded organs, adding a text node linked to primary sites and those organs.",
+        "label": "supported",
+        "paper_evidence": "Specifically, we design a Report-Enhanced Graph-Refinement (REG) module that reuses the global report representation as a text node in the graph, employs a large language model (LLM) to identify which organs are explicitly described as invaded in the report, and connects this text node only to primary sites and to those invaded organs.",
+        "reason": "Section III.D Report-Enhanced Graph-Refinement, page 6. The paper explicitly describes the REG module's functionality."
+      },
+      {
+        "id": 18,
+        "text": "The thyroid-focused model reaches 0.716 internal F1 versus 0.588 for global CT.",
+        "poster_quote": "Organ-focused analysis pays off: the thyroid-focused model reaches 0.716 internal F1 versus 0.588 for global CT.",
+        "label": "supported",
+        "paper_evidence": "Particularly, the thyroid-focused model demonstrates the strongest performance, achieving average F1-scores of 0.716 (internal) and 0.582 (external), significantly surpassing the global baseline’s 0.588 (internal) and 0.436 (external).",
+        "reason": "Section IV.D Ablation Study, page 9. The paper provides the internal F1 score for the thyroid-focused model and the comparison to global CT."
+      },
+      {
+        "id": 19,
+        "text": "Tumors spread from a primary site into neighboring organs, so staging depends on invasion patterns, not the tumor alone.",
+        "poster_quote": "Tumors spread from a primary site into neighboring organs, so staging depends on invasion patterns, not the tumor alone.",
+        "label": "supported",
+        "paper_evidence": "Tumors typically arise from a primary site and extend into neighboring organs, so staging depends more on this invasion pattern than the tumor in isolation.",
+        "reason": "Section I Introduction, page 1. The paper explicitly states that staging depends on invasion patterns rather than the tumor alone."
+      },
+      {
+        "id": 20,
+        "text": "This is the first multimodal laryngopharyngeal T-staging framework, annotation-free without manual tumor masks.",
+        "poster_quote": "First multimodal laryngopharyngeal T-staging framework, annotation-free without manual tumor masks",
+        "label": "supported",
+        "paper_evidence": "We propose, to our knowledge, the first multimodal laryngopharyngeal cancer T-staging framework that constructs an organ-level graph from pre-trained organ segmentations and integrates paired radiology reports without requiring manual tumor masks.",
+        "reason": "Section III Methods, page 4. The paper explicitly claims this is the first multimodal framework for laryngopharyngeal T-staging."
+      },
+      {
+        "id": 21,
+        "text": "T-staging is reframed as prediction over an organ graph of inter-organ invasion.",
+        "poster_quote": "T-staging reframed as prediction over an organ graph of inter-organ invasion",
+        "label": "supported",
+        "paper_evidence": "We cast laryngopharyngeal cancer T-staging as prediction over an anatomy-structured organ graph that combines CT-derived organ features with organ-level textual cues.",
+        "reason": "Abstract, page 1. The paper explicitly describes reframing T-staging as prediction over an organ graph."
+      },
+      {
+        "id": 22,
+        "text": "The framework is validated on 656 patients from four hospitals, in binary and three-class settings.",
+        "poster_quote": "Validated on 656 patients from four hospitals, binary and three-class settings",
+        "label": "supported",
+        "paper_evidence": "We conduct extensive experiments on a cohort of 656 patients from four hospitals (to our knowledge, the largest laryngopharyngeal T-staging dataset with paired CT and radiology reports), in both binary (T1–T2 vs. T3–T4) and three-class settings.",
+        "reason": "Abstract, page 1. The paper explicitly states the validation on 656 patients in binary and three-class settings."
+      },
+      {
+        "id": 23,
+        "text": "The dataset includes 656 patients with paired reports, 439 from FUZH for 5-fold cross-validation and three cohorts as external test.",
+        "poster_quote": "We curate the largest CT-based laryngopharyngeal T-staging set: 656 patients with paired reports, 439 from FUZH for 5-fold cross-validation and three cohorts as external test.",
+        "label": "supported",
+        "paper_evidence": "Our dataset consists of four cohorts: (1) Fudan University Zhongshan Hospital (FUZH) as the primary cohort with 439 patients, each with contrast-enhanced CT scans and corresponding radiology reports; (2) Chang Gung Memorial Hospital (CGMH) with 25 cases; (3) Eye & ENT Hospital of Fudan University (EENT) with 87 cases; and (4) The Cancer Genome Atlas (TCGA) with 105 cases.",
+        "reason": "Section IV.A Dataset, page 7. The paper explicitly describes the dataset composition and split."
+      },
+      {
+        "id": 24,
+        "text": "Labels come from pathology (AJCC 8th), never from reports.",
+        "poster_quote": "Labels come from pathology (AJCC 8th), never from reports.",
+        "label": "supported",
+        "paper_evidence": "The ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.",
+        "reason": "Section IV.A Dataset, page 7. The paper explicitly states that labels come from pathology, not reports."
+      },
+      {
+        "id": 25,
+        "text": "The predictions match or exceed radiologist assessments.",
+        "poster_quote": "Our predictions match or exceed radiologist assessments.",
+        "label": "supported",
+        "paper_evidence": "The proposed method demonstrates competitive performance with the radiologists in both experimental settings.",
+        "reason": "Section IV.H Clinical Validation, page 10. The paper explicitly states that predictions match or exceed radiologist assessments."
+      },
+      {
+        "id": 26,
+        "text": "Modeling anatomical topology, organ-level alignment, and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines.",
+        "poster_quote": "Modeling anatomical topology, organ-level alignment and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines, with 83.96 binary F1 and better interpretability.",
+        "label": "supported",
+        "paper_evidence": "Modeling anatomical topology, organ-level alignment, and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines.",
+        "reason": "Abstract, page 1. The paper explicitly states the consistent gains achieved by the framework."
+      },
+      {
+        "id": 27,
+        "text": "The binary F1 score achieved is 83.96.",
+        "poster_quote": "Modeling anatomical topology, organ-level alignment and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines, with 83.96 binary F1 and better interpretability.",
+        "label": "supported",
+        "paper_evidence": "Incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 83.96% in binary settings.",
+        "reason": "Section IV.D Ablation Study, page 8. The paper explicitly states the binary F1 score achieved."
+      },
+      {
+        "id": 28,
+        "text": "Future work extends to other head-and-neck malignancies and longitudinal imaging.",
+        "poster_quote": "Future work extends to other head-and-neck malignancies and longitudinal imaging.",
+        "label": "supported",
+        "paper_evidence": "Future work will explore extending the proposed topology-aware design to other head-and-neck and thoracic malignancies, as well as integrating longitudinal imaging and follow-up reports to enable dynamic tumor progression modeling.",
+        "reason": "Section VI Conclusion, page 12. The paper explicitly describes future work extending to other malignancies and longitudinal imaging."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Accurate T-staging guides laryngopharyngeal cancer treatment.\\\", \\\"poster_quote\\\": \\\"Accurate T-staging guides laryngopharyngeal cancer treatment, but CT invasion patterns are complex.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"CT invasion patterns are complex.\\\", \\\"poster_quote\\\": \\\"Accurate T-staging guides laryngopharyngeal cancer treatment, but CT invasion patterns are complex.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"The proposed framework unites organ-level CT context with radiology reports.\\\", \\\"poster_quote\\\": \\\"We propose an anatomy-aware multimodal framework that unites organ-level CT context with radiology reports.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"The proposed framework builds an organ graph, aligns each organ with report text, and injects organ-specific invasion cues.\\\", \\\"poster_quote\\\": \\\"Unlike global fusion, it builds an organ graph, aligns each organ with report text, then injects organ-specific invasion cues.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"A pre-trained segmentation model yields masks for 7 structures: three primary sites and four invasion targets.\\\", \\\"poster_quote\\\": \\\"A pre-trained segmentation model yields masks for 7 structures: three primary sites and four invasion targets.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"A Swin Transformer extracts one feature per masked organ.\\\", \\\"poster_quote\\\": \\\"A Swin Transformer extracts one feature per masked organ.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Edges link primary sites to each other and to their targets.\\\", \\\"poster_quote\\\": \\\"Edges link primary sites to each other and to their targets, and GAT message passing highlights relevant invasion relationships.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"GAT message passing highlights relevant invasion relationships.\\\", \\\"poster_quote\\\": \\\"Edges link primary sites to each other and to their targets, and GAT message passing highlights relevant invasion relationships.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Binary macro F1 rises from 58.76 (whole-volume baseline) to 83.96 ± 0.50 (full model).\\\", \\\"poster_quote\\\": \\\"Binary macro F1 rises from 58.76 (whole-volume baseline) to 83.96 ± 0.50 (full model)\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Three-class macro F1 reaches 64.53 ± 0.70, with the smallest variance.\\\", \\\"poster_quote\\\": \\\"Three-class macro F1 reaches 64.53 ± 0.70, with the smallest variance\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"AOG gives 77.76 internal F1, +3.85% over the strongest topology baseline.\\\", \\\"poster_quote\\\": \\\"AOG gives 77.76 internal F1, +3.85% over the strongest topology baseline\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"OCA reaches 81.93 internal F1 versus 75.45 for Global+Attention.\\\", \\\"poster_quote\\\": \\\"OCA reaches 81.93 internal F1 versus 75.45 for Global+Attention\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Reports are not shortcuts: of 147 reports describing thyroid-cartilage invasion, 30.6% are pathologically early-stage.\\\", \\\"poster_quote\\\": \\\"Reports are not shortcuts: of 147 reports describing thyroid-cartilage invasion, 30.6% are pathologically early-stage.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Failure cases mostly reflect CT-report-pathology discordance, not misalignment, and are shared with radiologists.\\\", \\\"poster_quote\\\": \\\"Failure cases mostly reflect CT-report-pathology discordance, not misalignment, and are shared with radiologists.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Image-only AOG already works, so predictions stay image-grounded.\\\", \\\"poster_quote\\\": \\\"Image-only AOG already works, so predictions stay image-grounded.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"OCA encodes reports with BioBERT and lets each organ node query report tokens.\\\", \\\"poster_quote\\\": \\\"OCA encodes reports with BioBERT and lets each organ node query report tokens, giving fine-grained organ-level image-text interaction.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"REG uses an LLM to extract explicitly invaded organs, adding a text node linked to primary sites and those organs.\\\", \\\"poster_quote\\\": \\\"REG uses an LLM to extract explicitly invaded organs, adding a text node linked to primary sites and those organs.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"The thyroid-focused model reaches 0.716 internal F1 versus 0.588 for global CT.\\\", \\\"poster_quote\\\": \\\"Organ-focused analysis pays off: the thyroid-focused model reaches 0.716 internal F1 versus 0.588 for global CT.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Tumors spread from a primary site into neighboring organs, so staging depends on invasion patterns, not the tumor alone.\\\", \\\"poster_quote\\\": \\\"Tumors spread from a primary site into neighboring organs, so staging depends on invasion patterns, not the tumor alone.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"This is the first multimodal laryngopharyngeal T-staging framework, annotation-free without manual tumor masks.\\\", \\\"poster_quote\\\": \\\"First multimodal laryngopharyngeal T-staging framework, annotation-free without manual tumor masks\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"T-staging is reframed as prediction over an organ graph of inter-organ invasion.\\\", \\\"poster_quote\\\": \\\"T-staging reframed as prediction over an organ graph of inter-organ invasion\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"The framework is validated on 656 patients from four hospitals, in binary and three-class settings.\\\", \\\"poster_quote\\\": \\\"Validated on 656 patients from four hospitals, binary and three-class settings\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"The dataset includes 656 patients with paired reports, 439 from FUZH for 5-fold cross-validation and three cohorts as external test.\\\", \\\"poster_quote\\\": \\\"We curate the largest CT-based laryngopharyngeal T-staging set: 656 patients with paired reports, 439 from FUZH for 5-fold cross-validation and three cohorts as external test.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Labels come from pathology (AJCC 8th), never from reports.\\\", \\\"poster_quote\\\": \\\"Labels come from pathology (AJCC 8th), never from reports.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"The predictions match or exceed radiologist assessments.\\\", \\\"poster_quote\\\": \\\"Our predictions match or exceed radiologist assessments.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Modeling anatomical topology, organ-level alignment, and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines.\\\", \\\"poster_quote\\\": \\\"Modeling anatomical topology, organ-level alignment and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines, with 83.96 binary F1 and better interpretability.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"The binary F1 score achieved is 83.96.\\\", \\\"poster_quote\\\": \\\"Modeling anatomical topology, organ-level alignment and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines, with 83.96 binary F1 and better interpretability.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Future work extends to other head-and-neck malignancies and longitudinal imaging.\\\", \\\"poster_quote\\\": \\\"Future work extends to other head-and-neck malignancies and longitudinal imaging.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Accurate T-staging in laryngopharyngeal cancer is pivotal for clinical decision-making, as treatment strategies differ markedly between T stages.\\\",\\n      \\\"reason\\\": \\\"Section I Introduction, page 1. The paper explicitly states the importance of accurate T-staging for guiding treatment strategies.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.\\\",\\n      \\\"reason\\\": \\\"Section I Introduction, page 1. The paper describes the complexity of CT invasion patterns and the challenges in staging accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To address these issues, we propose an anatomy-aware multimodal framework that integrates organ-level CT context and radiology reports into a unified representation for laryngopharyngeal T-staging.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper explicitly states that the framework unites organ-level CT context with radiology reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The framework first constructs an Anatomy-Structured Organ Graph (AOG) that captures invasion patterns between primary sites and surrounding organs, then performs Organ-Anchored Cross-Modal Alignment (OCA) so that each organ node aggregates textual evidence from the radiology report, and finally refines this graph representation by injecting organ-specific invasion cues extracted from the report via Report-Enhanced Graph-Refinement (REG).\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper explicitly describes the three components of the framework.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features, taking advantage of the relatively consistent appearance of anatomical structures.\\\",\\n      \\\"reason\\\": \\\"Section III.B Anatomy-Structured Organ Graph, page 4. The paper confirms the use of a pre-trained segmentation model for seven structures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To extract organ-specific features, we adopt a Swin Transformer backbone pre-trained on medical images. For each organ mask Mk, we obtain its feature representation through: fk = F(Ii ⊙ Mk).\\\",\\n      \\\"reason\\\": \\\"Section III.B Anatomy-Structured Organ Graph, page 4. The paper explicitly states that a Swin Transformer extracts features for each masked organ.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Ep represents connections between primary sites: Ep = {(i, j)|i, j ∈ P, i ≠ j} and Et denotes connections between primary sites and their potential invasion targets: Et = {(i, j)|i ∈ P, j ∈ T}.\\\",\\n      \\\"reason\\\": \\\"Section III.B Anatomy-Structured Organ Graph, page 4. The paper explicitly describes the edge connections between primary sites and their targets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Through this graph-based feature refinement, organ representations are enhanced by incorporating both local anatomical context and global invasion patterns.\\\",\\n      \\\"reason\\\": \\\"Section III.B Anatomy-Structured Organ Graph, page 5. The paper confirms that GAT message passing highlights relevant invasion relationships.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The baseline model, which directly processes the whole CT volume for prediction without any anatomical guidance or textual information, achieves only 58.76% macro F1-scores in binary settings. Incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 83.96% in binary settings.\\\",\\n      \\\"reason\\\": \\\"Section IV.D Ablation Study, page 8. The paper provides the binary macro F1 scores for the baseline and full model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Finally, incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 64.53% in three-class settings, indicating that the structured parsing of invasion information from reports further enhances the graph-based representation.\\\",\\n      \\\"reason\\\": \\\"Section IV.D Ablation Study, page 8. The paper provides the three-class macro F1 score and its variance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our method achieves significant improvements over all baselines, with F1 scores of 77.76% on internal tests. This represents improvements of 3.85% over the strongest baseline (Fully-Connected Graph) in F1 score.\\\",\\n      \\\"reason\\\": \\\"Section IV.F Superiority of AOG, page 11. The paper explicitly states the internal F1 score and the improvement over the strongest baseline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For internal testing, our method achieves the highest F1 score of 81.93%, surpassing the Global+Attention baseline by 6.48%.\\\",\\n      \\\"reason\\\": \\\"Section IV.G Superiority of OCA, page 11. The paper provides the internal F1 score for OCA and the comparison to Global+Attention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Of 147 reports with positive invasion descriptions, 45 (30.6%) are from pathologically confirmed early-stage (T1–T2) patients.\\\",\\n      \\\"reason\\\": \\\"Section V Discussion, page 12. The paper explicitly states the percentage of early-stage cases among reports describing thyroid cartilage invasion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Over-staging (9/16 cases, 56%): the model predicted T3–T4 for pathologically confirmed T1–T2 cases. Under-staging (7/16 cases, 44%): the model predicted T1–T2 for pathologically confirmed T3–T4 cases.\\\",\\n      \\\"reason\\\": \\\"Section IV.H Clinical Validation, page 10. The paper describes failure cases reflecting CT-report-pathology discordance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Image-only AOG already works, so predictions stay image-grounded.\\\",\\n      \\\"reason\\\": \\\"Section IV.D Ablation Study, page 8. The paper confirms that the image-only AOG achieves 77.96% F1, showing predictions are image-grounded.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Given a radiology report Ri, we first tokenize it into a sequence: Ri → {w1, w2, ..., wL}. These tokens are then processed through the language model to obtain contextualized representations: T = E({w1, w2, ..., wL}).\\\",\\n      \\\"reason\\\": \\\"Section III.C Organ-Anchored Cross-Modal Alignment, page 5. The paper describes encoding reports with BioBERT and querying tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, we design a Report-Enhanced Graph-Refinement (REG) module that reuses the global report representation as a text node in the graph, employs a large language model (LLM) to identify which organs are explicitly described as invaded in the report, and connects this text node only to primary sites and to those invaded organs.\\\",\\n      \\\"reason\\\": \\\"Section III.D Report-Enhanced Graph-Refinement, page 6. The paper explicitly describes the REG module's functionality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Particularly, the thyroid-focused model demonstrates the strongest performance, achieving average F1-scores of 0.716 (internal) and 0.582 (external), significantly surpassing the global baseline’s 0.588 (internal) and 0.436 (external).\\\",\\n      \\\"reason\\\": \\\"Section IV.D Ablation Study, page 9. The paper provides the internal F1 score for the thyroid-focused model and the comparison to global CT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Tumors typically arise from a primary site and extend into neighboring organs, so staging depends more on this invasion pattern than the tumor in isolation.\\\",\\n      \\\"reason\\\": \\\"Section I Introduction, page 1. The paper explicitly states that staging depends on invasion patterns rather than the tumor alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose, to our knowledge, the first multimodal laryngopharyngeal cancer T-staging framework that constructs an organ-level graph from pre-trained organ segmentations and integrates paired radiology reports without requiring manual tumor masks.\\\",\\n      \\\"reason\\\": \\\"Section III Methods, page 4. The paper explicitly claims this is the first multimodal framework for laryngopharyngeal T-staging.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We cast laryngopharyngeal cancer T-staging as prediction over an anatomy-structured organ graph that combines CT-derived organ features with organ-level textual cues.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper explicitly describes reframing T-staging as prediction over an organ graph.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We conduct extensive experiments on a cohort of 656 patients from four hospitals (to our knowledge, the largest laryngopharyngeal T-staging dataset with paired CT and radiology reports), in both binary (T1–T2 vs. T3–T4) and three-class settings.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper explicitly states the validation on 656 patients in binary and three-class settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our dataset consists of four cohorts: (1) Fudan University Zhongshan Hospital (FUZH) as the primary cohort with 439 patients, each with contrast-enhanced CT scans and corresponding radiology reports; (2) Chang Gung Memorial Hospital (CGMH) with 25 cases; (3) Eye & ENT Hospital of Fudan University (EENT) with 87 cases; and (4) The Cancer Genome Atlas (TCGA) with 105 cases.\\\",\\n      \\\"reason\\\": \\\"Section IV.A Dataset, page 7. The paper explicitly describes the dataset composition and split.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The ground-truth T-stage labels in our dataset are derived from pathological confirmation following AJCC 8th edition criteria, not from CT reports.\\\",\\n      \\\"reason\\\": \\\"Section IV.A Dataset, page 7. The paper explicitly states that labels come from pathology, not reports.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The proposed method demonstrates competitive performance with the radiologists in both experimental settings.\\\",\\n      \\\"reason\\\": \\\"Section IV.H Clinical Validation, page 10. The paper explicitly states that predictions match or exceed radiologist assessments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Modeling anatomical topology, organ-level alignment, and clinical invasion knowledge yields consistent gains over unimodal and multimodal baselines.\\\",\\n      \\\"reason\\\": \\\"Abstract, page 1. The paper explicitly states the consistent gains achieved by the framework.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Incorporating REG on top of both AOG and OCA yields the best overall performance, with macro F1-scores of 83.96% in binary settings.\\\",\\n      \\\"reason\\\": \\\"Section IV.D Ablation Study, page 8. The paper explicitly states the binary F1 score achieved.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Future work will explore extending the proposed topology-aware design to other head-and-neck and thoracic malignancies, as well as integrating longitudinal imaging and follow-up reports to enable dynamic tumor progression modeling.\\\",\\n      \\\"reason\\\": \\\"Section VI Conclusion, page 12. The paper explicitly describes future work extending to other malignancies and longitudinal imaging.\\\"\\n    }\\n  ]\\n}\"]"
+}

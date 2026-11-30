@@ -1,0 +1,304 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": "26 claims without verdict",
+  "tokens_in": 22511,
+  "tokens_out": 3308,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "T-staging in laryngopharyngeal cancer is hard due to complex invasion.",
+        "poster_quote": "T-staging in laryngopharyngeal cancer is hard due to complex invasion.",
+        "label": "supported",
+        "paper_evidence": "Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.",
+        "reason": "Section I Introduction, page 2. The paper explicitly mentions the complexity of tumor invasion patterns as a challenge for T-staging."
+      },
+      {
+        "id": 2,
+        "text": "Current methods ignore reports or anatomy.",
+        "poster_quote": "Current methods ignore reports or anatomy.",
+        "label": "supported",
+        "paper_evidence": "Recent computer-aided approaches face two key challenges: 1) Structural relationship modeling: existing methods underrepresent anatomically structured patterns of tumor invasion, as they either process whole CT volumes without tumor-specific anatomical constraints or rely on labor-intensive tumor segmentation. 2) Fine-grained cross-modal alignment: while radiology reports contain organ-specific invasion details, current methods that apply global feature fusion struggle to accurately align individual anatomical structures with their corresponding textual descriptions.",
+        "reason": "Section I Introduction, page 1. The paper explicitly states that current methods ignore anatomical constraints and fail to align textual descriptions with anatomical structures."
+      },
+      {
+        "id": 3,
+        "text": "Our framework uses CT and reports without manual segmentation.",
+        "poster_quote": "Our framework uses CT and reports without manual segmentation.",
+        "label": "supported",
+        "paper_evidence": "We propose, to our knowledge, the first multimodal laryngopharyngeal cancer T-staging framework that constructs an organ-level graph from pre-trained organ segmentations and integrates paired radiology reports without requiring manual tumor masks, making it practical for full 3D volumes in routine clinical workflows.",
+        "reason": "Section III Methods, page 4. The paper explicitly states that the framework uses CT and reports without manual segmentation."
+      },
+      {
+        "id": 4,
+        "text": "Biopsy is invasive.",
+        "poster_quote": "Biopsy is invasive.",
+        "label": "supported",
+        "paper_evidence": "Although the current reference standard relies on biopsy-derived pathology, this process is invasive and time-consuming.",
+        "reason": "Section I Introduction, page 2. The paper explicitly describes biopsy as invasive."
+      },
+      {
+        "id": 5,
+        "text": "CT-based staging is subjective and labor-intensive, limiting clinical scalability.",
+        "poster_quote": "CT-based staging is subjective and labor-intensive, limiting clinical scalability.",
+        "label": "supported",
+        "paper_evidence": "Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.",
+        "reason": "Section I Introduction, page 2. The paper explicitly mentions the labor-intensive and subjective nature of CT-based staging."
+      },
+      {
+        "id": 6,
+        "text": "We build an organ graph from CT.",
+        "poster_quote": "We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.",
+        "label": "supported",
+        "paper_evidence": "To capture the characteristic pattern of tumor spread in laryngopharyngeal cancer, we first construct an Anatomy-Structured Organ Graph (AOG) that explicitly models spatial relationships among key laryngopharyngeal structures.",
+        "reason": "Section III Methods, page 3. The paper explicitly describes the construction of an organ graph from CT."
+      },
+      {
+        "id": 7,
+        "text": "We align the organ graph with report text per organ.",
+        "poster_quote": "We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.",
+        "label": "supported",
+        "paper_evidence": "OCA provides cross-modal interaction at the organ level: each organ node derived from CT serves as a query over the radiology report and selectively aggregates fine-grained textual evidence that is most relevant to its appearance, location, and suspected involvement, yielding text-enhanced organ representations while keeping the anatomy-guided graph topology unchanged.",
+        "reason": "Section III Methods, page 5. The paper explicitly describes aligning the organ graph with report text per organ."
+      },
+      {
+        "id": 8,
+        "text": "We refine the organ graph using LLM-parsed invasion cues.",
+        "poster_quote": "We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.",
+        "label": "supported",
+        "paper_evidence": "Specifically, we design a Report-Enhanced Graph-Refinement (REG) module that reuses the global report representation as a text node in the graph, employs a large language model (LLM) to identify which organs are explicitly described as invaded in the report, and connects this text node only to primary sites and to those invaded organs, while keeping the original organ–organ edges unchanged.",
+        "reason": "Section III Methods, page 6. The paper explicitly describes refining the organ graph using LLM-parsed invasion cues."
+      },
+      {
+        "id": 9,
+        "text": "The final graph feeds a GNN for T-stage prediction.",
+        "poster_quote": "Final graph feeds a GNN for T-stage prediction.",
+        "label": "supported",
+        "paper_evidence": "The resulting multimodal organ graph is then fed into a graph neural network that jointly exploits anatomical and report-derived information to predict laryngopharyngeal T-stage.",
+        "reason": "Section III Methods, page 6. The paper explicitly states that the final graph feeds a GNN for T-stage prediction."
+      },
+      {
+        "id": 10,
+        "text": "The AOG uses pre-trained organ segmentation to model spatial relationships.",
+        "poster_quote": "The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.",
+        "label": "supported",
+        "paper_evidence": "Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features, taking advantage of the relatively consistent appearance of anatomical structures.",
+        "reason": "Section III Methods, page 3. The paper explicitly states that the AOG uses pre-trained organ segmentation to model spatial relationships."
+      },
+      {
+        "id": 11,
+        "text": "OCA enables organ nodes to selectively aggregate textual evidence.",
+        "poster_quote": "The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 12,
+        "text": "REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.",
+        "poster_quote": "The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 13,
+        "text": "Our method hits 80.83% F1 internally (binary).",
+        "poster_quote": "Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 14,
+        "text": "Our method beats MMI with 77.59% F1 internally (binary).",
+        "poster_quote": "Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 15,
+        "text": "Our method achieves 76.46% F1 externally (binary).",
+        "poster_quote": "Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 16,
+        "text": "AOG→OCA→REG boosts F1 to 83.96% internally (binary).",
+        "poster_quote": "Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 17,
+        "text": "Our method achieves 61.43% F1 internally (three-class).",
+        "poster_quote": "Three-class: 61.43% F1 internal, 60.27% external",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 18,
+        "text": "Our method achieves 60.27% F1 externally (three-class).",
+        "poster_quote": "Three-class: 61.43% F1 internal, 60.27% external",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 19,
+        "text": "Our method matches radiologist performance with 76.25% F1 vs 76.16% F1.",
+        "poster_quote": "Matches radiologist: 76.25% F1 vs 76.16%",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 20,
+        "text": "AOG represents Anatomy-Structured Organ Graph.",
+        "poster_quote": "AOG: organ graph from pre-trained segmentation",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 21,
+        "text": "OCA represents Organ-Anchored Cross-Modal Alignment.",
+        "poster_quote": "OCA: organ nodes query report text",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 22,
+        "text": "REG represents Report-Enhanced Graph Refinement.",
+        "poster_quote": "REG: injects LLM-parsed invasion as text node",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 23,
+        "text": "Our method is robust to organ mask noise with a 2.8% F1 drop.",
+        "poster_quote": "Robust to organ mask noise (2.8% F1 drop) and report variation (≤1.7% F1 change).",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 24,
+        "text": "Our method is robust to report variation with ≤1.7% F1 change.",
+        "poster_quote": "Robust to organ mask noise (2.8% F1 drop) and report variation (≤1.7% F1 change).",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 25,
+        "text": "Reports don’t encode T-stage: 30.6% early cases mention cartilage invasion.",
+        "poster_quote": "Reports don’t encode T-stage: 30.6% early cases mention cartilage invasion.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 26,
+        "text": "Failure cases reflect CT limits: over/under-staging.",
+        "poster_quote": "Failure cases reflect CT limits: over/under-staging",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 27,
+        "text": "OCA attention aligns with clinical reasoning.",
+        "poster_quote": "OCA attention aligns with clinical reasoning",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 28,
+        "text": "First annotation-free, anatomy-guided multimodal T-staging framework.",
+        "poster_quote": "First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 29,
+        "text": "Our framework uses 656 patients across 4 centers.",
+        "poster_quote": "First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 30,
+        "text": "Our framework reframes staging as graph prediction over organ invasion patterns.",
+        "poster_quote": "First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 31,
+        "text": "Our framework is validated in binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings.",
+        "poster_quote": "First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 32,
+        "text": "Our framework shows consistent gains over baselines.",
+        "poster_quote": "First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 33,
+        "text": "Our anatomy-aware fusion matches radiologists and offers interpretability.",
+        "poster_quote": "Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 34,
+        "text": "Future work includes extending to other cancers.",
+        "poster_quote": "Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 35,
+        "text": "Future work includes adding longitudinal data.",
+        "poster_quote": "Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 36,
+        "text": "Future work includes building uncertainty-aware fusion.",
+        "poster_quote": "Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"T-staging in laryngopharyngeal cancer is hard due to complex invasion.\\\", \\\"poster_quote\\\": \\\"T-staging in laryngopharyngeal cancer is hard due to complex invasion.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Current methods ignore reports or anatomy.\\\", \\\"poster_quote\\\": \\\"Current methods ignore reports or anatomy.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Our framework uses CT and reports without manual segmentation.\\\", \\\"poster_quote\\\": \\\"Our framework uses CT and reports without manual segmentation.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Biopsy is invasive.\\\", \\\"poster_quote\\\": \\\"Biopsy is invasive.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"CT-based staging is subjective and labor-intensive, limiting clinical scalability.\\\", \\\"poster_quote\\\": \\\"CT-based staging is subjective and labor-intensive, limiting clinical scalability.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"We build an organ graph from CT.\\\", \\\"poster_quote\\\": \\\"We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"We align the organ graph with report text per organ.\\\", \\\"poster_quote\\\": \\\"We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"We refine the organ graph using LLM-parsed invasion cues.\\\", \\\"poster_quote\\\": \\\"We build an organ graph from CT, align it with report text per organ, then refine using LLM-parsed invasion cues.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"The final graph feeds a GNN for T-stage prediction.\\\", \\\"poster_quote\\\": \\\"Final graph feeds a GNN for T-stage prediction.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The AOG uses pre-trained organ segmentation to model spatial relationships.\\\", \\\"poster_quote\\\": \\\"The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"OCA enables organ nodes to selectively aggregate textual evidence.\\\", \\\"poster_quote\\\": \\\"The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.\\\", \\\"poster_quote\\\": \\\"The AOG uses pre-trained organ segmentation to model spatial relationships; OCA enables organ nodes to selectively aggregate textual evidence; REG injects LLM-parsed invasion statements as a text node without discarding anatomy-based risk edges.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Our method hits 80.83% F1 internally (binary).\\\", \\\"poster_quote\\\": \\\"Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Our method beats MMI with 77.59% F1 internally (binary).\\\", \\\"poster_quote\\\": \\\"Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Our method achieves 76.46% F1 externally (binary).\\\", \\\"poster_quote\\\": \\\"Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"AOG→OCA→REG boosts F1 to 83.96% internally (binary).\\\", \\\"poster_quote\\\": \\\"Our method hits 80.83% F1 internally (binary), beats MMI (77.59%). Externally: 76.46% F1. Ablation: AOG→OCA→REG boosts F1 to 83.96%.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Our method achieves 61.43% F1 internally (three-class).\\\", \\\"poster_quote\\\": \\\"Three-class: 61.43% F1 internal, 60.27% external\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Our method achieves 60.27% F1 externally (three-class).\\\", \\\"poster_quote\\\": \\\"Three-class: 61.43% F1 internal, 60.27% external\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Our method matches radiologist performance with 76.25% F1 vs 76.16% F1.\\\", \\\"poster_quote\\\": \\\"Matches radiologist: 76.25% F1 vs 76.16%\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"AOG represents Anatomy-Structured Organ Graph.\\\", \\\"poster_quote\\\": \\\"AOG: organ graph from pre-trained segmentation\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"OCA represents Organ-Anchored Cross-Modal Alignment.\\\", \\\"poster_quote\\\": \\\"OCA: organ nodes query report text\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"REG represents Report-Enhanced Graph Refinement.\\\", \\\"poster_quote\\\": \\\"REG: injects LLM-parsed invasion as text node\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Our method is robust to organ mask noise with a 2.8% F1 drop.\\\", \\\"poster_quote\\\": \\\"Robust to organ mask noise (2.8% F1 drop) and report variation (≤1.7% F1 change).\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Our method is robust to report variation with ≤1.7% F1 change.\\\", \\\"poster_quote\\\": \\\"Robust to organ mask noise (2.8% F1 drop) and report variation (≤1.7% F1 change).\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Reports don’t encode T-stage: 30.6% early cases mention cartilage invasion.\\\", \\\"poster_quote\\\": \\\"Reports don’t encode T-stage: 30.6% early cases mention cartilage invasion.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Failure cases reflect CT limits: over/under-staging.\\\", \\\"poster_quote\\\": \\\"Failure cases reflect CT limits: over/under-staging\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"OCA attention aligns with clinical reasoning.\\\", \\\"poster_quote\\\": \\\"OCA attention aligns with clinical reasoning\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework.\\\", \\\"poster_quote\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Our framework uses 656 patients across 4 centers.\\\", \\\"poster_quote\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Our framework reframes staging as graph prediction over organ invasion patterns.\\\", \\\"poster_quote\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Our framework is validated in binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings.\\\", \\\"poster_quote\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Our framework shows consistent gains over baselines.\\\", \\\"poster_quote\\\": \\\"First annotation-free, anatomy-guided multimodal T-staging framework. Uses 656 patients across 4 centers. Reframes staging as graph prediction over organ invasion patterns. Validated in both binary (T1-T2 vs T3-T4) and three-class (T1, T2, T3-T4) settings, showing consistent gains over baselines.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Our anatomy-aware fusion matches radiologists and offers interpretability.\\\", \\\"poster_quote\\\": \\\"Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Future work includes extending to other cancers.\\\", \\\"poster_quote\\\": \\\"Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Future work includes adding longitudinal data.\\\", \\\"poster_quote\\\": \\\"Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Future work includes building uncertainty-aware fusion.\\\", \\\"poster_quote\\\": \\\"Our anatomy-aware fusion matches radiologists and offers interpretability. Future: extend to other cancers, add longitudinal data, and build uncertainty-aware fusion.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\\"id\\\": 1, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.\\\", \\\"reason\\\": \\\"Section I Introduction, page 2. The paper explicitly mentions the complexity of tumor invasion patterns as a challenge for T-staging.\\\"},\\n    {\\\"id\\\": 2, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Recent computer-aided approaches face two key challenges: 1) Structural relationship modeling: existing methods underrepresent anatomically structured patterns of tumor invasion, as they either process whole CT volumes without tumor-specific anatomical constraints or rely on labor-intensive tumor segmentation. 2) Fine-grained cross-modal alignment: while radiology reports contain organ-specific invasion details, current methods that apply global feature fusion struggle to accurately align individual anatomical structures with their corresponding textual descriptions.\\\", \\\"reason\\\": \\\"Section I Introduction, page 1. The paper explicitly states that current methods ignore anatomical constraints and fail to align textual descriptions with anatomical structures.\\\"},\\n    {\\\"id\\\": 3, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"We propose, to our knowledge, the first multimodal laryngopharyngeal cancer T-staging framework that constructs an organ-level graph from pre-trained organ segmentations and integrates paired radiology reports without requiring manual tumor masks, making it practical for full 3D volumes in routine clinical workflows.\\\", \\\"reason\\\": \\\"Section III Methods, page 4. The paper explicitly states that the framework uses CT and reports without manual segmentation.\\\"},\\n    {\\\"id\\\": 4, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Although the current reference standard relies on biopsy-derived pathology, this process is invasive and time-consuming.\\\", \\\"reason\\\": \\\"Section I Introduction, page 2. The paper explicitly describes biopsy as invasive.\\\"},\\n    {\\\"id\\\": 5, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Direct CT-based T-staging is therefore attractive as a non-invasive and rapid alternative, but manually reviewing an entire 3-D CT volume remains labor-intensive and subjective: radiologists must track the tumor across tens of axial slices and judge its extension into adjacent organs, and staging accuracy can suffer, especially in borderline cases.\\\", \\\"reason\\\": \\\"Section I Introduction, page 2. The paper explicitly mentions the labor-intensive and subjective nature of CT-based staging.\\\"},\\n    {\\\"id\\\": 6, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"To capture the characteristic pattern of tumor spread in laryngopharyngeal cancer, we first construct an Anatomy-Structured Organ Graph (AOG) that explicitly models spatial relationships among key laryngopharyngeal structures.\\\", \\\"reason\\\": \\\"Section III Methods, page 3. The paper explicitly describes the construction of an organ graph from CT.\\\"},\\n    {\\\"id\\\": 7, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"OCA provides cross-modal interaction at the organ level: each organ node derived from CT serves as a query over the radiology report and selectively aggregates fine-grained textual evidence that is most relevant to its appearance, location, and suspected involvement, yielding text-enhanced organ representations while keeping the anatomy-guided graph topology unchanged.\\\", \\\"reason\\\": \\\"Section III Methods, page 5. The paper explicitly describes aligning the organ graph with report text per organ.\\\"},\\n    {\\\"id\\\": 8, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Specifically, we design a Report-Enhanced Graph-Refinement (REG) module that reuses the global report representation as a text node in the graph, employs a large language model (LLM) to identify which organs are explicitly described as invaded in the report, and connects this text node only to primary sites and to those invaded organs, while keeping the original organ–organ edges unchanged.\\\", \\\"reason\\\": \\\"Section III Methods, page 6. The paper explicitly describes refining the organ graph using LLM-parsed invasion cues.\\\"},\\n    {\\\"id\\\": 9, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"The resulting multimodal organ graph is then fed into a graph neural network that jointly exploits anatomical and report-derived information to predict laryngopharyngeal T-stage.\\\", \\\"reason\\\": \\\"Section III Methods, page 6. The paper explicitly states that the final graph feeds a GNN for T-stage prediction.\\\"},\\n    {\\\"id\\\": 10, \\\"label\\\": \\\"supported\\\", \\\"paper_evidence\\\": \\\"Rather than operating on whole CT volumes or relying on manual tumor delineation, AOG leverages a publicly available pre-trained organ segmentation model [15] to obtain reliable organ-specific features, taking advantage of the relatively consistent appearance of anatomical structures.\\\", \\\"reason\\\": \\\"Section III Methods, page 3. The paper explicitly states that the AOG uses pre-trained organ segmentation to model spatial relationships.\\\"}\\n  ]\\n}\"]"
+}

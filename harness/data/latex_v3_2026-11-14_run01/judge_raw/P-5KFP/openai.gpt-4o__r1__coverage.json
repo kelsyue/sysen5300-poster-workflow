@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7673,
+  "tokens_out": 791,
+  "tokens_cached": 1152,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.",
+        "reason": "The poster accurately describes the entanglement issue in transformer KV caches, matching the paper's explanation of the research problem."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "SMem encodes each block independently and reads the rows by cross-attention. Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path.",
+        "reason": "The poster correctly outlines the SMem architecture, including independent block encoding and cross-attention, as described in the paper."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.",
+        "reason": "The poster mentions the FineWeb-Edu dataset and token budgets, aligning with the paper's description of the dataset used for pretraining."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.",
+        "reason": "The poster describes the pretraining setup, including matched parameters and token budgets, consistent with the paper's experimental setup."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.",
+        "reason": "The poster correctly reports SMem's superior needle retrieval performance at 4× training context length, matching the paper's primary result."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.",
+        "reason": "The poster includes the perplexity gap and its range, consistent with one of the secondary results described in the paper."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.",
+        "reason": "The poster mentions comparisons to baseline models, including CEPE-style readers and RoPE transformers, aligning with the paper's description of baselines."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Dropping prefix entanglement costs little perplexity and buys a cache that composes and deletes exactly, with no approximation error to bound.",
+        "reason": "The poster summarizes the conclusion that SMem achieves exact context reuse and deletion while maintaining comparable perplexity, consistent with the paper."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "SMem is a pretraining-time choice, not a retrofit. The RoPE transformer leads all arms; the composite has a single seed at 410M.",
+        "reason": "The poster mentions SMem's pretraining-time requirement and recipe sensitivity, matching the paper's discussion of limitations."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.\",\n      \"reason\": \"The poster accurately describes the entanglement issue in transformer KV caches, matching the paper's explanation of the research problem.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"SMem encodes each block independently and reads the rows by cross-attention. Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path.\",\n      \"reason\": \"The poster correctly outlines the SMem architecture, including independent block encoding and cross-attention, as described in the paper.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.\",\n      \"reason\": \"The poster mentions the FineWeb-Edu dataset and token budgets, aligning with the paper's description of the dataset used for pretraining.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.\",\n      \"reason\": \"The poster describes the pretraining setup, including matched parameters and token budgets, consistent with the paper's experimental setup.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.\",\n      \"reason\": \"The poster correctly reports SMem's superior needle retrieval performance at 4× training context length, matching the paper's primary result.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.\",\n      \"reason\": \"The poster includes the perplexity gap and its range, consistent with one of the secondary results described in the paper.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.\",\n      \"reason\": \"The poster mentions comparisons to baseline models, including CEPE-style readers and RoPE transformers, aligning with the paper's description of baselines.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Dropping prefix entanglement costs little perplexity and buys a cache that composes and deletes exactly, with no approximation error to bound.\",\n      \"reason\": \"The poster summarizes the conclusion that SMem achieves exact context reuse and deletion while maintaining comparable perplexity, consistent with the paper.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"SMem is a pretraining-time choice, not a retrofit. The RoPE transformer leads all arms; the composite has a single seed at 410M.\",\n      \"reason\": \"The poster mentions SMem's pretraining-time requirement and recipe sensitivity, matching the paper's discussion of limitations.\"\n    }\n  }\n}\n```"
+}

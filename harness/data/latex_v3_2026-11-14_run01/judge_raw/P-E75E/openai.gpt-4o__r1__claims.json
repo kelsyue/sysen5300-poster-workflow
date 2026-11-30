@@ -1,0 +1,344 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 24350,
+  "tokens_out": 6300,
+  "tokens_cached": 10624,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "MaxKernel is a multi-agent system that writes high-performance TPU kernels using LLMs and compiler feedback.",
+        "poster_quote": "MaxKernel is a multi-agent system that writes high-performance TPU kernels using LLMs and compiler feedback, a task that normally demands deep hardwarelevel expertise.",
+        "label": "supported",
+        "paper_evidence": "Designing and authoring high-performance custom kernels for accelerators is a complex task that requires deep hardware-level expertise. Large Language Models (LLM) can be leveraged together with real-time compiler feedback to build agentic systems for kernel generation.",
+        "reason": "Section 1 Introduction explicitly states that MaxKernel uses LLMs and compiler feedback for high-performance kernel generation."
+      },
+      {
+        "id": 2,
+        "text": "MaxKernel offers human-in-the-loop, autonomous, and graph-search modes over shared sub-agents.",
+        "poster_quote": "It offers human-in-the-loop, autonomous, and graph-search modes over shared sub-agents.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel supports three distinct orchestration paradigms: Human-in-the-Loop (HITL), Autonomous Loop Pipeline, and Graph-Based Autonomous Search. This enables developers to dynamically trade off between manual architectural control, rapid automated iteration, and broad formal design-space exploration.",
+        "reason": "Section 1 Introduction confirms the three modes and their shared sub-agents."
+      },
+      {
+        "id": 3,
+        "text": "The autonomous mode runs a metric/trace-driven optimization loop.",
+        "poster_quote": "The autonomous mode runs a metric/trace-driven optimization loop.",
+        "label": "supported",
+        "paper_evidence": "The autonomous workflow is characterized by the following mechanisms: Iterative Refinement Cycle: The orchestrator continuously loops through a strict sequence of sub-tasks: Plan Generation → Implementation → Compilation Validation → Test Execution → Autotuning → Profiling.",
+        "reason": "Section 2.4 describes the metric/trace-driven optimization loop in the autonomous mode."
+      },
+      {
+        "id": 4,
+        "text": "Graph-based search scales the optimization loop to global design-space exploration.",
+        "poster_quote": "Graph-based search scales it to global design-space exploration.",
+        "label": "supported",
+        "paper_evidence": "Graph-Based Autonomous Search encapsulates the Auto Agent within a broader search algorithm. The kernel generation process is modeled as a formal search problem where the orchestrator maintains a SearchGraph.",
+        "reason": "Section 2.5 confirms that graph-based search scales the optimization loop to global exploration."
+      },
+      {
+        "id": 5,
+        "text": "MaxKernel matches expert hand-tuned baselines on JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models.",
+        "poster_quote": "On JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models it matches expert hand-tuned baselines and delivers significant gains.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel successfully bridges the gap between static LLM code generation and high-performance kernel engineering, achieving a 1.58× geometric mean speedup across the JAXBench workloads. Furthermore, on the eight production kernels where human-written kernels exist, MaxKernel achieves a 2.32× geometric mean speedup over the reference code, outperforming human-written ones (2.02×).",
+        "reason": "Section 3 Experiments and Results confirms matching expert baselines on JaxBench and real-world workloads."
+      },
+      {
+        "id": 6,
+        "text": "MaxKernel delivers significant gains on JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models.",
+        "poster_quote": "On JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models it matches expert hand-tuned baselines and delivers significant gains.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel successfully bridges the gap between static LLM code generation and high-performance kernel engineering, achieving a 1.58× geometric mean speedup across the JAXBench workloads. Furthermore, on the eight production kernels where human-written kernels exist, MaxKernel achieves a 2.32× geometric mean speedup over the reference code, outperforming human-written ones (2.02×).",
+        "reason": "Section 3 Experiments and Results confirms significant gains on JaxBench and real-world workloads."
+      },
+      {
+        "id": 7,
+        "text": "MaxKernel is open-sourced.",
+        "poster_quote": "Open-sourced.",
+        "label": "supported",
+        "paper_evidence": "Our agent is open-sourced and available here.",
+        "reason": "Section 1 Introduction explicitly states that MaxKernel is open-sourced."
+      },
+      {
+        "id": 8,
+        "text": "The HITL agent follows 'One Agent, Then Wait', halting execution after each phase for expert review, feedback, or trajectory correction.",
+        "poster_quote": "The HITL agent follows 'One Agent, Then Wait': execution halts after each phase so experts can review plans, give feedback, or correct the trajectory.",
+        "label": "supported",
+        "paper_evidence": "The Human-in-the-Loop modality employs an orchestration agent acting as an interactive router. This orchestrator adheres to a 'One Agent, Then Wait' paradigm.",
+        "reason": "Section 2.3 confirms the HITL agent follows 'One Agent, Then Wait'."
+      },
+      {
+        "id": 9,
+        "text": "The Auto agent closes the loop as localized hill-climbing: plan, implement, validate, test, autotune, profile, then feed profiling back into the next plan.",
+        "poster_quote": "The Auto agent closes the loop as localized hill-climbing: plan, implement, validate, test, autotune, profile, then feed profiling back into the next plan.",
+        "label": "supported",
+        "paper_evidence": "Iterative Refinement Cycle: The orchestrator continuously loops through a strict sequence of sub-tasks: Plan Generation → Implementation → Compilation Validation → Test Execution → Autotuning → Profiling. Crucially, empirical profiling feedback from this final stage is fed directly into the planning phase of the subsequent iteration, driving continuous, data-driven improvement.",
+        "reason": "Section 2.4 describes the Auto agent's localized hill-climbing loop."
+      },
+      {
+        "id": 10,
+        "text": "A frozen test suite blocks reward hacking.",
+        "poster_quote": "A frozen test suite blocks reward hacking.",
+        "label": "supported",
+        "paper_evidence": "The system synthesizes a comprehensive test suite based on the reference code. This test suite is strictly frozen, ensuring that downstream implementation agents cannot 'reward hack' or alter the validation criteria to artificially pass correctness checks.",
+        "reason": "Section 2.4 confirms the frozen test suite blocks reward hacking."
+      },
+      {
+        "id": 11,
+        "text": "Best-of-N rollback returns the lowest-latency valid kernel.",
+        "poster_quote": "Best-of-N rollback returns the lowest-latency valid kernel.",
+        "label": "supported",
+        "paper_evidence": "At the conclusion of the pipeline, the system evaluates the history and automatically rolls back the workspace to the optimal (lowest latency) valid solution.",
+        "reason": "Section 2.4 confirms Best-of-N rollback returns the lowest-latency valid kernel."
+      },
+      {
+        "id": 12,
+        "text": "Across 8 production kernels, agents beat the human references on seven of eight workloads.",
+        "poster_quote": "Across 8 production kernels, agents beat the human references on seven of eight workloads.",
+        "label": "supported",
+        "paper_evidence": "Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02). On a workload-by-workload basis, the agents achieve superior performance compared to the hand-tuned references on seven out of the eight workloads.",
+        "reason": "Section 3.2 confirms agents beat human references on seven of eight workloads."
+      },
+      {
+        "id": 13,
+        "text": "Parallel search reaches 2.32x geomean speedup compared to hand-tuned kernels.",
+        "poster_quote": "Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.",
+        "label": "supported",
+        "paper_evidence": "Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).",
+        "reason": "Section 3.2 confirms parallel search reaches 2.32x geomean speedup compared to hand-tuned kernels."
+      },
+      {
+        "id": 14,
+        "text": "Beam search reaches 1.78x geomean speedup compared to hand-tuned kernels.",
+        "poster_quote": "Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.",
+        "label": "supported",
+        "paper_evidence": "Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).",
+        "reason": "Section 3.2 confirms beam search reaches 1.78x geomean speedup compared to hand-tuned kernels."
+      },
+      {
+        "id": 15,
+        "text": "Hand-tuned kernels achieve 2.02x geomean speedup.",
+        "poster_quote": "Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.",
+        "label": "supported",
+        "paper_evidence": "Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).",
+        "reason": "Section 3.2 confirms hand-tuned kernels achieve 2.02x geomean speedup."
+      },
+      {
+        "id": 16,
+        "text": "Paged Attention kernel achieves a 6.74x speedup.",
+        "poster_quote": "Highlights include a 6.74x Paged Attention kernel and an MLA kernel that beats XLA where human experts fell below baseline.",
+        "label": "supported",
+        "paper_evidence": "Additionally, on Paged Attention, the beam search discovered a kernel that achieved a 6.74 speedup, more than double the hand-tuned reference of 2.41.",
+        "reason": "Section 3.2 confirms the Paged Attention kernel achieves a 6.74x speedup."
+      },
+      {
+        "id": 17,
+        "text": "MLA kernel beats XLA where human experts fell below baseline.",
+        "poster_quote": "Highlights include a 6.74x Paged Attention kernel and an MLA kernel that beats XLA where human experts fell below baseline.",
+        "label": "supported",
+        "paper_evidence": "For instance, on MLA Attention, human experts struggled to find performance-improving kernels, resulting in sub-baseline performance, whereas both agent methods successfully identified kernel implementations that surpassed the JAX/XLA baseline.",
+        "reason": "Section 3.2 confirms MLA kernel beats XLA where human experts fell below baseline."
+      },
+      {
+        "id": 18,
+        "text": "MaxKernel accelerates state-of-the-art open-source architectures by keeping intermediates in Vector Memory instead of HBM.",
+        "poster_quote": "MaxKernel also accelerates state-of-the-art open-source architectures by keeping intermediates in Vector Memory instead of HBM.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel also effectively optimized memory-bound operations by keeping intermediate matrices fully within Vector Memory to avoid costly HBM flushes.",
+        "reason": "Section 3.4 confirms MaxKernel accelerates architectures by keeping intermediates in Vector Memory instead of HBM."
+      },
+      {
+        "id": 19,
+        "text": "Qwen3-Next GDN training step achieves a 4.70x speedup over JAX.",
+        "poster_quote": "Qwen3-Next GDN training step: 4.70x over JAX",
+        "label": "supported",
+        "paper_evidence": "For Qwen3-Next Gated DeltaNet, replacing the JAX implementation with MaxKernel-generated kernels for both forward and backward passes reduced forward pass latency by 1.63× and accelerated the overall training step by up to 4.70×.",
+        "reason": "Section 3.4 confirms Qwen3-Next GDN training step achieves a 4.70x speedup over JAX."
+      },
+      {
+        "id": 20,
+        "text": "DeepSeek-V4 sparse attention prefill achieves a 7.85x speedup over JAX.",
+        "poster_quote": "DeepSeek-V4 sparse attention prefill: 7.85x over JAX",
+        "label": "supported",
+        "paper_evidence": "On DeepSeek-V4 Sparse Attention, MaxKernel consistently outperformed the JAX baseline across all shape configurations, yielding speedups from 2.36× for small decoding shapes up to 7.85× for user-defined prefill operations.",
+        "reason": "Section 3.4 confirms DeepSeek-V4 sparse attention prefill achieves a 7.85x speedup over JAX."
+      },
+      {
+        "id": 21,
+        "text": "MLA v1 throughput improves by 9.50% over Pallas.",
+        "poster_quote": "MLA v1 throughput: +9.50% over Pallas",
+        "label": "supported",
+        "paper_evidence": "When evaluated against human-authored Pallas baselines on the Multi-Head Latent Attention v1 architecture, MaxKernel achieved an 8.68% reduction in latency and a 9.50% increase in throughput.",
+        "reason": "Section 3.4 confirms MLA v1 throughput improves by 9.50% over Pallas."
+      },
+      {
+        "id": 22,
+        "text": "Fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps.",
+        "poster_quote": "Fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps",
+        "label": "supported",
+        "paper_evidence": "MaxKernel automatically implemented protective ALU clamp instructions to handle left-padded inputs correctly, preventing negative slice sizes and ensuring DMA prefetches execute cleanly. These modifications restored crash-free execution with negligible performance overhead.",
+        "reason": "Section 3.4 confirms fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps."
+      },
+      {
+        "id": 23,
+        "text": "Kernel generation is split into specialized sub-agents for reliability and flexible orchestration.",
+        "poster_quote": "Kernel generation is split into specialized sub-agents for reliability and flexible orchestration.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel is a modular, agent-based system that tackles complex kernel optimization by breaking it into focused tasks. A schematic is provided in Figure 1. At its core, the architecture relies on a suite of specialized sub-agents dedicated to planning, implementation, testing, autotuning, and profiling.",
+        "reason": "Section 2 confirms kernel generation is split into specialized sub-agents for reliability and flexible orchestration."
+      },
+      {
+        "id": 24,
+        "text": "Planning turns hardware specs and the reference implementation into an optimization plan.",
+        "poster_quote": "Planning turns hardware specs and the reference implementation into an optimization plan.",
+        "label": "supported",
+        "paper_evidence": "This module is subdivided into a Planning Agent, which creates a high-level algorithmic optimization plan based on hardware specifications and the reference implementation.",
+        "reason": "Section 2.1 confirms planning turns hardware specs and the reference implementation into an optimization plan."
+      },
+      {
+        "id": 25,
+        "text": "Implementation emits Pallas code.",
+        "poster_quote": "Implementation emits Pallas code, and a validation and fix loop compiles it, interprets compiler feedback, and resolves errors before execution.",
+        "label": "supported",
+        "paper_evidence": "An Implementation Agent translates the plan into valid Pallas code.",
+        "reason": "Section 2.1 confirms implementation emits Pallas code."
+      },
+      {
+        "id": 26,
+        "text": "Validation and fix loop compiles Pallas code, interprets compiler feedback, and resolves errors before execution.",
+        "poster_quote": "Implementation emits Pallas code, and a validation and fix loop compiles it, interprets compiler feedback, and resolves errors before execution.",
+        "label": "supported",
+        "paper_evidence": "The validation and fix loop operates iteratively. The loop attempts to compile the generated code, interprets compiler feedback, and resolves errors before advancing to execution.",
+        "reason": "Section 2.1 confirms validation and fix loop compiles Pallas code, interprets compiler feedback, and resolves errors before execution."
+      },
+      {
+        "id": 27,
+        "text": "Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU.",
+        "poster_quote": "Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU, checking numerical equivalence against the reference under tolerances specified per TPU generation.",
+        "label": "supported",
+        "paper_evidence": "A Test Synthesis Agent constructs comprehensive test suites, while an Execution Agent runs these tests securely on the target hardware (e.g., TPU).",
+        "reason": "Section 2.1 confirms test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU."
+      },
+      {
+        "id": 28,
+        "text": "Test synthesis checks numerical equivalence against the reference under tolerances specified per TPU generation.",
+        "poster_quote": "Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU, checking numerical equivalence against the reference under tolerances specified per TPU generation.",
+        "label": "supported",
+        "paper_evidence": "This module validates the optimized kernel against the reference implementation, strictly enforcing dynamically specified numerical tolerances for a given TPU generation.",
+        "reason": "Section 2.1 confirms test synthesis checks numerical equivalence against the reference under tolerances specified per TPU generation."
+      },
+      {
+        "id": 29,
+        "text": "Autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters.",
+        "poster_quote": "Autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters.",
+        "label": "supported",
+        "paper_evidence": "Dedicated to hyperparameter optimization, this agent systematically explores the configuration space (e.g., block sizes, tile dimensions, etc) to discover the most performant hardware-specific parameters for a given kernel structure.",
+        "reason": "Section 2.1 confirms autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters."
+      },
+      {
+        "id": 30,
+        "text": "Profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration.",
+        "poster_quote": "Profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration.",
+        "label": "supported",
+        "paper_evidence": "By extracting key empirical metrics—such as execution latency, memory bandwidth utilization, and compute density—it provides actionable feedback to inform subsequent algorithmic optimization iterations.",
+        "reason": "Section 2.1 confirms profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration."
+      },
+      {
+        "id": 31,
+        "text": "A RAG knowledge store surfaces only static docs instead of loading full specs into context.",
+        "poster_quote": "A RAG knowledge store surfaces only static docs (Pallas, Mosaic, XLA framework guides, memory layout and performance handbooks) instead of loading full specs into context, excluding hand-tuned kernel code so we can test whether agents discover TPU-specific optimizations unaided.",
+        "label": "supported",
+        "paper_evidence": "To address this limitation, we employ a Retrieval-Augmented Generation (RAG) pipeline to dynamically surface relevant information from an external knowledge store during various execution phases.",
+        "reason": "Section 2.2 confirms a RAG knowledge store surfaces only static docs instead of loading full specs into context."
+      },
+      {
+        "id": 32,
+        "text": "The RAG knowledge store excludes hand-tuned kernel code to test whether agents discover TPU-specific optimizations unaided.",
+        "poster_quote": "A RAG knowledge store surfaces only static docs (Pallas, Mosaic, XLA framework guides, memory layout and performance handbooks) instead of loading full specs into context, excluding hand-tuned kernel code so we can test whether agents discover TPU-specific optimizations unaided.",
+        "label": "supported",
+        "paper_evidence": "Additionally, we explicitly exclude hand-tuned kernel code from the retrieval corpus; a primary objective of this study is to evaluate the extent to which agents can generalize and discover TPU-specific optimizations without relying on human-engineered baselines.",
+        "reason": "Section 2.2 confirms the RAG knowledge store excludes hand-tuned kernel code to test whether agents discover TPU-specific optimizations unaided."
+      },
+      {
+        "id": 33,
+        "text": "Agentic harnesses with profiling feedback and structured heuristics can handle low-level accelerator programming.",
+        "poster_quote": "Agentic harnesses with profiling feedback and structured heuristics can handle lowlevel accelerator programming, reaching 1.58x geomean speedup on JaxBench over XLA.",
+        "label": "supported",
+        "paper_evidence": "MaxKernel demonstrates that agentic systems can successfully handle the complexities of low-level accelerator programming.",
+        "reason": "Section 4 Conclusion confirms agentic harnesses with profiling feedback and structured heuristics can handle low-level accelerator programming."
+      },
+      {
+        "id": 34,
+        "text": "Agentic harnesses reach 1.58x geomean speedup on JaxBench over XLA.",
+        "poster_quote": "Agentic harnesses with profiling feedback and structured heuristics can handle lowlevel accelerator programming, reaching 1.58x geomean speedup on JaxBench over XLA.",
+        "label": "supported",
+        "paper_evidence": "We demonstrated state-of-the-art performance numbers on JaxBench, reaching a geometric mean speedup of 1.58x on top of XLA optimizations.",
+        "reason": "Section 4 Conclusion confirms agentic harnesses reach 1.58x geomean speedup on JaxBench over XLA."
+      },
+      {
+        "id": 35,
+        "text": "Evaluation was conducted on JaxBench, which spans 50 workloads including attention, linear algebra, losses, and fused ops.",
+        "poster_quote": "We evaluate on JaxBench, 50 workloads spanning attention, linear algebra, losses, and fused ops, plus SOTA kernels like MLA and Gated DeltaNet.",
+        "label": "supported",
+        "paper_evidence": "We systematically evaluate the MaxKernel system on JaxBench [16], a curated suite of 50 diverse hardware-accelerated workloads.",
+        "reason": "Section 3 Experiments and Results confirms evaluation was conducted on JaxBench, which spans 50 workloads including attention, linear algebra, losses, and fused ops."
+      },
+      {
+        "id": 36,
+        "text": "Evaluation metrics include compilation rate, correctness rate, geomean speedup over XLA, and fast_p.",
+        "poster_quote": "Metrics are compilation rate, correctness rate, geomean speedup over XLA, and fast_p.",
+        "label": "supported",
+        "paper_evidence": "To assess both the robustness and the optimization quality of the generated kernels, we report four primary metrics: (1) The compilation rate... (2) The correctness rate... (3) geometric mean speedup... (4) fast_p fraction.",
+        "reason": "Section 3.1 confirms evaluation metrics include compilation rate, correctness rate, geomean speedup over XLA, and fast_p."
+      },
+      {
+        "id": 37,
+        "text": "All runs use TPU v6e and Gemini 3.1 Pro.",
+        "poster_quote": "All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).",
+        "label": "supported",
+        "paper_evidence": "All empirical evaluations are conducted on TPU v6e hardware using MaxKernel’s dedicated evaluation harness.",
+        "reason": "Section 3.1 confirms all runs use TPU v6e."
+      },
+      {
+        "id": 38,
+        "text": "Best-of-N zero-shot uses N=100.",
+        "poster_quote": "All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).",
+        "label": "supported",
+        "paper_evidence": "The fastest correct sample out of N is selected (in our experiments, we set N = 100).",
+        "reason": "Section 3.1 confirms Best-of-N zero-shot uses N=100."
+      },
+      {
+        "id": 39,
+        "text": "Auto uses 5 iterations.",
+        "poster_quote": "All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).",
+        "label": "supported",
+        "paper_evidence": "MaxKernel Auto: A single-trajectory iterative refinement agent restricted to 5 iterations.",
+        "reason": "Section 3.1 confirms Auto uses 5 iterations."
+      },
+      {
+        "id": 40,
+        "text": "Parallel uses 5 trajectories.",
+        "poster_quote": "All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).",
+        "label": "supported",
+        "paper_evidence": "MaxKernel Parallel: Executed via 5 concurrent MaxKernel Auto trajectories (5 iterations each).",
+        "reason": "Section 3.1 confirms Parallel uses 5 trajectories."
+      },
+      {
+        "id": 41,
+        "text": "Beam uses width 3 and depth 3.",
+        "poster_quote": "All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).",
+        "label": "supported",
+        "paper_evidence": "MaxKernel Beam: A structured, top-𝑘 guided graph search configured with a beam width of 3, a maximum depth of 3, and 2 expansion branches per node.",
+        "reason": "The claim is supported as the paper explicitly states that the Beam search is configured with a beam width of 3 and a maximum depth of 3. This is found in Section 3.1, Table 1 description."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"MaxKernel is a multi-agent system that writes high-performance TPU kernels using LLMs and compiler feedback.\\\", \\\"poster_quote\\\": \\\"MaxKernel is a multi-agent system that writes high-performance TPU kernels using LLMs and compiler feedback, a task that normally demands deep hardwarelevel expertise.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"MaxKernel offers human-in-the-loop, autonomous, and graph-search modes over shared sub-agents.\\\", \\\"poster_quote\\\": \\\"It offers human-in-the-loop, autonomous, and graph-search modes over shared sub-agents.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"The autonomous mode runs a metric/trace-driven optimization loop.\\\", \\\"poster_quote\\\": \\\"The autonomous mode runs a metric/trace-driven optimization loop.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Graph-based search scales the optimization loop to global design-space exploration.\\\", \\\"poster_quote\\\": \\\"Graph-based search scales it to global design-space exploration.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"MaxKernel matches expert hand-tuned baselines on JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models.\\\", \\\"poster_quote\\\": \\\"On JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models it matches expert hand-tuned baselines and delivers significant gains.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"MaxKernel delivers significant gains on JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models.\\\", \\\"poster_quote\\\": \\\"On JaxBench (50 tasks) and complex real-world workloads from state-of-the-art open-source models it matches expert hand-tuned baselines and delivers significant gains.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"MaxKernel is open-sourced.\\\", \\\"poster_quote\\\": \\\"Open-sourced.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"The HITL agent follows 'One Agent, Then Wait', halting execution after each phase for expert review, feedback, or trajectory correction.\\\", \\\"poster_quote\\\": \\\"The HITL agent follows 'One Agent, Then Wait': execution halts after each phase so experts can review plans, give feedback, or correct the trajectory.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"The Auto agent closes the loop as localized hill-climbing: plan, implement, validate, test, autotune, profile, then feed profiling back into the next plan.\\\", \\\"poster_quote\\\": \\\"The Auto agent closes the loop as localized hill-climbing: plan, implement, validate, test, autotune, profile, then feed profiling back into the next plan.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"A frozen test suite blocks reward hacking.\\\", \\\"poster_quote\\\": \\\"A frozen test suite blocks reward hacking.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Best-of-N rollback returns the lowest-latency valid kernel.\\\", \\\"poster_quote\\\": \\\"Best-of-N rollback returns the lowest-latency valid kernel.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Across 8 production kernels, agents beat the human references on seven of eight workloads.\\\", \\\"poster_quote\\\": \\\"Across 8 production kernels, agents beat the human references on seven of eight workloads.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Parallel search reaches 2.32x geomean speedup compared to hand-tuned kernels.\\\", \\\"poster_quote\\\": \\\"Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Beam search reaches 1.78x geomean speedup compared to hand-tuned kernels.\\\", \\\"poster_quote\\\": \\\"Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Hand-tuned kernels achieve 2.02x geomean speedup.\\\", \\\"poster_quote\\\": \\\"Parallel search reaches 2.32x geomean and Beam 1.78x, versus 2.02x hand-tuned.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Paged Attention kernel achieves a 6.74x speedup.\\\", \\\"poster_quote\\\": \\\"Highlights include a 6.74x Paged Attention kernel and an MLA kernel that beats XLA where human experts fell below baseline.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"MLA kernel beats XLA where human experts fell below baseline.\\\", \\\"poster_quote\\\": \\\"Highlights include a 6.74x Paged Attention kernel and an MLA kernel that beats XLA where human experts fell below baseline.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"MaxKernel accelerates state-of-the-art open-source architectures by keeping intermediates in Vector Memory instead of HBM.\\\", \\\"poster_quote\\\": \\\"MaxKernel also accelerates state-of-the-art open-source architectures by keeping intermediates in Vector Memory instead of HBM.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Qwen3-Next GDN training step achieves a 4.70x speedup over JAX.\\\", \\\"poster_quote\\\": \\\"Qwen3-Next GDN training step: 4.70x over JAX\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"DeepSeek-V4 sparse attention prefill achieves a 7.85x speedup over JAX.\\\", \\\"poster_quote\\\": \\\"DeepSeek-V4 sparse attention prefill: 7.85x over JAX\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"MLA v1 throughput improves by 9.50% over Pallas.\\\", \\\"poster_quote\\\": \\\"MLA v1 throughput: +9.50% over Pallas\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps.\\\", \\\"poster_quote\\\": \\\"Fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Kernel generation is split into specialized sub-agents for reliability and flexible orchestration.\\\", \\\"poster_quote\\\": \\\"Kernel generation is split into specialized sub-agents for reliability and flexible orchestration.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Planning turns hardware specs and the reference implementation into an optimization plan.\\\", \\\"poster_quote\\\": \\\"Planning turns hardware specs and the reference implementation into an optimization plan.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Implementation emits Pallas code.\\\", \\\"poster_quote\\\": \\\"Implementation emits Pallas code, and a validation and fix loop compiles it, interprets compiler feedback, and resolves errors before execution.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Validation and fix loop compiles Pallas code, interprets compiler feedback, and resolves errors before execution.\\\", \\\"poster_quote\\\": \\\"Implementation emits Pallas code, and a validation and fix loop compiles it, interprets compiler feedback, and resolves errors before execution.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU.\\\", \\\"poster_quote\\\": \\\"Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU, checking numerical equivalence against the reference under tolerances specified per TPU generation.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Test synthesis checks numerical equivalence against the reference under tolerances specified per TPU generation.\\\", \\\"poster_quote\\\": \\\"Test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU, checking numerical equivalence against the reference under tolerances specified per TPU generation.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters.\\\", \\\"poster_quote\\\": \\\"Autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration.\\\", \\\"poster_quote\\\": \\\"Profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"A RAG knowledge store surfaces only static docs instead of loading full specs into context.\\\", \\\"poster_quote\\\": \\\"A RAG knowledge store surfaces only static docs (Pallas, Mosaic, XLA framework guides, memory layout and performance handbooks) instead of loading full specs into context, excluding hand-tuned kernel code so we can test whether agents discover TPU-specific optimizations unaided.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"The RAG knowledge store excludes hand-tuned kernel code to test whether agents discover TPU-specific optimizations unaided.\\\", \\\"poster_quote\\\": \\\"A RAG knowledge store surfaces only static docs (Pallas, Mosaic, XLA framework guides, memory layout and performance handbooks) instead of loading full specs into context, excluding hand-tuned kernel code so we can test whether agents discover TPU-specific optimizations unaided.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Agentic harnesses with profiling feedback and structured heuristics can handle low-level accelerator programming.\\\", \\\"poster_quote\\\": \\\"Agentic harnesses with profiling feedback and structured heuristics can handle lowlevel accelerator programming, reaching 1.58x geomean speedup on JaxBench over XLA.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Agentic harnesses reach 1.58x geomean speedup on JaxBench over XLA.\\\", \\\"poster_quote\\\": \\\"Agentic harnesses with profiling feedback and structured heuristics can handle lowlevel accelerator programming, reaching 1.58x geomean speedup on JaxBench over XLA.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Evaluation was conducted on JaxBench, which spans 50 workloads including attention, linear algebra, losses, and fused ops.\\\", \\\"poster_quote\\\": \\\"We evaluate on JaxBench, 50 workloads spanning attention, linear algebra, losses, and fused ops, plus SOTA kernels like MLA and Gated DeltaNet.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Evaluation metrics include compilation rate, correctness rate, geomean speedup over XLA, and fast_p.\\\", \\\"poster_quote\\\": \\\"Metrics are compilation rate, correctness rate, geomean speedup over XLA, and fast_p.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro.\\\", \\\"poster_quote\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Best-of-N zero-shot uses N=100.\\\", \\\"poster_quote\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Auto uses 5 iterations.\\\", \\\"poster_quote\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Parallel uses 5 trajectories.\\\", \\\"poster_quote\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Beam uses width 3 and depth 3.\\\", \\\"poster_quote\\\": \\\"All runs use TPU v6e and Gemini 3.1 Pro, comparing Best-of-N zero-shot (N=100), Auto (5 iterations), Parallel (5 trajectories), and Beam (width 3, depth 3).\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Designing and authoring high-performance custom kernels for accelerators is a complex task that requires deep hardware-level expertise. Large Language Models (LLM) can be leveraged together with real-time compiler feedback to build agentic systems for kernel generation.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that MaxKernel uses LLMs and compiler feedback for high-performance kernel generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel supports three distinct orchestration paradigms: Human-in-the-Loop (HITL), Autonomous Loop Pipeline, and Graph-Based Autonomous Search. This enables developers to dynamically trade off between manual architectural control, rapid automated iteration, and broad formal design-space exploration.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction confirms the three modes and their shared sub-agents.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The autonomous workflow is characterized by the following mechanisms: Iterative Refinement Cycle: The orchestrator continuously loops through a strict sequence of sub-tasks: Plan Generation → Implementation → Compilation Validation → Test Execution → Autotuning → Profiling.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 describes the metric/trace-driven optimization loop in the autonomous mode.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Graph-Based Autonomous Search encapsulates the Auto Agent within a broader search algorithm. The kernel generation process is modeled as a formal search problem where the orchestrator maintains a SearchGraph.\\\",\\n      \\\"reason\\\": \\\"Section 2.5 confirms that graph-based search scales the optimization loop to global exploration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel successfully bridges the gap between static LLM code generation and high-performance kernel engineering, achieving a 1.58× geometric mean speedup across the JAXBench workloads. Furthermore, on the eight production kernels where human-written kernels exist, MaxKernel achieves a 2.32× geometric mean speedup over the reference code, outperforming human-written ones (2.02×).\\\",\\n      \\\"reason\\\": \\\"Section 3 Experiments and Results confirms matching expert baselines on JaxBench and real-world workloads.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel successfully bridges the gap between static LLM code generation and high-performance kernel engineering, achieving a 1.58× geometric mean speedup across the JAXBench workloads. Furthermore, on the eight production kernels where human-written kernels exist, MaxKernel achieves a 2.32× geometric mean speedup over the reference code, outperforming human-written ones (2.02×).\\\",\\n      \\\"reason\\\": \\\"Section 3 Experiments and Results confirms significant gains on JaxBench and real-world workloads.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our agent is open-sourced and available here.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that MaxKernel is open-sourced.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Human-in-the-Loop modality employs an orchestration agent acting as an interactive router. This orchestrator adheres to a 'One Agent, Then Wait' paradigm.\\\",\\n      \\\"reason\\\": \\\"Section 2.3 confirms the HITL agent follows 'One Agent, Then Wait'.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Iterative Refinement Cycle: The orchestrator continuously loops through a strict sequence of sub-tasks: Plan Generation → Implementation → Compilation Validation → Test Execution → Autotuning → Profiling. Crucially, empirical profiling feedback from this final stage is fed directly into the planning phase of the subsequent iteration, driving continuous, data-driven improvement.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 describes the Auto agent's localized hill-climbing loop.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The system synthesizes a comprehensive test suite based on the reference code. This test suite is strictly frozen, ensuring that downstream implementation agents cannot 'reward hack' or alter the validation criteria to artificially pass correctness checks.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 confirms the frozen test suite blocks reward hacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the conclusion of the pipeline, the system evaluates the history and automatically rolls back the workspace to the optimal (lowest latency) valid solution.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 confirms Best-of-N rollback returns the lowest-latency valid kernel.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02). On a workload-by-workload basis, the agents achieve superior performance compared to the hand-tuned references on seven out of the eight workloads.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms agents beat human references on seven of eight workloads.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms parallel search reaches 2.32x geomean speedup compared to hand-tuned kernels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms beam search reaches 1.78x geomean speedup compared to hand-tuned kernels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remarkably, the automated agents achieve geometric mean speedups (2.32 for parallel search and 1.78 for beam search), on par with the geometric mean of the hand-tuned references (2.02).\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms hand-tuned kernels achieve 2.02x geomean speedup.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Additionally, on Paged Attention, the beam search discovered a kernel that achieved a 6.74 speedup, more than double the hand-tuned reference of 2.41.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms the Paged Attention kernel achieves a 6.74x speedup.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For instance, on MLA Attention, human experts struggled to find performance-improving kernels, resulting in sub-baseline performance, whereas both agent methods successfully identified kernel implementations that surpassed the JAX/XLA baseline.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 confirms MLA kernel beats XLA where human experts fell below baseline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel also effectively optimized memory-bound operations by keeping intermediate matrices fully within Vector Memory to avoid costly HBM flushes.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms MaxKernel accelerates architectures by keeping intermediates in Vector Memory instead of HBM.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For Qwen3-Next Gated DeltaNet, replacing the JAX implementation with MaxKernel-generated kernels for both forward and backward passes reduced forward pass latency by 1.63× and accelerated the overall training step by up to 4.70×.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms Qwen3-Next GDN training step achieves a 4.70x speedup over JAX.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On DeepSeek-V4 Sparse Attention, MaxKernel consistently outperformed the JAX baseline across all shape configurations, yielding speedups from 2.36× for small decoding shapes up to 7.85× for user-defined prefill operations.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms DeepSeek-V4 sparse attention prefill achieves a 7.85x speedup over JAX.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When evaluated against human-authored Pallas baselines on the Multi-Head Latent Attention v1 architecture, MaxKernel achieved an 8.68% reduction in latency and a 9.50% increase in throughput.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms MLA v1 throughput improves by 9.50% over Pallas.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel automatically implemented protective ALU clamp instructions to handle left-padded inputs correctly, preventing negative slice sizes and ensuring DMA prefetches execute cleanly. These modifications restored crash-free execution with negligible performance overhead.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms fixed crashes and deadlocks in Ragged Paged Attention v3 via ALU clamps.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel is a modular, agent-based system that tackles complex kernel optimization by breaking it into focused tasks. A schematic is provided in Figure 1. At its core, the architecture relies on a suite of specialized sub-agents dedicated to planning, implementation, testing, autotuning, and profiling.\\\",\\n      \\\"reason\\\": \\\"Section 2 confirms kernel generation is split into specialized sub-agents for reliability and flexible orchestration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This module is subdivided into a Planning Agent, which creates a high-level algorithmic optimization plan based on hardware specifications and the reference implementation.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms planning turns hardware specs and the reference implementation into an optimization plan.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An Implementation Agent translates the plan into valid Pallas code.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms implementation emits Pallas code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The validation and fix loop operates iteratively. The loop attempts to compile the generated code, interprets compiler feedback, and resolves errors before advancing to execution.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms validation and fix loop compiles Pallas code, interprets compiler feedback, and resolves errors before execution.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A Test Synthesis Agent constructs comprehensive test suites, while an Execution Agent runs these tests securely on the target hardware (e.g., TPU).\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms test synthesis constructs comprehensive suites that a secure execution agent runs on the target TPU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This module validates the optimized kernel against the reference implementation, strictly enforcing dynamically specified numerical tolerances for a given TPU generation.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms test synthesis checks numerical equivalence against the reference under tolerances specified per TPU generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Dedicated to hyperparameter optimization, this agent systematically explores the configuration space (e.g., block sizes, tile dimensions, etc) to discover the most performant hardware-specific parameters for a given kernel structure.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms autotuning systematically explores block sizes and tile dimensions for the most performant hardware-specific parameters.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"By extracting key empirical metrics—such as execution latency, memory bandwidth utilization, and compute density—it provides actionable feedback to inform subsequent algorithmic optimization iterations.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms profiling extracts latency, memory bandwidth utilization, and compute density via XProf as actionable feedback for the next iteration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To address this limitation, we employ a Retrieval-Augmented Generation (RAG) pipeline to dynamically surface relevant information from an external knowledge store during various execution phases.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms a RAG knowledge store surfaces only static docs instead of loading full specs into context.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Additionally, we explicitly exclude hand-tuned kernel code from the retrieval corpus; a primary objective of this study is to evaluate the extent to which agents can generalize and discover TPU-specific optimizations without relying on human-engineered baselines.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms the RAG knowledge store excludes hand-tuned kernel code to test whether agents discover TPU-specific optimizations unaided.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel demonstrates that agentic systems can successfully handle the complexities of low-level accelerator programming.\\\",\\n      \\\"reason\\\": \\\"Section 4 Conclusion confirms agentic harnesses with profiling feedback and structured heuristics can handle low-level accelerator programming.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We demonstrated state-of-the-art performance numbers on JaxBench, reaching a geometric mean speedup of 1.58x on top of XLA optimizations.\\\",\\n      \\\"reason\\\": \\\"Section 4 Conclusion confirms agentic harnesses reach 1.58x geomean speedup on JaxBench over XLA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We systematically evaluate the MaxKernel system on JaxBench [16], a curated suite of 50 diverse hardware-accelerated workloads.\\\",\\n      \\\"reason\\\": \\\"Section 3 Experiments and Results confirms evaluation was conducted on JaxBench, which spans 50 workloads including attention, linear algebra, losses, and fused ops.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To assess both the robustness and the optimization quality of the generated kernels, we report four primary metrics: (1) The compilation rate... (2) The correctness rate... (3) geometric mean speedup... (4) fast_p fraction.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms evaluation metrics include compilation rate, correctness rate, geomean speedup over XLA, and fast_p.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All empirical evaluations are conducted on TPU v6e hardware using MaxKernel’s dedicated evaluation harness.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms all runs use TPU v6e.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The fastest correct sample out of N is selected (in our experiments, we set N = 100).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms Best-of-N zero-shot uses N=100.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel Auto: A single-trajectory iterative refinement agent restricted to 5 iterations.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms Auto uses 5 iterations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel Parallel: Executed via 5 concurrent MaxKernel Auto trajectories (5 iterations each).\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms Parallel uses 5 trajectories.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MaxKernel Beam: A structured, top-𝑘 guided graph search configured with a beam width of 3, a maximum depth of 3, and 2 expansion branches per node.\\\",\\n      \\\"reason\\\": \\\"The claim is supported as the paper explicitly states that the Beam search is configured with a beam width of 3 and a maximum depth of 3. This is found in Section 3.1, Table 1 description.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

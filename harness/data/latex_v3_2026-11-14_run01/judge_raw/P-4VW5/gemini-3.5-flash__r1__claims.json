@@ -1,0 +1,584 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 60635,
+  "tokens_out": 36105,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Training examples enter positive banks when responses recognize ill-posedness.",
+        "poster_quote": "Training examples enter positive banks when responses recognize ill-posedness",
+        "label": "supported",
+        "paper_evidence": "Let D+ denote training questions whose base responses are ill-posedness-aware, and let D− denote training questions whose base responses directly answer the ill-posed question.",
+        "reason": "Section 3.5, page 6. The paper states that D+ contains training questions whose base responses are ill-posedness-aware."
+      },
+      {
+        "id": 2,
+        "text": "Training examples enter negative banks when they answer directly.",
+        "poster_quote": "and negative banks when they answer directly.",
+        "label": "supported",
+        "paper_evidence": "and let D− denote training questions whose base responses directly answer the ill-posed question.",
+        "reason": "Section 3.5, page 6. The paper states that D- contains training questions whose base responses directly answer the ill-posed question."
+      },
+      {
+        "id": 3,
+        "text": "For each query, nearest neighbors are retrieved from both banks in topology space.",
+        "poster_quote": "For each query, nearest neighbors are retrieved from both banks in topology space.",
+        "label": "supported",
+        "paper_evidence": "For a test question q, we compute its standardized topology vector ze(q) and retrieve its k nearest neighbors Nk+ (q) ⊂ D+ , Nk− (q) ⊂ D− , using Euclidean distance in standardized topology space.",
+        "reason": "Section 3.5, page 6. The paper describes retrieving k nearest neighbors from both D+ and D- in standardized topology space."
+      },
+      {
+        "id": 4,
+        "text": "The mean-pooled activation difference of retrieved nearest neighbors creates a local steering vector.",
+        "poster_quote": "Their mean-pooled activation difference creates a local steering vector",
+        "label": "supported",
+        "paper_evidence": "For each retrieved example qi , let h̄(l⋆ ) (qi ) ∈ Rd denote its mean-pooled prompt activation at the same selected layer l⋆ . We define the local steering vector as vlocal (q) = 1 / |Nk+ (q)| \\sum_{qi \\in Nk+ (q)} h̄(l⋆ ) (qi ) − 1 / |Nk− (q)| \\sum_{qj \\in Nk− (q)} h̄(l⋆ ) (qj ).",
+        "reason": "Section 3.5, page 6. The local steering vector is defined as the difference between the average mean-pooled activations of the retrieved positive and negative neighbors."
+      },
+      {
+        "id": 5,
+        "text": "The local steering vector is applied during prefill and decoding to encourage content-preserving clarification or abstention.",
+        "poster_quote": "applied during prefill and decoding to encourage content-preserving clarification or abstention.",
+        "label": "supported",
+        "paper_evidence": "The same topology vectors serve as a retrieval key for local activation steering, producing responses that engage with the specific source of ill-posedness while preserving question content.",
+        "reason": "Section 5, page 10. The paper states that local activation steering produces responses that engage with the specific source of ill-posedness while preserving question content."
+      },
+      {
+        "id": 6,
+        "text": "Persistent homology determines the local contrast.",
+        "poster_quote": "Persistent homology determines the local contrast",
+        "label": "supported",
+        "paper_evidence": "Persistent homology determines which samples enter the contrast for each case, while the intervention itself remains in the model’s native activation space.",
+        "reason": "Section 1, page 2. The paper explicitly states that persistent homology determines which samples enter the contrast."
+      },
+      {
+        "id": 7,
+        "text": "Intervention occurs in native activation space.",
+        "poster_quote": "intervention occurs in native activation space",
+        "label": "supported",
+        "paper_evidence": "while the intervention itself remains in the model’s native activation space.",
+        "reason": "Section 1, page 2. The paper states that the intervention remains in the model's native activation space."
+      },
+      {
+        "id": 8,
+        "text": "Steering strength controls the magnitude of the intervention.",
+        "poster_quote": "steering strength controls its magnitude.",
+        "label": "supported",
+        "paper_evidence": "The scalar α controls the steering strength.",
+        "reason": "Section 3.5, page 6. The scalar \\alpha scales the steering vector in the update equation, controlling the steering strength."
+      },
+      {
+        "id": 9,
+        "text": "Topology-conditioned steering improves acceptable response rates over AEN in all four settings.",
+        "poster_quote": "Topology-conditioned steering improves acceptable response rates over AEN in all four settings.",
+        "label": "supported",
+        "paper_evidence": "Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model–dataset settings.",
+        "reason": "Section 4.4, page 9. The paper states that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four settings."
+      },
+      {
+        "id": 10,
+        "text": "Qualitatively, steered models ask which work version, word sense, or referenced event is intended instead of confidently selecting one interpretation.",
+        "poster_quote": "Qualitatively, steered models ask which work version, word sense, or referenced event is intended instead of confidently selecting one interpretation.",
+        "label": "supported",
+        "paper_evidence": "We present three selected successful test-set examples from Llama-3.1-8B-Instruct using H0 + H1 topology-local mean-difference steering. ... These examples illustrate question-specific clarification.",
+        "reason": "Appendix C.2, page 21. The qualitative examples show the steered model asking for clarification regarding unspecified versions, word-sense ambiguity, and unspecified events, whereas the unsteered model confidently selects one interpretation."
+      },
+      {
+        "id": 11,
+        "text": "At one selected transformer layer, prompt-token states form a point cloud that preserves relationships lost through pooling.",
+        "poster_quote": "At one selected transformer layer, prompt-token states form a point cloud that preserves relationships lost through pooling.",
+        "label": "supported",
+        "paper_evidence": "This representation preserves the token-level relational structure that mean pooling and last-token pooling discard. A pooled vector compresses the prompt into a single point, while the cloud retains the geometric arrangement of token states, which we measure with persistent homology.",
+        "reason": "Section 3.1, page 4. The paper states that treating prompt-token states as a point cloud preserves the relational structure that pooling methods discard."
+      },
+      {
+        "id": 12,
+        "text": "Persistent homology summarizes multiscale connectivity and loops.",
+        "poster_quote": "Persistent homology summarizes multiscale connectivity and loops.",
+        "label": "supported",
+        "paper_evidence": "we characterize their multiscale connectivity and loop structure through seven descriptors of zero- and one-dimensional persistent homology.",
+        "reason": "Section 5, page 10. The paper states that persistent homology characterizes the multiscale connectivity and loop structure of the point clouds."
+      },
+      {
+        "id": 13,
+        "text": "The topology-based representation enables classification, example retrieval, and query-specific steering toward clarification or abstention.",
+        "poster_quote": "this representation enables classification, example retrieval, and query-specific steering toward clarification or abstention.",
+        "label": "supported",
+        "paper_evidence": "The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples. Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.",
+        "reason": "Figure 1 caption, page 4. The paper states that the topological representation is used for classification, retrieving similar examples, and defining a query-specific steering direction for clarification or abstention."
+      },
+      {
+        "id": 14,
+        "text": "Under bounded pairwise-distance distortion, mean H0 persistence separates well-posed questions from separated resolution families.",
+        "poster_quote": "Under bounded pairwise-distance distortion, mean H0 persistence separates wellposed questions from separated resolution families.",
+        "label": "supported",
+        "paper_evidence": "we prove that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure (Theorem 1).",
+        "reason": "Section 3.6, page 2. The paper states that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure."
+      },
+      {
+        "id": 15,
+        "text": "Diameter-normalized maximum H1 persistence separates well-posed questions from questions with persistent cycles.",
+        "poster_quote": "Diameter-normalized maximum H1 persistence separates them from questions with persistent cycles.",
+        "label": "supported",
+        "paper_evidence": "we prove that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure (Theorem 1).",
+        "reason": "Section 3.6, page 2. The paper states that diameter-normalized maximum H1 persistence separates well-posed questions from nonunique classes with cyclic reference structure."
+      },
+      {
+        "id": 16,
+        "text": "Stability bounds perturbations.",
+        "poster_quote": "Stability bounds perturbations",
+        "label": "supported",
+        "paper_evidence": "The result follows by bounding the perturbations of mean H0 persistence and normalized maximum H1 persistence by δ and 3δ/∆min , respectively, using component-merging stability and Rips-persistence stability (Chazal et al., 2014).",
+        "reason": "Appendix A.3, page 17. The paper states that perturbations are bounded using component-merging stability and Rips-persistence stability."
+      },
+      {
+        "id": 17,
+        "text": "Sufficient margins guarantee separation for specified geometric classes, not every form of nonuniqueness or infeasibility.",
+        "poster_quote": "sufficient margins guarantee separation for these specified geometric classes, not every form of nonuniqueness or infeasibility.",
+        "label": "supported",
+        "paper_evidence": "The analyzed classes express nonuniqueness through separated or cyclic resolution geometry. ... some nonunique solution sets are contractible, and infeasibility need not change relative sublevel-set geometry. ... These cases explain the additional class-dependent conditions in Assumption 7.",
+        "reason": "Appendix A.4, page 18. The paper explains that the topological separation applies to the specified geometric classes and does not automatically cover all forms of nonuniqueness or infeasibility."
+      },
+      {
+        "id": 18,
+        "text": "A midpoint-threshold rule correctly separates both nonunique classes when the reference margins exceed the distortion bounds.",
+        "poster_quote": "A midpointthreshold rule then correctly separates both nonunique classes when the reference margins exceed the distortion bounds.",
+        "label": "supported",
+        "paper_evidence": "If g0 > 2δ, g1 > 6δ/∆min , then the midpoint-threshold rule Y (q) = 1 { \\mu_0(q) > (a_W + b_0)/2 or P_{1,max}(q) > (\\omega + \\gamma)/2 } assigns label 0 to every q ∈ W and label 1 to every q ∈ I0 ∪ I1.",
+        "reason": "Appendix A.3, page 17 (Theorem 1). The theorem states that the midpoint-threshold rule correctly separates the classes when the margins exceed the distortion bounds."
+      },
+      {
+        "id": 19,
+        "text": "Prompt-token hidden states at a single selected transformer layer form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.",
+        "poster_quote": "Prompt-token hidden states at a single selected transformer layer l  form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.",
+        "label": "supported",
+        "paper_evidence": "Prompt-token hidden states at a single selected transformer layer l⋆ form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.",
+        "reason": "Figure 1 caption, page 4. The paper states that prompt-token hidden states at a single selected layer form a point cloud summarized by seven descriptors of zero- and one-dimensional persistent homology."
+      },
+      {
+        "id": 20,
+        "text": "The resulting representation is used for binary and fine-grained classification.",
+        "poster_quote": "The resulting representation is used for binary and fine-grained classification",
+        "label": "supported",
+        "paper_evidence": "The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples.",
+        "reason": "Figure 1 caption, page 4. The paper states that the representation is used for binary and fine-grained classification."
+      },
+      {
+        "id": 21,
+        "text": "The resulting representation is used to retrieve topologically similar positive and negative examples.",
+        "poster_quote": "and to retrieve topologically similar positive and negative examples.",
+        "label": "supported",
+        "paper_evidence": "The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples.",
+        "reason": "Figure 1 caption, page 4. The paper states that the representation is used to retrieve topologically similar positive and negative examples."
+      },
+      {
+        "id": 22,
+        "text": "The mean activation difference of retrieved examples defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.",
+        "poster_quote": "Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.",
+        "label": "supported",
+        "paper_evidence": "Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.",
+        "reason": "Figure 1 caption, page 4. The paper states that the mean activation difference of retrieved examples defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention."
+      },
+      {
+        "id": 23,
+        "text": "H0 descriptors include mean finite persistence, normalized entropy, and top-five persistence fraction.",
+        "poster_quote": "H0: mean finite persistence, normalized entropy, and top-five persistence fraction",
+        "label": "supported",
+        "paper_evidence": "H0 descriptors. We use mean finite persistence, normalized persistence entropy E0, and the top-five persistence fraction:",
+        "reason": "Section 3.3, page 5. The paper lists the three H0 descriptors as mean finite persistence, normalized persistence entropy E0, and the top-five persistence fraction."
+      },
+      {
+        "id": 24,
+        "text": "H1 descriptors include normalized total and maximum persistence, normalized entropy, and a loop-existence indicator.",
+        "poster_quote": "H1: normalized total and maximum persistence, normalized entropy, and a loop-existence indicator",
+        "label": "supported",
+        "paper_evidence": "H1 descriptors. We use diameter-normalized total and maximum persistence, normalized persistence entropy E1, and a loop-existence indicator:",
+        "reason": "Section 3.3, page 5. The paper lists the H1 descriptors as diameter-normalized total and maximum persistence, normalized persistence entropy E1, and a loop-existence indicator."
+      },
+      {
+        "id": 25,
+        "text": "The first two PCA components explain 64.7% of AmbigQA variance.",
+        "poster_quote": "The first two PCA components explain 64.7% of AmbigQA variance",
+        "label": "supported",
+        "paper_evidence": "The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.",
+        "reason": "Figure 2 caption, page 8. The first two principal components explain 64.7% of the feature variance for AmbigQA (panel a)."
+      },
+      {
+        "id": 26,
+        "text": "The first two PCA components explain 69.3% of CLAMBER variance.",
+        "poster_quote": "and 69.3% of CLAMBER variance",
+        "label": "supported",
+        "paper_evidence": "The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.",
+        "reason": "Figure 2 caption, page 8. The first two principal components explain 69.3% of the feature variance for CLAMBER (panel b)."
+      },
+      {
+        "id": 27,
+        "text": "TIPS leads average macro-F1 across compared methods.",
+        "poster_quote": "TIPS leads average macro-F1 across compared methods.",
+        "label": "supported",
+        "paper_evidence": "Table 1 shows that the seven selected-layer H0 and H1 descriptors achieve higher average macro-F1 than AEN and the strongest single prompt-based baseline on both classification tasks, although performance varies across models.",
+        "reason": "Section 4.3, page 8. The paper states that the proposed topological descriptors (TIPS) achieve higher average macro-F1 than the baselines on both tasks."
+      },
+      {
+        "id": 28,
+        "text": "Class diagnostics show reliable identification of in-context-learning conflicts and co-reference cases.",
+        "poster_quote": "Class diagnostics show reliable identification of in-context-learning conflicts and co-reference cases,",
+        "label": "supported",
+        "paper_evidence": "The ICL category reaches 100.0% recall to the displayed precision in every panel, while co-reference recall ranges from 90.0% to 97.5% and polysemy recall ranges from 66.0% to 81.0%.",
+        "reason": "Appendix D.2, pages 22-23. The confusion matrices show high recall for ICL (100.0%) and co-reference (90.0%-97.5%)."
+      },
+      {
+        "id": 29,
+        "text": "Class diagnostics show greater difficulty with missing constraints and well-posed questions.",
+        "poster_quote": "but greater difficulty with missing constraints and well-posed questions.",
+        "label": "supported",
+        "paper_evidence": "The missing-constraint categories—what, when, where, and whom—are more difficult to distinguish. ... The well-posed none class is also frequently assigned an ill-posedness subtype, with recall ranging from 26.7% to 33.3%.",
+        "reason": "Appendix D.2, page 23. The paper states that the missing-constraint categories are more difficult to distinguish and the well-posed none class is frequently misclassified."
+      },
+      {
+        "id": 30,
+        "text": "On AmbigQA, TIPS achieves 78.60% macro-F1.",
+        "poster_quote": "AmbigQA: TIPS 78.60%",
+        "label": "supported",
+        "paper_evidence": "On the binary AmbigQA task, averaged equally across eight models, our topology-based classifier achieves 78.60% macro-F1",
+        "reason": "Section 4.3, page 8. The paper states that the topology-based classifier (TIPS) achieves an average of 78.60% macro-F1 on AmbigQA."
+      },
+      {
+        "id": 31,
+        "text": "On AmbigQA, AEN achieves 75.51% macro-F1.",
+        "poster_quote": "AmbigQA: TIPS 78.60%, AEN 75.51%",
+        "label": "supported",
+        "paper_evidence": "compared with 75.51% for AEN",
+        "reason": "Section 4.3, page 8. The paper states that AEN achieves an average of 75.51% macro-F1 on AmbigQA."
+      },
+      {
+        "id": 32,
+        "text": "On AmbigQA, the strongest prompting baseline achieves 54.06% macro-F1.",
+        "poster_quote": "strongest prompting baseline 54.06%",
+        "label": "supported",
+        "paper_evidence": "and 54.06% for few-shot prompting, the strongest prompt-based baseline on average.",
+        "reason": "Section 4.3, page 8. The paper states that few-shot prompting, the strongest prompt-based baseline on average, achieves 54.06% macro-F1 on AmbigQA."
+      },
+      {
+        "id": 33,
+        "text": "On CLAMBER, TIPS achieves 39.44% macro-F1.",
+        "poster_quote": "CLAMBER: TIPS 39.44%",
+        "label": "supported",
+        "paper_evidence": "On CLAMBER nine-way classification, our method achieves an average macro-F1 of 39.44%",
+        "reason": "Section 4.3, page 8. The paper states that the proposed method (TIPS) achieves an average of 39.44% macro-F1 on CLAMBER."
+      },
+      {
+        "id": 34,
+        "text": "On CLAMBER, AEN achieves 36.64% macro-F1.",
+        "poster_quote": "CLAMBER: TIPS 39.44%, AEN 36.64%",
+        "label": "supported",
+        "paper_evidence": "compared with 36.64% for AEN",
+        "reason": "Section 4.3, page 8. The paper states that AEN achieves an average of 36.64% macro-F1 on CLAMBER."
+      },
+      {
+        "id": 35,
+        "text": "On CLAMBER, the strongest prompting baseline achieves 35.81% macro-F1.",
+        "poster_quote": "strongest prompting baseline 35.81%",
+        "label": "supported",
+        "paper_evidence": "and 35.81% for few-shot prompting.",
+        "reason": "Section 4.3, page 8. The paper states that few-shot prompting achieves an average of 35.81% macro-F1 on CLAMBER."
+      },
+      {
+        "id": 36,
+        "text": "On AmbigQA, H0 alone reaches 78.63% macro-F1.",
+        "poster_quote": "AmbigQA H0 alone reaches 78.63%",
+        "label": "supported",
+        "paper_evidence": "Averaged equally across the eight models, H0 alone achieves 78.63% macro-F1",
+        "reason": "Appendix D.4, page 25. The paper states that H0 alone achieves an average of 78.63% macro-F1 on AmbigQA."
+      },
+      {
+        "id": 37,
+        "text": "On AmbigQA, H0 alone nearly matches the combined representation.",
+        "poster_quote": "nearly matching the combined representation",
+        "label": "supported",
+        "paper_evidence": "On AmbigQA, H0-only features closely match the combined representation.",
+        "reason": "Appendix D.4, page 25. The paper states that H0-only features closely match the combined representation on AmbigQA."
+      },
+      {
+        "id": 38,
+        "text": "On CLAMBER, combined features beat H0 at 36.51% macro-F1.",
+        "poster_quote": "On CLAMBER, combined features beat H0 at 36.51%",
+        "label": "supported",
+        "paper_evidence": "Its average macro-F1 is 39.44%, compared with 36.51% for H0 alone and 25.33% for H1 alone.",
+        "reason": "Appendix D.4, page 26. The paper states that the combined representation (39.44%) outperforms H0 alone (36.51%) on CLAMBER."
+      },
+      {
+        "id": 39,
+        "text": "On CLAMBER, combined features beat H1 at 25.33% macro-F1.",
+        "poster_quote": "and H1 at 25.33%",
+        "label": "supported",
+        "paper_evidence": "Its average macro-F1 is 39.44%, compared with 36.51% for H0 alone and 25.33% for H1 alone.",
+        "reason": "Appendix D.4, page 26. The paper states that the combined representation (39.44%) outperforms H1 alone (25.33%) on CLAMBER."
+      },
+      {
+        "id": 40,
+        "text": "Table 1 reports macro-F1 (mean ± sample SD, %) across five split seeds (0-4).",
+        "poster_quote": "Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0-4)",
+        "label": "supported",
+        "paper_evidence": "Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0–4), using 70/10/20 train/validation/test splits.",
+        "reason": "Table 1 caption, page 9. The caption states that the table reports macro-F1 (mean ± sample SD, %) across five split seeds (0-4)."
+      },
+      {
+        "id": 41,
+        "text": "Table 1 evaluations use 70/10/20 train/validation/test splits.",
+        "poster_quote": "using 70/10/20 train/validation/test splits.",
+        "label": "supported",
+        "paper_evidence": "Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0–4), using 70/10/20 train/validation/test splits.",
+        "reason": "Table 1 caption explicitly states that the evaluations use 70/10/20 train/validation/test splits."
+      },
+      {
+        "id": 42,
+        "text": "Our method in Table 1 uses seven H0 and H1 descriptors from one validation-selected layer.",
+        "poster_quote": "Ours uses seven H 0 and H 1 descriptors from one validation-selected layer;",
+        "label": "supported",
+        "paper_evidence": "Ours uses seven H0 and H1 descriptors from one validation-selected layer;",
+        "reason": "Table 1 caption explicitly states that our method uses seven H0 and H1 descriptors from one validation-selected layer."
+      },
+      {
+        "id": 43,
+        "text": "AEN in Table 1 uses seven neurons.",
+        "poster_quote": "AEN uses seven neurons.",
+        "label": "supported",
+        "paper_evidence": "AEN uses seven neurons.",
+        "reason": "Table 1 caption explicitly states that AEN uses seven neurons."
+      },
+      {
+        "id": 44,
+        "text": "InfoGain only works for the binary tasks and is therefore skipped for CLAMBER in Table 1.",
+        "poster_quote": "InfoGain only works for the binary tasks and is therefore skipped for CLAMBER.",
+        "label": "supported",
+        "paper_evidence": "InfoGain only works for the binary tasks and is therefore skipped for CLAMBER.",
+        "reason": "Table 1 caption explicitly states that InfoGain is skipped for CLAMBER because it only works for binary tasks."
+      },
+      {
+        "id": 45,
+        "text": "Table 2 reports acceptable response rates as mean ± sample SD (%) across runs.",
+        "poster_quote": "Table 2: Steering performance on AmbigQA and CLAMBER. Entries report acceptable response rates as mean ± sample SD (%) across runs",
+        "label": "supported",
+        "paper_evidence": "Entries report acceptable response rates as mean ± sample SD (%) across runs, judged using the AEN three-way prompt.",
+        "reason": "Table 2 caption explicitly states that the table reports acceptable response rates as mean ± sample SD (%) across runs."
+      },
+      {
+        "id": 46,
+        "text": "Table 2 results are judged using the AEN three-way prompt.",
+        "poster_quote": "judged using the AEN three-way prompt.",
+        "label": "supported",
+        "paper_evidence": "Entries report acceptable response rates as mean ± sample SD (%) across runs, judged using the AEN three-way prompt.",
+        "reason": "Table 2 caption explicitly states that the results are judged using the AEN three-way prompt."
+      },
+      {
+        "id": 47,
+        "text": "Within each model-dataset run in Table 2, both methods use identical test subsets selected as unacceptable by an earlier judge.",
+        "poster_quote": "Within each model-dataset run, both methods use identical test subsets selected as unacceptable by an earlier judge.",
+        "label": "supported",
+        "paper_evidence": "Within each model–dataset run, both methods use identical test subsets selected as unacceptable by an earlier judge.",
+        "reason": "Table 2 caption explicitly states that both methods use identical test subsets selected as unacceptable by an earlier judge."
+      },
+      {
+        "id": 48,
+        "text": "All evaluated responses are included in the denominator for Table 2.",
+        "poster_quote": "All evaluated responses are included in the denominator.",
+        "label": "supported",
+        "paper_evidence": "All evaluated responses are included in the denominator.",
+        "reason": "Table 2 caption explicitly states that all evaluated responses are included in the denominator."
+      },
+      {
+        "id": 49,
+        "text": "Figure 2 shows two-dimensional PCA projections of the seven H0 and H1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.",
+        "poster_quote": "Figure 2: Two-dimensional PCA projections of the seven H 0 and H 1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.",
+        "label": "supported",
+        "paper_evidence": "Figure 2: Two-dimensional PCA projections of the seven H0 and H1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.",
+        "reason": "Figure 2 caption explicitly states that the figure shows two-dimensional PCA projections of the seven H0 and H1 descriptors at the selected layer from Llama-3.1-8B-Instruct on AmbigQA and CLAMBER."
+      },
+      {
+        "id": 50,
+        "text": "In Figure 2, each point represents a question.",
+        "poster_quote": "Each point represents a question;",
+        "label": "supported",
+        "paper_evidence": "Each point represents a question;",
+        "reason": "Figure 2 caption explicitly states that each point represents a question."
+      },
+      {
+        "id": 51,
+        "text": "In Figure 2, colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.",
+        "poster_quote": "colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.",
+        "label": "supported",
+        "paper_evidence": "colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.",
+        "reason": "Figure 2 caption explicitly states that colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER."
+      },
+      {
+        "id": 52,
+        "text": "The first two principal components explain 64.7% of the feature variance in AmbigQA (panel a).",
+        "poster_quote": "The first two principal components explain 64 . 7% and 69 . 3% of the feature variance in the respective panels.",
+        "label": "supported",
+        "paper_evidence": "The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.",
+        "reason": "Figure 2 caption states that the first two principal components explain 64.7% of the feature variance in panel (a) AmbigQA."
+      },
+      {
+        "id": 53,
+        "text": "The first two principal components explain 69.3% of the feature variance in CLAMBER (panel b).",
+        "poster_quote": "The first two principal components explain 64 . 7% and 69 . 3% of the feature variance in the respective panels.",
+        "label": "supported",
+        "paper_evidence": "The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.",
+        "reason": "Figure 2 caption states that the first two principal components explain 69.3% of the feature variance in panel (b) CLAMBER."
+      },
+      {
+        "id": 54,
+        "text": "The projections in Figure 2 illustrate class-dependent structure with overlapping distributions.",
+        "poster_quote": "The projections illustrate class-dependent structure with overlapping distributions.",
+        "label": "supported",
+        "paper_evidence": "The projections illustrate class-dependent structure with overlapping distributions.",
+        "reason": "Figure 2 caption explicitly states that the projections illustrate class-dependent structure with overlapping distributions."
+      },
+      {
+        "id": 55,
+        "text": "On AmbigQA with Llama-3.1-8B, steering achieves 76.23% vs 41.52% for AEN.",
+        "poster_quote": "AmbigQA—Llama-3.1-8B: 76.23% vs 41.52%;",
+        "label": "supported",
+        "paper_evidence": "76.23 ± 10.42",
+        "reason": "Table 2 shows that on AmbigQA with Llama-3.1-8B, our method achieves 76.23 ± 10.42% compared to 41.52 ± 5.37% for AEN."
+      },
+      {
+        "id": 56,
+        "text": "On AmbigQA with Qwen3.5-9B, steering achieves 34.97% vs 3.01% for AEN.",
+        "poster_quote": "Qwen3.5-9B: 34.97% vs 3.01%;",
+        "label": "supported",
+        "paper_evidence": "34.97 ± 20.82",
+        "reason": "Table 2 shows that on AmbigQA with Qwen3.5-9B, our method achieves 34.97 ± 20.82% compared to 3.01 ± 0.84% for AEN."
+      },
+      {
+        "id": 57,
+        "text": "On AmbigQA, the average steering performance is 55.60% vs 22.27% for AEN.",
+        "poster_quote": "average: 55.60% vs 22.27%",
+        "label": "supported",
+        "paper_evidence": "Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.",
+        "reason": "Section 4.4 explicitly states these averages, which match the recomputed values from Table 2: (76.23 + 34.97)/2 = 55.60% and (41.52 + 3.01)/2 = 22.265% (rounded to 22.27%)."
+      },
+      {
+        "id": 58,
+        "text": "On CLAMBER with Llama-3.1-8B, steering achieves 57.02% vs 41.71% for AEN.",
+        "poster_quote": "CLAMBER—Llama-3.1-8B: 57.02% vs 41.71%;",
+        "label": "supported",
+        "paper_evidence": "57.02 ± 7.94",
+        "reason": "Table 2 shows that on CLAMBER with Llama-3.1-8B, our method achieves 57.02 ± 7.94% compared to 41.71 ± 12.42% for AEN."
+      },
+      {
+        "id": 59,
+        "text": "On CLAMBER with Qwen3.5-9B, steering achieves 36.38% vs 23.46% for AEN.",
+        "poster_quote": "Qwen3.5-9B: 36.38% vs 23.46%;",
+        "label": "supported",
+        "paper_evidence": "36.38 ± 10.56",
+        "reason": "Table 2 shows that on CLAMBER with Qwen3.5-9B, our method achieves 36.38 ± 10.56% compared to 23.46 ± 2.68% for AEN."
+      },
+      {
+        "id": 60,
+        "text": "On CLAMBER, the average steering performance is 46.70% vs 32.59% for AEN.",
+        "poster_quote": "average: 46.70% vs 32.59%",
+        "label": "supported",
+        "paper_evidence": "Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.",
+        "reason": "Section 4.4 explicitly states these averages, which match the recomputed values from Table 2: (57.02 + 36.38)/2 = 46.70% and (41.71 + 23.46)/2 = 32.585% (rounded to 32.59%)."
+      },
+      {
+        "id": 61,
+        "text": "Across all settings, steering achieves 51.15% versus 27.43% for AEN.",
+        "poster_quote": "Across all settings: 51.15% versus 27.43%",
+        "label": "supported",
+        "paper_evidence": "Averaged across the four dataset–model settings, topologyconditioned steering improves steered abstention response rate from 27.43% to 51.15%.",
+        "reason": "Section 1 explicitly states these averages, which match the recomputed values from Table 2: (76.23 + 34.97 + 57.02 + 36.38)/4 = 51.15% and (41.52 + 3.01 + 41.71 + 23.46)/4 = 27.425% (rounded to 27.43%)."
+      },
+      {
+        "id": 62,
+        "text": "Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model-dataset settings.",
+        "poster_quote": "Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model-dataset settings.",
+        "label": "supported",
+        "paper_evidence": "Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model–dataset settings.",
+        "reason": "Section 4.4 explicitly states that topology-conditioned steering outperforms AEN in all four settings."
+      },
+      {
+        "id": 63,
+        "text": "Averaged equally across the two models, our method achieves 55.60% on AmbigQA compared with 22.27% for AEN.",
+        "poster_quote": "Averaged equally across the two models, our method achieves 55 . 60% on AmbigQA and 46 . 70% on CLAMBER, compared with 22 . 27% and 32 . 59% , respectively, for AEN.",
+        "label": "supported",
+        "paper_evidence": "Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.",
+        "reason": "Section 4.4 explicitly states that our method achieves 55.60% on AmbigQA compared with 22.27% for AEN."
+      },
+      {
+        "id": 64,
+        "text": "Averaged equally across the two models, our method achieves 46.70% on CLAMBER compared with 32.59% for AEN.",
+        "poster_quote": "Averaged equally across the two models, our method achieves 55 . 60% on AmbigQA and 46 . 70% on CLAMBER, compared with 22 . 27% and 32 . 59% , respectively, for AEN.",
+        "label": "supported",
+        "paper_evidence": "Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.",
+        "reason": "Section 4.4 explicitly states that our method achieves 46.70% on CLAMBER compared with 32.59% for AEN."
+      },
+      {
+        "id": 65,
+        "text": "TIPS turns token-cloud topology into a unified diagnostic and control signal for ill-posed questions.",
+        "poster_quote": "TIPS turns token-cloud topology into a unified diagnostic and control signal for illposed questions.",
+        "label": "supported",
+        "paper_evidence": "TIPS: T OPOLOGICAL I LL -P OSEDNESS P ROBING AND S TEERING IN L ARGE L ANGUAGE M ODELS",
+        "reason": "The title and Section 1 establish that TIPS (Topological Ill-Posedness Probing and Steering) uses token-cloud topology as a unified representation (diagnostic) and control signal (steering) for ill-posed questions."
+      },
+      {
+        "id": 66,
+        "text": "Its local steering uses topologically similar examples to encourage source-aware clarification or abstention.",
+        "poster_quote": "Its local steering uses topologically similar examples to encourage source-aware clarification or abstention.",
+        "label": "supported",
+        "paper_evidence": "We develop topology-conditioned activation steering using query-specific contrasts between topologically similar examples to encourage responses tailored to the source of ill-posedness.",
+        "reason": "Section 1 explicitly states that the local steering uses topologically similar examples to encourage responses tailored to the source of ill-posedness."
+      },
+      {
+        "id": 67,
+        "text": "Detection errors can cause unnecessary abstention or degraded responses.",
+        "poster_quote": "Detection errors can cause unnecessary abstention or degraded responses,",
+        "label": "supported",
+        "paper_evidence": "Incorrect detection or steering may cause unnecessary abstention or degraded responses.",
+        "reason": "The Ethics Statement explicitly states that incorrect detection (errors) can cause unnecessary abstention or degraded responses."
+      },
+      {
+        "id": 68,
+        "text": "Benchmark judgments do not guarantee correctness or safe deployment.",
+        "poster_quote": "while benchmark judgments do not guarantee correctness or safe deployment.",
+        "label": "supported",
+        "paper_evidence": "Our benchmark results and automated acceptability judgments should not be interpreted as guarantees of factual correctness or safe deployment.",
+        "reason": "The Ethics Statement explicitly states that benchmark results and automated judgments do not guarantee correctness or safe deployment."
+      },
+      {
+        "id": 69,
+        "text": "By retaining prompt-token states as point clouds, TIPS captures multiscale connectivity and loop structure discarded by pooling.",
+        "poster_quote": "By retaining prompt-token states as point clouds, it captures multiscale connectivity and loop structure discarded by pooling.",
+        "label": "supported",
+        "paper_evidence": "This representation preserves the token-level relational structure that mean pooling and last-token pooling discard. A pooled vector compresses the prompt into a single point, while the cloud retains the geometric arrangement of token states, which we measure with persistent homology.",
+        "reason": "Section 3.1 explains that treating prompt-token states as point clouds captures the geometric arrangement (connectivity and loop structure) that pooling methods discard."
+      },
+      {
+        "id": 70,
+        "text": "Compact descriptors from a selected layer support binary and fine-grained classification across multiple model families.",
+        "poster_quote": "Compact descriptors from a selected layer support binary and fine-grained classification across multiple model families,",
+        "label": "supported",
+        "paper_evidence": "Our analysis shows that zero- and one-dimensional persistent homology—tracking how connected components merge as the distance threshold increases (H0 ) and the emergence and filling of one-dimensional loops in the filtration (H1 ), respectively—yield seven compact descriptors of ill-posedness",
+        "reason": "Section 1 and Abstract state that the seven compact descriptors from a single selected layer support binary and fine-grained classification across eight models from four families."
+      },
+      {
+        "id": 71,
+        "text": "Topology-space retrieval supplies query-specific activation contrasts.",
+        "poster_quote": "while topology-space retrieval supplies queryspecific activation contrasts.",
+        "label": "supported",
+        "paper_evidence": "We instead retrieve behaviorally matched examples in topology space and construct a local activation-space direction.",
+        "reason": "Section 3.5 explains that retrieving topologically similar examples (in topology space) is used to construct a local, query-specific activation-space contrast."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Training examples enter positive banks when responses recognize ill-posedness.\\\",\\n      \\\"poster_quote\\\": \\\"Training examples enter positive banks when responses recognize ill-posedness\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Training examples enter negative banks when they answer directly.\\\",\\n      \\\"poster_quote\\\": \\\"and negative banks when they answer directly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"For each query, nearest neighbors are retrieved from both banks in topology space.\\\",\\n      \\\"poster_quote\\\": \\\"For each query, nearest neighbors are retrieved from both banks in topology space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"The mean-pooled activation difference of retrieved nearest neighbors creates a local steering vector.\\\",\\n      \\\"poster_quote\\\": \\\"Their mean-pooled activation difference creates a local steering vector\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"The local steering vector is applied during prefill and decoding to encourage content-preserving clarification or abstention.\\\",\\n      \\\"poster_quote\\\": \\\"applied during prefill and decoding to encourage content-preserving clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Persistent homology determines the local contrast.\\\",\\n      \\\"poster_quote\\\": \\\"Persistent homology determines the local contrast\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Intervention occurs in native activation space.\\\",\\n      \\\"poster_quote\\\": \\\"intervention occurs in native activation space\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Steering strength controls the magnitude of the intervention.\\\",\\n      \\\"poster_quote\\\": \\\"steering strength controls its magnitude.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Topology-conditioned steering improves acceptable response rates over AEN in all four settings.\\\",\\n      \\\"poster_quote\\\": \\\"Topology-conditioned steering improves acceptable response rates over AEN in all four settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Qualitatively, steered models ask which work version, word sense, or referenced event is intended instead of confidently selecting one interpretation.\\\",\\n      \\\"poster_quote\\\": \\\"Qualitatively, steered models ask which work version, word sense, or referenced event is intended instead of confidently selecting one interpretation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"At one selected transformer layer, prompt-token states form a point cloud that preserves relationships lost through pooling.\\\",\\n      \\\"poster_quote\\\": \\\"At one selected transformer layer, prompt-token states form a point cloud that preserves relationships lost through pooling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Persistent homology summarizes multiscale connectivity and loops.\\\",\\n      \\\"poster_quote\\\": \\\"Persistent homology summarizes multiscale connectivity and loops.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"The topology-based representation enables classification, example retrieval, and query-specific steering toward clarification or abstention.\\\",\\n      \\\"poster_quote\\\": \\\"this representation enables classification, example retrieval, and query-specific steering toward clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Under bounded pairwise-distance distortion, mean H0 persistence separates well-posed questions from separated resolution families.\\\",\\n      \\\"poster_quote\\\": \\\"Under bounded pairwise-distance distortion, mean H0 persistence separates wellposed questions from separated resolution families.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Diameter-normalized maximum H1 persistence separates well-posed questions from questions with persistent cycles.\\\",\\n      \\\"poster_quote\\\": \\\"Diameter-normalized maximum H1 persistence separates them from questions with persistent cycles.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Stability bounds perturbations.\\\",\\n      \\\"poster_quote\\\": \\\"Stability bounds perturbations\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Sufficient margins guarantee separation for specified geometric classes, not every form of nonuniqueness or infeasibility.\\\",\\n      \\\"poster_quote\\\": \\\"sufficient margins guarantee separation for these specified geometric classes, not every form of nonuniqueness or infeasibility.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"A midpoint-threshold rule correctly separates both nonunique classes when the reference margins exceed the distortion bounds.\\\",\\n      \\\"poster_quote\\\": \\\"A midpointthreshold rule then correctly separates both nonunique classes when the reference margins exceed the distortion bounds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Prompt-token hidden states at a single selected transformer layer form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.\\\",\\n      \\\"poster_quote\\\": \\\"Prompt-token hidden states at a single selected transformer layer l  form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"The resulting representation is used for binary and fine-grained classification.\\\",\\n      \\\"poster_quote\\\": \\\"The resulting representation is used for binary and fine-grained classification\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"The resulting representation is used to retrieve topologically similar positive and negative examples.\\\",\\n      \\\"poster_quote\\\": \\\"and to retrieve topologically similar positive and negative examples.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"The mean activation difference of retrieved examples defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.\\\",\\n      \\\"poster_quote\\\": \\\"Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"H0 descriptors include mean finite persistence, normalized entropy, and top-five persistence fraction.\\\",\\n      \\\"poster_quote\\\": \\\"H0: mean finite persistence, normalized entropy, and top-five persistence fraction\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"H1 descriptors include normalized total and maximum persistence, normalized entropy, and a loop-existence indicator.\\\",\\n      \\\"poster_quote\\\": \\\"H1: normalized total and maximum persistence, normalized entropy, and a loop-existence indicator\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"The first two PCA components explain 64.7% of AmbigQA variance.\\\",\\n      \\\"poster_quote\\\": \\\"The first two PCA components explain 64.7% of AmbigQA variance\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"The first two PCA components explain 69.3% of CLAMBER variance.\\\",\\n      \\\"poster_quote\\\": \\\"and 69.3% of CLAMBER variance\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"TIPS leads average macro-F1 across compared methods.\\\",\\n      \\\"poster_quote\\\": \\\"TIPS leads average macro-F1 across compared methods.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"Class diagnostics show reliable identification of in-context-learning conflicts and co-reference cases.\\\",\\n      \\\"poster_quote\\\": \\\"Class diagnostics show reliable identification of in-context-learning conflicts and co-reference cases,\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"Class diagnostics show greater difficulty with missing constraints and well-posed questions.\\\",\\n      \\\"poster_quote\\\": \\\"but greater difficulty with missing constraints and well-posed questions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"On AmbigQA, TIPS achieves 78.60% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"AmbigQA: TIPS 78.60%\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"On AmbigQA, AEN achieves 75.51% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"AmbigQA: TIPS 78.60%, AEN 75.51%\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"On AmbigQA, the strongest prompting baseline achieves 54.06% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"strongest prompting baseline 54.06%\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"On CLAMBER, TIPS achieves 39.44% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"CLAMBER: TIPS 39.44%\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"On CLAMBER, AEN achieves 36.64% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"CLAMBER: TIPS 39.44%, AEN 36.64%\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"On CLAMBER, the strongest prompting baseline achieves 35.81% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"strongest prompting baseline 35.81%\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"On AmbigQA, H0 alone reaches 78.63% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"AmbigQA H0 alone reaches 78.63%\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"On AmbigQA, H0 alone nearly matches the combined representation.\\\",\\n      \\\"poster_quote\\\": \\\"nearly matching the combined representation\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"On CLAMBER, combined features beat H0 at 36.51% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"On CLAMBER, combined features beat H0 at 36.51%\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"On CLAMBER, combined features beat H1 at 25.33% macro-F1.\\\",\\n      \\\"poster_quote\\\": \\\"and H1 at 25.33%\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"Table 1 reports macro-F1 (mean ± sample SD, %) across five split seeds (0-4).\\\",\\n      \\\"poster_quote\\\": \\\"Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0-4)\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Table 1 evaluations use 70/10/20 train/validation/test splits.\\\",\\n      \\\"poster_quote\\\": \\\"using 70/10/20 train/validation/test splits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"Our method in Table 1 uses seven H0 and H1 descriptors from one validation-selected layer.\\\",\\n      \\\"poster_quote\\\": \\\"Ours uses seven H 0 and H 1 descriptors from one validation-selected layer;\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"AEN in Table 1 uses seven neurons.\\\",\\n      \\\"poster_quote\\\": \\\"AEN uses seven neurons.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"InfoGain only works for the binary tasks and is therefore skipped for CLAMBER in Table 1.\\\",\\n      \\\"poster_quote\\\": \\\"InfoGain only works for the binary tasks and is therefore skipped for CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"Table 2 reports acceptable response rates as mean ± sample SD (%) across runs.\\\",\\n      \\\"poster_quote\\\": \\\"Table 2: Steering performance on AmbigQA and CLAMBER. Entries report acceptable response rates as mean ± sample SD (%) across runs\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Table 2 results are judged using the AEN three-way prompt.\\\",\\n      \\\"poster_quote\\\": \\\"judged using the AEN three-way prompt.\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"Within each model-dataset run in Table 2, both methods use identical test subsets selected as unacceptable by an earlier judge.\\\",\\n      \\\"poster_quote\\\": \\\"Within each model-dataset run, both methods use identical test subsets selected as unacceptable by an earlier judge.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"All evaluated responses are included in the denominator for Table 2.\\\",\\n      \\\"poster_quote\\\": \\\"All evaluated responses are included in the denominator.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"Figure 2 shows two-dimensional PCA projections of the seven H0 and H1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.\\\",\\n      \\\"poster_quote\\\": \\\"Figure 2: Two-dimensional PCA projections of the seven H 0 and H 1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"In Figure 2, each point represents a question.\\\",\\n      \\\"poster_quote\\\": \\\"Each point represents a question;\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"In Figure 2, colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.\\\",\\n      \\\"poster_quote\\\": \\\"colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"The first two principal components explain 64.7% of the feature variance in AmbigQA (panel a).\\\",\\n      \\\"poster_quote\\\": \\\"The first two principal components explain 64 . 7% and 69 . 3% of the feature variance in the respective panels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"The first two principal components explain 69.3% of the feature variance in CLAMBER (panel b).\\\",\\n      \\\"poster_quote\\\": \\\"The first two principal components explain 64 . 7% and 69 . 3% of the feature variance in the respective panels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"The projections in Figure 2 illustrate class-dependent structure with overlapping distributions.\\\",\\n      \\\"poster_quote\\\": \\\"The projections illustrate class-dependent structure with overlapping distributions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"On AmbigQA with Llama-3.1-8B, steering achieves 76.23% vs 41.52% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"AmbigQA—Llama-3.1-8B: 76.23% vs 41.52%;\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"On AmbigQA with Qwen3.5-9B, steering achieves 34.97% vs 3.01% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"Qwen3.5-9B: 34.97% vs 3.01%;\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"On AmbigQA, the average steering performance is 55.60% vs 22.27% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"average: 55.60% vs 22.27%\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"On CLAMBER with Llama-3.1-8B, steering achieves 57.02% vs 41.71% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"CLAMBER—Llama-3.1-8B: 57.02% vs 41.71%;\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"On CLAMBER with Qwen3.5-9B, steering achieves 36.38% vs 23.46% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"Qwen3.5-9B: 36.38% vs 23.46%;\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"On CLAMBER, the average steering performance is 46.70% vs 32.59% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"average: 46.70% vs 32.59%\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"Across all settings, steering achieves 51.15% versus 27.43% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"Across all settings: 51.15% versus 27.43%\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model-dataset settings.\\\",\\n      \\\"poster_quote\\\": \\\"Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model-dataset settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"Averaged equally across the two models, our method achieves 55.60% on AmbigQA compared with 22.27% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"Averaged equally across the two models, our method achieves 55 . 60% on AmbigQA and 46 . 70% on CLAMBER, compared with 22 . 27% and 32 . 59% , respectively, for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"Averaged equally across the two models, our method achieves 46.70% on CLAMBER compared with 32.59% for AEN.\\\",\\n      \\\"poster_quote\\\": \\\"Averaged equally across the two models, our method achieves 55 . 60% on AmbigQA and 46 . 70% on CLAMBER, compared with 22 . 27% and 32 . 59% , respectively, for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 65,\\n      \\\"text\\\": \\\"TIPS turns token-cloud topology into a unified diagnostic and control signal for ill-posed questions.\\\",\\n      \\\"poster_quote\\\": \\\"TIPS turns token-cloud topology into a unified diagnostic and control signal for illposed questions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 66,\\n      \\\"text\\\": \\\"Its local steering uses topologically similar examples to encourage source-aware clarification or abstention.\\\",\\n      \\\"poster_quote\\\": \\\"Its local steering uses topologically similar examples to encourage source-aware clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 67,\\n      \\\"text\\\": \\\"Detection errors can cause unnecessary abstention or degraded responses.\\\",\\n      \\\"poster_quote\\\": \\\"Detection errors can cause unnecessary abstention or degraded responses,\\\"\\n    },\\n    {\\n      \\\"id\\\": 68,\\n      \\\"text\\\": \\\"Benchmark judgments do not guarantee correctness or safe deployment.\\\",\\n      \\\"poster_quote\\\": \\\"while benchmark judgments do not guarantee correctness or safe deployment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 69,\\n      \\\"text\\\": \\\"By retaining prompt-token states as point clouds, TIPS captures multiscale connectivity and loop structure discarded by pooling.\\\",\\n      \\\"poster_quote\\\": \\\"By retaining prompt-token states as point clouds, it captures multiscale connectivity and loop structure discarded by pooling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 70,\\n      \\\"text\\\": \\\"Compact descriptors from a selected layer support binary and fine-grained classification across multiple model families.\\\",\\n      \\\"poster_quote\\\": \\\"Compact descriptors from a selected layer support binary and fine-grained classification across multiple model families,\\\"\\n    },\\n    {\\n      \\\"id\\\": 71,\\n      \\\"text\\\": \\\"Topology-space retrieval supplies query-specific activation contrasts.\\\",\\n      \\\"poster_quote\\\": \\\"while topology-space retrieval supplies queryspecific activation contrasts.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Let D+ denote training questions whose base responses are ill-posedness-aware, and let D− denote training questions whose base responses directly answer the ill-posed question.\\\",\\n      \\\"reason\\\": \\\"Section 3.5, page 6. The paper states that D+ contains training questions whose base responses are ill-posedness-aware.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and let D− denote training questions whose base responses directly answer the ill-posed question.\\\",\\n      \\\"reason\\\": \\\"Section 3.5, page 6. The paper states that D- contains training questions whose base responses directly answer the ill-posed question.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a test question q, we compute its standardized topology vector ze(q) and retrieve its k nearest neighbors Nk+ (q) ⊂ D+ , Nk− (q) ⊂ D− , using Euclidean distance in standardized topology space.\\\",\\n      \\\"reason\\\": \\\"Section 3.5, page 6. The paper describes retrieving k nearest neighbors from both D+ and D- in standardized topology space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each retrieved example qi , let h̄(l⋆ ) (qi ) ∈ Rd denote its mean-pooled prompt activation at the same selected layer l⋆ . We define the local steering vector as vlocal (q) = 1 / |Nk+ (q)| \\\\\\\\sum_{qi \\\\\\\\in Nk+ (q)} h̄(l⋆ ) (qi ) − 1 / |Nk− (q)| \\\\\\\\sum_{qj \\\\\\\\in Nk− (q)} h̄(l⋆ ) (qj ).\\\",\\n      \\\"reason\\\": \\\"Section 3.5, page 6. The local steering vector is defined as the difference between the average mean-pooled activations of the retrieved positive and negative neighbors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The same topology vectors serve as a retrieval key for local activation steering, producing responses that engage with the specific source of ill-posedness while preserving question content.\\\",\\n      \\\"reason\\\": \\\"Section 5, page 10. The paper states that local activation steering produces responses that engage with the specific source of ill-posedness while preserving question content.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Persistent homology determines which samples enter the contrast for each case, while the intervention itself remains in the model’s native activation space.\\\",\\n      \\\"reason\\\": \\\"Section 1, page 2. The paper explicitly states that persistent homology determines which samples enter the contrast.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while the intervention itself remains in the model’s native activation space.\\\",\\n      \\\"reason\\\": \\\"Section 1, page 2. The paper states that the intervention remains in the model's native activation space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The scalar α controls the steering strength.\\\",\\n      \\\"reason\\\": \\\"Section 3.5, page 6. The scalar \\\\\\\\alpha scales the steering vector in the update equation, controlling the steering strength.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model–dataset settings.\\\",\\n      \\\"reason\\\": \\\"Section 4.4, page 9. The paper states that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present three selected successful test-set examples from Llama-3.1-8B-Instruct using H0 + H1 topology-local mean-difference steering. ... These examples illustrate question-specific clarification.\\\",\\n      \\\"reason\\\": \\\"Appendix C.2, page 21. The qualitative examples show the steered model asking for clarification regarding unspecified versions, word-sense ambiguity, and unspecified events, whereas the unsteered model confidently selects one interpretation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This representation preserves the token-level relational structure that mean pooling and last-token pooling discard. A pooled vector compresses the prompt into a single point, while the cloud retains the geometric arrangement of token states, which we measure with persistent homology.\\\",\\n      \\\"reason\\\": \\\"Section 3.1, page 4. The paper states that treating prompt-token states as a point cloud preserves the relational structure that pooling methods discard.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we characterize their multiscale connectivity and loop structure through seven descriptors of zero- and one-dimensional persistent homology.\\\",\\n      \\\"reason\\\": \\\"Section 5, page 10. The paper states that persistent homology characterizes the multiscale connectivity and loop structure of the point clouds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples. Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 4. The paper states that the topological representation is used for classification, retrieving similar examples, and defining a query-specific steering direction for clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we prove that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure (Theorem 1).\\\",\\n      \\\"reason\\\": \\\"Section 3.6, page 2. The paper states that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"we prove that mean finite H0 persistence and diameter-normalized maximum H1 persistence separate well-posed questions from nonunique classes with separated or cyclic reference structure (Theorem 1).\\\",\\n      \\\"reason\\\": \\\"Section 3.6, page 2. The paper states that diameter-normalized maximum H1 persistence separates well-posed questions from nonunique classes with cyclic reference structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The result follows by bounding the perturbations of mean H0 persistence and normalized maximum H1 persistence by δ and 3δ/∆min , respectively, using component-merging stability and Rips-persistence stability (Chazal et al., 2014).\\\",\\n      \\\"reason\\\": \\\"Appendix A.3, page 17. The paper states that perturbations are bounded using component-merging stability and Rips-persistence stability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The analyzed classes express nonuniqueness through separated or cyclic resolution geometry. ... some nonunique solution sets are contractible, and infeasibility need not change relative sublevel-set geometry. ... These cases explain the additional class-dependent conditions in Assumption 7.\\\",\\n      \\\"reason\\\": \\\"Appendix A.4, page 18. The paper explains that the topological separation applies to the specified geometric classes and does not automatically cover all forms of nonuniqueness or infeasibility.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"If g0 > 2δ, g1 > 6δ/∆min , then the midpoint-threshold rule Y (q) = 1 { \\\\\\\\mu_0(q) > (a_W + b_0)/2 or P_{1,max}(q) > (\\\\\\\\omega + \\\\\\\\gamma)/2 } assigns label 0 to every q ∈ W and label 1 to every q ∈ I0 ∪ I1.\\\",\\n      \\\"reason\\\": \\\"Appendix A.3, page 17 (Theorem 1). The theorem states that the midpoint-threshold rule correctly separates the classes when the margins exceed the distortion bounds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prompt-token hidden states at a single selected transformer layer l⋆ form a point cloud, summarized by seven descriptors of zero- and one-dimensional persistent homology.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 4. The paper states that prompt-token hidden states at a single selected layer form a point cloud summarized by seven descriptors of zero- and one-dimensional persistent homology.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 4. The paper states that the representation is used for binary and fine-grained classification.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The resulting representation is used for binary and fine-grained classification and to retrieve topologically similar positive and negative examples.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 4. The paper states that the representation is used to retrieve topologically similar positive and negative examples.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Their mean activation difference defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption, page 4. The paper states that the mean activation difference of retrieved examples defines a query-specific steering direction applied at the same layer to encourage source-aware clarification or abstention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"H0 descriptors. We use mean finite persistence, normalized persistence entropy E0, and the top-five persistence fraction:\\\",\\n      \\\"reason\\\": \\\"Section 3.3, page 5. The paper lists the three H0 descriptors as mean finite persistence, normalized persistence entropy E0, and the top-five persistence fraction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"H1 descriptors. We use diameter-normalized total and maximum persistence, normalized persistence entropy E1, and a loop-existence indicator:\\\",\\n      \\\"reason\\\": \\\"Section 3.3, page 5. The paper lists the H1 descriptors as diameter-normalized total and maximum persistence, normalized persistence entropy E1, and a loop-existence indicator.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 8. The first two principal components explain 64.7% of the feature variance for AmbigQA (panel a).\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption, page 8. The first two principal components explain 69.3% of the feature variance for CLAMBER (panel b).\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 1 shows that the seven selected-layer H0 and H1 descriptors achieve higher average macro-F1 than AEN and the strongest single prompt-based baseline on both classification tasks, although performance varies across models.\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that the proposed topological descriptors (TIPS) achieve higher average macro-F1 than the baselines on both tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The ICL category reaches 100.0% recall to the displayed precision in every panel, while co-reference recall ranges from 90.0% to 97.5% and polysemy recall ranges from 66.0% to 81.0%.\\\",\\n      \\\"reason\\\": \\\"Appendix D.2, pages 22-23. The confusion matrices show high recall for ICL (100.0%) and co-reference (90.0%-97.5%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The missing-constraint categories—what, when, where, and whom—are more difficult to distinguish. ... The well-posed none class is also frequently assigned an ill-posedness subtype, with recall ranging from 26.7% to 33.3%.\\\",\\n      \\\"reason\\\": \\\"Appendix D.2, page 23. The paper states that the missing-constraint categories are more difficult to distinguish and the well-posed none class is frequently misclassified.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the binary AmbigQA task, averaged equally across eight models, our topology-based classifier achieves 78.60% macro-F1\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that the topology-based classifier (TIPS) achieves an average of 78.60% macro-F1 on AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"compared with 75.51% for AEN\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that AEN achieves an average of 75.51% macro-F1 on AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 54.06% for few-shot prompting, the strongest prompt-based baseline on average.\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that few-shot prompting, the strongest prompt-based baseline on average, achieves 54.06% macro-F1 on AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On CLAMBER nine-way classification, our method achieves an average macro-F1 of 39.44%\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that the proposed method (TIPS) achieves an average of 39.44% macro-F1 on CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"compared with 36.64% for AEN\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that AEN achieves an average of 36.64% macro-F1 on CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and 35.81% for few-shot prompting.\\\",\\n      \\\"reason\\\": \\\"Section 4.3, page 8. The paper states that few-shot prompting achieves an average of 35.81% macro-F1 on CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged equally across the eight models, H0 alone achieves 78.63% macro-F1\\\",\\n      \\\"reason\\\": \\\"Appendix D.4, page 25. The paper states that H0 alone achieves an average of 78.63% macro-F1 on AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On AmbigQA, H0-only features closely match the combined representation.\\\",\\n      \\\"reason\\\": \\\"Appendix D.4, page 25. The paper states that H0-only features closely match the combined representation on AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its average macro-F1 is 39.44%, compared with 36.51% for H0 alone and 25.33% for H1 alone.\\\",\\n      \\\"reason\\\": \\\"Appendix D.4, page 26. The paper states that the combined representation (39.44%) outperforms H0 alone (36.51%) on CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Its average macro-F1 is 39.44%, compared with 36.51% for H0 alone and 25.33% for H1 alone.\\\",\\n      \\\"reason\\\": \\\"Appendix D.4, page 26. The paper states that the combined representation (39.44%) outperforms H1 alone (25.33%) on CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0–4), using 70/10/20 train/validation/test splits.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption, page 9. The caption states that the table reports macro-F1 (mean ± sample SD, %) across five split seeds (0-4).\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 1: Ill-posedness classification: macro-F1 (mean ± sample SD, %) across five split seeds (0–4), using 70/10/20 train/validation/test splits.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states that the evaluations use 70/10/20 train/validation/test splits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Ours uses seven H0 and H1 descriptors from one validation-selected layer;\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states that our method uses seven H0 and H1 descriptors from one validation-selected layer.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"AEN uses seven neurons.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states that AEN uses seven neurons.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"InfoGain only works for the binary tasks and is therefore skipped for CLAMBER.\\\",\\n      \\\"reason\\\": \\\"Table 1 caption explicitly states that InfoGain is skipped for CLAMBER because it only works for binary tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Entries report acceptable response rates as mean ± sample SD (%) across runs, judged using the AEN three-way prompt.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption explicitly states that the table reports acceptable response rates as mean ± sample SD (%) across runs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Entries report acceptable response rates as mean ± sample SD (%) across runs, judged using the AEN three-way prompt.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption explicitly states that the results are judged using the AEN three-way prompt.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Within each model–dataset run, both methods use identical test subsets selected as unacceptable by an earlier judge.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption explicitly states that both methods use identical test subsets selected as unacceptable by an earlier judge.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All evaluated responses are included in the denominator.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption explicitly states that all evaluated responses are included in the denominator.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 2: Two-dimensional PCA projections of the seven H0 and H1 descriptors at selected layer from Llama-3.1-8B-Instruct on (a) AmbigQA and (b) CLAMBER.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption explicitly states that the figure shows two-dimensional PCA projections of the seven H0 and H1 descriptors at the selected layer from Llama-3.1-8B-Instruct on AmbigQA and CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each point represents a question;\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption explicitly states that each point represents a question.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption explicitly states that colors indicate the binary labels in AmbigQA and the nine class labels in CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption states that the first two principal components explain 64.7% of the feature variance in panel (a) AmbigQA.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The first two principal components explain 64.7% and 69.3% of the feature variance in the respective panels.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption states that the first two principal components explain 69.3% of the feature variance in panel (b) CLAMBER.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The projections illustrate class-dependent structure with overlapping distributions.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption explicitly states that the projections illustrate class-dependent structure with overlapping distributions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"76.23 ± 10.42\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that on AmbigQA with Llama-3.1-8B, our method achieves 76.23 ± 10.42% compared to 41.52 ± 5.37% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"34.97 ± 20.82\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that on AmbigQA with Qwen3.5-9B, our method achieves 34.97 ± 20.82% compared to 3.01 ± 0.84% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states these averages, which match the recomputed values from Table 2: (76.23 + 34.97)/2 = 55.60% and (41.52 + 3.01)/2 = 22.265% (rounded to 22.27%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"57.02 ± 7.94\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that on CLAMBER with Llama-3.1-8B, our method achieves 57.02 ± 7.94% compared to 41.71 ± 12.42% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"36.38 ± 10.56\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that on CLAMBER with Qwen3.5-9B, our method achieves 36.38 ± 10.56% compared to 23.46 ± 2.68% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states these averages, which match the recomputed values from Table 2: (57.02 + 36.38)/2 = 46.70% and (41.71 + 23.46)/2 = 32.585% (rounded to 32.59%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged across the four dataset–model settings, topologyconditioned steering improves steered abstention response rate from 27.43% to 51.15%.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states these averages, which match the recomputed values from Table 2: (76.23 + 34.97 + 57.02 + 36.38)/4 = 51.15% and (41.52 + 3.01 + 41.71 + 23.46)/4 = 27.425% (rounded to 27.43%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2 shows that topology-conditioned steering achieves higher mean acceptable response rates than AEN in all four model–dataset settings.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that topology-conditioned steering outperforms AEN in all four settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that our method achieves 55.60% on AmbigQA compared with 22.27% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Averaged equally across the two models, our method achieves 55.60% on AmbigQA and 46.70% on CLAMBER, compared with 22.27% and 32.59%, respectively, for AEN.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that our method achieves 46.70% on CLAMBER compared with 32.59% for AEN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"TIPS: T OPOLOGICAL I LL -P OSEDNESS P ROBING AND S TEERING IN L ARGE L ANGUAGE M ODELS\\\",\\n      \\\"reason\\\": \\\"The title and Section 1 establish that TIPS (Topological Ill-Posedness Probing and Steering) uses token-cloud topology as a unified representation (diagnostic) and control signal (steering) for ill-posed questions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We develop topology-conditioned activation steering using query-specific contrasts between topologically similar examples to encourage responses tailored to the source of ill-posedness.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that the local steering uses topologically similar examples to encourage responses tailored to the source of ill-posedness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Incorrect detection or steering may cause unnecessary abstention or degraded responses.\\\",\\n      \\\"reason\\\": \\\"The Ethics Statement explicitly states that incorrect detection (errors) can cause unnecessary abstention or degraded responses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our benchmark results and automated acceptability judgments should not be interpreted as guarantees of factual correctness or safe deployment.\\\",\\n      \\\"reason\\\": \\\"The Ethics Statement explicitly states that benchmark results and automated judgments do not guarantee correctness or safe deployment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This representation preserves the token-level relational structure that mean pooling and last-token pooling discard. A pooled vector compresses the prompt into a single point, while the cloud retains the geometric arrangement of token states, which we measure with persistent homology.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explains that treating prompt-token states as point clouds captures the geometric arrangement (connectivity and loop structure) that pooling methods discard.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our analysis shows that zero- and one-dimensional persistent homology—tracking how connected components merge as the distance threshold increases (H0 ) and the emergence and filling of one-dimensional loops in the filtration (H1 ), respectively—yield seven compact descriptors of ill-posedness\\\",\\n      \\\"reason\\\": \\\"Section 1 and Abstract state that the seven compact descriptors from a single selected layer support binary and fine-grained classification across eight models from four families.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We instead retrieve behaviorally matched examples in topology space and construct a local activation-space direction.\\\",\\n      \\\"reason\\\": \\\"Section 3.5 explains that retrieving topologically similar examples (in topology space) is used to construct a local, query-specific activation-space contrast.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

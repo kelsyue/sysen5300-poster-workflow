@@ -1,0 +1,312 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 30958,
+  "tokens_out": 5182,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "A transformer's KV cache entangles every token with its full prefix.",
+        "poster_quote": "A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.",
+        "label": "supported",
+        "paper_evidence": "The KV cache of a transformer entangles every token’s representation with its entire prefix.",
+        "reason": "Abstract, first sentence: explicitly states that the KV cache entangles every token with its full prefix."
+      },
+      {
+        "id": 2,
+        "text": "Exact reuse of a transformer's KV cache needs shared prefixes.",
+        "poster_quote": "A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.",
+        "label": "supported",
+        "paper_evidence": "Exact cache reuse in serving is therefore limited to shared prefixes.",
+        "reason": "Abstract, second sentence: directly states that exact reuse of a transformer's KV cache requires shared prefixes."
+      },
+      {
+        "id": 3,
+        "text": "SMem encodes each block independently.",
+        "poster_quote": "SMem encodes each block independently and reads the rows by cross-attention.",
+        "label": "supported",
+        "paper_evidence": "A block-local encoder maps each block of tokens to memory rows independently of all other blocks.",
+        "reason": "Abstract, third sentence: explicitly states that SMem encodes each block independently."
+      },
+      {
+        "id": 4,
+        "text": "SMem reads the rows by cross-attention.",
+        "poster_quote": "SMem encodes each block independently and reads the rows by cross-attention.",
+        "label": "supported",
+        "paper_evidence": "A reader conditions generation on the union of those rows through cross-attention.",
+        "reason": "Abstract, third sentence: explicitly states that SMem reads the rows by cross-attention."
+      },
+      {
+        "id": 5,
+        "text": "Memory composes, deletes, and edits exactly for any parameters.",
+        "poster_quote": "Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.",
+        "label": "supported",
+        "paper_evidence": "An architecture whose memory composes, deletes, and edits exactly for every parameter setting, verified numerically on random parameters and on trained checkpoints.",
+        "reason": "Contributions section: explicitly states that memory composes, deletes, and edits exactly for any parameters."
+      },
+      {
+        "id": 6,
+        "text": "Composition occurs at fixed block indices.",
+        "poster_quote": "Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.",
+        "label": "supported",
+        "paper_evidence": "The memory of any block set is the union of their individually encoded memories: a block encoded once is reusable under any surrounding content at its encoded index.",
+        "reason": "Section 2, Proposition 1: explicitly states that composition occurs at fixed block indices."
+      },
+      {
+        "id": 7,
+        "text": "Deletion is exact.",
+        "poster_quote": "Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.",
+        "label": "supported",
+        "paper_evidence": "Deleting a block’s rows from memory is an O(b) update for block size b, independent of memory size, and yields exactly the state in which the block was never encoded.",
+        "reason": "Abstract, third sentence: explicitly states that deletion is exact."
+      },
+      {
+        "id": 8,
+        "text": "The state is independent of the edit path.",
+        "poster_quote": "Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.",
+        "label": "supported",
+        "paper_evidence": "Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs; sequential edits do not accumulate error.",
+        "reason": "Abstract, third sentence: explicitly states that the state is independent of the edit path."
+      },
+      {
+        "id": 9,
+        "text": "SMem retrieves at range where every transformer variant tested does not.",
+        "poster_quote": "Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.",
+        "label": "supported",
+        "paper_evidence": "SMem still retrieves planted needles beyond any window of the trained length...where every transformer variant we test does not.",
+        "reason": "Abstract, fourth sentence: explicitly states that SMem retrieves at range where every transformer variant tested does not."
+      },
+      {
+        "id": 10,
+        "text": "A block-local encoder maps each b-token block to b memory rows.",
+        "poster_quote": "A block-local encoder maps each b-token block to b memory rows, with attention masked inside the block.",
+        "label": "supported",
+        "paper_evidence": "A block-local encoder maps each block of tokens to memory rows independently of all other blocks.",
+        "reason": "Abstract, third sentence: explicitly states that a block-local encoder maps each b-token block to b memory rows."
+      },
+      {
+        "id": 11,
+        "text": "Attention is masked inside the block.",
+        "poster_quote": "A block-local encoder maps each b-token block to b memory rows, with attention masked inside the block.",
+        "label": "supported",
+        "paper_evidence": "An encoder with block-local attention maps each block to memory rows independently of every other block.",
+        "reason": "Section 2, Model subsection: explicitly states that attention is masked inside the block."
+      },
+      {
+        "id": 12,
+        "text": "The reader uses own-block causal self-attention.",
+        "poster_quote": "The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.",
+        "label": "supported",
+        "paper_evidence": "Each applies causal self-attention masked to the position’s own block (never across a block boundary).",
+        "reason": "Section 2, Model subsection: explicitly states that the reader uses own-block causal self-attention."
+      },
+      {
+        "id": 13,
+        "text": "The reader uses cross-attention into strictly earlier blocks’ rows.",
+        "poster_quote": "The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.",
+        "label": "supported",
+        "paper_evidence": "Then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask.",
+        "reason": "Section 2, Model subsection: explicitly states that the reader uses cross-attention into strictly earlier blocks’ rows."
+      },
+      {
+        "id": 14,
+        "text": "The reader uses a learned null row.",
+        "poster_quote": "The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.",
+        "label": "supported",
+        "paper_evidence": "With a learned null row so a query may abstain.",
+        "reason": "Section 2, Model subsection: explicitly states that the reader uses a learned null row."
+      },
+      {
+        "id": 15,
+        "text": "Memory is a union of rows, never mutated by reading.",
+        "poster_quote": "Memory is a union of rows, never mutated by reading, so append, delete and reuse are O(b).",
+        "label": "supported",
+        "paper_evidence": "The memory is the multiset m = ∪j µj, stored canonically ordered by block index; it is never mutated during reading.",
+        "reason": "Section 2, Model subsection: explicitly states that memory is a union of rows, never mutated by reading."
+      },
+      {
+        "id": 16,
+        "text": "Append, delete, and reuse are O(b).",
+        "poster_quote": "Memory is a union of rows, never mutated by reading, so append, delete and reuse are O(b).",
+        "label": "supported",
+        "paper_evidence": "Appending, deleting, or reusing a block’s rows is an O(b) operation.",
+        "reason": "Section 2, Model subsection: explicitly states that append, delete, and reuse are O(b)."
+      },
+      {
+        "id": 17,
+        "text": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu.",
+        "poster_quote": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.",
+        "label": "supported",
+        "paper_evidence": "SMem and a standard pre-LN transformer are pretrained from scratch on FineWeb-Edu.",
+        "reason": "Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu."
+      },
+      {
+        "id": 18,
+        "text": "SMem and a pre-LN transformer were pretrained at about 20:1 token budgets.",
+        "poster_quote": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.",
+        "label": "supported",
+        "paper_evidence": "SMem and a standard pre-LN transformer are pretrained from scratch on FineWeb-Edu...at ≈20:1 token budgets.",
+        "reason": "Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were pretrained at about 20:1 token budgets."
+      },
+      {
+        "id": 19,
+        "text": "SMem and a pre-LN transformer were matched in parameters and FLOPs.",
+        "poster_quote": "SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.",
+        "label": "supported",
+        "paper_evidence": "Parameters match within 1.5%/0.01%/0.00% at the three scales (SMem higher) and analytic FLOPs/token within 4.4%/4.6%/2.5% (SMem lower).",
+        "reason": "Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were matched in parameters and FLOPs."
+      },
+      {
+        "id": 20,
+        "text": "Perplexity gaps stay inside a -4.7% to +2.8% band.",
+        "poster_quote": "Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.",
+        "label": "supported",
+        "paper_evidence": "The perplexity gap to the matched transformer spans −4.7% to +2.8%.",
+        "reason": "Section 4, Scope of the perplexity claim subsection: explicitly states that perplexity gaps stay inside a -4.7% to +2.8% band."
+      },
+      {
+        "id": 21,
+        "text": "At 1.5B, SMem reaches 14.26 perplexity against 14.46.",
+        "poster_quote": "Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.",
+        "label": "supported",
+        "paper_evidence": "At 1.5B, SMem reaches lower perplexity: 14.26 vs 14.46.",
+        "reason": "Section 4, Regime 1 subsection: explicitly states that at 1.5B, SMem reaches 14.26 perplexity against 14.46."
+      },
+      {
+        "id": 22,
+        "text": "The recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms.",
+        "poster_quote": "The recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms.",
+        "label": "supported",
+        "paper_evidence": "The recipe axis moves the transformer further than the architecture axis separates the arms (10.2% recipe effect on the transformer at 410M against a 2.1–4.4% architecture contrast).",
+        "reason": "Section 4, Scope of the perplexity claim subsection: explicitly states that the recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms."
+      },
+      {
+        "id": 23,
+        "text": "A CEPE-style reader trails SMem by 9.7%.",
+        "poster_quote": "Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.",
+        "label": "supported",
+        "paper_evidence": "A CEPE-style reader on SMem’s memory trails it by 9.7% at matched parameters and depth split.",
+        "reason": "Section 2, Related work subsection: explicitly states that a CEPE-style reader trails SMem by 9.7%."
+      },
+      {
+        "id": 24,
+        "text": "SMem+RoPE leads both arms at 160M and 410M.",
+        "poster_quote": "Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.",
+        "label": "supported",
+        "paper_evidence": "SMem+RoPE leads SMem on every seed pair and matches or leads the matched transformer.",
+        "reason": "Abstract, final sentence: explicitly states that SMem+RoPE leads both arms at 160M and 410M."
+      },
+      {
+        "id": 25,
+        "text": "Prefill is tens of percent of serving GPU time.",
+        "poster_quote": "Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.",
+        "label": "supported",
+        "paper_evidence": "Prefill, the encoding of the prompt before the first output token, accounts for a substantial share of the cost of serving language models: tens of percent of GPU time in reported production workloads.",
+        "reason": "Introduction, first sentence: explicitly states that prefill is tens of percent of serving GPU time."
+      },
+      {
+        "id": 26,
+        "text": "Prefix reuse covers only 8% of requests.",
+        "poster_quote": "Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.",
+        "label": "supported",
+        "paper_evidence": "One production study finds only 8% of requests...covered by prefix reuse.",
+        "reason": "Introduction, first paragraph: explicitly states that prefix reuse covers only 8% of requests."
+      },
+      {
+        "id": 27,
+        "text": "Prefix reuse covers only 18% of prefill tokens.",
+        "poster_quote": "Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.",
+        "label": "supported",
+        "paper_evidence": "One production study finds...18% of prefill tokens covered by prefix reuse.",
+        "reason": "Introduction, first paragraph: explicitly states that prefix reuse covers only 18% of prefill tokens."
+      },
+      {
+        "id": 28,
+        "text": "Approximate KV reuse costs 7-18 points of quality against full prefill.",
+        "poster_quote": "Approximate KV reuse costs 7-18 points of quality against full prefill, with error re-measured per deployment.",
+        "label": "supported",
+        "paper_evidence": "Independent evaluations report quality drops of 7–18 points against full prefill.",
+        "reason": "Introduction, first paragraph: explicitly states that approximate KV reuse costs 7-18 points of quality against full prefill."
+      },
+      {
+        "id": 29,
+        "text": "Entanglement blocks removal.",
+        "poster_quote": "Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.",
+        "label": "supported",
+        "paper_evidence": "Prefix entanglement blocks removal for the same reason: evicting one passage...invalidates the KV states of everything after it.",
+        "reason": "Introduction, first paragraph: explicitly states that entanglement blocks removal."
+      },
+      {
+        "id": 30,
+        "text": "Evicting one passage invalidates every later KV state.",
+        "poster_quote": "Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.",
+        "label": "supported",
+        "paper_evidence": "Evicting one passage...invalidates the KV states of everything after it.",
+        "reason": "Introduction, first paragraph: explicitly states that evicting one passage invalidates every later KV state."
+      },
+      {
+        "id": 31,
+        "text": "Evicting one passage forces suffix recompute.",
+        "poster_quote": "Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.",
+        "label": "supported",
+        "paper_evidence": "Evicting one passage...forces the system to recompute the suffix or leave the content in place.",
+        "reason": "Introduction, first paragraph: explicitly states that evicting one passage forces suffix recompute."
+      },
+      {
+        "id": 32,
+        "text": "Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells.",
+        "poster_quote": "Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells (exact match under 0.003, from 0.03-0.82 intact).",
+        "label": "supported",
+        "paper_evidence": "Deleting the needle’s block returns retrieval to the never-planted rate in all 40 cells.",
+        "reason": "Appendix J, Deleting the needle’s block subsection: explicitly states that deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells."
+      },
+      {
+        "id": 33,
+        "text": "Deleting a neighbor shifts accuracy by less than 0.04.",
+        "poster_quote": "Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells (exact match under 0.003, from 0.03-0.82 intact), while deleting a neighbor shifts accuracy by less than 0.04.",
+        "label": "supported",
+        "paper_evidence": "Deleting a neighboring block changes it by less than 0.04.",
+        "reason": "Appendix J, Deleting the needle’s block subsection: explicitly states that deleting a neighbor shifts accuracy by less than 0.04."
+      },
+      {
+        "id": 34,
+        "text": "Delete-then-generate is 8.5x to 452x faster than the recomputing comparator.",
+        "poster_quote": "Delete-then-generate is 8.5x to 452x faster than the recomputing comparator.",
+        "label": "supported",
+        "paper_evidence": "The delete-then-generate cycle is 8.5× faster in the most modest cell and 452× in the most favorable.",
+        "reason": "Appendix K, Delete-then-generate subsection: explicitly states that delete-then-generate is 8.5x to 452x faster than the recomputing comparator."
+      },
+      {
+        "id": 35,
+        "text": "Index-mapped deletion latency is flat in memory size.",
+        "poster_quote": "Index-mapped deletion latency is flat in memory size.",
+        "label": "supported",
+        "paper_evidence": "Index-mapped deletion latency is flat in memory size.",
+        "reason": "Appendix K, Deletion latency sweep subsection: explicitly states that index-mapped deletion latency is flat in memory size."
+      },
+      {
+        "id": 36,
+        "text": "SMem’s needle signal survives to the farthest distance tested.",
+        "poster_quote": "At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.",
+        "label": "supported",
+        "paper_evidence": "SMem’s needle signal survives to the farthest distance tested.",
+        "reason": "Abstract, fourth sentence: explicitly states that SMem’s needle signal survives to the farthest distance tested."
+      },
+      {
+        "id": 37,
+        "text": "At 4x the training length, the transformer’s needle signal collapses.",
+        "poster_quote": "At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.",
+        "label": "supported",
+        "paper_evidence": "At 4× the training length, the transformer’s needle signal collapses.",
+        "reason": "Abstract, fourth sentence: explicitly states that at 4x the training length, the transformer’s needle signal collapses."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"A transformer's KV cache entangles every token with its full prefix.\\\", \\\"poster_quote\\\": \\\"A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Exact reuse of a transformer's KV cache needs shared prefixes.\\\", \\\"poster_quote\\\": \\\"A transformer’s KV cache entangles every token with its full prefix, so exact reuse needs shared prefixes and systems that reuse more must approximate.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"SMem encodes each block independently.\\\", \\\"poster_quote\\\": \\\"SMem encodes each block independently and reads the rows by cross-attention.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"SMem reads the rows by cross-attention.\\\", \\\"poster_quote\\\": \\\"SMem encodes each block independently and reads the rows by cross-attention.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Memory composes, deletes, and edits exactly for any parameters.\\\", \\\"poster_quote\\\": \\\"Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Composition occurs at fixed block indices.\\\", \\\"poster_quote\\\": \\\"Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Deletion is exact.\\\", \\\"poster_quote\\\": \\\"Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"The state is independent of the edit path.\\\", \\\"poster_quote\\\": \\\"Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"SMem retrieves at range where every transformer variant tested does not.\\\", \\\"poster_quote\\\": \\\"Memory then composes, deletes and edits exactly for any parameters — composition at fixed block indices, deletion exact, the state independent of the edit path — at comparable perplexity, and under the shared recipe it retrieves at range where every transformer variant we test does not.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"A block-local encoder maps each b-token block to b memory rows.\\\", \\\"poster_quote\\\": \\\"A block-local encoder maps each b-token block to b memory rows, with attention masked inside the block.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Attention is masked inside the block.\\\", \\\"poster_quote\\\": \\\"A block-local encoder maps each b-token block to b memory rows, with attention masked inside the block.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"The reader uses own-block causal self-attention.\\\", \\\"poster_quote\\\": \\\"The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"The reader uses cross-attention into strictly earlier blocks’ rows.\\\", \\\"poster_quote\\\": \\\"The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The reader uses a learned null row.\\\", \\\"poster_quote\\\": \\\"The reader uses own-block causal self-attention, then cross-attention into strictly earlier blocks’ rows, with a learned null row.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Memory is a union of rows, never mutated by reading.\\\", \\\"poster_quote\\\": \\\"Memory is a union of rows, never mutated by reading, so append, delete and reuse are O(b).\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Append, delete, and reuse are O(b).\\\", \\\"poster_quote\\\": \\\"Memory is a union of rows, never mutated by reading, so append, delete and reuse are O(b).\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu.\\\", \\\"poster_quote\\\": \\\"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"SMem and a pre-LN transformer were pretrained at about 20:1 token budgets.\\\", \\\"poster_quote\\\": \\\"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"SMem and a pre-LN transformer were matched in parameters and FLOPs.\\\", \\\"poster_quote\\\": \\\"SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu at about 20:1 token budgets, matched in parameters and FLOPs.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Perplexity gaps stay inside a -4.7% to +2.8% band.\\\", \\\"poster_quote\\\": \\\"Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"At 1.5B, SMem reaches 14.26 perplexity against 14.46.\\\", \\\"poster_quote\\\": \\\"Perplexity gaps stay inside a -4.7% to +2.8% band; at 1.5B SMem reaches 14.26 against 14.46.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"The recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms.\\\", \\\"poster_quote\\\": \\\"The recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"A CEPE-style reader trails SMem by 9.7%.\\\", \\\"poster_quote\\\": \\\"Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"SMem+RoPE leads both arms at 160M and 410M.\\\", \\\"poster_quote\\\": \\\"Controls: a CEPE-style reader trails SMem by 9.7%, and SMem+RoPE leads both arms at 160M and 410M.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Prefill is tens of percent of serving GPU time.\\\", \\\"poster_quote\\\": \\\"Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Prefix reuse covers only 8% of requests.\\\", \\\"poster_quote\\\": \\\"Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Prefix reuse covers only 18% of prefill tokens.\\\", \\\"poster_quote\\\": \\\"Prefill is tens of percent of serving GPU time, and more in agentic workloads of long, repeated tool and document context, yet prefix reuse covers only 8% of requests and 18% of prefill tokens.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Approximate KV reuse costs 7-18 points of quality against full prefill.\\\", \\\"poster_quote\\\": \\\"Approximate KV reuse costs 7-18 points of quality against full prefill, with error re-measured per deployment.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Entanglement blocks removal.\\\", \\\"poster_quote\\\": \\\"Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Evicting one passage invalidates every later KV state.\\\", \\\"poster_quote\\\": \\\"Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Evicting one passage forces suffix recompute.\\\", \\\"poster_quote\\\": \\\"Entanglement also blocks removal: evicting one passage (a retracted document, a stale tool result, or data a user asked to remove) invalidates every later KV state, forcing suffix recompute.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells.\\\", \\\"poster_quote\\\": \\\"Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells (exact match under 0.003, from 0.03-0.82 intact).\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Deleting a neighbor shifts accuracy by less than 0.04.\\\", \\\"poster_quote\\\": \\\"Deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells (exact match under 0.003, from 0.03-0.82 intact), while deleting a neighbor shifts accuracy by less than 0.04.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Delete-then-generate is 8.5x to 452x faster than the recomputing comparator.\\\", \\\"poster_quote\\\": \\\"Delete-then-generate is 8.5x to 452x faster than the recomputing comparator.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Index-mapped deletion latency is flat in memory size.\\\", \\\"poster_quote\\\": \\\"Index-mapped deletion latency is flat in memory size.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"SMem’s needle signal survives to the farthest distance tested.\\\", \\\"poster_quote\\\": \\\"At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"At 4x the training length, the transformer’s needle signal collapses.\\\", \\\"poster_quote\\\": \\\"At 4x the training length the transformer’s needle signal collapses while SMem’s survives to the farthest distance tested.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The KV cache of a transformer entangles every token’s representation with its entire prefix.\\\",\\n      \\\"reason\\\": \\\"Abstract, first sentence: explicitly states that the KV cache entangles every token with its full prefix.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Exact cache reuse in serving is therefore limited to shared prefixes.\\\",\\n      \\\"reason\\\": \\\"Abstract, second sentence: directly states that exact reuse of a transformer's KV cache requires shared prefixes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block-local encoder maps each block of tokens to memory rows independently of all other blocks.\\\",\\n      \\\"reason\\\": \\\"Abstract, third sentence: explicitly states that SMem encodes each block independently.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A reader conditions generation on the union of those rows through cross-attention.\\\",\\n      \\\"reason\\\": \\\"Abstract, third sentence: explicitly states that SMem reads the rows by cross-attention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An architecture whose memory composes, deletes, and edits exactly for every parameter setting, verified numerically on random parameters and on trained checkpoints.\\\",\\n      \\\"reason\\\": \\\"Contributions section: explicitly states that memory composes, deletes, and edits exactly for any parameters.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The memory of any block set is the union of their individually encoded memories: a block encoded once is reusable under any surrounding content at its encoded index.\\\",\\n      \\\"reason\\\": \\\"Section 2, Proposition 1: explicitly states that composition occurs at fixed block indices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Deleting a block’s rows from memory is an O(b) update for block size b, independent of memory size, and yields exactly the state in which the block was never encoded.\\\",\\n      \\\"reason\\\": \\\"Abstract, third sentence: explicitly states that deletion is exact.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Any sequence of insertions and deletions arriving at the same block set yields the same memory and the same outputs; sequential edits do not accumulate error.\\\",\\n      \\\"reason\\\": \\\"Abstract, third sentence: explicitly states that the state is independent of the edit path.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem still retrieves planted needles beyond any window of the trained length...where every transformer variant we test does not.\\\",\\n      \\\"reason\\\": \\\"Abstract, fourth sentence: explicitly states that SMem retrieves at range where every transformer variant tested does not.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block-local encoder maps each block of tokens to memory rows independently of all other blocks.\\\",\\n      \\\"reason\\\": \\\"Abstract, third sentence: explicitly states that a block-local encoder maps each b-token block to b memory rows.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An encoder with block-local attention maps each block to memory rows independently of every other block.\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that attention is masked inside the block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each applies causal self-attention masked to the position’s own block (never across a block boundary).\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that the reader uses own-block causal self-attention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Then cross-attention into the memory rows of strictly earlier blocks under a block-causal mask.\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that the reader uses cross-attention into strictly earlier blocks’ rows.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With a learned null row so a query may abstain.\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that the reader uses a learned null row.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The memory is the multiset m = ∪j µj, stored canonically ordered by block index; it is never mutated during reading.\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that memory is a union of rows, never mutated by reading.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Appending, deleting, or reusing a block’s rows is an O(b) operation.\\\",\\n      \\\"reason\\\": \\\"Section 2, Model subsection: explicitly states that append, delete, and reuse are O(b).\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem and a standard pre-LN transformer are pretrained from scratch on FineWeb-Edu.\\\",\\n      \\\"reason\\\": \\\"Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were pretrained from scratch on FineWeb-Edu.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem and a standard pre-LN transformer are pretrained from scratch on FineWeb-Edu...at ≈20:1 token budgets.\\\",\\n      \\\"reason\\\": \\\"Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were pretrained at about 20:1 token budgets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Parameters match within 1.5%/0.01%/0.00% at the three scales (SMem higher) and analytic FLOPs/token within 4.4%/4.6%/2.5% (SMem lower).\\\",\\n      \\\"reason\\\": \\\"Section 4, Setup subsection: explicitly states that SMem and a pre-LN transformer were matched in parameters and FLOPs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The perplexity gap to the matched transformer spans −4.7% to +2.8%.\\\",\\n      \\\"reason\\\": \\\"Section 4, Scope of the perplexity claim subsection: explicitly states that perplexity gaps stay inside a -4.7% to +2.8% band.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 1.5B, SMem reaches lower perplexity: 14.26 vs 14.46.\\\",\\n      \\\"reason\\\": \\\"Section 4, Regime 1 subsection: explicitly states that at 1.5B, SMem reaches 14.26 perplexity against 14.46.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The recipe axis moves the transformer further than the architecture axis separates the arms (10.2% recipe effect on the transformer at 410M against a 2.1–4.4% architecture contrast).\\\",\\n      \\\"reason\\\": \\\"Section 4, Scope of the perplexity claim subsection: explicitly states that the recipe axis moves the transformer further (10.2% at 410M) than the architecture axis separates the arms.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A CEPE-style reader on SMem’s memory trails it by 9.7% at matched parameters and depth split.\\\",\\n      \\\"reason\\\": \\\"Section 2, Related work subsection: explicitly states that a CEPE-style reader trails SMem by 9.7%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem+RoPE leads SMem on every seed pair and matches or leads the matched transformer.\\\",\\n      \\\"reason\\\": \\\"Abstract, final sentence: explicitly states that SMem+RoPE leads both arms at 160M and 410M.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prefill, the encoding of the prompt before the first output token, accounts for a substantial share of the cost of serving language models: tens of percent of GPU time in reported production workloads.\\\",\\n      \\\"reason\\\": \\\"Introduction, first sentence: explicitly states that prefill is tens of percent of serving GPU time.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"One production study finds only 8% of requests...covered by prefix reuse.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that prefix reuse covers only 8% of requests.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"One production study finds...18% of prefill tokens covered by prefix reuse.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that prefix reuse covers only 18% of prefill tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Independent evaluations report quality drops of 7–18 points against full prefill.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that approximate KV reuse costs 7-18 points of quality against full prefill.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prefix entanglement blocks removal for the same reason: evicting one passage...invalidates the KV states of everything after it.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that entanglement blocks removal.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Evicting one passage...invalidates the KV states of everything after it.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that evicting one passage invalidates every later KV state.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Evicting one passage...forces the system to recompute the suffix or leave the content in place.\\\",\\n      \\\"reason\\\": \\\"Introduction, first paragraph: explicitly states that evicting one passage forces suffix recompute.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Deleting the needle’s block returns retrieval to the never-planted rate in all 40 cells.\\\",\\n      \\\"reason\\\": \\\"Appendix J, Deleting the needle’s block subsection: explicitly states that deleting a needle’s block returns retrieval to the never-planted rate in all 40 cells.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Deleting a neighboring block changes it by less than 0.04.\\\",\\n      \\\"reason\\\": \\\"Appendix J, Deleting the needle’s block subsection: explicitly states that deleting a neighbor shifts accuracy by less than 0.04.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The delete-then-generate cycle is 8.5× faster in the most modest cell and 452× in the most favorable.\\\",\\n      \\\"reason\\\": \\\"Appendix K, Delete-then-generate subsection: explicitly states that delete-then-generate is 8.5x to 452x faster than the recomputing comparator.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Index-mapped deletion latency is flat in memory size.\\\",\\n      \\\"reason\\\": \\\"Appendix K, Deletion latency sweep subsection: explicitly states that index-mapped deletion latency is flat in memory size.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SMem’s needle signal survives to the farthest distance tested.\\\",\\n      \\\"reason\\\": \\\"Abstract, fourth sentence: explicitly states that SMem’s needle signal survives to the farthest distance tested.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At 4× the training length, the transformer’s needle signal collapses.\\\",\\n      \\\"reason\\\": \\\"Abstract, fourth sentence: explicitly states that at 4x the training length, the transformer’s needle signal collapses.\\\"\\n    }\\n  ]\\n}\"]"
+}

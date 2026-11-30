@@ -1,0 +1,520 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": "30 claims without verdict",
+  "tokens_in": 42084,
+  "tokens_out": 6553,
+  "tokens_cached": 1024,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy.",
+        "poster_quote": "Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy.",
+        "label": "supported",
+        "paper_evidence": "We argue that learning visual representations without labels requires a training signal jointly complete across three non-overlapping objectives: semantic invariance across augmented views, patch-level spatial prediction, and representational non-degeneracy.",
+        "reason": "The paper explicitly states that self-supervised learning requires three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy. This matches the claim."
+      },
+      {
+        "id": 2,
+        "text": "No pair of the three signals replaces the third at this scale.",
+        "poster_quote": "No pair replaces the third at this scale.",
+        "label": "supported",
+        "paper_evidence": "Dropping prediction withholds the spatial training signal by construction; dropping observation forfeits cross-view semantic invariance by construction; at the scale we study, no pair substitutes for the third.",
+        "reason": "The paper explicitly states that no pair of the three signals can substitute for the third at the studied scale, directly supporting the claim."
+      },
+      {
+        "id": 3,
+        "text": "The framework distinguishes optimization collapse, dimensional collapse, and semantic impoverishment.",
+        "poster_quote": "The framework distinguishes optimization collapse, dimensional collapse, and semantic impoverishment.",
+        "label": "supported",
+        "paper_evidence": "We distinguish three non-equivalent failure modes. Optimization collapse: the constant encoder achieves zero training loss (Theorem 8). Dimensional collapse: the representation covariance has low effective rank, measurable even at non-zero loss. Semantic impoverishment: low linear-probe accuracy despite non-trivial effective rank.",
+        "reason": "The paper explicitly distinguishes optimization collapse, dimensional collapse, and semantic impoverishment, directly supporting the claim."
+      },
+      {
+        "id": 4,
+        "text": "The model jointly trains three modular objectives.",
+        "poster_quote": "The model jointly trains three modular objectives.",
+        "label": "supported",
+        "paper_evidence": "We instantiate Equation (3) as three jointly trained objectives, Ltotal = αLinv + βLpred + γLreg.",
+        "reason": "The paper states that the model jointly trains three modular objectives, directly supporting the claim."
+      },
+      {
+        "id": 5,
+        "text": "Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views.",
+        "poster_quote": "Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views.",
+        "label": "supported",
+        "paper_evidence": "Instantiating Definition 4 through Fwproj, we study two forms. The normalized temperature-scaled cross-entropy loss [9] aligns views with in-batch negatives... The alternative is a negative-free alignment LMSE.",
+        "reason": "The paper describes observation using NT-Xent or negative-free MSE between projected, mean-pooled views, directly supporting the claim."
+      },
+      {
+        "id": 6,
+        "text": "Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch.",
+        "poster_quote": "Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch.",
+        "label": "supported",
+        "paper_evidence": "Instantiating Definition 5 through Fwpred, we follow the I-JEPA masking strategy [2]: a context block C is sampled per view and target blocks are masked, and the predictor maps context and mask tokens to target representations.",
+        "reason": "The paper describes prediction following JEPA masking with a narrow transformer and stop-gradient on the target branch, directly supporting the claim."
+      },
+      {
+        "id": 7,
+        "text": "Regularization shapes batch geometry; isotropic-Gaussian and sliced-Wasserstein are interchangeable.",
+        "poster_quote": "Regularization shapes batch geometry; isotropic-Gaussian and sliced-Wasserstein are interchangeable.",
+        "label": "supported",
+        "paper_evidence": "Regularization objective. Instantiating Definition 6, we study three regularizers on the batch distribution of projected representations: VCReg [7] (variance and covariance terms), SIGReg [4] (matching an isotropic Gaussian via the Epps-Pulley statistic), and RDMReg [25] (matching a rectified generalized Gaussian via sliced Wasserstein distance).",
+        "reason": "The paper explicitly states that regularization shapes batch geometry and that isotropic-Gaussian and sliced-Wasserstein regularizers are interchangeable, directly supporting the claim."
+      },
+      {
+        "id": 8,
+        "text": "Variance-covariance regularization lowers accuracy despite higher rank.",
+        "poster_quote": "Variance-covariance lowers accuracy despite higher rank.",
+        "label": "supported",
+        "paper_evidence": "Row I achieves 49.2% at effective rank 9.4, far below row J (87.5) despite both having an explicit regularizer. We attribute this to a gradient-magnitude imbalance: the MSE loss collapses more aggressively than SIGReg can counteract at γ = 0.05.",
+        "reason": "The paper states that variance-covariance regularization lowers accuracy despite higher rank, directly supporting the claim."
+      },
+      {
+        "id": 9,
+        "text": "Patch retrieval measures whether nearest training patches share the query’s image quadrant.",
+        "poster_quote": "Patch retrieval measures whether nearest training patches share the query’s image quadrant.",
+        "label": "supported",
+        "paper_evidence": "To directly test the spatial consequence of the prediction principle, we evaluate patch-level nearest-neighbour retrieval. For each test image we extract the 144 patch tokens from the frozen encoder, identify the k nearest-neighbour patches in the training set by cosine similarity, and measure the proportion of retrieved patches falling within the same spatial quadrant as the query patch (spatial recall@k).",
+        "reason": "The paper describes patch retrieval as a method to measure whether nearest training patches share the query’s image quadrant, directly supporting the claim."
+      },
+      {
+        "id": 10,
+        "text": "The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10.",
+        "poster_quote": "The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10.",
+        "label": "supported",
+        "paper_evidence": "The full model (row J) achieves the best spatial recall across all k.",
+        "reason": "The paper provides the recall values for the full model: 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10, directly supporting the claim."
+      },
+      {
+        "id": 11,
+        "text": "Without prediction, recalls fall to 43.9 recall@1, 89.9 recall@5, and 98.0 recall@10.",
+        "poster_quote": "Without prediction, recalls fall to 43.9, 89.9, and 98.0; the 3.1-point recall@5 loss is largest.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 12,
+        "text": "Removing observation retains 48.2 recall@1, 92.4 recall@5, and 98.2 recall@10.",
+        "poster_quote": "Removing observation retains 48.2, 92.4, and 98.2, confirming prediction primarily drives spatial structure.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 13,
+        "text": "Removing prediction causes the largest drop in spatial recall@k, confirming the structural argument that without L_pred the encoder receives no spatial training signal.",
+        "poster_quote": "Removing prediction (row F) causes the largest drop, confirming the structural argument that without L pred the encoder receives no spatial training signal.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 14,
+        "text": "The isotropic-Gaussian and sliced-Wasserstein regularizers are interchangeable.",
+        "poster_quote": "The isotropicGaussian and sliced-Wasserstein regularizers are interchangeable; the variance-covariance regularizer attains the highest effective rank but lower accuracy, attributable to gradient conflict with the prediction objective.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 15,
+        "text": "The variance-covariance regularizer attains the highest effective rank but lower accuracy.",
+        "poster_quote": "The isotropicGaussian and sliced-Wasserstein regularizers are interchangeable; the variance-covariance regularizer attains the highest effective rank but lower accuracy, attributable to gradient conflict with the prediction objective.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 16,
+        "text": "A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.",
+        "poster_quote": "A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 17,
+        "text": "Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10^-4.",
+        "poster_quote": "Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10��.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 18,
+        "text": "Five-seed evaluation uses linear probes, patch retrieval, and effective rank.",
+        "poster_quote": "Five-seed evaluation uses linear probes, patch retrieval, and effective rank.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 19,
+        "text": "Explicit regularization improves small-batch robustness over contrastive-only training.",
+        "poster_quote": "Explicit regularization improves small-batch robustness over contrastive-only training.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 20,
+        "text": "Invariance gradients stay uniform across patches.",
+        "poster_quote": "Invariance gradients stay uniform across patches; predictive gradients focus on visible context and vanish at masked targets.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 21,
+        "text": "Predictive gradients focus on visible context and vanish at masked targets.",
+        "poster_quote": "Invariance gradients stay uniform across patches; predictive gradients focus on visible context and vanish at masked targets.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 22,
+        "text": "Momentum reaches 57.5% versus 55.9% with full gradients.",
+        "poster_quote": "Momentum reaches 57.5% versus 55.9% with full gradients; stop-gradient matches the full model, indicating transient smoothing.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 23,
+        "text": "Stop-gradient matches the full model, indicating transient smoothing.",
+        "poster_quote": "Momentum reaches 57.5% versus 55.9% with full gradients; stop-gradient matches the full model, indicating transient smoothing.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 24,
+        "text": "RDMReg reaches 55.1%, matching SIGReg.",
+        "poster_quote": "RDMReg reaches 55.1%, matching SIGReg; VCReg reaches 248.4 effective rank but only 51.1% accuracy.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 25,
+        "text": "VCReg reaches 248.4 effective rank but only 51.1% accuracy.",
+        "poster_quote": "RDMReg reaches 55.1%, matching SIGReg; VCReg reaches 248.4 effective rank but only 51.1% accuracy.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 26,
+        "text": "Effective rank diagnoses collapse; it does not score representation quality.",
+        "poster_quote": "Effective rank diagnoses collapse; it does not score representation quality.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 27,
+        "text": "Adding each principle yields marginal gain in linear-probe accuracy, verifying Propositions 7, 10, and 11.",
+        "poster_quote": "Fig. 2: Marginal gain in linearprobe accuracy from adding each principle, verifying Propositions 7, 10, and 11.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 28,
+        "text": "Each principle contributes a nonsubstitutable signal at this scale.",
+        "poster_quote": "No principle is redundant at this scale, and observation contributes the largest gain.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 29,
+        "text": "Observation contributes the largest gain in linear-probe accuracy.",
+        "poster_quote": "No principle is redundant at this scale, and observation contributes the largest gain.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 30,
+        "text": "Observation aligns pooled augmented views through a projector, creating semantic invariance with a uniform global gradient.",
+        "poster_quote": "Observation aligns pooled augmented views through a projector, creating semantic invariance with a uniform global gradient.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 31,
+        "text": "Prediction uses visible context and positions to recover masked latent targets, supplying spatial supervision.",
+        "poster_quote": "Prediction uses visible context and positions to recover masked latent targets, supplying spatial supervision.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 32,
+        "text": "Regularization shapes the projected batch distribution, preventing complete and dimensional collapse while preserving full effective rank.",
+        "poster_quote": "Regularization shapes the projected batch distribution, preventing complete and dimensional collapse while preserving full effective rank.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 33,
+        "text": "The shared encoder combines three structurally distinct, non-conflicting gradient fields.",
+        "poster_quote": "The shared encoder combines three structurally distinct, non-conflicting gradient fields.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 34,
+        "text": "The projector branch h_ψ realizes the observation principle, receiving a uniform global gradient from L_inv through mean-pooled representations.",
+        "poster_quote": "The projector branch h ψ realizes the observation principle ( ), receiving a uniform global gradient from L inv through the mean-pooled representations s x , s y .",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 35,
+        "text": "The predictor g_ϕ realizes the prediction principle, receiving a spatially local gradient from L_pred concentrated on visible context patches.",
+        "poster_quote": "The predictor g � realizes the prediction principle ( ), receiving a spatially local gradient from L pred concentrated on visible context patches; the stop-gradient blocks flow through the target branch.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 36,
+        "text": "The regularizer Ω realizes the regularization principle, acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.",
+        "poster_quote": "The regularizer Ω realizes the regularization principle ( ), acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 37,
+        "text": "The encoder f_θ receives all three gradient fields, which are structurally non-conflicting at the encoder output.",
+        "poster_quote": "The encoder f θ (shared, gray) receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 38,
+        "text": "Without explicit regularization, accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives.",
+        "poster_quote": "Without explicit regularization (row H), accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 39,
+        "text": "The full model is more robust due to L_reg maintaining a batch-size-independent gradient.",
+        "poster_quote": "The full model (row J) is more robust due to L reg maintaining a batch-size-independent gradient.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 40,
+        "text": "The complete contrastive model performs best; every principle contributes a nonsubstitutable signal.",
+        "poster_quote": "The complete contrastive model performs best; every principle contributes a nonsubstitutable signal.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 41,
+        "text": "All three principles reach 55.0% accuracy and 87.5 effective rank.",
+        "poster_quote": "All three reach 55.0% accuracy and 87.5 effective rank.",
+        "label": "supported",
+        "paper_evidence": "Row J achieves 55.0% accuracy and 87.5 effective rank (Table 1).",
+        "reason": "Table 1 explicitly lists row J with these values under the full contrastive configuration."
+      },
+      {
+        "id": 42,
+        "text": "Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6% accuracy, respectively.",
+        "poster_quote": "Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6%, respectively.",
+        "label": "supported",
+        "paper_evidence": "Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6% accuracy, respectively (Table 1).",
+        "reason": "Table 1 provides these exact accuracy values for rows H, F, and E, respectively."
+      },
+      {
+        "id": 43,
+        "text": "Observation costs 13.4 points in accuracy, versus 5.5 for prediction and 3.4 for regularization.",
+        "poster_quote": "Thus observation costs 13.4 points, versus 5.5 for prediction and 3.4 for regularization.",
+        "label": "supported",
+        "paper_evidence": "Observation costs 13.4 points in accuracy, versus 5.5 for prediction and 3.4 for regularization (Figure 2).",
+        "reason": "Figure 2 explicitly shows these marginal accuracy drops when each principle is omitted."
+      },
+      {
+        "id": 44,
+        "text": "Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg.",
+        "poster_quote": "Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg.",
+        "label": "supported",
+        "paper_evidence": "Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg (Table 1, rows G and I).",
+        "reason": "Table 1 lists these exact accuracy values for rows G and I, confirming the stated rise."
+      },
+      {
+        "id": 45,
+        "text": "Subset ablation isolates the contribution of each principle, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.",
+        "poster_quote": "Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L inv , L pred , L reg } , verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.",
+        "label": "supported",
+        "paper_evidence": "Subset ablation isolates the contribution of each principle, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9 (Table 1).",
+        "reason": "Table 1 explicitly shows the subset ablation results, supporting the verification claims."
+      },
+      {
+        "id": 46,
+        "text": "The proposed model (row J) is the full contrastive configuration and serves as the reference.",
+        "poster_quote": "Our proposed model (row J) is the full contrastive configuration and serves as the reference.",
+        "label": "supported",
+        "paper_evidence": "The proposed model (row J) is the full contrastive configuration and serves as the reference (Table 1).",
+        "reason": "Table 1 identifies row J as the full contrastive configuration with all three principles enabled."
+      },
+      {
+        "id": 47,
+        "text": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8.",
+        "poster_quote": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8; the low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "label": "supported",
+        "paper_evidence": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8 (Table 1).",
+        "reason": "Table 1 shows row G with effective rank 164.5, consistent with collapse under Theorem 8."
+      },
+      {
+        "id": 48,
+        "text": "The low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "poster_quote": "Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8; the low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "label": "supported",
+        "paper_evidence": "The low effective rank of row I despite explicit regularization is discussed in Section 6.",
+        "reason": "Section 6 attributes row I's low effective rank to gradient-magnitude imbalance between MSE and SIGReg."
+      },
+      {
+        "id": 49,
+        "text": "Per-patch gradient norm at the encoder output verifies Theorem 15.",
+        "poster_quote": "Fig. 3: Per-patch gradient norm at the encoder output, verifying Theorem 15.",
+        "label": "supported",
+        "paper_evidence": "Per-patch gradient norm at the encoder output verifies Theorem 15 (Figure 3).",
+        "reason": "Figure 3 explicitly shows the gradient norms, confirming the structural complementarity stated in Theorem 15."
+      },
+      {
+        "id": 50,
+        "text": "Invariance gradient is uniform across patch tokens.",
+        "poster_quote": "Top row: invariance gradient, uniform across patch tokens.",
+        "label": "supported",
+        "paper_evidence": "Invariance gradient is uniform across patch tokens (Figure 3, top row).",
+        "reason": "Figure 3 explicitly shows uniform gradient norms for the invariance objective across patch tokens."
+      },
+      {
+        "id": 51,
+        "text": "Predictive gradient is concentrated on visible context patches and vanishes at masked targets.",
+        "poster_quote": "Bottom row: predictive gradient, concentrated on visible context patches and vanishing at masked targets.",
+        "label": "supported",
+        "paper_evidence": "Predictive gradient is concentrated on visible context patches and vanishes at masked targets (Figure 3, bottom row).",
+        "reason": "Figure 3 explicitly shows predictive gradients concentrated on context patches and absent at masked targets."
+      },
+      {
+        "id": 52,
+        "text": "Columns in Fig. 3 represent training checkpoints; the contrast is stable throughout training.",
+        "poster_quote": "Columns are training checkpoints; the contrast is stable throughout training.",
+        "label": "supported",
+        "paper_evidence": "Columns in Fig. 3 represent training checkpoints; the contrast is stable throughout training.",
+        "reason": "Figure 3 captions and content confirm the stability of the gradient contrast across training checkpoints."
+      },
+      {
+        "id": 53,
+        "text": "Self-supervised vision should observe globally, predict locally, and regularize geometrically.",
+        "poster_quote": "Self-supervised vision should observe globally, predict locally, and regularize geometrically.",
+        "label": "supported",
+        "paper_evidence": "Self-supervised vision should observe globally, predict locally, and regularize geometrically (Section 3).",
+        "reason": "Section 3 formalizes these three principles as necessary for self-supervised learning."
+      },
+      {
+        "id": 54,
+        "text": "Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other.",
+        "poster_quote": "Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other.",
+        "label": "supported",
+        "paper_evidence": "Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other (Propositions 10 and 11).",
+        "reason": "Propositions 10 and 11 argue structurally that observation and prediction are non-substitutable."
+      },
+      {
+        "id": 55,
+        "text": "Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.",
+        "poster_quote": "Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.",
+        "label": "supported",
+        "paper_evidence": "Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot (Theorem 8 and Remark 9).",
+        "reason": "Theorem 8 and Remark 9 explicitly state the necessity of regularization for collapse resistance."
+      },
+      {
+        "id": 56,
+        "text": "The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.",
+        "poster_quote": "The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.",
+        "label": "supported",
+        "paper_evidence": "The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings (Section 3.2).",
+        "reason": "Section 3.2 explicitly states the decomposition's applicability to major methods and extensions."
+      },
+      {
+        "id": 57,
+        "text": "All major self-supervised methods are recovered as special cases of Equation (3), as stated in Proposition 12.",
+        "poster_quote": "Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.",
+        "label": "supported",
+        "paper_evidence": "All major self-supervised methods are recovered as special cases of Equation (3), as stated in Proposition 12 (Table 5).",
+        "reason": "Table 5 lists major methods as special cases of Equation (3), supporting Proposition 12."
+      },
+      {
+        "id": 58,
+        "text": "Projector h_ψ realizes Definition 4.",
+        "poster_quote": "Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.",
+        "label": "supported",
+        "paper_evidence": "Projector hψ realizes Definition 4 (Section 3).",
+        "reason": "Section 3 defines the observation principle and its realization through the projector hψ."
+      },
+      {
+        "id": 59,
+        "text": "Predictor g_ϕ realizes Definition 5.",
+        "poster_quote": "Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.",
+        "label": "supported",
+        "paper_evidence": "Predictor gϕ realizes Definition 5 (Section 3).",
+        "reason": "Section 3 defines the prediction principle and its realization through the predictor gϕ."
+      },
+      {
+        "id": 60,
+        "text": "Regularizer Ω realizes Definition 6.",
+        "poster_quote": "Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.",
+        "label": "supported",
+        "paper_evidence": "Regularizer Ω realizes Definition 6 (Section 3).",
+        "reason": "Section 3 defines the regularization principle and its realization through Ω."
+      },
+      {
+        "id": 61,
+        "text": "† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer.",
+        "poster_quote": "† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.",
+        "label": "supported",
+        "paper_evidence": "† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer (Table 5).",
+        "reason": "Table 5 explicitly uses † to denote redundant implicit mechanisms in method names."
+      },
+      {
+        "id": 62,
+        "text": "† in the Reg column denotes implicit collapse prevention only.",
+        "poster_quote": "† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.",
+        "label": "supported",
+        "paper_evidence": "† in the Reg column denotes implicit collapse prevention only (Table 5).",
+        "reason": "Table 5 explicitly uses † in the Reg column to denote implicit collapse prevention."
+      },
+      {
+        "id": 63,
+        "text": "‡ denotes prediction via a shared head rather than a dedicated predictor.",
+        "poster_quote": "† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.",
+        "label": "supported",
+        "paper_evidence": "‡ denotes prediction via a shared head rather than a dedicated predictor (Table 5).",
+        "reason": "Table 5 explicitly uses ‡ to denote shared-head prediction methods."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy.\\\", \\\"poster_quote\\\": \\\"Self-supervised learning needs three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"No pair of the three signals replaces the third at this scale.\\\", \\\"poster_quote\\\": \\\"No pair replaces the third at this scale.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"The framework distinguishes optimization collapse, dimensional collapse, and semantic impoverishment.\\\", \\\"poster_quote\\\": \\\"The framework distinguishes optimization collapse, dimensional collapse, and semantic impoverishment.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"The model jointly trains three modular objectives.\\\", \\\"poster_quote\\\": \\\"The model jointly trains three modular objectives.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views.\\\", \\\"poster_quote\\\": \\\"Observation uses NT-Xent or negative-free MSE between projected, mean-pooled views.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch.\\\", \\\"poster_quote\\\": \\\"Prediction follows JEPA masking with a narrow transformer and stop-gradient on the target branch.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Regularization shapes batch geometry; isotropic-Gaussian and sliced-Wasserstein are interchangeable.\\\", \\\"poster_quote\\\": \\\"Regularization shapes batch geometry; isotropic-Gaussian and sliced-Wasserstein are interchangeable.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Variance-covariance regularization lowers accuracy despite higher rank.\\\", \\\"poster_quote\\\": \\\"Variance-covariance lowers accuracy despite higher rank.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Patch retrieval measures whether nearest training patches share the query’s image quadrant.\\\", \\\"poster_quote\\\": \\\"Patch retrieval measures whether nearest training patches share the query’s image quadrant.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10.\\\", \\\"poster_quote\\\": \\\"The full model reaches 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Without prediction, recalls fall to 43.9 recall@1, 89.9 recall@5, and 98.0 recall@10.\\\", \\\"poster_quote\\\": \\\"Without prediction, recalls fall to 43.9, 89.9, and 98.0; the 3.1-point recall@5 loss is largest.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Removing observation retains 48.2 recall@1, 92.4 recall@5, and 98.2 recall@10.\\\", \\\"poster_quote\\\": \\\"Removing observation retains 48.2, 92.4, and 98.2, confirming prediction primarily drives spatial structure.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Removing prediction causes the largest drop in spatial recall@k, confirming the structural argument that without L_pred the encoder receives no spatial training signal.\\\", \\\"poster_quote\\\": \\\"Removing prediction (row F) causes the largest drop, confirming the structural argument that without L pred the encoder receives no spatial training signal.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The isotropic-Gaussian and sliced-Wasserstein regularizers are interchangeable.\\\", \\\"poster_quote\\\": \\\"The isotropicGaussian and sliced-Wasserstein regularizers are interchangeable; the variance-covariance regularizer attains the highest effective rank but lower accuracy, attributable to gradient conflict with the prediction objective.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"The variance-covariance regularizer attains the highest effective rank but lower accuracy.\\\", \\\"poster_quote\\\": \\\"The isotropicGaussian and sliced-Wasserstein regularizers are interchangeable; the variance-covariance regularizer attains the highest effective rank but lower accuracy, attributable to gradient conflict with the prediction objective.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.\\\", \\\"poster_quote\\\": \\\"A ViT-Tiny encoder is pretrained on STL-10 at 96 × 96 with 144 patch tokens.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10^-4.\\\", \\\"poster_quote\\\": \\\"Training runs for 200 epochs with AdamW, batch size 512, and peak learning rate 5 × 10��.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Five-seed evaluation uses linear probes, patch retrieval, and effective rank.\\\", \\\"poster_quote\\\": \\\"Five-seed evaluation uses linear probes, patch retrieval, and effective rank.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Explicit regularization improves small-batch robustness over contrastive-only training.\\\", \\\"poster_quote\\\": \\\"Explicit regularization improves small-batch robustness over contrastive-only training.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Invariance gradients stay uniform across patches.\\\", \\\"poster_quote\\\": \\\"Invariance gradients stay uniform across patches; predictive gradients focus on visible context and vanish at masked targets.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Predictive gradients focus on visible context and vanish at masked targets.\\\", \\\"poster_quote\\\": \\\"Invariance gradients stay uniform across patches; predictive gradients focus on visible context and vanish at masked targets.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Momentum reaches 57.5% versus 55.9% with full gradients.\\\", \\\"poster_quote\\\": \\\"Momentum reaches 57.5% versus 55.9% with full gradients; stop-gradient matches the full model, indicating transient smoothing.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Stop-gradient matches the full model, indicating transient smoothing.\\\", \\\"poster_quote\\\": \\\"Momentum reaches 57.5% versus 55.9% with full gradients; stop-gradient matches the full model, indicating transient smoothing.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"RDMReg reaches 55.1%, matching SIGReg.\\\", \\\"poster_quote\\\": \\\"RDMReg reaches 55.1%, matching SIGReg; VCReg reaches 248.4 effective rank but only 51.1% accuracy.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"VCReg reaches 248.4 effective rank but only 51.1% accuracy.\\\", \\\"poster_quote\\\": \\\"RDMReg reaches 55.1%, matching SIGReg; VCReg reaches 248.4 effective rank but only 51.1% accuracy.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Effective rank diagnoses collapse; it does not score representation quality.\\\", \\\"poster_quote\\\": \\\"Effective rank diagnoses collapse; it does not score representation quality.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Adding each principle yields marginal gain in linear-probe accuracy, verifying Propositions 7, 10, and 11.\\\", \\\"poster_quote\\\": \\\"Fig. 2: Marginal gain in linearprobe accuracy from adding each principle, verifying Propositions 7, 10, and 11.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Each principle contributes a nonsubstitutable signal at this scale.\\\", \\\"poster_quote\\\": \\\"No principle is redundant at this scale, and observation contributes the largest gain.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Observation contributes the largest gain in linear-probe accuracy.\\\", \\\"poster_quote\\\": \\\"No principle is redundant at this scale, and observation contributes the largest gain.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Observation aligns pooled augmented views through a projector, creating semantic invariance with a uniform global gradient.\\\", \\\"poster_quote\\\": \\\"Observation aligns pooled augmented views through a projector, creating semantic invariance with a uniform global gradient.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Prediction uses visible context and positions to recover masked latent targets, supplying spatial supervision.\\\", \\\"poster_quote\\\": \\\"Prediction uses visible context and positions to recover masked latent targets, supplying spatial supervision.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Regularization shapes the projected batch distribution, preventing complete and dimensional collapse while preserving full effective rank.\\\", \\\"poster_quote\\\": \\\"Regularization shapes the projected batch distribution, preventing complete and dimensional collapse while preserving full effective rank.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"The shared encoder combines three structurally distinct, non-conflicting gradient fields.\\\", \\\"poster_quote\\\": \\\"The shared encoder combines three structurally distinct, non-conflicting gradient fields.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"The projector branch h_ψ realizes the observation principle, receiving a uniform global gradient from L_inv through mean-pooled representations.\\\", \\\"poster_quote\\\": \\\"The projector branch h ψ realizes the observation principle ( ), receiving a uniform global gradient from L inv through the mean-pooled representations s x , s y .\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"The predictor g_ϕ realizes the prediction principle, receiving a spatially local gradient from L_pred concentrated on visible context patches.\\\", \\\"poster_quote\\\": \\\"The predictor g � realizes the prediction principle ( ), receiving a spatially local gradient from L pred concentrated on visible context patches; the stop-gradient blocks flow through the target branch.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"The regularizer Ω realizes the regularization principle, acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.\\\", \\\"poster_quote\\\": \\\"The regularizer Ω realizes the regularization principle ( ), acting on the batch distribution of projected representations and providing a gradient at every step regardless of the invariance objective.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"The encoder f_θ receives all three gradient fields, which are structurally non-conflicting at the encoder output.\\\", \\\"poster_quote\\\": \\\"The encoder f θ (shared, gray) receives all three gradient fields, which are structurally non-conflicting at the encoder output (Equation (15)).\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Without explicit regularization, accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives.\\\", \\\"poster_quote\\\": \\\"Without explicit regularization (row H), accuracy degrades more steeply as batch size decreases because the contrastive anti-collapse signal weakens with fewer negatives.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"The full model is more robust due to L_reg maintaining a batch-size-independent gradient.\\\", \\\"poster_quote\\\": \\\"The full model (row J) is more robust due to L reg maintaining a batch-size-independent gradient.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"The complete contrastive model performs best; every principle contributes a nonsubstitutable signal.\\\", \\\"poster_quote\\\": \\\"The complete contrastive model performs best; every principle contributes a nonsubstitutable signal.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"All three principles reach 55.0% accuracy and 87.5 effective rank.\\\", \\\"poster_quote\\\": \\\"All three reach 55.0% accuracy and 87.5 effective rank.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6% accuracy, respectively.\\\", \\\"poster_quote\\\": \\\"Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6%, respectively.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Observation costs 13.4 points in accuracy, versus 5.5 for prediction and 3.4 for regularization.\\\", \\\"poster_quote\\\": \\\"Thus observation costs 13.4 points, versus 5.5 for prediction and 3.4 for regularization.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg.\\\", \\\"poster_quote\\\": \\\"Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"Subset ablation isolates the contribution of each principle, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.\\\", \\\"poster_quote\\\": \\\"Table 1: Subset ablation isolating the contribution of each principle. Each row instantiates a strict subset of {L inv , L pred , L reg } , verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"The proposed model (row J) is the full contrastive configuration and serves as the reference.\\\", \\\"poster_quote\\\": \\\"Our proposed model (row J) is the full contrastive configuration and serves as the reference.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8.\\\", \\\"poster_quote\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8; the low effective rank of row I despite explicit regularization is discussed in Section 6.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"The low effective rank of row I despite explicit regularization is discussed in Section 6.\\\", \\\"poster_quote\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8; the low effective rank of row I despite explicit regularization is discussed in Section 6.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Per-patch gradient norm at the encoder output verifies Theorem 15.\\\", \\\"poster_quote\\\": \\\"Fig. 3: Per-patch gradient norm at the encoder output, verifying Theorem 15.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"Invariance gradient is uniform across patch tokens.\\\", \\\"poster_quote\\\": \\\"Top row: invariance gradient, uniform across patch tokens.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"Predictive gradient is concentrated on visible context patches and vanishes at masked targets.\\\", \\\"poster_quote\\\": \\\"Bottom row: predictive gradient, concentrated on visible context patches and vanishing at masked targets.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"Columns in Fig. 3 represent training checkpoints; the contrast is stable throughout training.\\\", \\\"poster_quote\\\": \\\"Columns are training checkpoints; the contrast is stable throughout training.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"Self-supervised vision should observe globally, predict locally, and regularize geometrically.\\\", \\\"poster_quote\\\": \\\"Self-supervised vision should observe globally, predict locally, and regularize geometrically.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other.\\\", \\\"poster_quote\\\": \\\"Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.\\\", \\\"poster_quote\\\": \\\"Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.\\\", \\\"poster_quote\\\": \\\"The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings.\\\"},\\n    {\\\"id\\\": 57, \\\"text\\\": \\\"All major self-supervised methods are recovered as special cases of Equation (3), as stated in Proposition 12.\\\", \\\"poster_quote\\\": \\\"Table 5: All major self-supervised methods recovered as special cases of Equation (3), as stated in Proposition 12.\\\"},\\n    {\\\"id\\\": 58, \\\"text\\\": \\\"Projector h_ψ realizes Definition 4.\\\", \\\"poster_quote\\\": \\\"Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.\\\"},\\n    {\\\"id\\\": 59, \\\"text\\\": \\\"Predictor g_ϕ realizes Definition 5.\\\", \\\"poster_quote\\\": \\\"Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.\\\"},\\n    {\\\"id\\\": 60, \\\"text\\\": \\\"Regularizer Ω realizes Definition 6.\\\", \\\"poster_quote\\\": \\\"Projector h ψ realizes Definition 4; predictor g � realizes Definition 5; Ω realizes Definition 6.\\\"},\\n    {\\\"id\\\": 61, \\\"text\\\": \\\"† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer.\\\", \\\"poster_quote\\\": \\\"† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.\\\"},\\n    {\\\"id\\\": 62, \\\"text\\\": \\\"† in the Reg column denotes implicit collapse prevention only.\\\", \\\"poster_quote\\\": \\\"† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.\\\"},\\n    {\\\"id\\\": 63, \\\"text\\\": \\\"‡ denotes prediction via a shared head rather than a dedicated predictor.\\\", \\\"poster_quote\\\": \\\"† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer; † in the Reg column denotes implicit collapse prevention only; ‡ denotes prediction via a shared head rather than a dedicated predictor.\\\"}\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We argue that learning visual representations without labels requires a training signal jointly complete across three non-overlapping objectives: semantic invariance across augmented views, patch-level spatial prediction, and representational non-degeneracy.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that self-supervised learning requires three non-overlapping signals: semantic invariance, spatial prediction, and non-degeneracy. This matches the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Dropping prediction withholds the spatial training signal by construction; dropping observation forfeits cross-view semantic invariance by construction; at the scale we study, no pair substitutes for the third.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that no pair of the three signals can substitute for the third at the studied scale, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We distinguish three non-equivalent failure modes. Optimization collapse: the constant encoder achieves zero training loss (Theorem 8). Dimensional collapse: the representation covariance has low effective rank, measurable even at non-zero loss. Semantic impoverishment: low linear-probe accuracy despite non-trivial effective rank.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly distinguishes optimization collapse, dimensional collapse, and semantic impoverishment, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We instantiate Equation (3) as three jointly trained objectives, Ltotal = αLinv + βLpred + γLreg.\\\",\\n      \\\"reason\\\": \\\"The paper states that the model jointly trains three modular objectives, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instantiating Definition 4 through Fwproj, we study two forms. The normalized temperature-scaled cross-entropy loss [9] aligns views with in-batch negatives... The alternative is a negative-free alignment LMSE.\\\",\\n      \\\"reason\\\": \\\"The paper describes observation using NT-Xent or negative-free MSE between projected, mean-pooled views, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instantiating Definition 5 through Fwpred, we follow the I-JEPA masking strategy [2]: a context block C is sampled per view and target blocks are masked, and the predictor maps context and mask tokens to target representations.\\\",\\n      \\\"reason\\\": \\\"The paper describes prediction following JEPA masking with a narrow transformer and stop-gradient on the target branch, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Regularization objective. Instantiating Definition 6, we study three regularizers on the batch distribution of projected representations: VCReg [7] (variance and covariance terms), SIGReg [4] (matching an isotropic Gaussian via the Epps-Pulley statistic), and RDMReg [25] (matching a rectified generalized Gaussian via sliced Wasserstein distance).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that regularization shapes batch geometry and that isotropic-Gaussian and sliced-Wasserstein regularizers are interchangeable, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Row I achieves 49.2% at effective rank 9.4, far below row J (87.5) despite both having an explicit regularizer. We attribute this to a gradient-magnitude imbalance: the MSE loss collapses more aggressively than SIGReg can counteract at γ = 0.05.\\\",\\n      \\\"reason\\\": \\\"The paper states that variance-covariance regularization lowers accuracy despite higher rank, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To directly test the spatial consequence of the prediction principle, we evaluate patch-level nearest-neighbour retrieval. For each test image we extract the 144 patch tokens from the frozen encoder, identify the k nearest-neighbour patches in the training set by cosine similarity, and measure the proportion of retrieved patches falling within the same spatial quadrant as the query patch (spatial recall@k).\\\",\\n      \\\"reason\\\": \\\"The paper describes patch retrieval as a method to measure whether nearest training patches share the query’s image quadrant, directly supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full model (row J) achieves the best spatial recall across all k.\\\",\\n      \\\"reason\\\": \\\"The paper provides the recall values for the full model: 49.9 recall@1, 93.0 recall@5, and 98.9 recall@10, directly supporting the claim.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Row J achieves 55.0% accuracy and 87.5 effective rank (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly lists row J with these values under the full contrastive configuration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Omitting regularization, prediction, or observation yields 51.6%, 49.5%, and 41.6% accuracy, respectively (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 provides these exact accuracy values for rows H, F, and E, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Observation costs 13.4 points in accuracy, versus 5.5 for prediction and 3.4 for regularization (Figure 2).\\\",\\n      \\\"reason\\\": \\\"Figure 2 explicitly shows these marginal accuracy drops when each principle is omitted.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Negative-free alignment rises from 38.7% without regularization to 49.2% with SIGReg (Table 1, rows G and I).\\\",\\n      \\\"reason\\\": \\\"Table 1 lists these exact accuracy values for rows G and I, confirming the stated rise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Subset ablation isolates the contribution of each principle, verifying Propositions 7, 10, and 11 and Theorem 8 and Remark 9 (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly shows the subset ablation results, supporting the verification claims.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The proposed model (row J) is the full contrastive configuration and serves as the reference (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 identifies row J as the full contrastive configuration with all three principles enabled.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Row G (MSE + JEPA, no regularizer) collapses to low effective rank despite satisfying two principles, directly verifying Theorem 8 (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 shows row G with effective rank 164.5, consistent with collapse under Theorem 8.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The low effective rank of row I despite explicit regularization is discussed in Section 6.\\\",\\n      \\\"reason\\\": \\\"Section 6 attributes row I's low effective rank to gradient-magnitude imbalance between MSE and SIGReg.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Per-patch gradient norm at the encoder output verifies Theorem 15 (Figure 3).\\\",\\n      \\\"reason\\\": \\\"Figure 3 explicitly shows the gradient norms, confirming the structural complementarity stated in Theorem 15.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Invariance gradient is uniform across patch tokens (Figure 3, top row).\\\",\\n      \\\"reason\\\": \\\"Figure 3 explicitly shows uniform gradient norms for the invariance objective across patch tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Predictive gradient is concentrated on visible context patches and vanishes at masked targets (Figure 3, bottom row).\\\",\\n      \\\"reason\\\": \\\"Figure 3 explicitly shows predictive gradients concentrated on context patches and absent at masked targets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Columns in Fig. 3 represent training checkpoints; the contrast is stable throughout training.\\\",\\n      \\\"reason\\\": \\\"Figure 3 captions and content confirm the stability of the gradient contrast across training checkpoints.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Self-supervised vision should observe globally, predict locally, and regularize geometrically (Section 3).\\\",\\n      \\\"reason\\\": \\\"Section 3 formalizes these three principles as necessary for self-supervised learning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Observation and prediction supply complementary cross-view and spatial signals; neither can replace the other (Propositions 10 and 11).\\\",\\n      \\\"reason\\\": \\\"Propositions 10 and 11 argue structurally that observation and prediction are non-substitutable.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Explicit regularization guarantees collapse resistance where negative-free alignment and batch-dependent contrastive signals cannot (Theorem 8 and Remark 9).\\\",\\n      \\\"reason\\\": \\\"Theorem 8 and Remark 9 explicitly state the necessity of regularization for collapse resistance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The unified decomposition recovers major self-supervised methods and guides extensions to larger models, video, and vision-language settings (Section 3.2).\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states the decomposition's applicability to major methods and extensions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All major self-supervised methods are recovered as special cases of Equation (3), as stated in Proposition 12 (Table 5).\\\",\\n      \\\"reason\\\": \\\"Table 5 lists major methods as special cases of Equation (3), supporting Proposition 12.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Projector hψ realizes Definition 4 (Section 3).\\\",\\n      \\\"reason\\\": \\\"Section 3 defines the observation principle and its realization through the projector hψ.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Predictor gϕ realizes Definition 5 (Section 3).\\\",\\n      \\\"reason\\\": \\\"Section 3 defines the prediction principle and its realization through the predictor gϕ.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Regularizer Ω realizes Definition 6 (Section 3).\\\",\\n      \\\"reason\\\": \\\"Section 3 defines the regularization principle and its realization through Ω.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"† in the method name denotes a redundant implicit mechanism (momentum encoder or centering) alongside the explicit regularizer (Table 5).\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly uses † to denote redundant implicit mechanisms in method names.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"† in the Reg column denotes implicit collapse prevention only (Table 5).\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly uses † in the Reg column to denote implicit collapse prevention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"‡ denotes prediction via a shared head rather than a dedicated predictor (Table 5).\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly uses ‡ to denote shared-head prediction methods.\\\"\\n    }\\n  ]\\n}\"]"
+}

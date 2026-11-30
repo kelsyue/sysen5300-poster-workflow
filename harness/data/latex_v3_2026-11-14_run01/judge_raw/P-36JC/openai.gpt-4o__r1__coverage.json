@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 4600,
+  "tokens_out": 908,
+  "tokens_cached": 2560,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Women’s pelvic health lacks imaging datasets and modality-agnostic models. PCOS affects 6–20% of women; pelvic fracture has >50% disability. Existing data are small and contaminated.",
+        "reason": "The poster accurately identifies the scarcity of public, well-annotated benchmark data for pelvic pathologies in women's health, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "PelviNeXt is a modality-agnostic hybrid network. Uses 4 dense blocks, H-CBAM, MSFM, and TH-MHSA. Works identically on ultrasound and X-ray without preprocessing.",
+        "reason": "The poster describes PelviNeXt as a modality-agnostic hybrid network with its key components, aligning with the reference description."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "We deduplicated PCOSGen using perceptual hashing. Kept only images with hash distance >14. Released 225 clean images (63 Normal, 162 Abnormal) and a 5-fold CV protocol.",
+        "reason": "The poster specifies the deduplicated PCOSGen dataset with 225 images and the PXR150 dataset with 150 radiographs, matching the reference."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not provide details about the training setup, such as optimizer, batch size, epochs, or data augmentation, which are required by the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "On deduplicated PCOSGen, PelviNeXt achieves 92.00% Acc and 0.9051 AUROC, outperforming ViT, ResNet, DenseNet. On PXR150, PelviNeXt hits 87.33% Acc and 0.8920 AUROC, beating prior SOTA.",
+        "reason": "The poster reports the primary results for both datasets, including accuracy and AUROC, matching the reference values."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Ablation: Removing H-CBAM drops Acc by 1.56%; removing MSFM drops AUROC most (0.9051→0.8735); TH-MHSA > vanilla MHSA (0.9051→0.8851).",
+        "reason": "The poster includes ablation results showing the impact of removing MSFM and other components, matching one of the reference's secondary findings."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "On deduplicated PCOSGen, PelviNeXt achieves 92.00% Acc and 0.9051 AUROC, outperforming ViT, ResNet, DenseNet. On PXR150, PelviNeXt hits 87.33% Acc and 0.8920 AUROC, beating prior SOTA (Patch Ensemble: 84.00% Acc, 0.8700 AUROC).",
+        "reason": "The poster identifies baselines such as ViT, ResNet, DenseNet, and Patch Ensemble, and compares PelviNeXt's performance against them, matching the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "PelviNeXt sets new SOTA on both tasks without tuning. We fixed PCOSGen contamination and released a clean version. Ablations confirm MSFM is most critical for performance.",
+        "reason": "The poster concludes that PelviNeXt is a reliable, modality-agnostic foundation for pelvic imaging, aligning with the reference."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Limitations: Small datasets (225 PCOS, 150 fracture) limit power despite 5-fold CV.",
+        "reason": "The poster mentions the small size of the datasets as a limitation, matching the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Women’s pelvic health lacks imaging datasets and modality-agnostic models. PCOS affects 6–20% of women; pelvic fracture has >50% disability. Existing data are small and contaminated.\",\n      \"reason\": \"The poster accurately identifies the scarcity of public, well-annotated benchmark data for pelvic pathologies in women's health, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"PelviNeXt is a modality-agnostic hybrid network. Uses 4 dense blocks, H-CBAM, MSFM, and TH-MHSA. Works identically on ultrasound and X-ray without preprocessing.\",\n      \"reason\": \"The poster describes PelviNeXt as a modality-agnostic hybrid network with its key components, aligning with the reference description.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We deduplicated PCOSGen using perceptual hashing. Kept only images with hash distance >14. Released 225 clean images (63 Normal, 162 Abnormal) and a 5-fold CV protocol.\",\n      \"reason\": \"The poster specifies the deduplicated PCOSGen dataset with 225 images and the PXR150 dataset with 150 radiographs, matching the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not provide details about the training setup, such as optimizer, batch size, epochs, or data augmentation, which are required by the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On deduplicated PCOSGen, PelviNeXt achieves 92.00% Acc and 0.9051 AUROC, outperforming ViT, ResNet, DenseNet. On PXR150, PelviNeXt hits 87.33% Acc and 0.8920 AUROC, beating prior SOTA.\",\n      \"reason\": \"The poster reports the primary results for both datasets, including accuracy and AUROC, matching the reference values.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Ablation: Removing H-CBAM drops Acc by 1.56%; removing MSFM drops AUROC most (0.9051→0.8735); TH-MHSA > vanilla MHSA (0.9051→0.8851).\",\n      \"reason\": \"The poster includes ablation results showing the impact of removing MSFM and other components, matching one of the reference's secondary findings.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On deduplicated PCOSGen, PelviNeXt achieves 92.00% Acc and 0.9051 AUROC, outperforming ViT, ResNet, DenseNet. On PXR150, PelviNeXt hits 87.33% Acc and 0.8920 AUROC, beating prior SOTA (Patch Ensemble: 84.00% Acc, 0.8700 AUROC).\",\n      \"reason\": \"The poster identifies baselines such as ViT, ResNet, DenseNet, and Patch Ensemble, and compares PelviNeXt's performance against them, matching the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"PelviNeXt sets new SOTA on both tasks without tuning. We fixed PCOSGen contamination and released a clean version. Ablations confirm MSFM is most critical for performance.\",\n      \"reason\": \"The poster concludes that PelviNeXt is a reliable, modality-agnostic foundation for pelvic imaging, aligning with the reference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Limitations: Small datasets (225 PCOS, 150 fracture) limit power despite 5-fold CV.\",\n      \"reason\": \"The poster mentions the small size of the datasets as a limitation, matching the reference.\"\n    }\n  }\n}\n```"
+}

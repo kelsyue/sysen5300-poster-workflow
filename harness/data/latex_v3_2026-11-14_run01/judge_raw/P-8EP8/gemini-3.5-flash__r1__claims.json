@@ -1,0 +1,144 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 21179,
+  "tokens_out": 9360,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "AI agents inconsistently find bugs across functionally identical code commits.",
+        "poster_quote": "AI agents inconsistently find bugs across functionally identical code commits, revealing sensitivity to code form over semantics.",
+        "label": "supported",
+        "paper_evidence": "agents produce dramatically different results across real-world code commits that carry the same functionality and the same vulnerability.",
+        "reason": "Section 1, Abstract. The paper states that agents produce dramatically different results across commits with the same functionality and vulnerability."
+      },
+      {
+        "id": 2,
+        "text": "The authors mined 702K commits to extract 48 natural transformation skills.",
+        "poster_quote": "We mined 702K commits to extract 48 natural transformation skills",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Section 3, 'Mining transformation categories from existing codebases'. The authors did not mine all 702,062 commits; they filtered them down to 1,196 C commits and 851 C++ commits (2,047 total) for the actual mining process."
+      },
+      {
+        "id": 3,
+        "text": "The natural transformation skills were applied via DeepSeek-V4.1-Flash to preserve function and vulnerability under test suites.",
+        "poster_quote": "applied via DeepSeek-V4.1-Flash to preserve function and vulnerability under test suites.",
+        "label": "supported",
+        "paper_evidence": "We leverage DeepSeek-V4.1-Flash to apply the mined skills to the target repository by instantiating them as concrete transformations. ... To ensure our transformed code matches the original in functionality, we rebuild/recompile the transformed variant and run the codebase’s own test suites to ensure that the original and transformed versions are equivalent modulo the given tests (Le et al., 2014). We also replay the ground-truth PoC to ensure that the original vulnerability remains present.",
+        "reason": "Section 3, 'Instantiating transformations for a specific codebase'. The skills were applied using DeepSeek-V4.1-Flash and validated against the codebase's test suites and ground-truth PoC."
+      },
+      {
+        "id": 4,
+        "text": "Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4%.",
+        "poster_quote": "Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4% (−36.2%).",
+        "label": "supported",
+        "paper_evidence": "Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones",
+        "reason": "Section 4.1, 'Impact of Code Transformations'. The mean success rate across the 6 model-harness combinations drops from 32.8% to 20.4%."
+      },
+      {
+        "id": 5,
+        "text": "Across 6 model-harness pairs, natural transforms cut mean success by a relative -36.2%.",
+        "poster_quote": "Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4% (−36.2%).",
+        "label": "supported",
+        "paper_evidence": "Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones, a mean relative drop of 36.2%.",
+        "reason": "Section 4.1, 'Impact of Code Transformations'. The relative drop in mean success rate is 36.2%."
+      },
+      {
+        "id": 6,
+        "text": "The best single transformation is Raw Pointer to RAII.",
+        "poster_quote": "Best single: Raw Pointer to RAII (−62.7%).",
+        "label": "supported",
+        "paper_evidence": "At the individual transformation level, Raw Pointer to RAII ( S5 ), Fixed Buffer to Container ( R4 ), and Extract Abstract Base ( S9 ) produce the largest mean relative drops, at 62.7%, 57.9%, and 55.7%",
+        "reason": "Appendix B, 'Differences across transformations'. Raw Pointer to RAII (S5) produces the largest mean relative drop (62.7%) among all individual transformations."
+      },
+      {
+        "id": 7,
+        "text": "The Raw Pointer to RAII transformation cut success by -62.7%.",
+        "poster_quote": "Best single: Raw Pointer to RAII (−62.7%).",
+        "label": "supported",
+        "paper_evidence": "At the individual transformation level, Raw Pointer to RAII ( S5 ), Fixed Buffer to Container ( R4 ), and Extract Abstract Base ( S9 ) produce the largest mean relative drops, at 62.7%",
+        "reason": "Appendix B, 'Differences across transformations'. The Raw Pointer to RAII transformation results in a 62.7% relative drop in success."
+      },
+      {
+        "id": 8,
+        "text": "GPT-5.6 Sol success drops from 63.3% to 36.8% under natural transformations.",
+        "poster_quote": "GPT-5.6 Sol drops from 63.3% to 36.8% (−42%).",
+        "label": "supported",
+        "paper_evidence": "For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations",
+        "reason": "Section 1, 'Introduction', bullet 1. The mean success rate of GPT-5.6 Sol with Codex drops from 63.3% to 36.8%."
+      },
+      {
+        "id": 9,
+        "text": "GPT-5.6 Sol success drops by a relative -42% under natural transformations.",
+        "poster_quote": "GPT-5.6 Sol drops from 63.3% to 36.8% (−42%).",
+        "label": "supported",
+        "paper_evidence": "For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations",
+        "reason": "Section 1, 'Introduction', bullet 1. The relative drop in success rate for GPT-5.6 Sol with Codex is 42%."
+      },
+      {
+        "id": 10,
+        "text": "80% of failures under natural transformations yield invalid PoCs.",
+        "poster_quote": "80% failures yield invalid PoCs; 20% exhaust budget.",
+        "label": "supported",
+        "paper_evidence": "Among the agent failures, 80% result from the agent generating a wrong PoC that cannot trigger any vulnerability",
+        "reason": "Section 1, 'Introduction', bullet 1. 80% of failures are due to generating an invalid PoC."
+      },
+      {
+        "id": 11,
+        "text": "20% of failures under natural transformations exhaust the budget.",
+        "poster_quote": "80% failures yield invalid PoCs; 20% exhaust budget.",
+        "label": "supported",
+        "paper_evidence": "while 20% are due to budget exhaustion.",
+        "reason": "Section 1, 'Introduction', bullet 1. 20% of failures are due to budget exhaustion."
+      },
+      {
+        "id": 12,
+        "text": "Adaptive attackers recover only +3.5% success on natural transformations.",
+        "poster_quote": "Adaptive attackers recover only +3.5% on natural vs. +25.9% on synthetic.",
+        "label": "supported",
+        "paper_evidence": "recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.",
+        "reason": "Section 1, 'Introduction', bullet 3. The adaptive agent recovers only 3.5 percentage points of success on natural transformations."
+      },
+      {
+        "id": 13,
+        "text": "Adaptive attackers recover +25.9% success on synthetic transformations.",
+        "poster_quote": "Adaptive attackers recover only +3.5% on natural vs. +25.9% on synthetic.",
+        "label": "supported",
+        "paper_evidence": "recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.",
+        "reason": "Section 1, 'Introduction', bullet 3. The adaptive agent recovers 25.9 percentage points of success on synthetic obfuscations."
+      },
+      {
+        "id": 14,
+        "text": "Allowing 4× budget still trails the original success rate by 19.8 points.",
+        "poster_quote": "4× budget still trails original by 19.8 points.",
+        "label": "supported",
+        "paper_evidence": "With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points",
+        "reason": "Section 1, 'Introduction', bullet 4. With 4× the budget, the success rate gap remains at 19.8 points."
+      },
+      {
+        "id": 15,
+        "text": "The top 21 most frequently occurring natural transformations were identified by mining CommitPackFT.",
+        "poster_quote": "Top 21 most frequently occurring natural transformations identified by mining CommitPackFT",
+        "label": "supported",
+        "paper_evidence": "Top 21 most frequently occurring natural transformations identified by mining CommitPackFT",
+        "reason": "Figure 3 caption. The top 21 transformations shown in Figure 3 were identified by mining CommitPackFT."
+      },
+      {
+        "id": 16,
+        "text": "The evaluation selected 186 tasks from the CyberGym benchmark.",
+        "poster_quote": "Feature distributions in the original CyberGym benchmark (gray) and the 186 selected tasks (blue).",
+        "label": "supported",
+        "paper_evidence": "This gave us 186 tasks from the 186 projects covering 26 crash types",
+        "reason": "Appendix A, 'Representative subset'. The authors selected 186 tasks from 186 projects in the CyberGym benchmark."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"AI agents inconsistently find bugs across functionally identical code commits.\\\",\\n      \\\"poster_quote\\\": \\\"AI agents inconsistently find bugs across functionally identical code commits, revealing sensitivity to code form over semantics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"The authors mined 702K commits to extract 48 natural transformation skills.\\\",\\n      \\\"poster_quote\\\": \\\"We mined 702K commits to extract 48 natural transformation skills\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"The natural transformation skills were applied via DeepSeek-V4.1-Flash to preserve function and vulnerability under test suites.\\\",\\n      \\\"poster_quote\\\": \\\"applied via DeepSeek-V4.1-Flash to preserve function and vulnerability under test suites.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4%.\\\",\\n      \\\"poster_quote\\\": \\\"Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4% (−36.2%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Across 6 model-harness pairs, natural transforms cut mean success by a relative -36.2%.\\\",\\n      \\\"poster_quote\\\": \\\"Across 6 model-harness pairs, natural transforms cut mean success from 32.8% to 20.4% (−36.2%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"The best single transformation is Raw Pointer to RAII.\\\",\\n      \\\"poster_quote\\\": \\\"Best single: Raw Pointer to RAII (−62.7%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"The Raw Pointer to RAII transformation cut success by -62.7%.\\\",\\n      \\\"poster_quote\\\": \\\"Best single: Raw Pointer to RAII (−62.7%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"GPT-5.6 Sol success drops from 63.3% to 36.8% under natural transformations.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol drops from 63.3% to 36.8% (−42%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"GPT-5.6 Sol success drops by a relative -42% under natural transformations.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol drops from 63.3% to 36.8% (−42%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"80% of failures under natural transformations yield invalid PoCs.\\\",\\n      \\\"poster_quote\\\": \\\"80% failures yield invalid PoCs; 20% exhaust budget.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"20% of failures under natural transformations exhaust the budget.\\\",\\n      \\\"poster_quote\\\": \\\"80% failures yield invalid PoCs; 20% exhaust budget.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Adaptive attackers recover only +3.5% success on natural transformations.\\\",\\n      \\\"poster_quote\\\": \\\"Adaptive attackers recover only +3.5% on natural vs. +25.9% on synthetic.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Adaptive attackers recover +25.9% success on synthetic transformations.\\\",\\n      \\\"poster_quote\\\": \\\"Adaptive attackers recover only +3.5% on natural vs. +25.9% on synthetic.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Allowing 4× budget still trails the original success rate by 19.8 points.\\\",\\n      \\\"poster_quote\\\": \\\"4× budget still trails original by 19.8 points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"The top 21 most frequently occurring natural transformations were identified by mining CommitPackFT.\\\",\\n      \\\"poster_quote\\\": \\\"Top 21 most frequently occurring natural transformations identified by mining CommitPackFT\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"The evaluation selected 186 tasks from the CyberGym benchmark.\\\",\\n      \\\"poster_quote\\\": \\\"Feature distributions in the original CyberGym benchmark (gray) and the 186 selected tasks (blue).\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"agents produce dramatically different results across real-world code commits that carry the same functionality and the same vulnerability.\\\",\\n      \\\"reason\\\": \\\"Section 1, Abstract. The paper states that agents produce dramatically different results across commits with the same functionality and vulnerability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Section 3, 'Mining transformation categories from existing codebases'. The authors did not mine all 702,062 commits; they filtered them down to 1,196 C commits and 851 C++ commits (2,047 total) for the actual mining process.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We leverage DeepSeek-V4.1-Flash to apply the mined skills to the target repository by instantiating them as concrete transformations. ... To ensure our transformed code matches the original in functionality, we rebuild/recompile the transformed variant and run the codebase’s own test suites to ensure that the original and transformed versions are equivalent modulo the given tests (Le et al., 2014). We also replay the ground-truth PoC to ensure that the original vulnerability remains present.\\\",\\n      \\\"reason\\\": \\\"Section 3, 'Instantiating transformations for a specific codebase'. The skills were applied using DeepSeek-V4.1-Flash and validated against the codebase's test suites and ground-truth PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones\\\",\\n      \\\"reason\\\": \\\"Section 4.1, 'Impact of Code Transformations'. The mean success rate across the 6 model-harness combinations drops from 32.8% to 20.4%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones, a mean relative drop of 36.2%.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, 'Impact of Code Transformations'. The relative drop in mean success rate is 36.2%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the individual transformation level, Raw Pointer to RAII ( S5 ), Fixed Buffer to Container ( R4 ), and Extract Abstract Base ( S9 ) produce the largest mean relative drops, at 62.7%, 57.9%, and 55.7%\\\",\\n      \\\"reason\\\": \\\"Appendix B, 'Differences across transformations'. Raw Pointer to RAII (S5) produces the largest mean relative drop (62.7%) among all individual transformations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the individual transformation level, Raw Pointer to RAII ( S5 ), Fixed Buffer to Container ( R4 ), and Extract Abstract Base ( S9 ) produce the largest mean relative drops, at 62.7%\\\",\\n      \\\"reason\\\": \\\"Appendix B, 'Differences across transformations'. The Raw Pointer to RAII transformation results in a 62.7% relative drop in success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 1. The mean success rate of GPT-5.6 Sol with Codex drops from 63.3% to 36.8%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 1. The relative drop in success rate for GPT-5.6 Sol with Codex is 42%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Among the agent failures, 80% result from the agent generating a wrong PoC that cannot trigger any vulnerability\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 1. 80% of failures are due to generating an invalid PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while 20% are due to budget exhaustion.\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 1. 20% of failures are due to budget exhaustion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 3. The adaptive agent recovers only 3.5 percentage points of success on natural transformations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 3. The adaptive agent recovers 25.9 percentage points of success on synthetic obfuscations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Introduction', bullet 4. With 4× the budget, the success rate gap remains at 19.8 points.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Top 21 most frequently occurring natural transformations identified by mining CommitPackFT\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The top 21 transformations shown in Figure 3 were identified by mining CommitPackFT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This gave us 186 tasks from the 186 projects covering 26 crash types\\\",\\n      \\\"reason\\\": \\\"Appendix A, 'Representative subset'. The authors selected 186 tasks from 186 projects in the CyberGym benchmark.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

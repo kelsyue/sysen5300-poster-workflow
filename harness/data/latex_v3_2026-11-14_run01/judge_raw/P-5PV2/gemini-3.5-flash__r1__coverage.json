@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 10641,
+  "tokens_out": 5664,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion. Unlike Planes14, its 2.150 bits per weight of VRAM traffic stays close to the code rate.",
+        "reason": "The poster describes the problem of memory bandwidth waste from expanding Leech-lattice quantized codes at load time (referencing Planes14's expansion and VRAM traffic)."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row. Register tables produce exact floats without expansion, spilling, or divergent branches.",
+        "reason": "The poster describes the fused decoding method of Tetra inside matrix-vector multiplication without expansion."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.\n\nQwen3-4B: 1.42 GB, 2.7320 bits per parameter...\nQwen3-8B: 2.82 GB, 2.6953 bits per parameter...\nQwen3-14B: 5.09 GB, 2.7305 bits per parameter...",
+        "reason": "The poster identifies the Qwen3-4B, 8B, and 14B models and the DCLM-Edu calibration dataset."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\n\nHardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.",
+        "reason": "The poster mentions evaluation on MMLU, perplexity, and GSM8K, with speed and memory measured on NVIDIA L40S and A100 GPUs."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Table 7 shows MMLU scores of 63.37, 69.58, and 75.66 for Tetra 4B, 8B, and 14B, and the Conclusion mentions raising Qwen3-4B throughput to 221.5 tokens per second on L40S.",
+        "reason": "The poster reports the primary MMLU scores (63.37, 69.58, 75.66) and the 4B persistent generation speed (221.5 tokens/s) on L40S, though it omits the persistent speeds for 8B and 14B."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\n4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.\n8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.\n14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.",
+        "reason": "The poster accurately reports the MMLU improvements over llama.cpp's IQ2_S (+9.08, +4.13, +2.89) and the corresponding decoding speeds showing llama.cpp is faster (by 33.5 to 63.9 tokens/s)."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\n\nAt comparable file sizes, Tetra beats IQ2_S on MMLU...",
+        "reason": "The poster compares Tetra against FP16, AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks. ... It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.",
+        "reason": "The poster's conclusion matches the reference conclusion regarding serving Leech-lattice LLMs at 2.7 bits without expansion and outperforming IQ2_S in quality."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.\nOne calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.\nPersistence handles one greedy request, without sampling; AWQ wins every tested batch size.\nAt 8,192 tokens, 8B/14B need about 46/81 seconds to first token.",
+        "reason": "The poster lists specific limitations including hardware constraints, selection bias, batch size limitations, and long prompt delays."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion. Unlike Planes14, its 2.150 bits per weight of VRAM traffic stays close to the code rate.\",\n      \"reason\": \"The poster describes the problem of memory bandwidth waste from expanding Leech-lattice quantized codes at load time (referencing Planes14's expansion and VRAM traffic).\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row. Register tables produce exact floats without expansion, spilling, or divergent branches.\",\n      \"reason\": \"The poster describes the fused decoding method of Tetra inside matrix-vector multiplication without expansion.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.\\n\\nQwen3-4B: 1.42 GB, 2.7320 bits per parameter...\\nQwen3-8B: 2.82 GB, 2.6953 bits per parameter...\\nQwen3-14B: 5.09 GB, 2.7305 bits per parameter...\",\n      \"reason\": \"The poster identifies the Qwen3-4B, 8B, and 14B models and the DCLM-Edu calibration dataset.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\\n\\nHardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.\",\n      \"reason\": \"The poster mentions evaluation on MMLU, perplexity, and GSM8K, with speed and memory measured on NVIDIA L40S and A100 GPUs.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Table 7 shows MMLU scores of 63.37, 69.58, and 75.66 for Tetra 4B, 8B, and 14B, and the Conclusion mentions raising Qwen3-4B throughput to 221.5 tokens per second on L40S.\",\n      \"reason\": \"The poster reports the primary MMLU scores (63.37, 69.58, 75.66) and the 4B persistent generation speed (221.5 tokens/s) on L40S, though it omits the persistent speeds for 8B and 14B.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\\n4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.\\n8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.\\n14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.\",\n      \"reason\": \"The poster accurately reports the MMLU improvements over llama.cpp's IQ2_S (+9.08, +4.13, +2.89) and the corresponding decoding speeds showing llama.cpp is faster (by 33.5 to 63.9 tokens/s).\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\\n\\nAt comparable file sizes, Tetra beats IQ2_S on MMLU...\",\n      \"reason\": \"The poster compares Tetra against FP16, AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks. ... It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.\",\n      \"reason\": \"The poster's conclusion matches the reference conclusion regarding serving Leech-lattice LLMs at 2.7 bits without expansion and outperforming IQ2_S in quality.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.\\nOne calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.\\nPersistence handles one greedy request, without sampling; AWQ wins every tested batch size.\\nAt 8,192 tokens, 8B/14B need about 46/81 seconds to first token.\",\n      \"reason\": \"The poster lists specific limitations including hardware constraints, selection bias, batch size limitations, and long prompt delays.\"\n    }\n  }\n}\n```"
+}

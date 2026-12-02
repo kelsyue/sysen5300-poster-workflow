@@ -1,0 +1,49 @@
+{
+  "model": "openai.gpt-4o",
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "error": null,
+  "tokens_in": 27669,
+  "tokens_out": 866,
+  "parsed": {
+    "summary": "The paper introduces Tetra, a new codebook for Leech-lattice quantization that reduces memory usage to approximately 2.7 bits per parameter while maintaining competitive performance on benchmarks like MMLU and GSM8K. It also presents a persistent kernel for efficient token generation, achieving significant speed improvements on certain GPUs. The study highlights trade-offs in quality, speed, and memory usage compared to other quantization methods and formats.",
+    "items": {
+      "chk_problem": {
+        "value": "Leech-lattice quantization provides good quality at two bits per weight but has a codebook too large for practical use.",
+        "paper_quote": "Leech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more than 10^14 points, too many for a lookup table."
+      },
+      "chk_method": {
+        "value": "Tetra codebook on Leech lattice with a fused kernel for decoding and matrix-vector multiplication.",
+        "paper_quote": "We present Tetra, a new codebook on the same lattice."
+      },
+      "chk_data": {
+        "value": "Qwen3 models (4B, 8B, 14B) encoded with 131,072 tokens of DCLM-Edu text.",
+        "paper_quote": "Models and encoding. Qwen3-4B, 8B and 14B [26] are each encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size, then trained and assembled as in §4."
+      },
+      "chk_setup": {
+        "value": "Benchmarks include MMLU, WikiText-2 perplexity, GSM8K reasoning, and speed tests on NVIDIA L40S and A100 GPUs.",
+        "paper_quote": "Quality. The benchmark is MMLU [14], 5-shot, micro-averaged over all 14,042 questions of its test split, with the answer read from the logits of the four answer letters."
+      },
+      "chk_primary_result": {
+        "value": "Tetra files score 63.37, 69.58, and 75.66 on MMLU at 4B, 8B, and 14B sizes, respectively.",
+        "paper_quote": "Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and 75.66 on the full MMLU test set."
+      },
+      "chk_secondary_result": {
+        "value": "Tetra files lose 9.63, 4.62, and 3.26 points to FP16 on GSM8K at 4B, 8B, and 14B sizes, respectively.",
+        "paper_quote": "On GSM8K, through the kernel, they lose 9.63, 4.62 and 3.26 points to FP16."
+      },
+      "chk_baseline": {
+        "value": "Tetra files are compared against FP16, AWQ, and llama.cpp's IQ2_S formats.",
+        "paper_quote": "With about as much weight memory or less, our 8B and 14B score above AWQ’s 4B and 8B on MMLU and are not separated from them on GSM8K (§6.6)."
+      },
+      "chk_conclusion": {
+        "value": "Tetra reduces memory usage while maintaining competitive performance, but quality and speed trade-offs exist compared to other formats.",
+        "paper_quote": "The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately."
+      },
+      "chk_limitation": {
+        "value": "Test set selection bias, limited hardware testing, and challenges with long prompts and concurrent requests.",
+        "paper_quote": "Several campaigns departed from their preregistration, and two of them overrode a decision rule."
+      }
+    }
+  },
+  "raw": "{\n  \"summary\": \"The paper introduces Tetra, a new codebook for Leech-lattice quantization that reduces memory usage to approximately 2.7 bits per parameter while maintaining competitive performance on benchmarks like MMLU and GSM8K. It also presents a persistent kernel for efficient token generation, achieving significant speed improvements on certain GPUs. The study highlights trade-offs in quality, speed, and memory usage compared to other quantization methods and formats.\",\n  \"items\": {\n    \"chk_problem\": {\n      \"value\": \"Leech-lattice quantization provides good quality at two bits per weight but has a codebook too large for practical use.\",\n      \"paper_quote\": \"Leech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more than 10^14 points, too many for a lookup table.\"\n    },\n    \"chk_method\": {\n      \"value\": \"Tetra codebook on Leech lattice with a fused kernel for decoding and matrix-vector multiplication.\",\n      \"paper_quote\": \"We present Tetra, a new codebook on the same lattice.\"\n    },\n    \"chk_data\": {\n      \"value\": \"Qwen3 models (4B, 8B, 14B) encoded with 131,072 tokens of DCLM-Edu text.\",\n      \"paper_quote\": \"Models and encoding. Qwen3-4B, 8B and 14B [26] are each encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size, then trained and assembled as in §4.\"\n    },\n    \"chk_setup\": {\n      \"value\": \"Benchmarks include MMLU, WikiText-2 perplexity, GSM8K reasoning, and speed tests on NVIDIA L40S and A100 GPUs.\",\n      \"paper_quote\": \"Quality. The benchmark is MMLU [14], 5-shot, micro-averaged over all 14,042 questions of its test split, with the answer read from the logits of the four answer letters.\"\n    },\n    \"chk_primary_result\": {\n      \"value\": \"Tetra files score 63.37, 69.58, and 75.66 on MMLU at 4B, 8B, and 14B sizes, respectively.\",\n      \"paper_quote\": \"Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and 75.66 on the full MMLU test set.\"\n    },\n    \"chk_secondary_result\": {\n      \"value\": \"Tetra files lose 9.63, 4.62, and 3.26 points to FP16 on GSM8K at 4B, 8B, and 14B sizes, respectively.\",\n      \"paper_quote\": \"On GSM8K, through the kernel, they lose 9.63, 4.62 and 3.26 points to FP16.\"\n    },\n    \"chk_baseline\": {\n      \"value\": \"Tetra files are compared against FP16, AWQ, and llama.cpp's IQ2_S formats.\",\n      \"paper_quote\": \"With about as much weight memory or less, our 8B and 14B score above AWQ’s 4B and 8B on MMLU and are not separated from them on GSM8K (§6.6).\"\n    },\n    \"chk_conclusion\": {\n      \"value\": \"Tetra reduces memory usage while maintaining competitive performance, but quality and speed trade-offs exist compared to other formats.\",\n      \"paper_quote\": \"The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately.\"\n    },\n    \"chk_limitation\": {\n      \"value\": \"Test set selection bias, limited hardware testing, and challenges with long prompts and concurrent requests.\",\n      \"paper_quote\": \"Several campaigns departed from their preregistration, and two of them overrode a decision rule.\"\n    }\n  }\n}"
+}

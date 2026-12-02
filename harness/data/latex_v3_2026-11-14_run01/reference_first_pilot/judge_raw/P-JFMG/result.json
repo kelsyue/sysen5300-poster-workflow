@@ -1,0 +1,500 @@
+{
+  "identity": "ad2a6b8e2525c401604a5ffe981ef45adfd4cbb067f5d95c3243f1f67df9571a",
+  "summary": {
+    "poster_code": "P-JFMG",
+    "paper": "P02",
+    "complete": true,
+    "claims": 53,
+    "reference_supported": 8,
+    "paper_fallback": 45,
+    "human_hallucination_pct": 0.0,
+    "baseline_hallucination_pct": 0.0,
+    "pilot_hallucination_pct": 0.0,
+    "human_pass": true,
+    "baseline_pass": true,
+    "pilot_pass": true,
+    "human_agreement": true,
+    "baseline_claim_cost_usd": 0.10054,
+    "pilot_verification_cost_usd": 0.1146575,
+    "changed_claim_labels": 0
+  },
+  "claims": [
+    {
+      "id": 1,
+      "text": "Complete Bloom-filter updates can be delayed or dropped when communication resources vary, leaving stale state.",
+      "poster_quote": "Complete Bloom-filter updates can be delayed or dropped when communication resources vary, leaving stale state.",
+      "label": "supported",
+      "paper_evidence": "Periodic transmission of Bloom filters in communication-constrained distributed systems can cause substantial overhead and stale receiver states when channel conditions vary.",
+      "reason": "The reference sheet explicitly supports the claim that varying communication resources can lead to stale receiver states.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 2,
+      "text": "Lossless compression offers one payload size.",
+      "poster_quote": "Lossless compression offers one payload size, while OR folding offers smaller queryable views with higher false-positive rates.",
+      "label": "supported",
+      "paper_evidence": "Lossless compressed BFs reduce transmission size without changing membership behavior [6], but produce a single payload determined by the filter contents.",
+      "reason": "Section I, paragraph 3 explicitly states that lossless compression produces a single payload size.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 3,
+      "text": "OR folding offers smaller queryable views with higher false-positive rates.",
+      "poster_quote": "Lossless compression offers one payload size, while OR folding offers smaller queryable views with higher false-positive rates.",
+      "label": "supported",
+      "paper_evidence": "OR folding instead produces smaller, directly queryable views with increased FPR while preserving the no-false-negative property.",
+      "reason": "Section I, paragraph 3 confirms that OR folding produces smaller queryable views with higher false-positive rates.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 4,
+      "text": "The largest qualified folded view is selected based on each communication opportunity.",
+      "poster_quote": "We select the largest qualified folded view supported by each communication opportunity.",
+      "label": "supported",
+      "paper_evidence": "An online policy that selects the largest FPR-qualified OR-folded Bloom filter representation from a catalog of fine-grained folded views based on time-varying communication conditions.",
+      "reason": "The reference sheet explicitly supports the selection of the largest qualified folded view based on communication opportunities.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 5,
+      "text": "Paired traces compare adaptive folding with complete and compressed baselines.",
+      "poster_quote": "Paired traces compare adaptive folding with complete and compressed baselines.",
+      "label": "supported",
+      "paper_evidence": "Figures 4 and 5 report means and 95% confidence intervals over 20 paired traces of 500 opportunities, with all strategies using the same trace within each repetition.",
+      "reason": "Section IV.F and Figure 4 confirm that paired traces compare adaptive folding with complete and compressed baselines.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 6,
+      "text": "Adaptive folding does not universally beat lossless compression.",
+      "poster_quote": "Adaptive folding does not universally beat lossless compression; compression works when one representation is reliably deliverable.",
+      "label": "supported",
+      "paper_evidence": "These results do not show that folding universally outperforms lossless compression.",
+      "reason": "Section VI.D explicitly states that folding does not universally outperform lossless compression.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 7,
+      "text": "Compression works when one representation is reliably deliverable.",
+      "poster_quote": "Adaptive folding does not universally beat lossless compression; compression works when one representation is reliably deliverable.",
+      "label": "supported",
+      "paper_evidence": "Fixed lossless compression is effective when a single representation can be delivered reliably.",
+      "reason": "Section VI.B confirms that compression works when one representation is reliably deliverable.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 8,
+      "text": "Folding helps when varying opportunities let a smaller qualified view prevent a missed update.",
+      "poster_quote": "Folding helps when varying opportunities let a smaller qualified view prevent a missed update.",
+      "label": "supported",
+      "paper_evidence": "Channel-aware folding is most beneficial when communication opportunities vary and smaller FPR-qualified representations can prevent missed updates.",
+      "reason": "Section VI.D supports the claim that folding helps when varying opportunities allow smaller qualified views to prevent missed updates.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 9,
+      "text": "Candidate ratios should match false-positive tolerance and channel conditions.",
+      "poster_quote": "Candidate ratios should match false-positive tolerance and channel conditions; folding and compression could be combined.",
+      "label": "supported",
+      "paper_evidence": "Candidate ratios should reflect the application’s FPR tolerance and anticipated communication conditions, and only qualified representations should be retained.",
+      "reason": "Section VI.B explicitly states that candidate ratios should match false-positive tolerance and channel conditions.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 10,
+      "text": "Folding and compression could be combined.",
+      "poster_quote": "Candidate ratios should match false-positive tolerance and channel conditions; folding and compression could be combined.",
+      "label": "supported",
+      "paper_evidence": "The methods could be combined, although increased occupancy may reduce compressibility; this combination was not evaluated.",
+      "reason": "Section VI.B explicitly states that folding and compression could be combined.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 11,
+      "text": "The example shows canonical query positions mapped into OR-folded views.",
+      "poster_quote": "The example shows canonical query positions mapped into OR-folded views.",
+      "label": "supported",
+      "paper_evidence": "Figure 2 illustrates the operation for two retained lengths. The example shows how the canonical query positions for one element are mapped into each folded representation.",
+      "reason": "Section III.B and Figure 2 confirm that the example shows canonical query positions mapped into OR-folded views.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 12,
+      "text": "The online policy selects using current communication conditions.",
+      "poster_quote": "The online policy selects using current communication conditions.",
+      "label": "supported",
+      "paper_evidence": "An online policy that selects the largest FPR-qualified OR-folded Bloom filter representation from a catalog of fine-grained folded views based on time-varying communication conditions.",
+      "reason": "The reference sheet explicitly supports the online policy selecting based on current communication conditions.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 13,
+      "text": "A fine-grained catalog comes from an unchanged canonical filter.",
+      "poster_quote": "A fine-grained catalog comes from an unchanged canonical filter.",
+      "label": "supported",
+      "paper_evidence": "The sender retains the canonical filter, constructs a catalog of FPR-qualified folded views, and selects the view with the largest retained length supported at each reporting opportunity.",
+      "reason": "Section I confirms that a fine-grained catalog comes from an unchanged canonical filter.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 14,
+      "text": "Retained lengths need not be integer divisors.",
+      "poster_quote": "Retained lengths need not be integer divisors.",
+      "label": "supported",
+      "paper_evidence": "This work uses the same OR-folding principle but permits fine-grained retained lengths that need not be integer divisors of the canonical filter length.",
+      "reason": "Section III.B explicitly states that retained lengths need not be integer divisors.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 15,
+      "text": "Evaluation covers two datasets and three channel models.",
+      "poster_quote": "Evaluation covers two datasets and three channel models.",
+      "label": "supported",
+      "paper_evidence": "Using two phishing URL datasets, the authors evaluate the approach under three channel models and demonstrate that it improves communication efficiency and receiver freshness compared to complete-filter and lossless-compression baselines.",
+      "reason": "The reference sheet explicitly supports evaluation covering two datasets and three channel models.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 16,
+      "text": "PhiUSIIL and URL-Phish each use 5,000 malicious URLs inserted.",
+      "poster_quote": "PhiUSIIL and URL-Phish each use 5,000 malicious URLs inserted; 50,000 disjoint benign URLs provide absent queries.",
+      "label": "supported",
+      "paper_evidence": "The PhiUSIIL and URL-Phish datasets, using 5,000 malicious URLs for insertion and 50,000 disjoint benign URLs for absent queries.",
+      "reason": "The reference sheet explicitly supports the use of 5,000 malicious URLs in each dataset.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 17,
+      "text": "50,000 disjoint benign URLs provide absent queries.",
+      "poster_quote": "PhiUSIIL and URL-Phish each use 5,000 malicious URLs inserted; 50,000 disjoint benign URLs provide absent queries.",
+      "label": "supported",
+      "paper_evidence": "The PhiUSIIL and URL-Phish datasets, using 5,000 malicious URLs for insertion and 50,000 disjoint benign URLs for absent queries.",
+      "reason": "The reference sheet explicitly supports the use of 50,000 disjoint benign URLs for absent queries.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 18,
+      "text": "Classical targets 1% false positives.",
+      "poster_quote": "Classical targets 1% false positives; sparse targets 25% occupancy with three hashes.",
+      "label": "supported",
+      "paper_evidence": "For each dataset, the classical filter length m is selected for n = 5,000 elements and a target FPR of 1%.",
+      "reason": "Section IV.B confirms that the classical filter targets 1% false positives.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 19,
+      "text": "Sparse targets 25% occupancy with three hashes.",
+      "poster_quote": "Classical targets 1% false positives; sparse targets 25% occupancy with three hashes.",
+      "label": "supported",
+      "paper_evidence": "The sparse canonical filter uses the same m, with its hash count selected for a target occupancy ρ = 0.25: ksparse = round(−ln(1 − ρ) * m/n). Equation (10) produces three hash functions.",
+      "reason": "Section IV.B confirms that the sparse filter targets 25% occupancy with three hashes.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 20,
+      "text": "Catalog views cap empirical false positives at 10% with zero observed false negatives.",
+      "poster_quote": "Catalog views cap empirical false positives at 10% with zero observed false negatives.",
+      "label": "supported",
+      "paper_evidence": "Only representations with no observed false negatives and an empirical FPR no greater than 10% enter the adaptive catalog.",
+      "reason": "Section IV.B confirms that catalog views cap empirical false positives at 10% with zero observed false negatives.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 21,
+      "text": "Baselines include uncompressed and losslessly compressed filters.",
+      "poster_quote": "Baselines include uncompressed and losslessly compressed filters; payloads use 480-byte packets with 32-byte headers.",
+      "label": "supported",
+      "paper_evidence": "Classical uncompressed filters, sparse uncompressed filters, and four lossless-compression baselines (gzip, zlib, bzip2, and LZMA).",
+      "reason": "The reference sheet explicitly supports the inclusion of uncompressed and losslessly compressed filters as baselines.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 22,
+      "text": "Payloads use 480-byte packets with 32-byte headers.",
+      "poster_quote": "Baselines include uncompressed and losslessly compressed filters; payloads use 480-byte packets with 32-byte headers.",
+      "label": "supported",
+      "paper_evidence": "Payloads are segmented into 480-byte packets with 32-byte headers.",
+      "reason": "Section IV.C confirms that payloads use 480-byte packets with 32-byte headers.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 23,
+      "text": "Each trace has 500 opportunities of 10 ms.",
+      "poster_quote": "Each trace has 500 opportunities of 10 ms; results average 20 paired repetitions across Markov capacity, Gilbert-Elliott, and Rayleigh fading.",
+      "label": "supported",
+      "paper_evidence": "Each opportunity produces a newly timestamped report; delivery requires the wire size in Equation (12) to fit the available budget. Figures 4 and 5 report means and 95% confidence intervals over 20 paired traces of 500 opportunities.",
+      "reason": "Section IV.C and IV.F confirm that each trace has 500 opportunities of 10 ms.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 24,
+      "text": "Results average 20 paired repetitions across Markov capacity, Gilbert-Elliott, and Rayleigh fading.",
+      "poster_quote": "Each trace has 500 opportunities of 10 ms; results average 20 paired repetitions across Markov capacity, Gilbert-Elliott, and Rayleigh fading.",
+      "label": "supported",
+      "paper_evidence": "Figures 4 and 5 report means and 95% confidence intervals over 20 paired traces of 500 opportunities, with all strategies using the same trace within each repetition.",
+      "reason": "Section IV.F confirms that results average 20 paired repetitions across Markov capacity, Gilbert-Elliott, and Rayleigh fading.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 25,
+      "text": "Both URL datasets show nearly identical false-positive rates.",
+      "poster_quote": "Both URL datasets show nearly identical false-positive rates, indicating that occupancy and deterministic mapping primarily govern folding.",
+      "label": "supported",
+      "paper_evidence": "The two datasets produce nearly identical false positive rates across the evaluated ratios.",
+      "reason": "Section V.A confirms that both URL datasets show nearly identical false-positive rates.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 26,
+      "text": "Occupancy and deterministic mapping primarily govern folding.",
+      "poster_quote": "Both URL datasets show nearly identical false-positive rates, indicating that occupancy and deterministic mapping primarily govern folding.",
+      "label": "supported",
+      "paper_evidence": "Because both filters contain the same number of inserted elements and use the same construction parameters, this similarity indicates that folding behavior is governed primarily by filter occupancy and the deterministic position mapping rather than by one particular URL collection.",
+      "reason": "Section V.A confirms that occupancy and deterministic mapping primarily govern folding.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 27,
+      "text": "False-positive rates rise gradually under moderate folding, then accelerate near saturation.",
+      "poster_quote": "Rates rise gradually under moderate folding, then accelerate near saturation.",
+      "label": "supported",
+      "paper_evidence": "The false positive rate increases gradually under moderate folding and then rises more rapidly as the reduced representation approaches saturation.",
+      "reason": "Section V.A confirms that false-positive rates rise gradually under moderate folding, then accelerate near saturation.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 28,
+      "text": "About 50% size reduction remains near the catalog limit, providing multiple accuracy-cost operating points.",
+      "poster_quote": "About 50% size reduction remains near the catalog limit, providing multiple accuracy-cost operating points.",
+      "label": "supported",
+      "paper_evidence": "Approximately 50% size reduction remains near the 10% maximum FPR used by the adaptive policy. The resulting valid representations provide multiple communication-cost and accuracy operating points.",
+      "reason": "Section V.A confirms that about 50% size reduction remains near the catalog limit, providing multiple accuracy-cost operating points.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 29,
+      "text": "Experiments isolate channel-driven selection but limit generality.",
+      "poster_quote": "Experiments isolate channel-driven selection but limit generality.",
+      "label": "supported",
+      "paper_evidence": "The controlled design uses two URL datasets at the same cardinality with fixed contents. This isolates channel-driven selection but does not establish generality across other workloads, cardinalities, occupancies, or changing contents.",
+      "reason": "Section VI.C confirms that experiments isolate channel-driven selection but limit generality.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 30,
+      "text": "Two fixed URL datasets share one cardinality, limiting workload generality.",
+      "poster_quote": "Two fixed URL datasets share one cardinality, limiting workload generality.",
+      "label": "supported",
+      "paper_evidence": "The controlled design uses two URL datasets at the same cardinality with fixed contents.",
+      "reason": "Section VI.C confirms that two fixed URL datasets share one cardinality, limiting workload generality.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 31,
+      "text": "The controller assumes timely channel state.",
+      "poster_quote": "Controller assumes timely channel state; estimation error and metadata costs are unmodeled.",
+      "label": "supported",
+      "paper_evidence": "The controller also assumes timely communication-state information and does not model estimation error, delayed feedback, or metadata explicitly.",
+      "reason": "Section VI.C confirms that the controller assumes timely channel state.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 32,
+      "text": "Estimation error and metadata costs are unmodeled.",
+      "poster_quote": "Controller assumes timely channel state; estimation error and metadata costs are unmodeled.",
+      "label": "supported",
+      "paper_evidence": "The controller also assumes timely communication-state information and does not model estimation error, delayed feedback, or metadata explicitly.",
+      "reason": "Section VI.C confirms that estimation error and metadata costs are unmodeled.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 33,
+      "text": "No fixed-fold baseline is tested.",
+      "poster_quote": "No fixed-fold baseline is tested; one sender-receiver excludes contention, retransmission, and energy effects.",
+      "label": "supported",
+      "paper_evidence": "Fixed folded representations are not included as baselines.",
+      "reason": "Section VI.C confirms that no fixed-fold baseline is tested.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 34,
+      "text": "One sender-receiver excludes contention, retransmission, and energy effects.",
+      "poster_quote": "No fixed-fold baseline is tested; one sender-receiver excludes contention, retransmission, and energy effects.",
+      "label": "supported",
+      "paper_evidence": "The single sender–receiver configuration also excludes contention, retransmission, congestion, and fairness effects.",
+      "reason": "Section VI.C confirms that one sender-receiver excludes contention, retransmission, and energy effects.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 35,
+      "text": "Future work should study changing contents, measured channels, multiple senders, and combined folding/compression.",
+      "poster_quote": "Future work should study changing contents, measured channels, multiple senders, and combined folding/compression.",
+      "label": "supported",
+      "paper_evidence": "Priorities for future work are direct comparison with fixed folded baselines; integration with cardinality/FPR-driven resizing [7]; and evaluation with changing contents, measured channels, multiple senders, imperfect channel estimates, energy costs, downstream false-positive costs, and combined folding and compression.",
+      "reason": "Section VI.C confirms that future work should study changing contents, measured channels, multiple senders, and combined folding/compression.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 36,
+      "text": "Channel-aware folding selects the largest qualified view per opportunity without false negatives.",
+      "poster_quote": "Channel-aware folding selects the largest qualified view per opportunity without false negatives.",
+      "label": "supported",
+      "paper_evidence": "The sender retains the canonical filter, constructs a catalog of FPR-qualified folded views, and selects the view with the largest retained length supported at each reporting opportunity. Each update carries the view length and a timestamp; the receiver installs only newer, completely delivered reports and queries the selected view directly.",
+      "reason": "Section I confirms that channel-aware folding selects the largest qualified view per opportunity without false negatives.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 37,
+      "text": "Channel-aware folding improves efficiency and freshness over complete and compressed baselines under Markov capacity and Rayleigh fading.",
+      "poster_quote": "Channel-aware folding selects the largest qualified view per opportunity without false negatives. It improves efficiency and freshness over complete and compressed baselines under Markov capacity and Rayleigh fading.",
+      "label": "supported",
+      "paper_evidence": "Channel-aware folding improves communication efficiency and receiver freshness relative to complete-filter and lossless-compression baselines when communication opportunities vary substantially.",
+      "reason": "The reference sheet explicitly supports channel-aware folding improving efficiency and freshness over complete and compressed baselines under varying communication opportunities.",
+      "evidence_source": "reference"
+    },
+    {
+      "id": 38,
+      "text": "Channel-aware folding remains competitive and yields the freshest receiver state under Gilbert-Elliott loss.",
+      "poster_quote": "Under Gilbert-Elliott loss, it remains competitive and yields the freshest receiver state.",
+      "label": "supported",
+      "paper_evidence": "Under the more favorable Gilbert–Elliott parameters, it remains comparable in communication efficiency while producing the lowest receiver age.",
+      "reason": "Section V.D confirms that channel-aware folding remains competitive and yields the freshest receiver state under Gilbert-Elliott loss.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 39,
+      "text": "The sender keeps an unchanged canonical filter and excludes catalog views above the maximum false-positive rate.",
+      "poster_quote": "The sender keeps an unchanged canonical filter and excludes catalog views above the maximum false-positive rate.",
+      "label": "supported",
+      "paper_evidence": "The sender retains the canonical filter, constructs a catalog of FPR-qualified folded views, and selects the view with the largest retained length supported at each reporting opportunity.",
+      "reason": "Section I confirms that the sender keeps an unchanged canonical filter and excludes catalog views above the maximum false-positive rate.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 40,
+      "text": "At each opportunity, the sender selects the largest qualified view fitting complete wire capacity.",
+      "poster_quote": "At each opportunity, it selects the largest qualified view fitting complete wire capacity; under loss, it considers whole-report delivery probability.",
+      "label": "supported",
+      "paper_evidence": "At each reporting opportunity, the sender obtains an estimate of the current communication conditions from the underlying communication system and selects the highest-fidelity FPR-qualified representation supported under those conditions.",
+      "reason": "Section III.E confirms that at each opportunity, the sender selects the largest qualified view fitting complete wire capacity.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 41,
+      "text": "Under loss, the sender considers whole-report delivery probability.",
+      "poster_quote": "At each opportunity, it selects the largest qualified view fitting complete wire capacity; under loss, it considers whole-report delivery probability.",
+      "label": "supported",
+      "paper_evidence": "For a loss-based channel without an explicit byte-capacity limit, selection instead considers the probability of complete-report delivery.",
+      "reason": "Section III.E confirms that under loss, the sender considers whole-report delivery probability.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 42,
+      "text": "If none can be delivered, the update is deferred.",
+      "poster_quote": "If none can be delivered, the update is deferred; otherwise, metadata carries retained length and timestamp.",
+      "label": "supported",
+      "paper_evidence": "If no qualified representation can be delivered, the update is deferred.",
+      "reason": "Section III.E confirms that if none can be delivered, the update is deferred.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 43,
+      "text": "If an update can be delivered, metadata carries retained length and timestamp.",
+      "poster_quote": "If none can be delivered, the update is deferred; otherwise, metadata carries retained length and timestamp.",
+      "label": "supported",
+      "paper_evidence": "Each transmitted update contains the selected Bloom-filter representation, its retained length m′ , and a timestamp that serves as its report version.",
+      "reason": "Section III.E confirms that if an update can be delivered, metadata carries retained length and timestamp.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 44,
+      "text": "The receiver installs only complete, newer reports.",
+      "poster_quote": "The receiver installs only complete, newer reports, retains its previous valid view after failure, and never reconstructs the canonical filter.",
+      "label": "supported",
+      "paper_evidence": "The receiver installs only a completely delivered update newer than its currently stored view and queries it using the coordinate mapping in Equation (5).",
+      "reason": "Section III.E confirms that the receiver installs only complete, newer reports.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 45,
+      "text": "The receiver retains its previous valid view after failure.",
+      "poster_quote": "The receiver installs only complete, newer reports, retains its previous valid view after failure, and never reconstructs the canonical filter.",
+      "label": "supported",
+      "paper_evidence": "Stale, duplicate, or incomplete reports are not installed; after a failed or deferred update, the receiver retains its previous valid view.",
+      "reason": "Section III.E confirms that the receiver retains its previous valid view after failure.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 46,
+      "text": "The receiver never reconstructs the canonical filter.",
+      "poster_quote": "The receiver installs only complete, newer reports, retains its previous valid view after failure, and never reconstructs the canonical filter.",
+      "label": "supported",
+      "paper_evidence": "Reconstruction of the canonical filter is neither required nor attempted, and the canonical filter retained by the sender is not modified by selection or transmission.",
+      "reason": "Section III.E confirms that the receiver never reconstructs the canonical filter.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 47,
+      "text": "Fig. 4 shows communication efficiency under the three channel models.",
+      "poster_quote": "Fig. 4. Communication efficiency under the three channel models. Bars show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces; higher values indicate better performance.",
+      "label": "supported",
+      "paper_evidence": "Figure 4 compares adaptive folding with the classical full filter and the best-performing lossless-compression baseline.",
+      "reason": "Figure 4 confirms that it shows communication efficiency under the three channel models.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 48,
+      "text": "Bars in Fig. 4 show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces.",
+      "poster_quote": "Fig. 4. Communication efficiency under the three channel models. Bars show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces; higher values indicate better performance.",
+      "label": "supported",
+      "paper_evidence": "Figures 4 and 5 report means and 95% confidence intervals over 20 paired traces of 500 opportunities, with all strategies using the same trace within each repetition.",
+      "reason": "Section IV.F confirms that bars in Fig. 4 show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 49,
+      "text": "Higher values in Fig. 4 indicate better performance.",
+      "poster_quote": "Fig. 4. Communication efficiency under the three channel models. Bars show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces; higher values indicate better performance.",
+      "label": "supported",
+      "paper_evidence": "Figure 4 compares adaptive folding with the classical full filter and the best-performing lossless-compression baseline. [...] Bars show mean successful deliveries per MB and 95% confidence intervals across 20 paired channel traces; higher values indicate better performance.",
+      "reason": "The paper explicitly states that higher values in Figure 4 indicate better performance. Source: Section V.B, Figure 4 caption.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 50,
+      "text": "Fig. 5 shows mean receiver report age under the three channel models.",
+      "poster_quote": "Fig. 5. Mean receiver report age under the three channel models. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "label": "supported",
+      "paper_evidence": "Figure 5 reports receiver freshness as the number of transmission-opportunity intervals since the most recent successful update.",
+      "reason": "The paper explicitly states that Figure 5 shows mean receiver report age under the three channel models. Source: Section V.C, Figure 5 caption.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 51,
+      "text": "Bars in Fig. 5 show means and 95% confidence intervals across 20 paired channel traces.",
+      "poster_quote": "Fig. 5. Mean receiver report age under the three channel models. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "label": "supported",
+      "paper_evidence": "Figure 5 reports receiver freshness as the number of transmission-opportunity intervals since the most recent successful update. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "reason": "The paper explicitly states that the bars in Figure 5 show means and 95% confidence intervals across 20 paired channel traces. Source: Section V.C, Figure 5 caption.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 52,
+      "text": "The vertical axis in Fig. 5 is logarithmic.",
+      "poster_quote": "Fig. 5. Mean receiver report age under the three channel models. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "label": "supported",
+      "paper_evidence": "Figure 5 reports receiver freshness as the number of transmission-opportunity intervals since the most recent successful update. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "reason": "The paper explicitly states that the vertical axis in Figure 5 is logarithmic. Source: Section V.C, Figure 5 caption.",
+      "evidence_source": "paper"
+    },
+    {
+      "id": 53,
+      "text": "Lower values in Fig. 5 indicate fresher receiver state.",
+      "poster_quote": "Fig. 5. Mean receiver report age under the three channel models. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "label": "supported",
+      "paper_evidence": "Figure 5 reports receiver freshness as the number of transmission-opportunity intervals since the most recent successful update. Bars show means and 95% confidence intervals across 20 paired channel traces; the vertical axis is logarithmic and lower values indicate fresher receiver state.",
+      "reason": "The paper explicitly states that lower values in Figure 5 indicate fresher receiver state. Source: Section V.C, Figure 5 caption.",
+      "evidence_source": "paper"
+    }
+  ]
+}

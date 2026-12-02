@@ -1,0 +1,202 @@
+{
+  "paper_id": "P30",
+  "created_at": "2026-12-02T05:07:44+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "734068c62dd60246597eec439de9dc41aa13d151b02b34af343648c45cd733b7",
+  "summary": "The paper introduces CAC-VLA, a Context-Gated Action Conditioning framework that integrates a lightweight latent-action interface directly within Vision-Language-Action (VLA) models. By predicting coarse-to-fine latent actions and adaptively modulating their influence on the action expert via a context gate, the model improves continuous action generation. Evaluation on LIBERO, LIBERO-Plus, and CALVIN benchmarks, as well as real-world tasks, demonstrates that CAC-VLA outperforms existing baselines.",
+  "items": {
+    "chk_problem": {
+      "status": "accepted",
+      "value": "The interface between multimodal understanding and continuous control in Vision-Language-Action (VLA) models is largely implicit, making it difficult for the action expert to infer motion intent and control signals.",
+      "paper_quote": "Despite this progress, the interface between multimodal understanding and continuous control remains largely implicit in many existing VLA architectures.",
+      "drafts": [
+        {
+          "value": "The interface between multimodal understanding and continuous control in Vision-Language-Action (VLA) models is largely implicit, making it difficult for the action expert to infer motion intent and control signals.",
+          "paper_quote": "Despite this progress, the interface between multimodal understanding and continuous control remains largely implicit in many existing VLA architectures.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Implicit interface between multimodal understanding and continuous control in VLA models.",
+          "paper_quote": "Despite this progress, the interface between multimodal understanding and continuous control remains largely implicit in many existing VLA architectures.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_method": {
+      "status": "accepted",
+      "value": "CAC-VLA, a Context-Gated Action Conditioning framework that predicts coarse-to-fine latent actions within the VLM and adaptively uses them to condition the action expert via a context gate.",
+      "paper_quote": "We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.",
+      "drafts": [
+        {
+          "value": "CAC-VLA, a Context-Gated Action Conditioning framework that predicts coarse-to-fine latent actions within the VLM and adaptively uses them to condition the action expert via a context gate.",
+          "paper_quote": "We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "CAC-VLA framework with context-gated action conditioning and VLM-native latent-action interface.",
+          "paper_quote": "We propose CAC-VLA, a Context-Gated Action Conditioning framework that introduces an explicit latent-action interface within the VLA policy.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_data": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "The LIBERO, LIBERO-Plus, and CALVIN D-D manipulation benchmarks, as well as real-world pick-and-place and block-stacking datasets.",
+          "paper_quote": "We evaluate CAC-VLA on the LIBERO, LIBERO-Plus, and CALVIN D-D manipulation benchmarks.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "LIBERO, LIBERO-Plus, and CALVIN D-D manipulation benchmarks.",
+          "paper_quote": "Experiments on LIBERO, LIBERO-Plus, and CALVIN demonstrate the effectiveness of CAC-VLA.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Yifu Xiong1* , Wenhao Yu1* † , Jiaxuan Lin1 , Bojun Zou1 , Jiahao Li1\nLu Zhang2 ‡ , Yanyong Zhang1 , Jianmin Ji1 ‡\n1\nUniversity of Science and Technology of China (USTC)\n2\nInstitute of Artificial Intelligence, Hefei Comprehensive National Science Center\n\nAbstract— Vision-Language-Action (VLA) models have become a promising paradigm for generalist robot manipulation,\nwhere visual-language representations are used to condition\ncontinuous action generation. However, these representations\nare not explicitly optimized for action conditioning, leaving the\naction expert to bridge the gap between multimodal understanding and precise motor control. Recent action-reasoning\nmethods introduce additional modules to generate explicit\naction plans or action-space reasoning signals, demonstrating\nthe benefit of action-level guidance but often requiring separate action-generation frameworks. We propose CAC-VLA, a\nContext-Gated Action Conditioning framework that learns a\nlightweight latent-action interface directly within the VLM.\nInstead of generating executable trajectories, CAC-VLA trains\nthe VLM to predict coarse-to-fine latent actions, which are\nstructured representations encoded from future action segments, and adaptively leverages them to condition the action\nexpert via a context gate. This enables VLM-native action\nconditioning while calibrating the influence of latent-action\nguidance on expert action generation. Experiments on LIBERO,\nLIBERO-Plus, and CALVIN demonstrate the effectiveness of\nCAC-VLA, achieving 98.9% and 90.4% average success rates\non LIBERO and LIBERO-Plus, respectively, and outperforming\nπ0.5 by 9.3 percentage points on CALVIN.\n\nI. INTRODUCTION\nVision-Language-Action (VLA) models have emerged as\na promising paradigm for generalist robot manipulation.\nA VLA policy receives visual observations and language\ninstructions, and generates executable actions for interacting\nwith the physical world. By combining pretrained VisionLanguage Models (VLMs) with action decoders or action\nexperts, recent VLA models have demonstrated the ability\nto follow diverse instructions and generalize across objects,\nscenes, and manipulation tasks [1]–[5].\nDespite this progress, the interface between multimodal\nunderstanding and continuous control remains largely implicit in many existing VLA architectures. The VLM produces representations that capture visual and linguistic information, while the action expert is responsible for transforming these representations into low-level robot commands.\nHowever, the representations passed from the VLM to the\naction expert are not explicitly organized around future action\nstructure. As a result, the action expert must infer both the\n* Equal contributions, † Project leader, ‡ Corresponding authors\n1 University of Science and Technology of China (USTC)\n2 Institute of Artificial Intelligence, Hefei Comprehensive National Science Center\n\n(a) CAC-VLA Pipeline\n\nFig. 1: Overview of CAC-VLA. (a) Overall framework of the proposed method. (b) Expert-aware attention mask that prevents\naction expert tokens from directly attending to latent-action query tokens.\nnipulation phases, CAC-VLA uses cross-attention to retrieve\nlatent-action information relevant to the current action state\nand a context gate to modulate the resulting residual update\nbefore it is injected into the action expert. This adaptive\ninjection allows the expert to exploit latent-action guidance\nwhile preserving its capacity for continuous action modeling.\nWe evaluate CAC-VLA on the LIBERO, LIBERO-Plus,\nand CALVIN D-D manipulation benchmarks. CAC-VLA\nachieves an average success rate of 98.9% on LIBERO and\n90.4% on the supervised fine-tuning setting of LIBEROPlus. On CALVIN D-D, CAC-VLA improves the 5-task\ncompletion rate from 57.8% to 67.1% and increases the\naverage sequence length from 3.639 to 3.944 compared with\nπ0.5 . We further conduct ablation studies on the latentaction horizon and context-gated conditioning, and evaluate\nthe method on real-world pick-and-place and block-stacking\ntasks. These experiments provide evidence for the usefulness\nof the proposed latent-action interface under the evaluated\nsimulation and real-world settings.\nOur contributions are summarized as follows:\n• We introduce a latent-action interface for explicitly\nconveying future action structure from the VLM to a\ncontinuous action expert without generating executable\nintermediate trajectories.\n• We propose CAC-VLA, a context-gated action conditioning framework that adaptively modulates the influence\nof VLM-predicted latent actions during continuous action generation.\n• We evaluate the proposed framework on LIBERO,\nLIBERO-Plus, CALVIN D-D, and real-world manipulation tasks, with ablations that analyze the effects of\nlatent-action horizon and context-gated conditioning.\nII. R ELATED W ORK\nA. Vision-Language-Action Models\nVision-Language-Action models combine visual-language\nunderstanding with robot action generation. Early approaches\nsuch as PaLM-E [11] connect large"
+    },
+    "chk_setup": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Extending the π0.5 architecture with VLM-side latent query tokens, an OAT-aligned latent-action prediction head, and context-gated expert conditioning, trained with specific batch sizes and learning rates.",
+          "paper_quote": "We implement CAC-VLA by extending the π0.5 architecture with VLM-side latent query tokens, an OAT-aligned latent-action prediction head, and context-gated expert conditioning.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Evaluation on simulation benchmarks and real-world tabletop manipulation tasks using a UR7e robotic arm.",
+          "paper_quote": "We evaluate CAC-VLA on standard simulation benchmarks to validate the effectiveness of VLM-predicted latent actions for continuous robot control.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "(12)\n\nwhere Lact denotes the original flow-matching action expert\nloss and λalign balances latent-action supervision. During\ntraining, the frozen OAT tokenizer encodes future action\nsegments as both alignment targets and expert conditioning\nsources. The VLM query tokens are trained to predict the\nsame latent representation through Lalign . During inference,\nthe OAT tokenizer is removed, and the expert is conditioned\nonly on VLM-predicted latent actions. Thus, CAC-VLA uses\nfuture-action structure as training-time supervision while\nremaining VLM-native at deployment.\nIV. E XPERIMENTS\nWe evaluate CAC-VLA on standard simulation benchmarks\nto validate the effectiveness of VLM-predicted latent actions\nfor continuous robot control. Our experiments compare CACVLA with existing VLA methods that rely on visual, linguistic, or action-level guidance, and further analyze the contribution of the proposed latent-action conditioning design\nthrough ablations on latent-action horizon and context gating.\n\nA. Experimental Setup\na) Benchmarks and metrics.: We evaluate CAC-VLA\non the LIBERO [27], LIBERO-Plus [28], and CALVIN DD [29] manipulation benchmarks. LIBERO contains four\nmulti-task manipulation suites, including Spatial, Object,\nGoal, and Long, while LIBERO-Plus evaluates robustness\nunder distribution shifts in camera viewpoint, robot embodiment, language instruction, lighting, background, observation noise, and scene layout. CALVIN D-D evaluates\nlong-horizon language-conditioned manipulation through sequences of consecutive tasks. Following the official evaluation protocols, we report success rate as the main metric on\nLIBERO and LIBERO-Plus, including per-suite results and\nthe average score, while reporting the completion rates for\n1–5 consecutive tasks and the average sequence length on\nCALVIN D-D.\nb) Implementation.: We implement CAC-VLA by extending the π0.5 architecture with VLM-side latent query\ntokens, an OAT-aligned latent-action prediction head, and\ncontext-gated expert conditioning. We use 8 learnable latent\nquery tokens for latent-action prediction. Unless otherwise\nspecified, we set the latent-action loss weight to λalign =\n0.1 and use Hl = He = 10, where Hl and He denote\nthe latent-action and executable-action horizons, respectively.\nFor LIBERO, we train the model with a batch size of 128,\na learning rate of 2.5 × 10−5 , and a total of 4 × 104 training\nsteps. For LIBERO-Plus, we use a batch size of 128, a\nlearning rate of 1.25 × 10−5 , and train for 3 × 104 steps. For\nCALVIN D-D, we use a batch size of 32, a learning rate of\n1.25 × 10−5 , and train for 3 × 104 steps. The OAT encoder\nis trained from scratch for 2 × 103 steps using the same\ntraining configuration as the official implementation. Unless\notherwise specified, we follow the corresponding benchmark\nprotocols for data preprocessing and evaluation.\nB. Simulation Experiments\nWe next report our method on LIBERO [27], LIBEROPlus [28], and the CALVIN D-D [29] split.\na) Results on LIBERO.: Table I reports the comparison\non the standard LIBERO benchmark. CAC-VLA achieves\nthe highest average success rate of 98.9%. These results\nindicate that the proposed latent-action interface effectively\nsupports continuous expert control across diverse standard\nmanipulation tasks.\nb) Results on LIBERO-Plus.: Table II reports the results on LIBERO-Plus under both zero-shot transfer and\nsupervised fine-tuning. Under supervised fine-tuning, CACVLA achieves the highest average success rate of 90.4%.\nThese results demonstrate the robustness of CAC-VLA under\ndistribution shifts.\nc) Results on CALVIN D-D.: Table III reports the results on the CALVIN D-D benchmark. Compared with π0.5 ,\nCAC-VLA reports higher values on all reported CALVIN metrics. In particular, it improves the 5-task completion rate from\n57.8% to 67.1% and increases the average sequence length\nfrom 3.639 to 3.944, demonstrating stronger performance on\nlong-horizon manipulation sequences.\n\nSpatial"
+    },
+    "chk_primary_result": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "CAC-VLA achieves 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively, and outperforms π0.5 by 9.3 percentage points on CALVIN.",
+          "paper_quote": "Experiments on LIBERO, LIBERO-Plus, and CALVIN demonstrate the effectiveness of CAC-VLA, achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively, and outperforming π0.5 by 9.3 percentage points on CALVIN.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively.",
+          "paper_quote": "CAC-VLA achieves 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Yifu Xiong1* , Wenhao Yu1* † , Jiaxuan Lin1 , Bojun Zou1 , Jiahao Li1\nLu Zhang2 ‡ , Yanyong Zhang1 , Jianmin Ji1 ‡\n1\nUniversity of Science and Technology of China (USTC)\n2\nInstitute of Artificial Intelligence, Hefei Comprehensive National Science Center\n\nAbstract— Vision-Language-Action (VLA) models have become a promising paradigm for generalist robot manipulation,\nwhere visual-language representations are used to condition\ncontinuous action generation. However, these representations\nare not explicitly optimized for action conditioning, leaving the\naction expert to bridge the gap between multimodal understanding and precise motor control. Recent action-reasoning\nmethods introduce additional modules to generate explicit\naction plans or action-space reasoning signals, demonstrating\nthe benefit of action-level guidance but often requiring separate action-generation frameworks. We propose CAC-VLA, a\nContext-Gated Action Conditioning framework that learns a\nlightweight latent-action interface directly within the VLM.\nInstead of generating executable trajectories, CAC-VLA trains\nthe VLM to predict coarse-to-fine latent actions, which are\nstructured representations encoded from future action segments, and adaptively leverages them to condition the action\nexpert via a context gate. This enables VLM-native action\nconditioning while calibrating the influence of latent-action\nguidance on expert action generation. Experiments on LIBERO,\nLIBERO-Plus, and CALVIN demonstrate the effectiveness of\nCAC-VLA, achieving 98.9% and 90.4% average success rates\non LIBERO and LIBERO-Plus, respectively, and outperforming\nπ0.5 by 9.3 percentage points on CALVIN.\n\nI. INTRODUCTION\nVision-Language-Action (VLA) models have emerged as\na promising paradigm for generalist robot manipulation.\nA VLA policy receives visual observations and language\ninstructions, and generates executable actions for interacting\nwith the physical world. By combining pretrained VisionLanguage Models (VLMs) with action decoders or action\nexperts, recent VLA models have demonstrated the ability\nto follow diverse instructions and generalize across objects,\nscenes, and manipulation tasks [1]–[5].\nDespite this progress, the interface between multimodal\nunderstanding and continuous control remains largely implicit in many existing VLA architectures. The VLM produces representations that capture visual and linguistic information, while the action expert is responsible for transforming these representations into low-level robot commands.\nHowever, the representations passed from the VLM to the\naction expert are not explicitly organized around future action\nstructure. As a result, the action expert must infer both the\n* Equal contributions, † Project leader, ‡ Corresponding authors\n1 University of Science and Technology of China (USTC)\n2 Institute of Artificial Intelligence, Hefei Comprehensive National Science Center\n\na) Metrics.: For pick-and-place, we report Task Score\nand Full Success Rate (Full SR). A trial receives a Task\nScore of 1.0 if the robot successfully completes the entire\ntask, 0.5 if it successfully grasps the block but fails to\nplace it inside the target basket, and 0 otherwise. Full SR\nis the percentage of trials in which the block is successfully\nplaced and remains stably inside the target basket. For block\nstacking, we report Stacking Success Rate (Stacking SR),\nwhich is the percentage of trials in which the manipulated\nblock is released and remains stably supported on top of the\ntarget block.\nb) Results.: As shown in Fig. 5, CAC-VLA achieves a\nTask Score of 72% and a Full SR of 64% (16/25 successful\ntrials) on pick-and-place, compared with 48% and 16% (4/25\nsuccessful trials) for the π0.5 baseline. On block stacking,\nCAC-VLA achieves a Stacking SR of 52% (13/25 successful trials), compared with 36% (9/25 successful trials)\nfor π0.5 .Video demonstrations of the real-world pick-andplace and block-stacking experiments are provided in the\nsupplementary video.\nBuilding on the coarse-to-fine analysis above, Fig. 2\nsuggests that the learned latent-action structure remains\nobservable under the evaluated LIBERO-to-LIBERO-Plus\ndistribution shift, even without additional fine-tuning. This\nobservation is relevant to the real-world setting, where the\ntraining demonstrations and evaluation configurations are\nnot exactly identical. By providing a coarse but informative\nrepresentation of the future action chunk, the latent-action\ninterface may help the action expert maintain a more consistent action-generation strategy under changes in visual\nobservations and physical configurations. Taken together,\nthese observations suggest that context-gated latent-action\nconditioning can provide transferable action-level guidance\nbeyond the training distribution.\n\nV. CONCLUSIONS\nWe presented CAC-VLA, a context-gated action conditioning framework that equips VLA models with a VLMnative latent-action interface for structured guidance during\ncontinuous action generation. Experiments show tha"
+    },
+    "chk_secondary_result": {
+      "status": "accepted",
+      "value": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5.",
+      "paper_quote": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5.",
+      "drafts": [
+        {
+          "value": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5.",
+          "paper_quote": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Improves 5-task completion rate on CALVIN D-D from 57.8% to 67.1% and average sequence length from 3.639 to 3.944.",
+          "paper_quote": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_baseline": {
+      "status": "accepted",
+      "value": "The π0.5 model, as well as other recent VLA methods like UniVLA, GE-Act, OpenVLA-OFT, VLA-Adapter, LAFM, Coarse-to-Control, and ACoT-VLA.",
+      "paper_quote": "Compared with π0.5, CAC-VLA reports higher values on all reported CALVIN metrics.",
+      "drafts": [
+        {
+          "value": "The π0.5 model, as well as other recent VLA methods like UniVLA, GE-Act, OpenVLA-OFT, VLA-Adapter, LAFM, Coarse-to-Control, and ACoT-VLA.",
+          "paper_quote": "Compared with π0.5, CAC-VLA reports higher values on all reported CALVIN metrics.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Compared against π0.5, UniVLA, GE-Act, OpenVLA-OFT, VLA-Adapter, LAFM, Coarse-to-Control, and ACoT-VLA.",
+          "paper_quote": "Table I reports the comparison on the standard LIBERO benchmark.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_conclusion": {
+      "status": "accepted",
+      "value": "CAC-VLA successfully equips VLA models with a VLM-native latent-action interface for structured guidance, improving performance across multiple benchmarks and real-world tasks.",
+      "paper_quote": "We presented CAC-VLA, a context-gated action conditioning framework that equips VLA models with a VLM-native latent-action interface for structured guidance during continuous action generation.",
+      "drafts": [
+        {
+          "value": "CAC-VLA successfully equips VLA models with a VLM-native latent-action interface for structured guidance, improving performance across multiple benchmarks and real-world tasks.",
+          "paper_quote": "We presented CAC-VLA, a context-gated action conditioning framework that equips VLA models with a VLM-native latent-action interface for structured guidance during continuous action generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "CAC-VLA provides structured guidance during continuous action generation and achieves high success rates on benchmarks and real-world tasks.",
+          "paper_quote": "We presented CAC-VLA, a context-gated action conditioning framework that equips VLA models with a VLM-native latent-action interface for structured guidance during continuous action generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_limitation": {
+      "status": "accepted",
+      "value": "The real-world evaluation of CAC-VLA is limited to a small number of tasks.",
+      "paper_quote": "Ablation and real-world experiments support the proposed design, while the real-world evaluation covers a limited number of tasks; future work will explore broader robotic settings.",
+      "drafts": [
+        {
+          "value": "The real-world evaluation of CAC-VLA is limited to a small number of tasks.",
+          "paper_quote": "Ablation and real-world experiments support the proposed design, while the real-world evaluation covers a limited number of tasks; future work will explore broader robotic settings.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Real-world evaluation covers a limited number of tasks.",
+          "paper_quote": "Ablation and real-world experiments support the proposed design, while the real-world evaluation covers a limited number of tasks; future work will explore broader robotic settings.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    }
+  }
+}

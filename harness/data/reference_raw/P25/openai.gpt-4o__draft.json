@@ -1,0 +1,49 @@
+{
+  "model": "openai.gpt-4o",
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "error": null,
+  "tokens_in": 17251,
+  "tokens_out": 967,
+  "parsed": {
+    "summary": "The paper introduces PixelDiT2, a representation-grounded pixel diffusion transformer that uses a frozen pretrained vision model for spatial conditioning during denoising. PixelDiT2 achieves state-of-the-art FID scores on ImageNet-256×256 and ImageNet-512×512, improving convergence and final image quality compared to prior pixel-diffusion models. The paper also discusses the complementarity of representation grounding with REPA and explores design choices for the grounding pipeline.",
+    "items": {
+      "chk_problem": {
+        "value": "Pixel-space diffusion models converge slowly and lag behind latent-space models in image quality.",
+        "paper_quote": "In recent years, pixel-space diffusion models have made substantial progress and steadily narrowed the image-quality gap with latent-space diffusion [3, 23, 42, 48]. However, two major gaps remain. First, pixel-space diffusion models still converge more slowly than latent-space models, often requiring substantially larger training budgets to reach competitive quality [23, 31, 48]. Second, despite recent advances, their final image quality still lags behind strong latent diffusion models [23, 48]."
+      },
+      "chk_method": {
+        "value": "PixelDiT2 uses representation grounding with a frozen pretrained vision encoder and spatial AdaLN injection.",
+        "paper_quote": "We propose representation grounding that uses a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, allowing the pixel diffusion transformer to focus more on pixel generation."
+      },
+      "chk_data": {
+        "value": "ImageNet-256×256 and ImageNet-512×512 datasets.",
+        "paper_quote": "On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs."
+      },
+      "chk_setup": {
+        "value": "PixelDiT2 is trained with AdamW optimizer, batch size 1024, and classifier-free guidance.",
+        "paper_quote": "We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision."
+      },
+      "chk_primary_result": {
+        "value": "FID of 1.46 on ImageNet-256×256 after 600 epochs and FID of 1.48 on ImageNet-512×512 after 680 epochs.",
+        "paper_quote": "PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs, and an FID of 1.48 on ImageNet-512×512 in 680 epochs, surpassing PixelDiT’s FID of 1.81 after 850 epochs."
+      },
+      "chk_secondary_result": {
+        "value": "Representation grounding improves convergence and complements REPA.",
+        "paper_quote": "From epoch 320 onward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from 1.70 to 1.59 by epoch 480."
+      },
+      "chk_baseline": {
+        "value": "PixelDiT and JiT pixel-space diffusion models.",
+        "paper_quote": "PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters)."
+      },
+      "chk_conclusion": {
+        "value": "PixelDiT2 improves convergence and image quality but does not close the gap to latent baselines.",
+        "paper_quote": "Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment. Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder."
+      },
+      "chk_limitation": {
+        "value": "PixelDiT2 introduces extra inference cost and does not match latent baselines.",
+        "paper_quote": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder."
+      }
+    }
+  },
+  "raw": "{\n  \"summary\": \"The paper introduces PixelDiT2, a representation-grounded pixel diffusion transformer that uses a frozen pretrained vision model for spatial conditioning during denoising. PixelDiT2 achieves state-of-the-art FID scores on ImageNet-256×256 and ImageNet-512×512, improving convergence and final image quality compared to prior pixel-diffusion models. The paper also discusses the complementarity of representation grounding with REPA and explores design choices for the grounding pipeline.\",\n  \"items\": {\n    \"chk_problem\": {\n      \"value\": \"Pixel-space diffusion models converge slowly and lag behind latent-space models in image quality.\",\n      \"paper_quote\": \"In recent years, pixel-space diffusion models have made substantial progress and steadily narrowed the image-quality gap with latent-space diffusion [3, 23, 42, 48]. However, two major gaps remain. First, pixel-space diffusion models still converge more slowly than latent-space models, often requiring substantially larger training budgets to reach competitive quality [23, 31, 48]. Second, despite recent advances, their final image quality still lags behind strong latent diffusion models [23, 48].\"\n    },\n    \"chk_method\": {\n      \"value\": \"PixelDiT2 uses representation grounding with a frozen pretrained vision encoder and spatial AdaLN injection.\",\n      \"paper_quote\": \"We propose representation grounding that uses a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, allowing the pixel diffusion transformer to focus more on pixel generation.\"\n    },\n    \"chk_data\": {\n      \"value\": \"ImageNet-256×256 and ImageNet-512×512 datasets.\",\n      \"paper_quote\": \"On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.\"\n    },\n    \"chk_setup\": {\n      \"value\": \"PixelDiT2 is trained with AdamW optimizer, batch size 1024, and classifier-free guidance.\",\n      \"paper_quote\": \"We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision.\"\n    },\n    \"chk_primary_result\": {\n      \"value\": \"FID of 1.46 on ImageNet-256×256 after 600 epochs and FID of 1.48 on ImageNet-512×512 after 680 epochs.\",\n      \"paper_quote\": \"PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs, and an FID of 1.48 on ImageNet-512×512 in 680 epochs, surpassing PixelDiT’s FID of 1.81 after 850 epochs.\"\n    },\n    \"chk_secondary_result\": {\n      \"value\": \"Representation grounding improves convergence and complements REPA.\",\n      \"paper_quote\": \"From epoch 320 onward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from 1.70 to 1.59 by epoch 480.\"\n    },\n    \"chk_baseline\": {\n      \"value\": \"PixelDiT and JiT pixel-space diffusion models.\",\n      \"paper_quote\": \"PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters).\"\n    },\n    \"chk_conclusion\": {\n      \"value\": \"PixelDiT2 improves convergence and image quality but does not close the gap to latent baselines.\",\n      \"paper_quote\": \"Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment. Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.\"\n    },\n    \"chk_limitation\": {\n      \"value\": \"PixelDiT2 introduces extra inference cost and does not match latent baselines.\",\n      \"paper_quote\": \"Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.\"\n    }\n  }\n}"
+}

@@ -1,0 +1,202 @@
+{
+  "paper_id": "P25",
+  "created_at": "2026-12-02T05:05:36+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "e5c6ec44cf0e8d6e4a8aa4dd31975907b038c51ebfbbc1ece3791f2c8b3e2a88",
+  "summary": "This paper introduces PixelDiT2, an end-to-end pixel-space diffusion model that decouples representation learning from pixel generation. By using a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, PixelDiT2 achieves state-of-the-art pixel-space generation performance. On ImageNet, it achieves FIDs of 1.46 at 256x256 and 1.48 at 512x512, outperforming previous pixel-space baselines with faster convergence.",
+  "items": {
+    "chk_problem": {
+      "status": "accepted",
+      "value": "Pixel-space diffusion models suffer from slow convergence and lag behind latent-space models in final image quality due to the lack of an explicit representation prior.",
+      "paper_quote": "Recent advances in pixel-space diffusion models have narrowed the image quality gap with latent-space diffusion, but still converge more slowly and lag behind in final image quality.",
+      "drafts": [
+        {
+          "value": "Pixel-space diffusion models suffer from slow convergence and lag behind latent-space models in final image quality due to the lack of an explicit representation prior.",
+          "paper_quote": "Recent advances in pixel-space diffusion models have narrowed the image quality gap with latent-space diffusion, but still converge more slowly and lag behind in final image quality.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Pixel-space diffusion models converge slowly and lag behind latent-space models in image quality.",
+          "paper_quote": "In recent years, pixel-space diffusion models have made substantial progress and steadily narrowed the image-quality gap with latent-space diffusion [3, 23, 42, 48]. However, two major gaps remain. First, pixel-space diffusion models still converge more slowly than latent-space models, often requiring substantially larger training budgets to reach competitive quality [23, 31, 48]. Second, despite recent advances, their final image quality still lags behind strong latent diffusion models [23, 48].",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_method": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "PixelDiT2, an end-to-end pixel-space diffusion model that uses representation grounding with a frozen pretrained vision foundation model and a timestep-conditioned projection network to guide the pixel diffusion transformer.",
+          "paper_quote": "To address this problem, we propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "PixelDiT2 uses representation grounding with a frozen pretrained vision encoder and spatial AdaLN injection.",
+          "paper_quote": "We propose representation grounding that uses a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, allowing the pixel diffusion transformer to focus more on pixel generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "University of Rochester\n\nAbstract: Recent advances in pixel-space diffusion models have narrowed the image quality gap with latent-space\ndiffusion, but still converge more slowly and lag behind in final image quality. We argue that a key reason is the lack\nof an explicit representation prior: unlike latent diffusion, which usually denoises in a compact and structured latent\nspace, pixel diffusion needs to learn denoising-friendly representations and pixel generation simultaneously from raw\nRGB space. To address this problem, we propose PixelDiT2, an end-to-end pixel-space diffusion model designed to\ndecouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction\nbottleneck. We propose representation grounding that uses a frozen pretrained vision foundation model to provide\nexplicit per-patch representation guidance throughout denoising, allowing the pixel diffusion transformer to focus\nmore on pixel generation. On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512\nresolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.\n\n3.0"
+    },
+    "chk_data": {
+      "status": "accepted",
+      "value": "Class-conditional ImageNet dataset at 256x256 and 512x512 resolutions.",
+      "paper_quote": "We evaluate PixelDiT2 on class-conditional ImageNet generation at 256×256 resolution and 512×512 resolution.",
+      "drafts": [
+        {
+          "value": "Class-conditional ImageNet dataset at 256x256 and 512x512 resolutions.",
+          "paper_quote": "We evaluate PixelDiT2 on class-conditional ImageNet generation at 256×256 resolution and 512×512 resolution.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "ImageNet-256×256 and ImageNet-512×512 datasets.",
+          "paper_quote": "On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_setup": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Training with AdamW optimizer, constant learning rate of 2x10^-4, global batch size of 1024, and Heun ODE solver with 50 steps for inference.",
+          "paper_quote": "We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "PixelDiT2 is trained with AdamW optimizer, batch size 1024, and classifier-free guidance.",
+          "paper_quote": "We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Table 4 | Matched-encoder comparison of REPA\nand representation grounding. Both active paths use\nDINOv3-S/16; combining them gives the lowest FID\nfrom epoch 320 onward.\n\nTraining. We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global\nbatch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision. Unless otherwise specified, we draw independent\nclass and grounding Bernoulli masks with probability 0.1 from initialization. Delayed grounding dropout is used only\nfor an alternative training schedule in Sec. 4.2.\nSampling and metrics. Inference uses a Heun ODE solver with 50 steps and classifier-free guidance [12] restricted to\nan interval [20]. The CFG scale and interval are swept per backbone scale and epoch (Tab. 10). We report FID-50K [11]\nand Inception Score [37] on 50,000 samples. GFLOPs counts are measured with 1 MAC = 2 FLOPs following [48].\n4.1. Main Results\nClass-conditional ImageNet-256×256. Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latentspace diffusion baselines. Training with independent dropout from initialization reaches FID 1.46 and IS 301.6 at epoch\n600. Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves\non PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters). See\nqualitative samples in Fig. 2.\nClass-conditional ImageNet-512×512. We train PixelDiT2-H/16 with patch size 16 yielding a 32×32 token grid.\nThe grounding path uses frozen DINOv3-B/16, while the REPA target remains DINOv2-B/14. Tab. 3 compares this\nconfiguration with prior latent- and pixel-space systems under classifier-free guidance. PixelDiT2-H/16 reaches FID\n1.48 and IS 295.7 at epoch 680, which is the lowest FID among the pixel-space methods in the table.\nIs representation grounding complementary to REPA? Tab. 4 isolates the two representation paths while holding\ntheir encoder family fixed. At epoch 200, REPA alone and the combined setting are nearly identical at FID 1.89 and 1.90,\nrespectively; representation grounding alone reaches 2.28, compared with 2.53 for the bare backbone. From epoch 320\nonward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from\n1.70 to 1.59 by epoch 480. Over the same interval, REPA alone plateaus near 1.7, whereas representation grounding\nalone continues to improve from 2.08 to 1.83. The two paths therefore have different optimization profiles, and their\ncomplementarity emerges after the early training regime rather than appearing immediately.\n4.2. Grounding Dropout for Classifier-Free Guidance\nWhy drop grounding under CFG? Dropping the class label alone leaves the DINO-derived grounding tokens connected,\nso the nominal unconditional branch can still receive class-discriminative information. We therefore expose the model to\nnull-grounding samples alongside class dropout, creating the matched null-grounding branch used by CFG. Beyond\ndefining the unconditional input, this choice stabilizes late-stage FID (Fig. 3, left). With independent class and grounding\ndropout from initialization, FID decreases monotonically from 1.59 at epoch 320 to 1.46 at epoch 600. When class\ndropout remains active but grounding is retained, FID reaches 1.54 at epoch 500 before rising to 1.555 at epoch 600, a\npattern consistent with mild late-stage overfitting.\n\n6"
+    },
+    "chk_primary_result": {
+      "status": "accepted",
+      "value": "An FID of 1.46 on ImageNet-256x256 after 600 epochs, and an FID of 1.48 on ImageNet-512x512 after 680 epochs.",
+      "paper_quote": "On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.",
+      "drafts": [
+        {
+          "value": "An FID of 1.46 on ImageNet-256x256 after 600 epochs, and an FID of 1.48 on ImageNet-512x512 after 680 epochs.",
+          "paper_quote": "On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "FID of 1.46 on ImageNet-256×256 after 600 epochs and FID of 1.48 on ImageNet-512×512 after 680 epochs.",
+          "paper_quote": "PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs, and an FID of 1.48 on ImageNet-512×512 in 680 epochs, surpassing PixelDiT’s FID of 1.81 after 850 epochs.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_secondary_result": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Under delayed grounding dropout, PixelDiT2-H/16 achieves an FID of 1.48 on ImageNet-256x256 at 480 epochs.",
+          "paper_quote": "Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters).",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Representation grounding improves convergence and complements REPA.",
+          "paper_quote": "From epoch 320 onward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from 1.70 to 1.59 by epoch 480.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Table 4 | Matched-encoder comparison of REPA\nand representation grounding. Both active paths use\nDINOv3-S/16; combining them gives the lowest FID\nfrom epoch 320 onward.\n\nTraining. We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global\nbatch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision. Unless otherwise specified, we draw independent\nclass and grounding Bernoulli masks with probability 0.1 from initialization. Delayed grounding dropout is used only\nfor an alternative training schedule in Sec. 4.2.\nSampling and metrics. Inference uses a Heun ODE solver with 50 steps and classifier-free guidance [12] restricted to\nan interval [20]. The CFG scale and interval are swept per backbone scale and epoch (Tab. 10). We report FID-50K [11]\nand Inception Score [37] on 50,000 samples. GFLOPs counts are measured with 1 MAC = 2 FLOPs following [48].\n4.1. Main Results\nClass-conditional ImageNet-256×256. Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latentspace diffusion baselines. Training with independent dropout from initialization reaches FID 1.46 and IS 301.6 at epoch\n600. Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves\non PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters). See\nqualitative samples in Fig. 2.\nClass-conditional ImageNet-512×512. We train PixelDiT2-H/16 with patch size 16 yielding a 32×32 token grid.\nThe grounding path uses frozen DINOv3-B/16, while the REPA target remains DINOv2-B/14. Tab. 3 compares this\nconfiguration with prior latent- and pixel-space systems under classifier-free guidance. PixelDiT2-H/16 reaches FID\n1.48 and IS 295.7 at epoch 680, which is the lowest FID among the pixel-space methods in the table.\nIs representation grounding complementary to REPA? Tab. 4 isolates the two representation paths while holding\ntheir encoder family fixed. At epoch 200, REPA alone and the combined setting are nearly identical at FID 1.89 and 1.90,\nrespectively; representation grounding alone reaches 2.28, compared with 2.53 for the bare backbone. From epoch 320\nonward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from\n1.70 to 1.59 by epoch 480. Over the same interval, REPA alone plateaus near 1.7, whereas representation grounding\nalone continues to improve from 2.08 to 1.83. The two paths therefore have different optimization profiles, and their\ncomplementarity emerges after the early training regime rather than appearing immediately.\n4.2. Grounding Dropout for Classifier-Free Guidance\nWhy drop grounding under CFG? Dropping the class label alone leaves the DINO-derived grounding tokens connected,\nso the nominal unconditional branch can still receive class-discriminative information. We therefore expose the model to\nnull-grounding samples alongside class dropout, creating the matched null-grounding branch used by CFG. Beyond\ndefining the unconditional input, this choice stabilizes late-stage FID (Fig. 3, left). With independent class and grounding\ndropout from initialization, FID decreases monotonically from 1.59 at epoch 320 to 1.46 at epoch 600. When class\ndropout remains active but grounding is retained, FID reaches 1.54 at epoch 500 before rising to 1.555 at epoch 600, a\npattern consistent with mild late-stage overfitting.\n\n6"
+    },
+    "chk_baseline": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Compared against state-of-the-art pixel-space and latent-space diffusion models, including PixelDiT, JiT, and DiT.",
+          "paper_quote": "Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latent-space diffusion baselines.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "PixelDiT and JiT pixel-space diffusion models.",
+          "paper_quote": "PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters).",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Table 4 | Matched-encoder comparison of REPA\nand representation grounding. Both active paths use\nDINOv3-S/16; combining them gives the lowest FID\nfrom epoch 320 onward.\n\nTraining. We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global\nbatch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision. Unless otherwise specified, we draw independent\nclass and grounding Bernoulli masks with probability 0.1 from initialization. Delayed grounding dropout is used only\nfor an alternative training schedule in Sec. 4.2.\nSampling and metrics. Inference uses a Heun ODE solver with 50 steps and classifier-free guidance [12] restricted to\nan interval [20]. The CFG scale and interval are swept per backbone scale and epoch (Tab. 10). We report FID-50K [11]\nand Inception Score [37] on 50,000 samples. GFLOPs counts are measured with 1 MAC = 2 FLOPs following [48].\n4.1. Main Results\nClass-conditional ImageNet-256×256. Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latentspace diffusion baselines. Training with independent dropout from initialization reaches FID 1.46 and IS 301.6 at epoch\n600. Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves\non PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters). See\nqualitative samples in Fig. 2.\nClass-conditional ImageNet-512×512. We train PixelDiT2-H/16 with patch size 16 yielding a 32×32 token grid.\nThe grounding path uses frozen DINOv3-B/16, while the REPA target remains DINOv2-B/14. Tab. 3 compares this\nconfiguration with prior latent- and pixel-space systems under classifier-free guidance. PixelDiT2-H/16 reaches FID\n1.48 and IS 295.7 at epoch 680, which is the lowest FID among the pixel-space methods in the table.\nIs representation grounding complementary to REPA? Tab. 4 isolates the two representation paths while holding\ntheir encoder family fixed. At epoch 200, REPA alone and the combined setting are nearly identical at FID 1.89 and 1.90,\nrespectively; representation grounding alone reaches 2.28, compared with 2.53 for the bare backbone. From epoch 320\nonward, combining REPA and representation grounding gives the lowest FID at every evaluated epoch, improving from\n1.70 to 1.59 by epoch 480. Over the same interval, REPA alone plateaus near 1.7, whereas representation grounding\nalone continues to improve from 2.08 to 1.83. The two paths therefore have different optimization profiles, and their\ncomplementarity emerges after the early training regime rather than appearing immediately.\n4.2. Grounding Dropout for Classifier-Free Guidance\nWhy drop grounding under CFG? Dropping the class label alone leaves the DINO-derived grounding tokens connected,\nso the nominal unconditional branch can still receive class-discriminative information. We therefore expose the model to\nnull-grounding samples alongside class dropout, creating the matched null-grounding branch used by CFG. Beyond\ndefining the unconditional input, this choice stabilizes late-stage FID (Fig. 3, left). With independent class and grounding\ndropout from initialization, FID decreases monotonically from 1.59 at epoch 320 to 1.46 at epoch 600. When class\ndropout remains active but grounding is retained, FID reaches 1.54 at epoch 500 before rising to 1.555 at epoch 600, a\npattern consistent with mild late-stage overfitting.\n\n6"
+    },
+    "chk_conclusion": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Representation grounding using a frozen pretrained encoder improves both convergence and final image quality in pixel-space diffusion models.",
+          "paper_quote": "Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "PixelDiT2 improves convergence and image quality but does not close the gap to latent baselines.",
+          "paper_quote": "Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment. Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "the per-block hidden states of PixelDiT2-B/16 on clean inputs. Fig. 4b compares PixelDiT2-B/16 with frozen DINOv3S/16, 𝑃𝑔 , and REPA at epoch 200 against an iso-architecture REPA-only baseline (JiT-B/16 + REPA, no grounding\ntokens). To prevent the probe from trivially reading the class label off the in-context conditioning slot, every probe uses\nthe null class token. Both curves peak at the in-context-injection block (𝑖=4); ours lies above the baseline at every depth,\nwith the largest gap at the earliest block (about +38 percentage points at 𝑖=0) and a stable margin of about +8 to +10\npoints in the deeper half. Spatial-AdaLN injection therefore not only routes external information into the forward pass,\nit also makes the diffusion transformer’s hidden states markedly more linearly separable from the input onward. The\ndrop in absolute accuracy past 𝑖=4 in both curves reflects the null-class probe moving deeper layers off-distribution; the\nrelative gap is the meaningful comparison.\n\n5. Conclusion\nWe have introduced PixelDiT2, a representation-grounded pixel diffusion transformer. Instead of using a pretrained\nvision model as a tokenizer or only as a training-time alignment target, PixelDiT2 keeps diffusion fully in pixel space\nand uses a frozen pretrained representation as an active spatial conditioning signal throughout denoising. This design\nmakes representation guidance available during sampling while avoiding a decoder or latent reconstruction bottleneck.\nExperiments show that representation grounding improves both convergence and final image quality compared with the\nmodel without representation alignment or with only training-time alignment. Meanwhile, PixelDiT2 does not close the\nfull gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder. We\nplan to address these issues and apply the architecture to scaled text-to-image generation as our future work. We hope\nour findings encourage future pixel-space generative models to treat representations not only as auxiliary training targets\nbut as active components of the denoising computation.\n\nReferences\n[1] Alan Baade, Eric Ryan Chan, Kyle Sargent, Changan Chen, Justin Johnson, Ehsan Adeli, and Li Fei-Fei. Latent\nforcing: Reordering the diffusion trajectory for pixel-space image generation. arXiv preprint arXiv:2602.11401,\n2026.\n[2] Fan Bao, Shen Nie, Kaiwen Xue, Yue Cao, Chongxuan Li, Hang Su, and Jun Zhu. All are worth words: A ViT\nbackbone for diffusion models. In CVPR, 2023.\n[3] Shoufa Chen, Chongjian Ge, Shilong Zhang, Peize Sun, and Ping Luo. Pixelflow: Pixel-space generative models\nwith flow. arXiv preprint arXiv:2504.07963, 2025.\n[4] Prafulla Dhariwal and Alexander Nichol. Diffusion models beat GANs on image synthesis. In NeurIPS, 2021.\n[5] Patrick Esser, Robin Rombach, and Björn Ommer. Taming transformers for high-resolution image synthesis. In\nCVPR, 2021.\n[6] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik\nLorenz, Axel Sauer, Frederic Boesel, Dustin Podell, Tim Dockhorn, Zion English, Kyle Lacey, Alex Goodwin,\nYannik Marek, and Robin Rombach. Scaling rectified flow transformers for high-resolution image synthesis. In\nICML, 2024.\n[7] Shanghua Gao, Pan Zhou, Ming-Ming Cheng, and Shuicheng Yan. Masked diffusion transformer is a strong image\nsynthesizer. In ICCV, 2023.\n[8] Shanghua Gao, Pan Zhou, Ming-Ming Cheng, and Shuicheng Yan. Mdtv2: Masked diffusion transformer is a\nstrong image synthesizer. arXiv preprint arXiv:2303.14389, 2023.\n[9] Yue Gong, Hongyu Li, Shanyuan Liu, Bo Cheng, Yuhang Ma, Liebucha Wu, Xiaoyu Wu, Manyuan Zhang, Dawei\nLeng, Yuhui Yin, and Lijun Zhang. RPiAE: A representation-pivoted autoencoder enhancing both image generation\nand editing. arXiv preprint arXiv:2603.19206, 2026.\n[10] Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are\nscalable vision learners. In CVPR, 2021."
+    },
+    "chk_limitation": {
+      "status": "accepted",
+      "value": "PixelDiT2 does not fully close the performance gap to the best latent baselines and adds extra inference cost by running a frozen encoder.",
+      "paper_quote": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.",
+      "drafts": [
+        {
+          "value": "PixelDiT2 does not fully close the performance gap to the best latent baselines and adds extra inference cost by running a frozen encoder.",
+          "paper_quote": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "PixelDiT2 introduces extra inference cost and does not match latent baselines.",
+          "paper_quote": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    }
+  }
+}

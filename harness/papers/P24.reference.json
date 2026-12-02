@@ -1,0 +1,202 @@
+{
+  "paper_id": "P24",
+  "created_at": "2026-12-02T05:05:11+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "c135ed7635006f01877caf19167f9c7aa6df6087862acb8436ca56f9814c2b03",
+  "summary": "The paper introduces Tetra, a new codebook on the Leech lattice that allows serving quantized LLMs at 2.7 bits per parameter without expanding codes at load time. By using a 64-state trellis of the Golay code and a shared 16 KiB table, the GPU kernel decodes blocks efficiently, achieving high generation speeds on an NVIDIA L40S. While Tetra files score higher than llama.cpp's IQ2_S at the same bit rate, they still perform below 4-bit AWQ on MMLU and GSM8K.",
+  "items": {
+    "chk_problem": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Avoiding memory bandwidth waste from expanding Leech-lattice quantized codes at load time, which previously required reading 4.804 bits per weight for 2 bits of code.",
+          "paper_quote": "Our earlier kernel expanded the codes at load time and read 4.804 bits per weight from GPU memory for 2 bits of code.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Leech-lattice quantization provides good quality at two bits per weight but has a codebook too large for practical use.",
+          "paper_quote": "Leech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more than 10^14 points, too many for a lookup table.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "arXiv:2609.35465v2 [cs.LG] 18 Nov 2026\n\nAbstract\nLeech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more\nthan 1014 points, too many for a lookup table. Our earlier kernel expanded the codes at load\ntime and read 4.804 bits per weight from GPU memory for 2 bits of code. We present Tetra, a\nnew codebook on the same lattice. A 24-weight block still takes 48 bits, most of which index a\n64-state trellis of the Golay code and one shared 16 KiB table. The kernel decodes a block with\nsix table loads and two small lookups inside the matrix-vector product, and reads 2.150 bits per\nweight. For full models, we retrain one scale per matrix row, store the matrices that lose the most\nas 4-bit integers, and pay for them with 4-bit embedding tables. Our Qwen3-4B, 8B and 14B files\nhold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and\n75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per\nparameter, and their WikiText-2 perplexity is 2.8 to 8.0 % above FP16’s. On GSM8K, through the\nkernel, they lose 9.63, 4.62 and 3.26 points to FP16. A persistent kernel runs each token in one\nlaunch and returns the same tokens as one launch per matrix. With it the files generate 221.5,\n142.5 and 86.3 tokens per second on one NVIDIA L40S. Against llama.cpp’s IQ2_S at the same\nbits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.\nllama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long\nprompt. On an A100, launched once per matrix, our files decode slower than FP16 in vLLM. We\npreregistered the main experiments.\n\n1 Introduction\nQwen3-14B needs 29.5 GB for its FP16 weights alone, more than a 24 GB consumer GPU holds. At\nbatch 1 a model reads every weight once per token, so weight size sets both memory and speed.\nTwo or three bits per parameter let such a model run on local hardware.\nVan der Ouderaa et al. [29] quantize blocks of 24 weights to points of the Leech lattice Λ24 . At\ntwo bits per weight, their method gives the best quality in their comparison, ahead of QuIP# [27]\nand QTIP [28]. Each block becomes one 48-bit code, and the codebook is far too large to store (§2).\nIn earlier work [21] we expanded each code at load time into a wider format decoded with shifts\nand masks. The kernel then read 4.804 bits per weight from GPU memory (VRAM) for 2 bits of\ncode, more than the 4.179 of 4-bit AWQ, and the saving was lost (Figure 1).\nThis paper removes that loss with Tetra, a new codebook on the same lattice, then builds\ncomplete models around it. The lattice is built from the Golay code, a binary code of length 24.\nThree of its codewords with eight ones cover all 24 coordinates. Read in those three groups of eight,\nthe code is a trellis [8]: a layered graph with 64 nodes at each cut, where each codeword is one path.\nA block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices\ninto one 16 KiB table, still 48 bits. The kernel reads 2.150 bits per weight.\nOur contributions:\n• Tetra, the rule it imposes on which lattice points to keep, and the measured cost of that rule\n(§3).\n• A fused kernel that decodes and multiplies in one pass, timed against FP16, AWQ [19] and\nour earlier layout on the same 252 matrices, on two GPUs (§5, §6.9).\n• A persistent kernel that runs a whole token in one launch and returns the tokens of the\nper-matrix path. It takes the 4B from 113.8 to 221.5 tokens per second (§5.3)."
+    },
+    "chk_method": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Tetra, a new codebook on the Leech lattice that uses a 64-state trellis of the Golay code and a shared 16 KiB table to decode blocks with six table loads.",
+          "paper_quote": "We present Tetra, a new codebook on the same lattice.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Tetra codebook on Leech lattice with a fused kernel for decoding and matrix-vector multiplication.",
+          "paper_quote": "We present Tetra, a new codebook on the same lattice.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "arXiv:2609.35465v2 [cs.LG] 18 Nov 2026\n\nAbstract\nLeech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more\nthan 1014 points, too many for a lookup table. Our earlier kernel expanded the codes at load\ntime and read 4.804 bits per weight from GPU memory for 2 bits of code. We present Tetra, a\nnew codebook on the same lattice. A 24-weight block still takes 48 bits, most of which index a\n64-state trellis of the Golay code and one shared 16 KiB table. The kernel decodes a block with\nsix table loads and two small lookups inside the matrix-vector product, and reads 2.150 bits per\nweight. For full models, we retrain one scale per matrix row, store the matrices that lose the most\nas 4-bit integers, and pay for them with 4-bit embedding tables. Our Qwen3-4B, 8B and 14B files\nhold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and\n75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per\nparameter, and their WikiText-2 perplexity is 2.8 to 8.0 % above FP16’s. On GSM8K, through the\nkernel, they lose 9.63, 4.62 and 3.26 points to FP16. A persistent kernel runs each token in one\nlaunch and returns the same tokens as one launch per matrix. With it the files generate 221.5,\n142.5 and 86.3 tokens per second on one NVIDIA L40S. Against llama.cpp’s IQ2_S at the same\nbits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.\nllama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long\nprompt. On an A100, launched once per matrix, our files decode slower than FP16 in vLLM. We\npreregistered the main experiments.\n\n1 Introduction\nQwen3-14B needs 29.5 GB for its FP16 weights alone, more than a 24 GB consumer GPU holds. At\nbatch 1 a model reads every weight once per token, so weight size sets both memory and speed.\nTwo or three bits per parameter let such a model run on local hardware.\nVan der Ouderaa et al. [29] quantize blocks of 24 weights to points of the Leech lattice Λ24 . At\ntwo bits per weight, their method gives the best quality in their comparison, ahead of QuIP# [27]\nand QTIP [28]. Each block becomes one 48-bit code, and the codebook is far too large to store (§2).\nIn earlier work [21] we expanded each code at load time into a wider format decoded with shifts\nand masks. The kernel then read 4.804 bits per weight from GPU memory (VRAM) for 2 bits of\ncode, more than the 4.179 of 4-bit AWQ, and the saving was lost (Figure 1).\nThis paper removes that loss with Tetra, a new codebook on the same lattice, then builds\ncomplete models around it. The lattice is built from the Golay code, a binary code of length 24.\nThree of its codewords with eight ones cover all 24 coordinates. Read in those three groups of eight,\nthe code is a trellis [8]: a layered graph with 64 nodes at each cut, where each codeword is one path.\nA block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices\ninto one 16 KiB table, still 48 bits. The kernel reads 2.150 bits per weight.\nOur contributions:\n• Tetra, the rule it imposes on which lattice points to keep, and the measured cost of that rule\n(§3).\n• A fused kernel that decodes and multiplies in one pass, timed against FP16, AWQ [19] and\nour earlier layout on the same 252 matrices, on two GPUs (§5, §6.9).\n• A persistent kernel that runs a whole token in one launch and returns the tokens of the\nper-matrix path. It takes the 4B from 113.8 to 221.5 tokens per second (§5.3)."
+    },
+    "chk_data": {
+      "status": "accepted",
+      "value": "Qwen3-4B, 8B, and 14B models, calibrated and encoded using the first 131,072 tokens of the DCLM-Edu dataset.",
+      "paper_quote": "Qwen3-4B, 8B and 14B [26] are each encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size, then trained and assembled as in §4.",
+      "drafts": [
+        {
+          "value": "Qwen3-4B, 8B, and 14B models, calibrated and encoded using the first 131,072 tokens of the DCLM-Edu dataset.",
+          "paper_quote": "Qwen3-4B, 8B and 14B [26] are each encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size, then trained and assembled as in §4.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Qwen3 models (4B, 8B, 14B) encoded with 131,072 tokens of DCLM-Edu text.",
+          "paper_quote": "Models and encoding. Qwen3-4B, 8B and 14B [26] are each encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size, then trained and assembled as in §4.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_setup": {
+      "status": "accepted",
+      "value": "Evaluation of quantized models on MMLU (5-shot), WikiText-2 perplexity, and GSM8K (zero-shot), with generation speed and memory measured on NVIDIA L40S and A100 GPUs.",
+      "paper_quote": "The benchmark is MMLU [14], 5-shot, micro-averaged over all 14,042 questions of its test split, with the answer read from the logits of the four answer letters.",
+      "drafts": [
+        {
+          "value": "Evaluation of quantized models on MMLU (5-shot), WikiText-2 perplexity, and GSM8K (zero-shot), with generation speed and memory measured on NVIDIA L40S and A100 GPUs.",
+          "paper_quote": "The benchmark is MMLU [14], 5-shot, micro-averaged over all 14,042 questions of its test split, with the answer read from the logits of the four answer letters.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Benchmarks include MMLU, WikiText-2 perplexity, GSM8K reasoning, and speed tests on NVIDIA L40S and A100 GPUs.",
+          "paper_quote": "Quality. The benchmark is MMLU [14], 5-shot, micro-averaged over all 14,042 questions of its test split, with the answer read from the logits of the four answer letters.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_primary_result": {
+      "status": "accepted",
+      "value": "The 2.7-bit Tetra models score 63.37, 69.58, and 75.66 on MMLU (4.76, 4.21, and 2.46 points below AWQ) and generate 221.5, 142.5, and 86.3 tokens/s on an NVIDIA L40S.",
+      "paper_quote": "They score 63.37, 69.58 and 75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per parameter, and their WikiText-2 perplexity is 2.8 to 8.0 % above FP16’s.",
+      "drafts": [
+        {
+          "value": "The 2.7-bit Tetra models score 63.37, 69.58, and 75.66 on MMLU (4.76, 4.21, and 2.46 points below AWQ) and generate 221.5, 142.5, and 86.3 tokens/s on an NVIDIA L40S.",
+          "paper_quote": "They score 63.37, 69.58 and 75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per parameter, and their WikiText-2 perplexity is 2.8 to 8.0 % above FP16’s.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Tetra files score 63.37, 69.58, and 75.66 on MMLU at 4B, 8B, and 14B sizes, respectively.",
+          "paper_quote": "Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and 75.66 on the full MMLU test set.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_secondary_result": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Tetra files score 9.08, 4.13, and 2.89 MMLU points higher than llama.cpp's IQ2_S at the same bits per parameter, though llama.cpp decodes 33.5 to 63.9 tokens per second faster.",
+          "paper_quote": "Against llama.cpp’s IQ2_S at the same bits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Tetra files lose 9.63, 4.62, and 3.26 points to FP16 on GSM8K at 4B, 8B, and 14B sizes, respectively.",
+          "paper_quote": "On GSM8K, through the kernel, they lose 9.63, 4.62 and 3.26 points to FP16.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "arXiv:2609.35465v2 [cs.LG] 18 Nov 2026\n\nAbstract\nLeech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more\nthan 1014 points, too many for a lookup table. Our earlier kernel expanded the codes at load\ntime and read 4.804 bits per weight from GPU memory for 2 bits of code. We present Tetra, a\nnew codebook on the same lattice. A 24-weight block still takes 48 bits, most of which index a\n64-state trellis of the Golay code and one shared 16 KiB table. The kernel decodes a block with\nsix table loads and two small lookups inside the matrix-vector product, and reads 2.150 bits per\nweight. For full models, we retrain one scale per matrix row, store the matrices that lose the most\nas 4-bit integers, and pay for them with 4-bit embedding tables. Our Qwen3-4B, 8B and 14B files\nhold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and\n75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per\nparameter, and their WikiText-2 perplexity is 2.8 to 8.0 % above FP16’s. On GSM8K, through the\nkernel, they lose 9.63, 4.62 and 3.26 points to FP16. A persistent kernel runs each token in one\nlaunch and returns the same tokens as one launch per matrix. With it the files generate 221.5,\n142.5 and 86.3 tokens per second on one NVIDIA L40S. Against llama.cpp’s IQ2_S at the same\nbits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.\nllama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long\nprompt. On an A100, launched once per matrix, our files decode slower than FP16 in vLLM. We\npreregistered the main experiments.\n\n1 Introduction\nQwen3-14B needs 29.5 GB for its FP16 weights alone, more than a 24 GB consumer GPU holds. At\nbatch 1 a model reads every weight once per token, so weight size sets both memory and speed.\nTwo or three bits per parameter let such a model run on local hardware.\nVan der Ouderaa et al. [29] quantize blocks of 24 weights to points of the Leech lattice Λ24 . At\ntwo bits per weight, their method gives the best quality in their comparison, ahead of QuIP# [27]\nand QTIP [28]. Each block becomes one 48-bit code, and the codebook is far too large to store (§2).\nIn earlier work [21] we expanded each code at load time into a wider format decoded with shifts\nand masks. The kernel then read 4.804 bits per weight from GPU memory (VRAM) for 2 bits of\ncode, more than the 4.179 of 4-bit AWQ, and the saving was lost (Figure 1).\nThis paper removes that loss with Tetra, a new codebook on the same lattice, then builds\ncomplete models around it. The lattice is built from the Golay code, a binary code of length 24.\nThree of its codewords with eight ones cover all 24 coordinates. Read in those three groups of eight,\nthe code is a trellis [8]: a layered graph with 64 nodes at each cut, where each codeword is one path.\nA block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices\ninto one 16 KiB table, still 48 bits. The kernel reads 2.150 bits per weight.\nOur contributions:\n• Tetra, the rule it imposes on which lattice points to keep, and the measured cost of that rule\n(§3).\n• A fused kernel that decodes and multiplies in one pass, timed against FP16, AWQ [19] and\nour earlier layout on the same 252 matrices, on two GPUs (§5, §6.9).\n• A persistent kernel that runs a whole token in one launch and returns the tokens of the\nper-matrix path. It takes the 4B from 113.8 to 221.5 tokens per second (§5.3)."
+    },
+    "chk_baseline": {
+      "status": "accepted",
+      "value": "The proposed Tetra method is compared against FP16, 4-bit AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats.",
+      "paper_quote": "Against llama.cpp’s IQ2_S at the same bits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.",
+      "drafts": [
+        {
+          "value": "The proposed Tetra method is compared against FP16, 4-bit AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats.",
+          "paper_quote": "Against llama.cpp’s IQ2_S at the same bits per parameter, on the same card, our files score 9.08, 4.13 and 2.89 MMLU points higher.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Tetra files are compared against FP16, AWQ, and llama.cpp's IQ2_S formats.",
+          "paper_quote": "With about as much weight memory or less, our 8B and 14B score above AWQ’s 4B and 8B on MMLU and are not separated from them on GSM8K (§6.6).",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_conclusion": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "The GPU can read Leech-lattice codes without expansion by bounding each third of a block separately, enabling complete 2.7-bit models that outperform llama.cpp's IQ2_S.",
+          "paper_quote": "The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Tetra reduces memory usage while maintaining competitive performance, but quality and speed trade-offs exist compared to other formats.",
+          "paper_quote": "The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "7 Limitations\n• Two data-center GPUs. We measured speed on one NVIDIA L40S and one A100 (§6.9),\nnever on a consumer GPU, the hardware this work targets. The persistent kernel ran on the\nL40S only.\n• One calibration draw. Every size is encoded from one draw of calibration text (§6.1). At\n4B, with the earlier codebook, the spread across three draws exceeds every gain of Table 11\n(§3.5). Those gains compare fixed files, but our gaps to FP16, AWQ and IQ2_S do not include\nthat spread.\n• The scores and the speeds come from two forms of the engine. MMLU and perplexity\nare scored on the dense reconstruction, and GSM8K on the per-matrix path, all with the\nexpanded attention. The served engine is tied to them by a perplexity tolerance, by token\nidentity and by a 50-problem pilot per size (§6.1), not by a full run of each benchmark.\n• Selection on the test set. Our int4 choices used MMLU test questions (§6.7).\n• GSM8K is an easy test for these models. FP16 scores 92 to 95, and the problems have been\npublic since 2021. We did not test Qwen3’s thinking mode, which writes much longer chains,\nnor a harder math benchmark.\n• Greedy decoding at batch 1. The persistent kernel serves one request at a time and does\nnot sample. Several requests go through a batched kernel that AWQ in vLLM outruns at every\nbatch size (§6.5).\n• Long prompts. After 8,192 prompt tokens our files hold 2.4 to 3.6 GB more card memory\nthan IQ2_S in llama.cpp, and the 8B and 14B wait 46 and 81 s for their first token (§6.5).\n• One llama.cpp build, one importance matrix. The IQ2_S files are ours, built from the\ncalibration text of our files. Another build or another matrix may score differently.\n\n8 Conclusion\nThe GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of\na block separately. Three more changes, which leave the lattice codes untouched, make complete\nQwen3 files at about 2.7 bits per parameter. They stay below 4-bit AWQ on MMLU and GSM8K, and\n\nTetra: serving Leech-lattice quantized LLMs"
+    },
+    "chk_limitation": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Tetra files do not match the quality of 4-bit AWQ on MMLU or GSM8K benchmarks.",
+          "paper_quote": "In return they do not match AWQ on MMLU or GSM8K, although their MMLU gap to AWQ at 14B is about half the gap at 4B.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Test set selection bias, limited hardware testing, and challenges with long prompts and concurrent requests.",
+          "paper_quote": "Several campaigns departed from their preregistration, and two of them overrode a decision rule.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "Figure 1: Bits of code a format carries per weight (hollow marker) and bits its kernel reads per weight in\nVRAM (filled marker). Circles are our formats, squares deployed kernels. Planes14, our earlier layout, reads\n2.40× its 2.000 bits of code as it expands its codebook first, and Tetra 1.07×. Tetra’s extra bits are its row\nscales and the unquantized tail of each row, both in f32 in this benchmark (§4.1). QTIP’s marker counts its\ncodes alone (Appendix A). FP16 (16.000 b/weight) is left out. Data: echelle-formats.csv.\n\n• A recipe for complete files at about 2.7 bits per parameter that changes no lattice code:\nretrained row scales, int4 for the projections that lose the most, and 4-bit embedding tables to\npay for them. On Qwen3-4B, the lattice file with int4 value matrices scores about 12 MMLU\npoints below FP16, and the recipe closes part of that gap. Each step is measured at 4B, 8B and\n14B with paired intervals over the full MMLU test set (§4, §6.7).\n• MMLU, perplexity, GSM8K through the kernel, speed and memory of our files against FP16\nand AWQ at three sizes (§6.2, §6.3). With about as much weight memory or less, our 8B and\n14B score above AWQ’s 4B and 8B on MMLU and are not separated from them on GSM8K\n(§6.6).\n• A preregistered comparison with llama.cpp’s IQ2_S at the same bits per parameter, at three\nsizes on the same card: quality, speed and card memory (§6.4), then speed, time to the first\ntoken and peak memory after prompts of up to 8,192 tokens (§6.5).\nThese files trade quality for memory. They use about half of AWQ’s bits per parameter, or about\n65 % if AWQ also stored its embedding tables in 4 bits (§6.2). In return they do not match AWQ\non MMLU or GSM8K, although their MMLU gap to AWQ at 14B is about half the gap at 4B. On\nGSM8K, run through the kernel, they lose more to FP16 than on MMLU when counted in errors, at\nevery size (§6.3). At the same bits, they score above llama.cpp’s IQ2_S on MMLU and perplexity at\nevery size, and llama.cpp decodes faster (§6.4). For the experiments behind the main results, we\nfixed the plan and our predictions before measuring, and we report the predictions that were wrong\n(Appendix B).\n\n2 Background and related work\nWeight-only quantization at batch 1. GPTQ [9] quantizes a matrix one column at a time and\npushes each rounding error onto the columns not yet quantized, using second-order statistics\nfrom calibration text. AWQ [19] rescales input channels by activation size before rounding to 4\nbits. With groups of 128 weights it is the usual 4-bit baseline, which vLLM serves with the Marlin\nkernel [10, 17]. Two recent methods improve on GPTQ. Qronos [30] also corrects the error that\nquantizing the previous layers leaves in a layer’s inputs. KronQ [18] models the Hessian with\nKronecker factors that include gradient information, uses the output-side factor in its incoherence\nprocessing, and allocates precision across layers from a sensitivity measure. Our encoder does none\nof this, and our int4 choices were measured on a benchmark instead (§6.7).\nTwo-bit vector quantization. Below three bits, the strong methods encode several weights at\nonce, as a choice from a codebook. QuIP# [27] uses the 𝐸 8 lattice. QTIP [28] uses a trellis. Its\nhybrid code hashes each state to index a 2 KiB table, and its computed codes, such as 3INST, need\nno table. AQLM and VPTQ [7, 20] learn codebooks of at most 216 entries and decode by reading\nthem, and both papers tie kernel speed to how well these tables fit in the GPU cache. The IQ2\nformats of llama.cpp [11] decode from grids of 256 to 1,024 points held in a lookup table. GLVQ [31]\n\n660\n671\n437\n436\n366\n201\n269\n262\n582\n32\n405\n\nB Record of predictions\nPredictions and how they scored. From 2026-08-10 on, before each measurement campaign, we\nwrote a timestamped preregistration naming the arms (the configurations compared), the decision\nrules and a prediction. These files are never edited, and a departure from the plan is written next\nto its file. The FP16 and AWQ perplexities come from earlier runs, with no preregistration. Five\nlater results have none either: the retention figures of §3.5, measured on the development machine;\nthe comparison of §6.6, chosen after measuring; the Hessian reading of §6.7, which is exploratory;\nthe paired cost of sealing at 14B in §6.7, a reading chosen after the run; and the IQ2_XXS speed\nof Table 4. The comparison with IQ2_S, the persistent kernel’s speeds, the peak memory, the\nchain prefill and the ablation of §6.8 each have a preregistration. Table 14 lists a selection of the\npredictions; the preregistrations in proofs/ hold all of them. A signed value with no unit is in\nMMLU points, except in the GSM8K rows. Rows that list several values give the point predictions;\ntheir intervals are in the preregistrations, and every listed value fell inside its interval.\nSeveral campaigns departed from their preregistration, and two of them overrode a decision\nrule. The 14B row-scale training ended with its loss gauge reading “not i"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7357,
+  "tokens_out": 3459,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Small brightness differences in dark regions occupy narrow intervals of raw intensity, so the representation shapes the learning problem. A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.",
+        "reason": "The poster accurately describes the difficulty of recovering small brightness differences in dark regions and how globally learned Box-Cox exponents couple these intervals."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "We propose CALE, which learns the intensity coordinates used for restoration. BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics, keeping order, endpoints and an analytic inverse. Coordinates and the SR-RF network are trained jointly.",
+        "reason": "The poster accurately identifies CALE, which combines BIA coordinates with the SR-RF network."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "CALE leads paired LOL benchmarks and transfers without retraining.\n26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\nLOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB\nLowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576\nUnseen DICM and LIME: top MUSIQ, CLIP-IQA, TOPIQ-NR",
+        "reason": "The poster lists the LOL-v1, LOL-v2 (Real and Synthetic), DICM, and LIME datasets."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster mentions that Euler steps are adjustable at inference, but completely omits the training protocol details (1500 epochs, Adam optimizer, 256x256 crops)."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "26.45 dB on Synthetic (4 steps)",
+        "reason": "The poster correctly reports that CALE achieves 26.45 dB on the Synthetic dataset in 4 steps."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Image conditioning adds +0.379 dB over the shared curve",
+        "reason": "The poster correctly reports that image conditioning improves performance by 0.379 dB over the shared curve variant."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight",
+        "reason": "The poster compares CALE against baselines including CIDNet, Retinexformer, and InterLight."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "CALE learns the intensity representation jointly with SR-RF.",
+        "reason": "The poster concludes that CALE successfully learns the intensity representation jointly with the SR-RF model."
+      },
+      "chk_limitation": {
+        "label": "na",
+        "poster_evidence": "",
+        "reason": "The reference lists 'not applicable' as an alternative draft, and the poster does not explicitly discuss the limitation regarding LOL-v2 Real performance."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Small brightness differences in dark regions occupy narrow intervals of raw intensity, so the representation shapes the learning problem. A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.\",\n      \"reason\": \"The poster accurately describes the difficulty of recovering small brightness differences in dark regions and how globally learned Box-Cox exponents couple these intervals.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We propose CALE, which learns the intensity coordinates used for restoration. BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics, keeping order, endpoints and an analytic inverse. Coordinates and the SR-RF network are trained jointly.\",\n      \"reason\": \"The poster accurately identifies CALE, which combines BIA coordinates with the SR-RF network.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"CALE leads paired LOL benchmarks and transfers without retraining.\\n26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\\nLOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB\\nLowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576\\nUnseen DICM and LIME: top MUSIQ, CLIP-IQA, TOPIQ-NR\",\n      \"reason\": \"The poster lists the LOL-v1, LOL-v2 (Real and Synthetic), DICM, and LIME datasets.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster mentions that Euler steps are adjustable at inference, but completely omits the training protocol details (1500 epochs, Adam optimizer, 256x256 crops).\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"26.45 dB on Synthetic (4 steps)\",\n      \"reason\": \"The poster correctly reports that CALE achieves 26.45 dB on the Synthetic dataset in 4 steps.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Image conditioning adds +0.379 dB over the shared curve\",\n      \"reason\": \"The poster correctly reports that image conditioning improves performance by 0.379 dB over the shared curve variant.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\",\n      \"reason\": \"The poster compares CALE against baselines including CIDNet, Retinexformer, and InterLight.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"CALE learns the intensity representation jointly with SR-RF.\",\n      \"reason\": \"The poster concludes that CALE successfully learns the intensity representation jointly with the SR-RF model.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"na\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The reference lists 'not applicable' as an alternative draft, and the poster does not explicitly discuss the limitation regarding LOL-v2 Real performance.\"\n    }\n  }\n}\n```"
+}

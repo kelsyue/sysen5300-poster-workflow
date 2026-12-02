@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 8702,
+  "tokens_out": 3034,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Pixel diffusion learns representations and pixel generation together, slowing convergence and demanding larger budgets.",
+        "reason": "This is stated under the 'Motivation' section, accurately describing the slow convergence and representation learning problem."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Each noisy image follows parallel pixel-denoising and grounding paths. A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens. Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.",
+        "reason": "This is stated under the 'Core Idea' section, matching both reference options by describing the frozen encoder, timestep-conditioned projector, and spatial AdaLN injection."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs",
+        "reason": "This is stated under the 'Main Results' section, identifying the class-conditional ImageNet dataset at both 256x256 and 512x512 resolutions."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention the training optimizer (AdamW), learning rate, batch size (1024), or the Heun ODE solver used for inference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs",
+        "reason": "This is stated under the 'Main Results' section, accurately reporting the FIDs of 1.46 (at 256x256 after 600 epochs) and 1.48 (at 512x512 after 680 epochs)."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.",
+        "reason": "This is stated under the 'Guidance Dropout' section, matching reference option (a) regarding the delayed grounding dropout schedule reaching FID 1.48 at 480 epochs."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "surpassing PixelDiT's 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "reason": "This is stated under the 'Main Results' section, and Tables 2 and 3 compare the model against baselines including PixelDiT, JiT, and DiT."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "It still trails latent systems and adds per-step encoder cost.",
+        "reason": "This is stated under the 'Conclusion' section, matching reference option (b) by noting that it still trails latent systems."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "It still trails latent systems and adds per-step encoder cost.",
+        "reason": "This is stated under the 'Conclusion' section, accurately reflecting the performance gap to latent baselines and the extra inference cost of the frozen encoder."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Pixel diffusion learns representations and pixel generation together, slowing convergence and demanding larger budgets.\",\n      \"reason\": \"This is stated under the 'Motivation' section, accurately describing the slow convergence and representation learning problem.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Each noisy image follows parallel pixel-denoising and grounding paths. A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens. Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.\",\n      \"reason\": \"This is stated under the 'Core Idea' section, matching both reference options by describing the frozen encoder, timestep-conditioned projector, and spatial AdaLN injection.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs\",\n      \"reason\": \"This is stated under the 'Main Results' section, identifying the class-conditional ImageNet dataset at both 256x256 and 512x512 resolutions.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention the training optimizer (AdamW), learning rate, batch size (1024), or the Heun ODE solver used for inference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs\",\n      \"reason\": \"This is stated under the 'Main Results' section, accurately reporting the FIDs of 1.46 (at 256x256 after 600 epochs) and 1.48 (at 512x512 after 680 epochs).\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.\",\n      \"reason\": \"This is stated under the 'Guidance Dropout' section, matching reference option (a) regarding the delayed grounding dropout schedule reaching FID 1.48 at 480 epochs.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"surpassing PixelDiT's 850-epoch FID by epoch 200 with a 4.25× lower budget.\",\n      \"reason\": \"This is stated under the 'Main Results' section, and Tables 2 and 3 compare the model against baselines including PixelDiT, JiT, and DiT.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"It still trails latent systems and adds per-step encoder cost.\",\n      \"reason\": \"This is stated under the 'Conclusion' section, matching reference option (b) by noting that it still trails latent systems.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"It still trails latent systems and adds per-step encoder cost.\",\n      \"reason\": \"This is stated under the 'Conclusion' section, accurately reflecting the performance gap to latent baselines and the extra inference cost of the frozen encoder.\"\n    }\n  }\n}\n```"
+}

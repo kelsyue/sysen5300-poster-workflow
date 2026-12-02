@@ -1,0 +1,48 @@
+{
+  "model": "openai.gpt-4o",
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "error": null,
+  "tokens_in": 1100,
+  "tokens_out": 856,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "same": false,
+        "reason": "A: Avoiding memory bandwidth waste from expanding Leech-lattice quantized codes at load time, which previously required reading 4.804 bits per weight for 2 bits of code. B: Leech-lattice quantization provides good quality at two bits per weight but has a codebook too large for practical use."
+      },
+      "chk_method": {
+        "same": false,
+        "reason": "A: Tetra, a new codebook on the Leech lattice that uses a 64-state trellis of the Golay code and a shared 16 KiB table to decode blocks with six table loads. B: Tetra codebook on Leech lattice with a fused kernel for decoding and matrix-vector multiplication."
+      },
+      "chk_data": {
+        "same": true,
+        "reason": "A: Qwen3-4B, 8B, and 14B models, calibrated and encoded using the first 131,072 tokens of the DCLM-Edu dataset. B: Qwen3 models (4B, 8B, 14B) encoded with 131,072 tokens of DCLM-Edu text."
+      },
+      "chk_setup": {
+        "same": true,
+        "reason": "A: Evaluation of quantized models on MMLU (5-shot), WikiText-2 perplexity, and GSM8K (zero-shot), with generation speed and memory measured on NVIDIA L40S and A100 GPUs. B: Benchmarks include MMLU, WikiText-2 perplexity, GSM8K reasoning, and speed tests on NVIDIA L40S and A100 GPUs."
+      },
+      "chk_primary_result": {
+        "same": true,
+        "reason": "A: The 2.7-bit Tetra models score 63.37, 69.58, and 75.66 on MMLU (4.76, 4.21, and 2.46 points below AWQ) and generate 221.5, 142.5, and 86.3 tokens/s on an NVIDIA L40S. B: Tetra files score 63.37, 69.58, and 75.66 on MMLU at 4B, 8B, and 14B sizes, respectively."
+      },
+      "chk_secondary_result": {
+        "same": false,
+        "reason": "A: Tetra files score 9.08, 4.13, and 2.89 MMLU points higher than llama.cpp's IQ2_S at the same bits per parameter, though llama.cpp decodes 33.5 to 63.9 tokens per second faster. B: Tetra files lose 9.63, 4.62, and 3.26 points to FP16 on GSM8K at 4B, 8B, and 14B sizes, respectively."
+      },
+      "chk_baseline": {
+        "same": true,
+        "reason": "A: The proposed Tetra method is compared against FP16, 4-bit AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats. B: Tetra files are compared against FP16, AWQ, and llama.cpp's IQ2_S formats."
+      },
+      "chk_conclusion": {
+        "same": false,
+        "reason": "A: The GPU can read Leech-lattice codes without expansion by bounding each third of a block separately, enabling complete 2.7-bit models that outperform llama.cpp's IQ2_S. B: Tetra reduces memory usage while maintaining competitive performance, but quality and speed trade-offs exist compared to other formats."
+      },
+      "chk_limitation": {
+        "same": false,
+        "reason": "A: Tetra files do not match the quality of 4-bit AWQ on MMLU or GSM8K benchmarks. B: Test set selection bias, limited hardware testing, and challenges with long prompts and concurrent requests."
+      }
+    }
+  },
+  "raw": "{\n  \"items\": {\n    \"chk_problem\": {\n      \"same\": false,\n      \"reason\": \"A: Avoiding memory bandwidth waste from expanding Leech-lattice quantized codes at load time, which previously required reading 4.804 bits per weight for 2 bits of code. B: Leech-lattice quantization provides good quality at two bits per weight but has a codebook too large for practical use.\"\n    },\n    \"chk_method\": {\n      \"same\": false,\n      \"reason\": \"A: Tetra, a new codebook on the Leech lattice that uses a 64-state trellis of the Golay code and a shared 16 KiB table to decode blocks with six table loads. B: Tetra codebook on Leech lattice with a fused kernel for decoding and matrix-vector multiplication.\"\n    },\n    \"chk_data\": {\n      \"same\": true,\n      \"reason\": \"A: Qwen3-4B, 8B, and 14B models, calibrated and encoded using the first 131,072 tokens of the DCLM-Edu dataset. B: Qwen3 models (4B, 8B, 14B) encoded with 131,072 tokens of DCLM-Edu text.\"\n    },\n    \"chk_setup\": {\n      \"same\": true,\n      \"reason\": \"A: Evaluation of quantized models on MMLU (5-shot), WikiText-2 perplexity, and GSM8K (zero-shot), with generation speed and memory measured on NVIDIA L40S and A100 GPUs. B: Benchmarks include MMLU, WikiText-2 perplexity, GSM8K reasoning, and speed tests on NVIDIA L40S and A100 GPUs.\"\n    },\n    \"chk_primary_result\": {\n      \"same\": true,\n      \"reason\": \"A: The 2.7-bit Tetra models score 63.37, 69.58, and 75.66 on MMLU (4.76, 4.21, and 2.46 points below AWQ) and generate 221.5, 142.5, and 86.3 tokens/s on an NVIDIA L40S. B: Tetra files score 63.37, 69.58, and 75.66 on MMLU at 4B, 8B, and 14B sizes, respectively.\"\n    },\n    \"chk_secondary_result\": {\n      \"same\": false,\n      \"reason\": \"A: Tetra files score 9.08, 4.13, and 2.89 MMLU points higher than llama.cpp's IQ2_S at the same bits per parameter, though llama.cpp decodes 33.5 to 63.9 tokens per second faster. B: Tetra files lose 9.63, 4.62, and 3.26 points to FP16 on GSM8K at 4B, 8B, and 14B sizes, respectively.\"\n    },\n    \"chk_baseline\": {\n      \"same\": true,\n      \"reason\": \"A: The proposed Tetra method is compared against FP16, 4-bit AWQ, and llama.cpp's IQ2_S and IQ2_XXS formats. B: Tetra files are compared against FP16, AWQ, and llama.cpp's IQ2_S formats.\"\n    },\n    \"chk_conclusion\": {\n      \"same\": false,\n      \"reason\": \"A: The GPU can read Leech-lattice codes without expansion by bounding each third of a block separately, enabling complete 2.7-bit models that outperform llama.cpp's IQ2_S. B: Tetra reduces memory usage while maintaining competitive performance, but quality and speed trade-offs exist compared to other formats.\"\n    },\n    \"chk_limitation\": {\n      \"same\": false,\n      \"reason\": \"A: Tetra files do not match the quality of 4-bit AWQ on MMLU or GSM8K benchmarks. B: Test set selection bias, limited hardware testing, and challenges with long prompts and concurrent requests.\"\n    }\n  }\n}"
+}

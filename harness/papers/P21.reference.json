@@ -1,0 +1,139 @@
+{
+  "paper_id": "P21",
+  "created_at": "2026-12-02T05:03:26+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "8a152920360d8d95f29c1a801924f794ac57416e8fe1d46c0c46f639aa6adbc7",
+  "summary": "The paper introduces RewardVerse, a rubric-guided video reward framework designed to mitigate scalar drift in video evaluation. It employs Rubric-Guided Policy Optimization (RGPO), a two-stage training algorithm, to align dynamic rubric generation and scoring with human ratings. Extensive experiments demonstrate its effectiveness in improving pointwise and pairwise evaluation, as well as downstream video generation optimization.",
+  "items": {
+    "chk_problem": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "Scalar drift in video reward models causes unstable scoring scales, making rewards unreliable for reinforcement learning.",
+          "paper_quote": "However, existing video reward models often produce unstable scalar scores because they directly map complex, subjective video quality into a single score without explicit evaluation criteria.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "2\n\nA BSTRACT\nReinforcement learning (RL) is vital for optimizing video generation models, with\na robust reward model (RM) serving as the cornerstone. However, existing video\nreward models often produce unstable scalar scores because they directly map\ncomplex, subjective video quality into a single score without explicit evaluation\ncriteria. This leads to scalar drift, where the scoring scale collapses or shifts\nacross different prompts, making the reward unreliable for RL. Drawing inspiration from professional human annotation engineering, we address this problem\nwith RewardVerse, a rubric-based video reward framework that introduces a dynamic rubric as an intermediate representation between the evaluation query and\nthe scorer. Instead of unconstrained direct scoring, RewardVerse first generates\nexplicit evaluation criteria and then performs rubric-guided scoring, providing a\nstable semantic anchor that mitigates scalar drift. To efficiently optimize this collaborative pipeline, we propose Rubric-Guided Policy Optimization (RGPO), a\ntwo-stage training algorithm. RGPO first warms up the scorer using self-evolving\nseed rubrics and then jointly optimizes the rubric generator to produce queryadaptive evaluation criteria while continuously aligning the scorer with human\nratings. Extensive experiments on the 16-dimensional EvalVerse benchmark and\nexternal datasets demonstrate that RewardVerse mitigates scalar drift, achieves\nstate-of-the-art performance on both pointwise and pairwise evaluation, and provides a robust and interpretable reward signal for RL in video generation.\n\n1"
+    },
+    "chk_method": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "RewardVerse uses a dynamic rubric as an intermediate representation and employs Rubric-Guided Policy Optimization (RGPO) for training.",
+          "paper_quote": "Drawing inspiration from professional human annotation engineering, we address this problem with RewardVerse, a rubric-based video reward framework that introduces a dynamic rubric as an intermediate representation between the evaluation query and the scorer.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "2\n\nA BSTRACT\nReinforcement learning (RL) is vital for optimizing video generation models, with\na robust reward model (RM) serving as the cornerstone. However, existing video\nreward models often produce unstable scalar scores because they directly map\ncomplex, subjective video quality into a single score without explicit evaluation\ncriteria. This leads to scalar drift, where the scoring scale collapses or shifts\nacross different prompts, making the reward unreliable for RL. Drawing inspiration from professional human annotation engineering, we address this problem\nwith RewardVerse, a rubric-based video reward framework that introduces a dynamic rubric as an intermediate representation between the evaluation query and\nthe scorer. Instead of unconstrained direct scoring, RewardVerse first generates\nexplicit evaluation criteria and then performs rubric-guided scoring, providing a\nstable semantic anchor that mitigates scalar drift. To efficiently optimize this collaborative pipeline, we propose Rubric-Guided Policy Optimization (RGPO), a\ntwo-stage training algorithm. RGPO first warms up the scorer using self-evolving\nseed rubrics and then jointly optimizes the rubric generator to produce queryadaptive evaluation criteria while continuously aligning the scorer with human\nratings. Extensive experiments on the 16-dimensional EvalVerse benchmark and\nexternal datasets demonstrate that RewardVerse mitigates scalar drift, achieves\nstate-of-the-art performance on both pointwise and pairwise evaluation, and provides a robust and interpretable reward signal for RL in video generation.\n\n1"
+    },
+    "chk_data": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "480 preference pairs across 16 EvalVerse dimensions, plus external benchmarks like VGRB.",
+          "paper_quote": "We train RewardVerse on Qwen2.5-VL-7B using the 480 preference pairs described in Appendix A.2.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "R EWARD M ODEL T RAINING S ETTINGS\n\nWe train RewardVerse on Qwen2.5-VL-7B using the 480 preference pairs described in Appendix A.2. The training is divided into two separate runs corresponding to the two stages of RGPO.\nBoth the scorer warm-up and joint optimization are trained for one epoch. Each epoch contains approximately 60 optimization steps. For each training pair, we sample a rollout group of size G = 8.\nFor both stages, we use AdamW with a learning rate of 2 × 10−6 , 30 learning-rate warm-up steps,\na preference temperature of 1.5, and a maximum gradient norm of 1.0. The GRPO KL coefficient is\nset to 0.1. Training uses bfloat16 precision and DeepSpeed ZeRO-3 on 8 NVIDIA H20 GPUs.\nStage 1: Scorer Warm-up. The student and reference policies are initialized from Qwen2.5-VL7B. The seed rubric is fixed for all rollouts, so this stage only updates the scorer role. The scorer\nupdate coefficient is fixed at 0.4 throughout the epoch. We set the margin calibration weight λcal to\n0.2, the score-format gate to 0.55, and use an additional score-side KL coefficient of 0.005 to limit\nscore-scale drift. The model is trained for one epoch.\nStage 2: Joint Optimization. We initialize the student from the final Stage-1 checkpoint. The\nsame checkpoint is used as the frozen reference policy for both rubric generation and scoring. The\ngenerator produces dynamic rubrics from the query, and the scorer evaluates both videos under each\nsampled rubric. The rubric-alignment weight and format reward weight are both fixed at 0.5. We\nincrease the margin calibration weight to 0.3 and use a score-side KL coefficient of 0.015. The scorer\nupdate coefficient is linearly increased from zero at step 20 to 0.4 at step 30. Joint optimization is\nalso run for one epoch. The Stage-2 checkpoint at step 45 is selected based on the macro-averaged\nPLCC on the held-out validation set and used for all evaluations.\nStage-2 GRPO Objective.\nis:\n1\n(2)\nLGRPO (θ) = −\n\nFor completeness, the generator-side GRPO objective used in Stage 2\nG\nX"
+    },
+    "chk_setup": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "Two-stage RGPO training: scorer warm-up with seed rubrics followed by joint optimization of rubric generation and scoring.",
+          "paper_quote": "Stage 1 warms up the scorer using self-evolving seed rubrics (§4.2), and Stage 2 optimizes the dynamic rubric generator while continuing to calibrate the scorer (§4.3).",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "M ETHODOLOGY\n\nRather than treating the rubric as a fixed prompt scaffold, we make it a learnable intermediate representation. This allows the model to generate query-adaptive evaluation criteria while keeping the\nscorer aligned with human ratings. This joint optimization further mitigates the scalar drift that remains after rubric-guided scoring. Building on this formulation, we present RewardVerse, which\nparameterizes adaptive rubric generation and human-aligned scoring within a dual-role policy model\nπθ . We optimize the model via Rubric-Guided Policy Optimization (RGPO), a two-stage training algorithm. Stage 1 warms up the scorer using self-evolving seed rubrics (§4.2), and Stage 2\noptimizes the dynamic rubric generator while continuing to calibrate the scorer (§4.3).\n4.1\n\nR EWARDV ERSE P IPELINE AND F ORMULATION"
+    },
+    "chk_primary_result": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "RewardVerse achieves the highest PLCC in 14 out of 16 EvalVerse dimensions, including Logic (0.750) and Action (0.566).",
+          "paper_quote": "RewardVerse (Joint (Ours)) achieves the strongest overall performance across the 16 dimensions, with the highest PLCC in 14 dimensions.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "P OINTWISE E VALUATION ON E VALV ERSE\n\nTable 1 reports the per-dimension pointwise evaluation results across the 16 EvalVerse dimensions.\nRewardVerse (Joint (Ours)) achieves the strongest overall performance across the 16 dimensions,\nwith the highest PLCC in 14 dimensions. It outperforms other models by a clear margin on challenging cognitive and temporal tasks, such as Logic (PLCC of 0.750 vs. the next-best 0.593) and\nAction (PLCC of 0.566 vs. 0.390). These results show that RGPO effectively aligns dynamic\nrubric-guided scores with human judgments. External video scorers can be poorly calibrated on\nthese fine-grained axes (e.g., VideoScore-v1.1 has a PLCC of −0.245 on Logic). Interestingly, QScorer remains competitive on some non-quality dimensions such as Lighting and Logic, suggesting\nthat these dimensions are partly correlated with low-level visual quality. Beyond correlation, RewardVerse also shows better score alignment with human ratings after RGPO, as further analyzed in\nAppendix A.1.7.\n5.3\n\nPAIRWISE T RANSFER ON VGRB"
+    },
+    "chk_secondary_result": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "RewardVerse achieves the best pairwise agreement on VGRB, with 0.471 accuracy on Text Alignment and 0.545 on Visual Quality.",
+          "paper_quote": "RewardVerse achieves the best performance among all non-oracle baselines on both splits.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "PAIRWISE T RANSFER ON VGRB\n\nTable 2 reports the pairwise agreement on the large-scale external benchmark VGRB. Most notably,\nRewardVerse achieves the best performance among all non-oracle baselines on both splits. Despite\n8\n\nTable 2: Pairwise agreement on VGRB. VQ is seen for RewardVerse; TA is unseen at training.\nVideoReward is the model whose training set defines VGRB and is shown in gray as an oracle upper\nbound rather than a comparable baseline.\nText Alignment (unseen)\nMethod"
+    },
+    "chk_baseline": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "Compared against six state-of-the-art video reward models, including VideoScore-v1.1, UnifiedReward, and VisionReward.",
+          "paper_quote": "We train our method on Qwen2.5-VL-7B and compare against six state-of-the-art video reward models: VideoScore-v1.1 (He et al., 2024), VideoScore2 (He et al., 2025), UnifiedReward and its thinking variant (Wang et al., 2025), VideoReward (Liu et al., 2026a), VisionReward (Xu et al., 2026a), and Q-Scorer (Tang et al., 2026).",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "B ENCHMARKS AND BASELINES\n\nWe validate our method on two complementary benchmarks. First, we curate a pointwise test set\nfrom EvalVerse (Yang et al., 2026), currently the most comprehensive evaluation suite for generative\nvideo models, spanning 16 fine-grained secondary dimensions (details in Appendix A.2). Second,\nwe evaluate on VideoGen-RewardBench (VGRB) (Liu et al., 2026a), a large-scale external pairwise preference benchmark of over 26.5K video pairs. We report the Visual Quality split as transfer\non a seen evaluation dimension and the Text Alignment split as transfer to an unseen dimension.\nWe train our method on Qwen2.5-VL-7B (Team, 2025) and compare against six state-of-the-art\nvideo reward models: VideoScore-v1.1 (He et al., 2024), VideoScore2 (He et al., 2025), UnifiedReward and its thinking variant (Wang et al., 2025), VideoReward (Liu et al., 2026a), VisionReward (Xu et al., 2026a), and Q-Scorer (Tang et al., 2026). To trace the effect of each stage in\nour pipeline, we further analyze two internal baselines: Raw-seed Rubric (zero-shot with the seed\nrubric), Raw-rubric (zero-shot with dynamically generated but uncalibrated rubrics).\n5.2\n\nP OINTWISE E VALUATION ON E VALV ERSE"
+    },
+    "chk_conclusion": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "RewardVerse mitigates scalar drift and provides a robust reward signal for reinforcement learning in video generation.",
+          "paper_quote": "These results show that mitigating scalar drift is crucial for using video reward models as reinforcement learning signals.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "In this paper, we introduced RewardVerse, a robust pointwise video reward model, and its training\nalgorithm, Rubric-Guided Policy Optimization (RGPO). Addressing scalar drift in unconstrained\n9\n\nMLLM scoring, we demonstrated that inserting a dynamic rubric improves score resolution, while\nRGPO further alleviates the remaining scalar drift through joint optimization. We also showed that\nboth stages of RGPO—seed-guided warm-up and joint optimization—are essential to this process.\nWith only 30 preference pairs per dimension, RewardVerse achieves high pointwise correlation on\nEvalVerse, strong pairwise agreement on VGRB, and improves downstream video generation while\nbeing less prone to reward hacking. These results show that mitigating scalar drift is crucial for\nusing video reward models as reinforcement learning signals.\n\nR EFERENCES\nRahul K. Arora, Jason Wei, Rebecca Soskin Hicks, Preston Bowman, Joaquin Quiñonero-Candela,\nFoivos Tsimpourlas, Michael Sharman, Meghan Shah, Andrea Vallone, Alex Beutel, Johannes\nHeidecke, and Karan Singhal. Healthbench: Evaluating large language models towards improved\nhuman health. arXiv preprint arXiv:2505.08775, 2025.\nXuehai Bai, Yang Shi, Yi-Fan Zhang, Xuanyu Zhu, Yuran Wang, Yifan Dai, Xinyu Liu, Yiyan Ji,\nXiaoling Gu, and Yuanxing Zhang. Edit-compass & editreward-compass: A unified benchmark\nfor image editing and reward modeling. arXiv preprint arXiv:2605.13062, 2026.\nJianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu. Bge m3-embedding:\nMulti-lingual, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. arXiv preprint arXiv:2402.03216, 2024.\nAnisha Gunjal, Anthony Wang, Elaine Lau, Vaskar Nath, Yunzhong He, Bing Liu, and Sean M.\nHendryx. Rubrics as rewards: Reinforcement learning beyond verifiable domains. arXiv preprint\narXiv:2507.17746, 2025.\nHanzhong Guo, Jie Wu, Jie Liu, Yu Gao, Zilyu Ye, Linxiao Yuan, Xionghui Wang, Yizhou Yu, and\nWeilin Huang. Leveraging verifier-based reinforcement learning in image editing. In Proceedings\nof the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 34343–34352,\n2026.\nXuan He, Dongfu Jiang, Ge Zhang, Max Ku, Achint Soni, Sherman Siu, Haonan Chen, Abhranil\nChandra, Ziyan Jiang, Aaran Arulraj, et al. Videoscore: Building automatic metrics to simulate\nfine-grained human feedback for video generation. In Proceedings of the 2024 Conference on\nEmpirical Methods in Natural Language Processing, pp. 2105–2123, 2024."
+    },
+    "chk_limitation": {
+      "status": "uncertain",
+      "why": "a draft is missing",
+      "drafts": [
+        {
+          "value": "RGPO is bounded by the backbone's capacity and does not directly calibrate theme-level scores.",
+          "paper_quote": "RGPO can better align the model’s existing evaluation ability with human judgments, but it cannot recover visual or temporal details that the backbone fails to recognize.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "L IMITATIONS AND F UTURE W ORK\n\nOur current results should be read with a few caveats in mind.\nBackbone Capacity. For a controlled and fair evaluation against existing video reward models,\nwe intentionally selected the standard-sized Qwen2.5-VL-7B as our backbone. However, the effectiveness of RGPO is bounded by the capability of the underlying MLLM. RGPO can better align the\nmodel’s existing evaluation ability with human judgments, but it cannot recover visual or temporal\ndetails that the backbone fails to recognize. Therefore, stronger backbones are expected to produce\nmore reliable rubrics and scores, leading to a higher performance ceiling for RL optimization.\nTheme-Level Calibration. Our current calibration objective directly aligns only the aggregated\nscore margin between preferred and non-preferred videos. The score of each individual rubric theme\nis not directly supervised. As a result, the final reward can be well aligned with human preferences\nwhile some theme scores remain biased or inconsistent. Directly calibrating theme-level scores is\ntherefore an important direction for improving both score reliability and interpretability.\nScaling. Our current experiments are conducted with a 7B reward backbone, only 30 preference\npairs per dimension, and one 14B video generation model for downstream RL. It remains necessary\nto scale RewardVerse to stronger reward backbones, larger training sets, and more video generation\nmodels to verify whether the observed gains remain consistent at scale.\nRelation to CoT-Based Scoring. Recent CoT-based visual scoring methods treat reasoning as an\nintermediate representation that summarizes visual evidence before producing a quality score (Zhao\net al., 2025; He et al., 2025; Wang et al., 2026b). RewardVerse operates at a different stage. Its\nrubric is generated from the evaluation dimension and prompt without video access, and specifies\nwhat should be checked before scoring. Therefore, CoT summarizes the evidence observed in the\nvideo, whereas the rubric defines the evaluation criteria. The two designs are complementary, and\nthe generated rubric may further guide a CoT-based scorer.\nFuture Work. Future work will focus on stronger MLLM backbones, direct theme-level calibration, larger-scale training and downstream RL experiments, and rubric-guided CoT scoring.\n\n23"
+    }
+  }
+}

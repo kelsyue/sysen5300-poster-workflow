@@ -1,0 +1,202 @@
+{
+  "paper_id": "P26",
+  "created_at": "2026-12-02T05:06:00+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "7bddfbc5dbb0fc6f7c8f4b08c4d4bc2d2f9e4d46cf61321f557b6fb8d413d715",
+  "summary": "This paper introduces HAM-RAG, a Hierarchy-Aware Multimodal Retrieval-Augmented Generation framework that utilizes document hierarchy to improve structure-faithful interleaved text-image generation. The authors also present HAM-Bench, a benchmark spanning four diverse domains to evaluate hierarchy-aware multimodal RAG. Their experiments demonstrate that HAM-RAG significantly enhances image grounding, local text-image alignment, and overall answer quality across multiple model backbones.",
+  "items": {
+    "chk_problem": {
+      "status": "accepted",
+      "value": "Existing multimodal RAG methods flatten structured documents, which weakens the source organization and local text-image logic needed for faithful evidence selection and placement.",
+      "paper_quote": "Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.",
+      "drafts": [
+        {
+          "value": "Existing multimodal RAG methods flatten structured documents, which weakens the source organization and local text-image logic needed for faithful evidence selection and placement.",
+          "paper_quote": "Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Existing multimodal RAG methods weaken source organization and local text-image logic needed for faithful evidence selection and placement.",
+          "paper_quote": "Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_method": {
+      "status": "accepted",
+      "value": "HAM-RAG, a Hierarchy-Aware Multimodal Retrieval-Augmented Generation framework that uses document hierarchy as a grounding signal across retrieval and generation.",
+      "paper_quote": "We propose HAM-RAG, a Hierarchy-Aware Multimodal RAG framework for structure-faithful interleaved generation.",
+      "drafts": [
+        {
+          "value": "HAM-RAG, a Hierarchy-Aware Multimodal Retrieval-Augmented Generation framework that uses document hierarchy as a grounding signal across retrieval and generation.",
+          "paper_quote": "We propose HAM-RAG, a Hierarchy-Aware Multimodal RAG framework for structure-faithful interleaved generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "HAM-RAG framework uses document hierarchy to contextualize textual and visual evidence for structure-faithful interleaved generation.",
+          "paper_quote": "HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation, contextualizing textual and visual evidence and preserving source position and local text-image relations in the prompt.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_data": {
+      "status": "accepted",
+      "value": "HAM-Bench, a benchmark containing four subsets (Wukong, Wiki, arXiv, and Recipe) representing game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+      "paper_quote": "We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+      "drafts": [
+        {
+          "value": "HAM-Bench, a benchmark containing four subsets (Wukong, Wiki, arXiv, and Recipe) representing game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+          "paper_quote": "We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "HAM-Bench includes Wukong, Wiki, arXiv, and Recipe datasets covering game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+          "paper_quote": "We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_setup": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Downstream generation allows up to 15 retrieved text units and 10 images, using BGE-M3 as the shared embedding backbone and evaluating across multiple backbones.",
+          "paper_quote": "For downstream generation, each method is allowed to use up to 15 retrieved text units and 10 images.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Experiments use HAM-Bench datasets and compare HAM-RAG against LLM-Based, MLLM-Based, and Rule-Based baselines under the same retrieval-and-generation settings.",
+          "paper_quote": "All methods are evaluated under the same retrieval-and-generation setting to isolate the effect of document hierarchy.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "contains shallower hierarchies and fewer images. Together,\nthey cover scientific, procedural, and web documents.\n\n5. EXPERIMENTS\n5.1 Experimental Setup\n5.1.1 Compared Methods\nWe adopt and reimplement the three baseline paradigms\nused in MRAMG-Bench—LLM-Based, MLLM-Based, and\nRule-Based—because MRAMG-Bench shares our goal of\nretrieval-augmented interleaved text-image generation (Yu\net al., 2025a). In contrast, related systems such as VisRAG,\nWiki-LLaVA, and M3DocRAG primarily target retrieval or\ndocument QA rather than interleaved text-image answer\ngeneration, making them not directly comparable under our\ngeneration metrics. All methods are evaluated under the same\nretrieval-and-generation setting to isolate the effect of document\nhierarchy.\n• HAM-RAG. Our proposed hierarchy-aware framework. It\nenriches both text and image units with structural context\nderived from document hierarchy before retrieval, so that\nretrieved evidence better preserves the source document’s\ncontextual organization and local text-image associations.\n• LLM-Based.\nA text-only generation paradigm that\nrepresents images through captions and surrounding textual\ndescriptions. The generator receives retrieved text together\nwith image textual proxies, but does not directly process\nvisual inputs.\n• MLLM-Based. A multimodal generation paradigm that\ndirectly feeds retrieved texts and selected images into an\nMLLM. Since MLLMs are constrained by the number of\ninput images, a CLIP-based filtering module is used to retain\nthe most query-relevant images before generation.\n• Rule-Based. A post-hoc image insertion paradigm. It first\ngenerates a pure textual answer and then inserts images\nby matching candidate images with answer sentences using\nlexical and semantic similarity.\nFor each paradigm, we instantiate the generation module\nwith multiple backbone models when applicable, including\nGPT-5, Gemini-2.5, and Qwen2.5, among others. This allows\nus to examine whether the effect of hierarchy-aware modeling\nremains consistent across different model families.\n\n5.1.2 Implementation and Generation Settings\nAll methods use the same retrieval and generation budget.\nWe use BGE-M3 as the shared embedding backbone for initial\nretrieval, so that the comparison focuses on how evidence units\nare represented before indexing rather than on differences in\nretrieval encoders. The baselines encode evidence in a flat\nmanner, whereas HAM-RAG augments each text or image\nunit with hierarchy-aware contextual signals from the source\ndocument. For hybrid retrieval, dense and sparse scores are\ncombined with weights 0.7 and 0.3, respectively. Remote\ngenerators are called through the same OpenAI-compatible\n\nYes\nNo\nNo\nYes\n\ninterface with temperature 0.2, streaming disabled, and a\nmaximum generation length of 4,000 tokens.\nFor downstream generation, each method is allowed to use\nup to 15 retrieved text units and 10 images. This budget balances\nevidence coverage and inference feasibility: some questions\nrequire multiple text units to recover sufficient context, while\nimage-intensive questions require several visual references to\nproduce complete interleaved answers. Due to the relatively\nlarge scale and higher inference cost of the Recipe subset, we\nrandomly sample 500 QA pairs from this subset for evaluation\nusing seed 36, while keeping the same retrieval-and-generation\nsettings as the other subsets.\nInvalid generations are counted as failures, retained in\nthe evaluation, and assigned zero scores on the corresponding\nautomatic metrics, so the final results reflect both answer quality\nand operational robustness.\n\n5.1.3 Evaluation Metrics\nWe evaluate both retrieval quality and multimodal\ngeneration quality. All methods are evaluated with the same\nprompts, scripts, and retained failed-case policy.\nFor retrieval evaluation, we separately assess textual\nevidence coverage and visual evidence coverage. For text\nretrieval, we report Text Context Recall@15 (TCR@15), an\nLLM-based set-level metric that measures whether the top-15\nretrieved text chunks collectively provide sufficient evidence\nfor answering the query. For image retrieval, we report Image\nRecall (IR), which measures whether the reference images\nneeded by the answer are covered by the retained image set.\nFor generation evaluation, the main table focuses on the\nmetrics that directly reflect interleaved multimodal answer\nfidelity: image grounding, local text-image alignment, and\noverall answer quality. We use Image F1 to measure whether\nthe generated answer selects the correct supporting images.\nTo further evaluate image placement without introducing\nan additional threshold or human annotation, we define\nImage Context BERTScore (Img-CBS), a placement-sensitive\ncontinuous metric that applies BERTScore (Zhang et al.,\n2020) to compare the text surrounding each correctly selected\nimage in the generated answer with the corresponding local\ncontext in the reference answer. Unlike Image F1, which only\nevaluates image selection, Img-CBS rewards a meth"
+    },
+    "chk_primary_result": {
+      "status": "accepted",
+      "value": "HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline across multiple backbones.",
+      "paper_quote": "Across multiple backbones, HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline.",
+      "drafts": [
+        {
+          "value": "HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline across multiple backbones.",
+          "paper_quote": "Across multiple backbones, HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline.",
+          "paper_quote": "Across multiple backbones, HAM-RAG improves the main multimodal average by 17.3% over the strongest non-hierarchical baseline.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_secondary_result": {
+      "status": "accepted",
+      "value": "On the Wukong subset, HAM-RAG improves the Img-CBS metric by 24.2% over the strongest non-hierarchical baseline.",
+      "paper_quote": "On Wukong, HAM-RAG improves Img-CBS by 24.2% over the strongest non-hierarchical baseline, demonstrating substantially better local text-image alignment.",
+      "drafts": [
+        {
+          "value": "On the Wukong subset, HAM-RAG improves the Img-CBS metric by 24.2% over the strongest non-hierarchical baseline.",
+          "paper_quote": "On Wukong, HAM-RAG improves Img-CBS by 24.2% over the strongest non-hierarchical baseline, demonstrating substantially better local text-image alignment.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "On Wukong, HAM-RAG improves Img-CBS by 24.2% over the strongest non-hierarchical baseline.",
+          "paper_quote": "On Wukong, HAM-RAG improves Img-CBS by 24.2% over the strongest non-hierarchical baseline, demonstrating substantially better local text-image alignment.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_baseline": {
+      "status": "accepted",
+      "value": "Compared against three baseline paradigms from MRAMG-Bench: LLM-Based, MLLM-Based, and Rule-Based.",
+      "paper_quote": "We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based—because MRAMG-Bench shares our goal of retrieval-augmented interleaved text-image generation (Yu et al., 2025a).",
+      "drafts": [
+        {
+          "value": "Compared against three baseline paradigms from MRAMG-Bench: LLM-Based, MLLM-Based, and Rule-Based.",
+          "paper_quote": "We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based—because MRAMG-Bench shares our goal of retrieval-augmented interleaved text-image generation (Yu et al., 2025a).",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "HAM-RAG is compared against LLM-Based, MLLM-Based, and Rule-Based baselines.",
+          "paper_quote": "We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based—because MRAMG-Bench shares our goal of retrieval-augmented interleaved text-image generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_conclusion": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Document hierarchy is a critical grounding signal for achieving faithful image selection, placement, and local text-image alignment in multimodal RAG.",
+          "paper_quote": "The main experiments and ablation study together demonstrate that document hierarchy is a key grounding signal for faithful image selection, placement, and local text-image alignment.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Document hierarchy is a key grounding signal for coherent multimodal generation.",
+          "paper_quote": "Experiments across datasets and backbones show consistent gains in image grounding, local text-image alignment, and holistic answer quality, confirming document hierarchy as a key grounding signal for coherent multimodal generation.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "arXiv:2608.14032v1 [cs.IR] 14 Aug 2026\n\nXiangyu Liu\nThe Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China\nTel: +86 18866254321, Email: t330034034@mail.bnbu.edu.cn\nWenbin Li\nASCETEX INTERNATIONAL LIMITED, Hong Kong, China\nTel: +86 15021995769, Email: arvinlee@ascetex.com\nBoo-Ho Yang\nMOVENSYS Inc., Seongnam-si, Republic of Korea\nTel: +86 18129872007, Email: byang@movensys.com\nRav Lawana\nSchneider Electric, Shanghai, China\nTel: +86 18616886388, Email: rav.lawana@se.com\nZiyue Li\nTechnical University of Munich, Munich, Germany\nTel: +49 17679780820, Email: ziyue.li@tum.de\nWei Zeng\nThe Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China\nTel: +86 18823423978, Email: weizeng@hkust-gz.edu.cn\nFugee Tsung†\nThe Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China\nThe Hong Kong University of Science and Technology, Hong Kong SAR, China\nTel: +86 14714336811, Email: season@hkust-gz.edu.cn\nAbstract. Existing multimodal RAG methods often flatten structured documents into isolated text and image\nunits, weakening the source organization and local text-image logic needed for faithful evidence selection and\nplacement. We propose HAM-RAG, a Hierarchy-Aware Multimodal RAG framework for structure-faithful\ninterleaved generation. HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation,\ncontextualizing textual and visual evidence and preserving source position and local text-image relations in the\nprompt. We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs,\nweb pages, scientific papers, and step-wise recipe documents. Across multiple backbones, HAM-RAG improves\nthe main multimodal average by 17.3% over the strongest non-hierarchical baseline. On Wukong, HAM-RAG\nimproves Img-CBS by 24.2% over the strongest non-hierarchical baseline, demonstrating substantially better\nlocal text-image alignment. The main experiments and ablation study together demonstrate that document\nhierarchy is a key grounding signal for faithful image selection, placement, and local text-image alignment.\nThese findings highlight the value of hierarchy-aware grounding for reliable multimodal assistants that generate\n\n* These authors contributed equally. †: Corresponding Author.\n\nmuch lighter text-first generation and post-hoc image insertion\nprocess rather than generating fully grounded interleaved\nmultimodal answers. Macro-averaged across the four subsets\nunder the GPT-4o pricing model, HAM-RAG has an estimated\ncost of 3.578 cents per question, lower than LLM-Based\nand MLLM-Based but higher than Rule-Based. This pattern\nreflects the intended trade-off of structure-aware multimodal\nRAG: preserving document organization and local text-image\nevidence requires richer prompts, but yields stronger grounding\nand a very low failure rate.\n\n6. CONCLUSION\nThis paper studies faithful interleaved generation over\nstructured multimodal documents, where flat retrieval\nweakens dependencies among sections, local contexts,\nand visual evidence. HAM-RAG addresses this issue by\nincorporating multi-level document context into text and image\nrepresentations, preserving source organization and local\ntext-image relations across retrieval and generation. HAMBench further provides a unified benchmark across diverse\nstructured-document scenarios. Experiments across datasets\nand backbones show consistent gains in image grounding,\nlocal text-image alignment, and holistic answer quality,\nconfirming document hierarchy as a key grounding signal\nfor coherent multimodal generation. These findings support\nreliable assistants for industrial SOPs, maintenance guides, and\noperational manuals, where answers must remain faithful to\nprocedural structure and local text-image evidence.\n\nREFERENCES\nBurns, A., Srinivasan, K., Ainslie, J., Brown, G., Plummer,\nB. A., Saenko, K., Ni, J., and Guo, M. (2023) WikiWeb2M:\nA page-level multimodal wikipedia dataset. arXiv preprint\narXiv:2305.05432.\nCaffagni, D., Cocchi, F., Moratelli, N., Sarto, S., Cornia,\nM., Baraldi, L., and Cucchiara, R. (2024) Wiki-LLaVA:\nHierarchical retrieval-augmented generation for multimodal\nLLMs. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR)\nWorkshops, pages 1818–1826.\nChang, Y., Narang, M., Suzuki, H., Cao, G., Gao, J.,\nand Bisk, Y. (2022) WebQA: Multihop and multimodal\nQA. In Proceedings of the IEEE/CVF Conference on\nComputer Vision and Pattern Recognition (CVPR), pages\n16495–16504, New Orleans, LA, USA.\nChen, W., Hu, H., Chen, X., Verga, P., and Cohen, W.\n(2022) MuRAG: Multimodal retrieval-augmented generator\nfor open question answering over images and text. In\nProceedings of the 2022 Conference on Empirical Methods\nin Natural Language Processing, pages 5558–5570, Abu\nDhabi, United Arab Emirates.\nCho, J., Mahata, D., Irsoy, O., He, Y., and Bansal, M. (2025)\nM3DocVQA: Multi-modal multi-page multi-document"
+    },
+    "chk_limitation": {
+      "status": "uncertain",
+      "why": "one draft says the item does not apply",
+      "drafts": [
+        {
+          "value": "Preserving document organization and local text-image evidence requires richer prompts, representing a trade-off in prompt complexity.",
+          "paper_quote": "This pattern reflects the intended trade-off of structure-aware multimodal RAG: preserving document organization and local text-image evidence requires richer prompts, but yields stronger grounding and a very low failure rate.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": null,
+          "paper_quote": null,
+          "reason": "The paper does not explicitly discuss limitations or implications.",
+          "quote_found": false,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "5.4 Robustness and Cost\nAcross 57,123 main-experiment generation runs, the four\nevaluated frameworks produced only 38 failures, corresponding\nto a failure rate of approximately 0.067%. Under the same\nevaluation setting, HAM-RAG produced only 2 failures, fewer\nthan LLM-Based (29) and MLLM-Based (7), with both failures\noccurring on the arXiv subset where long section context\nand dense figures make prompt construction more difficult.\nThe Rule-Based pipeline produced no failures, but it uses a\n\nmuch lighter text-first generation and post-hoc image insertion\nprocess rather than generating fully grounded interleaved\nmultimodal answers. Macro-averaged across the four subsets\nunder the GPT-4o pricing model, HAM-RAG has an estimated\ncost of 3.578 cents per question, lower than LLM-Based\nand MLLM-Based but higher than Rule-Based. This pattern\nreflects the intended trade-off of structure-aware multimodal\nRAG: preserving document organization and local text-image\nevidence requires richer prompts, but yields stronger grounding\nand a very low failure rate.\n\n6. CONCLUSION\nThis paper studies faithful interleaved generation over\nstructured multimodal documents, where flat retrieval\nweakens dependencies among sections, local contexts,\nand visual evidence. HAM-RAG addresses this issue by\nincorporating multi-level document context into text and image\nrepresentations, preserving source organization and local\ntext-image relations across retrieval and generation. HAMBench further provides a unified benchmark across diverse\nstructured-document scenarios. Experiments across datasets\nand backbones show consistent gains in image grounding,\nlocal text-image alignment, and holistic answer quality,\nconfirming document hierarchy as a key grounding signal\nfor coherent multimodal generation. These findings support\nreliable assistants for industrial SOPs, maintenance guides, and\noperational manuals, where answers must remain faithful to\nprocedural structure and local text-image evidence."
+    }
+  }
+}

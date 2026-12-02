@@ -1,0 +1,49 @@
+{
+  "model": "gemini-3.5-flash",
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "error": null,
+  "tokens_in": 18984,
+  "tokens_out": 5303,
+  "parsed": {
+    "summary": "This paper introduces PixelDiT2, an end-to-end pixel-space diffusion model that decouples representation learning from pixel generation. By using a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, PixelDiT2 achieves state-of-the-art pixel-space generation performance. On ImageNet, it achieves FIDs of 1.46 at 256x256 and 1.48 at 512x512, outperforming previous pixel-space baselines with faster convergence.",
+    "items": {
+      "chk_problem": {
+        "value": "Pixel-space diffusion models suffer from slow convergence and lag behind latent-space models in final image quality due to the lack of an explicit representation prior.",
+        "paper_quote": "Recent advances in pixel-space diffusion models have narrowed the image quality gap with latent-space diffusion, but still converge more slowly and lag behind in final image quality."
+      },
+      "chk_method": {
+        "value": "PixelDiT2, an end-to-end pixel-space diffusion model that uses representation grounding with a frozen pretrained vision foundation model and a timestep-conditioned projection network to guide the pixel diffusion transformer.",
+        "paper_quote": "To address this problem, we propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck."
+      },
+      "chk_data": {
+        "value": "Class-conditional ImageNet dataset at 256x256 and 512x512 resolutions.",
+        "paper_quote": "We evaluate PixelDiT2 on class-conditional ImageNet generation at 256×256 resolution and 512×512 resolution."
+      },
+      "chk_setup": {
+        "value": "Training with AdamW optimizer, constant learning rate of 2x10^-4, global batch size of 1024, and Heun ODE solver with 50 steps for inference.",
+        "paper_quote": "We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision."
+      },
+      "chk_primary_result": {
+        "value": "An FID of 1.46 on ImageNet-256x256 after 600 epochs, and an FID of 1.48 on ImageNet-512x512 after 680 epochs.",
+        "paper_quote": "On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs."
+      },
+      "chk_secondary_result": {
+        "value": "Under delayed grounding dropout, PixelDiT2-H/16 achieves an FID of 1.48 on ImageNet-256x256 at 480 epochs.",
+        "paper_quote": "Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters)."
+      },
+      "chk_baseline": {
+        "value": "Compared against state-of-the-art pixel-space and latent-space diffusion models, including PixelDiT, JiT, and DiT.",
+        "paper_quote": "Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latent-space diffusion baselines."
+      },
+      "chk_conclusion": {
+        "value": "Representation grounding using a frozen pretrained encoder improves both convergence and final image quality in pixel-space diffusion models.",
+        "paper_quote": "Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment."
+      },
+      "chk_limitation": {
+        "value": "PixelDiT2 does not fully close the performance gap to the best latent baselines and adds extra inference cost by running a frozen encoder.",
+        "paper_quote": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"summary\": \"This paper introduces PixelDiT2, an end-to-end pixel-space diffusion model that decouples representation learning from pixel generation. By using a frozen pretrained vision foundation model to provide explicit per-patch representation guidance throughout denoising, PixelDiT2 achieves state-of-the-art pixel-space generation performance. On ImageNet, it achieves FIDs of 1.46 at 256x256 and 1.48 at 512x512, outperforming previous pixel-space baselines with faster convergence.\",\n  \"items\": {\n    \"chk_problem\": {\n      \"value\": \"Pixel-space diffusion models suffer from slow convergence and lag behind latent-space models in final image quality due to the lack of an explicit representation prior.\",\n      \"paper_quote\": \"Recent advances in pixel-space diffusion models have narrowed the image quality gap with latent-space diffusion, but still converge more slowly and lag behind in final image quality.\"\n    },\n    \"chk_method\": {\n      \"value\": \"PixelDiT2, an end-to-end pixel-space diffusion model that uses representation grounding with a frozen pretrained vision foundation model and a timestep-conditioned projection network to guide the pixel diffusion transformer.\",\n      \"paper_quote\": \"To address this problem, we propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.\"\n    },\n    \"chk_data\": {\n      \"value\": \"Class-conditional ImageNet dataset at 256x256 and 512x512 resolutions.\",\n      \"paper_quote\": \"We evaluate PixelDiT2 on class-conditional ImageNet generation at 256×256 resolution and 512×512 resolution.\"\n    },\n    \"chk_setup\": {\n      \"value\": \"Training with AdamW optimizer, constant learning rate of 2x10^-4, global batch size of 1024, and Heun ODE solver with 50 steps for inference.\",\n      \"paper_quote\": \"We use AdamW with constant learning rate 2×10−4 after a 5-epoch linear warmup, no weight decay, global batch 1024, EMA decay 0.9999, gradient clip 1.0, and bf16 precision.\"\n    },\n    \"chk_primary_result\": {\n      \"value\": \"An FID of 1.46 on ImageNet-256x256 after 600 epochs, and an FID of 1.48 on ImageNet-512x512 after 680 epochs.\",\n      \"paper_quote\": \"On ImageNet-256×256, PixelDiT2 achieves an FID of 1.46 after 600 epochs; at 512×512 resolution, PixelDiT2 achieves an FID of 1.48 after 680 epochs.\"\n    },\n    \"chk_secondary_result\": {\n      \"value\": \"Under delayed grounding dropout, PixelDiT2-H/16 achieves an FID of 1.48 on ImageNet-256x256 at 480 epochs.\",\n      \"paper_quote\": \"Separately, under delayed grounding dropout, PixelDiT2-H/16 reaches FID 1.48 at earlier 480 epochs: it improves on PixelDiT-XL [48] (1.61 at 320 epochs) and JiT-G/16 [23] (1.82 at 600 epochs and roughly 2B parameters).\"\n    },\n    \"chk_baseline\": {\n      \"value\": \"Compared against state-of-the-art pixel-space and latent-space diffusion models, including PixelDiT, JiT, and DiT.\",\n      \"paper_quote\": \"Tab. 2 compares PixelDiT2 against the strongest reported pixel- and latent-space diffusion baselines.\"\n    },\n    \"chk_conclusion\": {\n      \"value\": \"Representation grounding using a frozen pretrained encoder improves both convergence and final image quality in pixel-space diffusion models.\",\n      \"paper_quote\": \"Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment.\"\n    },\n    \"chk_limitation\": {\n      \"value\": \"PixelDiT2 does not fully close the performance gap to the best latent baselines and adds extra inference cost by running a frozen encoder.\",\n      \"paper_quote\": \"Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.\"\n    }\n  }\n}\n```"
+}

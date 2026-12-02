@@ -1,0 +1,44 @@
+{
+  "data": {
+    "verdicts": [
+      {
+        "id": 1,
+        "label": "needs_paper",
+        "paper_evidence": "",
+        "reason": "The reference sheet does not mention removing utilization-proxy features or their impact on discrimination."
+      },
+      {
+        "id": 2,
+        "label": "needs_paper",
+        "paper_evidence": "",
+        "reason": "The reference sheet does not specify whether the model uses only labs already ordered in routine primary care."
+      },
+      {
+        "id": 3,
+        "label": "needs_paper",
+        "paper_evidence": "",
+        "reason": "The reference sheet does not discuss missingness or informative observation in EHR data for cases."
+      },
+      {
+        "id": 4,
+        "label": "supported",
+        "paper_evidence": "LightGBM models incorporating trajectory features achieved an AUROC of 0.797 and an AUPRC of 0.380, significantly outperforming static baseline summaries.",
+        "reason": "The reference sheet explicitly states the trajectory model achieved an AUPRC of 0.380, which is a 25% relative improvement over the baseline AUPRC of 0.304."
+      },
+      {
+        "id": 5,
+        "label": "needs_paper",
+        "paper_evidence": "",
+        "reason": "The reference sheet does not mention a dashed line or a prevalence of 11.1%."
+      }
+    ]
+  },
+  "raw": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": 1,\n      \"label\": \"needs_paper\",\n      \"paper_evidence\": \"\",\n      \"reason\": \"The reference sheet does not mention removing utilization-proxy features or their impact on discrimination.\"\n    },\n    {\n      \"id\": 2,\n      \"label\": \"needs_paper\",\n      \"paper_evidence\": \"\",\n      \"reason\": \"The reference sheet does not specify whether the model uses only labs already ordered in routine primary care.\"\n    },\n    {\n      \"id\": 3,\n      \"label\": \"needs_paper\",\n      \"paper_evidence\": \"\",\n      \"reason\": \"The reference sheet does not discuss missingness or informative observation in EHR data for cases.\"\n    },\n    {\n      \"id\": 4,\n      \"label\": \"supported\",\n      \"paper_evidence\": \"LightGBM models incorporating trajectory features achieved an AUROC of 0.797 and an AUPRC of 0.380, significantly outperforming static baseline summaries.\",\n      \"reason\": \"The reference sheet explicitly states the trajectory model achieved an AUPRC of 0.380, which is a 25% relative improvement over the baseline AUPRC of 0.304.\"\n    },\n    {\n      \"id\": 5,\n      \"label\": \"needs_paper\",\n      \"paper_evidence\": \"\",\n      \"reason\": \"The reference sheet does not mention a dashed line or a prevalence of 11.1%.\"\n    }\n  ]\n}\n```",
+  "latency": 2.4390017986297607,
+  "tokens_in": 993,
+  "tokens_out": 319,
+  "error": null,
+  "tokens_cached": 0,
+  "identity": "8f86bcd3acb4addd0e0831474b42020306e1e9c24aa05444efd423308a68bbc7",
+  "prompt": "Check these atomic poster claims against ONLY this reference sheet.\nThe sheet is incomplete. Absence from it is NOT evidence that a claim is false.\nFor each id return supported ONLY if the sheet explicitly supports every part,\nincluding subject, metric, units, numbers, uncertainty, comparator and setting.\nUncertain items and their drafts are not settled evidence. Otherwise return\nneeds_paper, including every possible contradiction or unsupported assertion.\nFor supported give an exact reference quotation in paper_evidence and a short\nreason. For needs_paper leave paper_evidence empty. Preserve ids and do not\ncombine claims. No outside knowledge. Return one verdict per id as JSON:\n{\"verdicts\": [{\"id\": 1, \"label\": \"supported|needs_paper\",\n\"paper_evidence\": \"exact quotation or empty\", \"reason\": \"brief explanation\"}]}\n\nREFERENCE SHEET:\n{\"summary\": \"This paper investigates whether temporal trajectories of routine biomarkers can predict pre-clinical functional mobility decline in older adults. Using data from 297,861 participants in the All of Us Research Program, the authors engineered trajectory features for twelve biomarkers and trained machine learning models. The LightGBM model incorporating trajectories achieved an AUROC of 0.797, significantly outperforming static baseline summaries and maintaining predictive signal up to 12 months before diagnosis.\", \"items\": {\"chk_problem\": {\"status\": \"accepted\", \"value\": \"Predicting pre-clinical functional mobility decline in older adults using longitudinal trajectories of routine biomarkers before observable impairment or falls occur.\"}, \"chk_method\": {\"status\": \"accepted\", \"value\": \"Feature engineering of longitudinal trajectory descriptors (mean, standard deviation, delta, count, linear slope) from twelve routine biomarkers, modeled using LightGBM and other machine learning algorithms.\"}, \"chk_data\": {\"status\": \"accepted\", \"value\": \"A cohort of 297,861 participants (including 33,088 cases of mobility decline) from the All of Us Research Program Controlled Tier Dataset version 8.\"}, \"chk_setup\": {\"status\": \"accepted\", \"value\": \"Five-fold stratified cross-validation with out-of-fold predictions evaluated using AUROC and AUPRC, comparing four machine learning algorithms (logistic regression, random forest, XGBoost, LightGBM).\"}, \"chk_primary_result\": {\"status\": \"accepted\", \"value\": \"LightGBM models incorporating trajectory features achieved an AUROC of 0.797 and an AUPRC of 0.380, significantly outperforming static baseline summaries.\"}, \"chk_secondary_result\": {\"status\": \"accepted\", \"value\": \"A prediction horizon analysis demonstrated sustained prediction of mobility decline 3 to 12 months before onset, with AUROCs ranging from 0.768 to 0.740.\"}, \"chk_conclusion\": {\"status\": \"accepted\", \"value\": \"Longitudinal trajectory features of routine biomarkers significantly improve the prediction of functional mobility decline, serving as a passive, zero-burden digital biomarker for early detection.\"}}}\n\nCLAIMS:\n1. Removing utilization-proxy features preserved 99% of discrimination.\n2. The model uses only labs already ordered in routine primary care.\n3. Cases show consistently lower missingness, consistent with informative observation in EHR data.\n4. The trajectory model (AP = 0.380) achieves 25% relative improvement over baseline (AP = 0.304).\n5. Dashed line represents 11.1% prevalence.\n"
+}

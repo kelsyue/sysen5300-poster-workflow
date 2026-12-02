@@ -1,0 +1,202 @@
+{
+  "paper_id": "P23",
+  "created_at": "2026-12-02T05:04:37+00:00",
+  "models": [
+    "gemini-3.5-flash",
+    "openai.gpt-4o"
+  ],
+  "reference_prompt_sha256": "a63f2a103bd381061f0d6560fdaf2e1bd28c503af09ee38a529d0648f4594fd3",
+  "paper_text_sha256": "f9485816d45fe70a351917ad1ff4ff8e1383de2b80be70e20b63b371febcafc7",
+  "summary": "This paper introduces Color-Adaptive Low-Light Enhancement (CALE), which integrates Box-Cox Intensity Adaptation (BIA) with a structure-conditioned rectified flow (SR-RF) network to learn image-conditioned intensity coordinates for restoration. The proposed method jointly optimizes the coordinate mapping and the restoration network, allowing the reconstruction objective to shape the intensity response. CALE achieves competitive performance on paired benchmarks and unseen datasets, demonstrating improved recovery of colors, contrast, and details.",
+  "items": {
+    "chk_problem": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Difficulty in recovering small brightness differences in dark regions during low-light image enhancement, which depends on the intensity mapping coordinates.",
+          "paper_quote": "Small brightness differences in dark regions are difficult to recover, and their spacing in the coordinates used for restoration depends on the intensity mapping.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Low-light image enhancement must recover exposure while retaining scene colors, structural boundaries, and faint texture.",
+          "paper_quote": "Low-light image enhancement must recover exposure while retaining scene colors, structural boundaries, and faint texture.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "1\n\nSmall brightness differences in dark regions are difficult\nto recover, and their spacing in the coordinates used\nfor restoration depends on the intensity mapping. A\nglobally learned Box–Cox exponent controls the full response, coupling different brightness intervals and applying the same mapping to every image. We propose ColorAdaptive Low-Light Enhancement (CALE), which combines an image-conditioned intensity representation with\nstructure-conditioned rectified flow (SR-RF). The representation, Box–Cox Intensity Adaptation (BIA), refines a normalized Box–Cox transform using a monotone piecewiselinear curve. Compact statistics of the low-light observation determine the output widths of brightness intervals, allowing the response to vary across images. Positive, normalized slopes preserve intensity order and endpoints and\ngive the intensity mapping an analytic inverse. Combined\nwith polar chromaticity, BIA defines the coordinates for the\nSR-RF network. The mapping and restoration network are\ntrained jointly so that the reconstruction objective shapes\nthe intensity response. Experiments on paired benchmarks\nand unseen datasets show competitive restoration performance across diverse low-light scenes, with qualitative\ncomparisons illustrating the recovery of scene colors, contrast, and detail. Coordinate ablations separate the effects\nof interval flexibility and input conditioning, while Full and\nTiny models offer quality–computation trade-offs.\n\n1\n\ndifficulties through decomposition, conditioning, and image priors. Each approach also relies on a representation\nin which predictions are formed and errors are measured.\nSmall differences in dark regions occupy narrow intervals of\nraw intensity, and changing the representation changes how\nthese differences enter the learning problem. We therefore\nfocus on the coordinates used to learn image restoration.\nHVI provides a useful starting point by representing hue\nthrough polar chromaticity alongside an intensity axis [37].\nIn the original-intensity reference used here, that axis is the\nmaximum RGB channel. Consider two pixel pairs with the\nsame small difference in this raw intensity, one in a shadow\nand the other in a highlight. They have equal separation\nalong a linear intensity axis. A nonlinear response can give\nthe shadow pair a larger separation, changing the numerical\nspacing of the restoration targets in that range. Its inverse\ndetermines how a prediction error in transformed intensity\ntranslates into decoded intensity. The forward and inverse\n\n1. Introduction\nLow-light image enhancement must recover exposure while\nretaining scene colors, structural boundaries, and faint texture. Brightening can reveal noise and color errors, while\naggressive smoothing can remove detail along with those\ndegradations. Retinex-based networks [33, 35, 42], Transformers guided by illumination or signal-to-noise ratio\n[2, 36], and generative restoration [10, 11, 30] address these\n* Corresponding author.\n\n1"
+    },
+    "chk_method": {
+      "status": "accepted",
+      "value": "Color-Adaptive Low-Light Enhancement (CALE), combining Box-Cox Intensity Adaptation (BIA) with a structure-conditioned rectified flow (SR-RF) network.",
+      "paper_quote": "We propose Color-Adaptive Low-Light Enhancement (CALE), which combines an image-conditioned intensity representation with structure-conditioned rectified flow (SR-RF).",
+      "drafts": [
+        {
+          "value": "Color-Adaptive Low-Light Enhancement (CALE), combining Box-Cox Intensity Adaptation (BIA) with a structure-conditioned rectified flow (SR-RF) network.",
+          "paper_quote": "We propose Color-Adaptive Low-Light Enhancement (CALE), which combines an image-conditioned intensity representation with structure-conditioned rectified flow (SR-RF).",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "CALE combines BIA with SR-RF, jointly learning the coordinates and network through flow matching and reconstruction.",
+          "paper_quote": "CALE combines BIA with SR-RF, jointly learning the coordinates and network through flow matching and reconstruction.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_data": {
+      "status": "accepted",
+      "value": "Paired low-light benchmarks LOL-v1 and LOL-v2 (Real and Synthetic splits), and unseen datasets DICM and LIME.",
+      "paper_quote": "We evaluate on LOL-v1 and the Real and Synthetic splits of LOL-v2 [33, 39], and assess cross-dataset generalization on DICM and LIME.",
+      "drafts": [
+        {
+          "value": "Paired low-light benchmarks LOL-v1 and LOL-v2 (Real and Synthetic splits), and unseen datasets DICM and LIME.",
+          "paper_quote": "We evaluate on LOL-v1 and the Real and Synthetic splits of LOL-v2 [33, 39], and assess cross-dataset generalization on DICM and LIME.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "LOL-v1, LOL-v2 Real and Synthetic splits, DICM, and LIME datasets.",
+          "paper_quote": "We evaluate on LOL-v1 and the Real and Synthetic splits of LOL-v2 [33, 39], and assess cross-dataset generalization on DICM and LIME.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_setup": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Training coordinate models from scratch for 1500 epochs using the Adam optimizer on 256 x 256 image crops.",
+          "paper_quote": "We train the coordinate models from scratch for 1500 epochs with Adam [16] on 256 × 256 crops.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Training for 1500 epochs with Adam on 256x256 crops; inference uses Euler integration with adjustable steps.",
+          "paper_quote": "We train the coordinate models from scratch for 1500 epochs with Adam [16] on 256 × 256 crops. Starting from x(0) = z, Euler integration gives x(n+1) = x(n) + 1/N uθ (x(n), n/N | c).",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "The step count N can be adjusted without retraining. We\ncache the condition pyramid, pooled condition, and crossattention keys and values, while updating state queries and\ntime-dependent modulation at each step.\nAn optional Tiny backbone retains condition width 64\nand narrows the velocity branch to width 48 with 192dimensional DiT blocks, using 1 × 1 projections to match\nfeature widths. Tiny uses the same color transform and\nrandom-time objective as Full.\n\n4. Experiments\n4.1. Evaluation protocol\nWe evaluate on LOL-v1 and the Real and Synthetic splits\nof LOL-v2 [33, 39], and assess cross-dataset generalization\non DICM and LIME. PSNR, SSIM, and LPIPS [31, 41]\nare computed at native resolution against the corresponding reference images. We also report CLIP-IQA [27] on\nthe raw RGB outputs. In Table 1, CALE uses four Euler\nsteps. LOL-v1 full-reference scores use GT-mean alignment, while LOL-v2 uses raw outputs.\nLOL-v1 has 485 training and 15 test pairs. The Real\nand Synthetic splits of LOL-v2 have 689/100 and 900/100\npairs, respectively. We train the coordinate models from\nscratch for 1500 epochs with Adam [16] on 256 × 256\ncrops. Matched comparisons use the Full backbone, the\nsame training recipe, FP32 and disabled TF32.\nWe report the step count for each experiment. Coordinate ablations use the same N = 4 across variants, while\nthe quality–efficiency comparison uses N = 1 without endpoint fine-tuning. PSNR, SSIM and LPIPS for the coordinate study average three inference-noise realizations. Noreference image quality metrics are computed on the raw\nRGB predictions.\n\nF a = F + γ1 ⊙ SA(M1 (F )),\nF b = F a + γ2 ⊙ CA(M2 (F a ), C),"
+    },
+    "chk_primary_result": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "On the LOL-v2 Synthetic dataset, CALE achieves a PSNR of 26.45 dB in four steps.",
+          "paper_quote": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB for Retinexformer and 25.80 dB for InterLight.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "On LOL-v2 Synthetic, CALE achieves 26.45 dB PSNR, 0.941 SSIM, and 0.042 LPIPS in four steps.",
+          "paper_quote": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB for Retinexformer and 25.80 dB for InterLight.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "tone and purple ribbons, maintains contrast on the wooded\nhillside, and restores sky and water colors close to the reference. The mountain-road scene further illustrates exposure\nrecovery under overcast light. Figure 4 extends the comparison to more severely underexposed indoor and outdoor\ninputs across the three datasets. These visual differences\ncomplement the LPIPS results, particularly in color fidelity\nand structural detail.\n\nOn Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB\nfor Retinexformer and 25.80 dB for InterLight. On Real,\nCALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096. Its\nReal PSNR and SSIM do not lead this comparison. Across\nall three paired datasets, CALE achieves the lowest LPIPS\namong the compared methods, indicating close similarity\nto the reference images in the learned perceptual feature\nspace. CALE also gives the highest CLIP-IQA on LOL-v1\nand Synthetic.\nFigure 3 shows how CALE recovers the poster’s paper\n\nGeneralization to unseen datasets. We apply the model\ntrained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures [4, 15, 21, 22,\n6"
+    },
+    "chk_secondary_result": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Conditioning the intensity mapping predictor on the image descriptor improves PSNR by 0.379 dB over the shared curve variant.",
+          "paper_quote": "Conditioning the same predictor on the image descriptor raises PSNR by a further 0.379 dB.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "CALE achieves the lowest LPIPS across all three paired datasets, indicating close similarity to reference images.",
+          "paper_quote": "Across all three paired datasets, CALE achieves the lowest LPIPS among the compared methods, indicating close similarity to the reference images in the learned perceptual feature space.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "tone and purple ribbons, maintains contrast on the wooded\nhillside, and restores sky and water colors close to the reference. The mountain-road scene further illustrates exposure\nrecovery under overcast light. Figure 4 extends the comparison to more severely underexposed indoor and outdoor\ninputs across the three datasets. These visual differences\ncomplement the LPIPS results, particularly in color fidelity\nand structural detail.\n\nOn Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB\nfor Retinexformer and 25.80 dB for InterLight. On Real,\nCALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096. Its\nReal PSNR and SSIM do not lead this comparison. Across\nall three paired datasets, CALE achieves the lowest LPIPS\namong the compared methods, indicating close similarity\nto the reference images in the learned perceptual feature\nspace. CALE also gives the highest CLIP-IQA on LOL-v1\nand Synthetic.\nFigure 3 shows how CALE recovers the poster’s paper\n\nGeneralization to unseen datasets. We apply the model\ntrained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures [4, 15, 21, 22,\n6\n\nWe presented CALE, a low-light enhancement framework\nthat learns the intensity representation together with the\nSR-RF model. BIA extends the normalized Box–Cox response through image-conditioned allocation of brightnessinterval widths, while retaining monotonicity and an analytic intensity inverse. Evaluations on paired benchmarks\nand unseen datasets show competitive restoration quality,\nwith a perceptual similarity advantage on LOL-v2 Real as\nmeasured by LPIPS. Coordinate ablations distinguish the\ncontribution of interval flexibility from that of input conditioning, and the Full and Tiny variants offer different\nquality–computation trade-offs.\n\n4.3. Component ablations\nThe last three rows of Table 3 separate the effect of learning\ninterval widths from that of conditioning them on the image.\nThese three variants use the same SR-RF network and training recipe; the original-intensity HVI result is included as a\nseparate reference. Learning eight shared interval widths\nimproves PSNR, SSIM, and LPIPS over Box–Cox. Conditioning the same predictor on the image descriptor raises\nPSNR by a further 0.379 dB. BIA has the highest PSNR\nacross all four coordinates, while the shared curve has the\n\nLLM Usage Statement\nOpenAI GPT assisted with manuscript drafting, code implementation and debugging, visualization preparation, and\nLaTeX formatting.\n8"
+    },
+    "chk_baseline": {
+      "status": "uncertain",
+      "why": "drafts differ",
+      "drafts": [
+        {
+          "value": "Compared against low-light enhancement methods such as CIDNet, Retinexformer, and InterLight.",
+          "paper_quote": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB for Retinexformer and 25.80 dB for InterLight.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "Box–Cox baseline intensity mapping.",
+          "paper_quote": "The schematic color-space views show how BIA refines the Box–Cox baseline with an image-conditioned monotone curve.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "GT\n\nFigure 1. Learned intensity coordinates for restoration. The\nschematic color-space views show how BIA refines the Box–Cox\nbaseline with an image-conditioned monotone curve. Two Synthetic scenes show restoration with the same SR-RF network.\n\ndifficulties through decomposition, conditioning, and image priors. Each approach also relies on a representation\nin which predictions are formed and errors are measured.\nSmall differences in dark regions occupy narrow intervals of\nraw intensity, and changing the representation changes how\nthese differences enter the learning problem. We therefore\nfocus on the coordinates used to learn image restoration.\nHVI provides a useful starting point by representing hue\nthrough polar chromaticity alongside an intensity axis [37].\nIn the original-intensity reference used here, that axis is the\nmaximum RGB channel. Consider two pixel pairs with the\nsame small difference in this raw intensity, one in a shadow\nand the other in a highlight. They have equal separation\nalong a linear intensity axis. A nonlinear response can give\nthe shadow pair a larger separation, changing the numerical\nspacing of the restoration targets in that range. Its inverse\ndetermines how a prediction error in transformed intensity\ntranslates into decoded intensity. The forward and inverse\n\ntone and purple ribbons, maintains contrast on the wooded\nhillside, and restores sky and water colors close to the reference. The mountain-road scene further illustrates exposure\nrecovery under overcast light. Figure 4 extends the comparison to more severely underexposed indoor and outdoor\ninputs across the three datasets. These visual differences\ncomplement the LPIPS results, particularly in color fidelity\nand structural detail.\n\nOn Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB\nfor Retinexformer and 25.80 dB for InterLight. On Real,\nCALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096. Its\nReal PSNR and SSIM do not lead this comparison. Across\nall three paired datasets, CALE achieves the lowest LPIPS\namong the compared methods, indicating close similarity\nto the reference images in the learned perceptual feature\nspace. CALE also gives the highest CLIP-IQA on LOL-v1\nand Synthetic.\nFigure 3 shows how CALE recovers the poster’s paper\n\nGeneralization to unseen datasets. We apply the model\ntrained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures [4, 15, 21, 22,\n6"
+    },
+    "chk_conclusion": {
+      "status": "accepted",
+      "value": "CALE is a low-light enhancement framework that successfully learns intensity representations jointly with the SR-RF model.",
+      "paper_quote": "We presented CALE, a low-light enhancement framework that learns the intensity representation together with the SR-RF model.",
+      "drafts": [
+        {
+          "value": "CALE is a low-light enhancement framework that successfully learns intensity representations jointly with the SR-RF model.",
+          "paper_quote": "We presented CALE, a low-light enhancement framework that learns the intensity representation together with the SR-RF model.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": "CALE learns intensity representation and restoration jointly, achieving competitive quality and perceptual fidelity.",
+          "paper_quote": "We presented CALE, a low-light enhancement framework that learns the intensity representation together with the SR-RF model.",
+          "reason": "",
+          "quote_found": true,
+          "model": "openai.gpt-4o"
+        }
+      ]
+    },
+    "chk_limitation": {
+      "status": "uncertain",
+      "why": "one draft says the item does not apply",
+      "drafts": [
+        {
+          "value": "The PSNR and SSIM performance of CALE on the LOL-v2 Real dataset does not lead compared to other methods.",
+          "paper_quote": "Its Real PSNR and SSIM do not lead this comparison.",
+          "reason": "",
+          "quote_found": true,
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "value": null,
+          "paper_quote": null,
+          "reason": "The paper does not explicitly discuss limitations or implications.",
+          "quote_found": false,
+          "model": "openai.gpt-4o"
+        }
+      ],
+      "paper_excerpt": "tone and purple ribbons, maintains contrast on the wooded\nhillside, and restores sky and water colors close to the reference. The mountain-road scene further illustrates exposure\nrecovery under overcast light. Figure 4 extends the comparison to more severely underexposed indoor and outdoor\ninputs across the three datasets. These visual differences\ncomplement the LPIPS results, particularly in color fidelity\nand structural detail.\n\nOn Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet, 25.67 dB\nfor Retinexformer and 25.80 dB for InterLight. On Real,\nCALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096. Its\nReal PSNR and SSIM do not lead this comparison. Across\nall three paired datasets, CALE achieves the lowest LPIPS\namong the compared methods, indicating close similarity\nto the reference images in the learned perceptual feature\nspace. CALE also gives the highest CLIP-IQA on LOL-v1\nand Synthetic.\nFigure 3 shows how CALE recovers the poster’s paper\n\nGeneralization to unseen datasets. We apply the model\ntrained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures [4, 15, 21, 22,\n6"
+    }
+  }
+}

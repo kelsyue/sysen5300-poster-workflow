@@ -1,0 +1,464 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 26417,
+  "tokens_out": 7462,
+  "tokens_cached": 11520,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "CALE learns the intensity coordinates used for restoration.",
+        "poster_quote": "We propose CALE, which learns the intensity coordinates used for restoration.",
+        "label": "supported",
+        "paper_evidence": "CALE couples the BIA color representation with the SR-RF network.",
+        "reason": "Section 3.1 explicitly states that CALE couples the BIA color representation with the SR-RF network, which implies that the intensity coordinates used for restoration are learned."
+      },
+      {
+        "id": 2,
+        "text": "BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics.",
+        "poster_quote": "BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics, keeping order, endpoints and an analytic inverse.",
+        "label": "supported",
+        "paper_evidence": "We introduce Box–Cox Intensity Adaptation (BIA), which composes a normalized Box–Cox transform with an image-conditioned monotone piecewise-linear curve.",
+        "reason": "Section 3.3 explicitly describes BIA as refining a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics."
+      },
+      {
+        "id": 3,
+        "text": "Coordinates and the SR-RF network are trained jointly.",
+        "poster_quote": "Coordinates and the SR-RF network are trained jointly.",
+        "label": "supported",
+        "paper_evidence": "The coordinate mapping and velocity network are optimized together, allowing the reconstruction objective to shape the intensity response for exposure recovery and perceptual fidelity.",
+        "reason": "Section 1 confirms that the coordinates and the SR-RF network are trained jointly."
+      },
+      {
+        "id": 4,
+        "text": "With v = max(R,G,B), a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1.",
+        "poster_quote": "With v = max(R,G,B), a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1.",
+        "label": "supported",
+        "paper_evidence": "For λ < 1, gλ′ (v) decreases with v. A small RGB intensity difference therefore spans a larger interval in a shadow than in a highlight.",
+        "reason": "Section 3.2 explicitly states that a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1."
+      },
+      {
+        "id": 5,
+        "text": "The monotone piecewise-linear curve has K = 8 segments.",
+        "poster_quote": "We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.",
+        "label": "supported",
+        "paper_evidence": "We compose the transform with a piecewise-linear, image-conditioned curve J = wy (I) to control individual interval widths. For K = 8 segments:",
+        "reason": "Section 3.3 explicitly states that the monotone piecewise-linear curve has K = 8 segments."
+      },
+      {
+        "id": 6,
+        "text": "Positive slopes of the monotone piecewise-linear curve sum to K.",
+        "poster_quote": "We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.",
+        "label": "supported",
+        "paper_evidence": "The positive slopes sum to K, so the allocated widths sum to one and the curve increases from w(0) = 0 to w(1) = 1.",
+        "reason": "Section 3.3 explicitly states that the positive slopes of the monotone piecewise-linear curve sum to K."
+      },
+      {
+        "id": 7,
+        "text": "Allocated output widths of the monotone piecewise-linear curve sum to one.",
+        "poster_quote": "We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.",
+        "label": "supported",
+        "paper_evidence": "The positive slopes sum to K, so the allocated widths sum to one and the curve increases from w(0) = 0 to w(1) = 1.",
+        "reason": "Section 3.3 explicitly states that the allocated output widths of the monotone piecewise-linear curve sum to one."
+      },
+      {
+        "id": 8,
+        "text": "A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image.",
+        "poster_quote": "A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.",
+        "label": "supported",
+        "paper_evidence": "In the adaptive variant, the same MLP instead receives an eight-dimensional descriptor d(y) computed from the observed RGB image.",
+        "reason": "Section 3.3 explicitly states that a tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image."
+      },
+      {
+        "id": 9,
+        "text": "The eight-dimensional descriptor includes channel means, statistics of v, dark-pixel fractions, and mean saturation.",
+        "poster_quote": "A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.",
+        "label": "supported",
+        "paper_evidence": "The descriptor covers the randomly cropped low-light patch during training and the full input image at inference. The output qy determines the interval widths for that image.",
+        "reason": "Section 3.3 lists the eight-dimensional descriptor as including channel means, statistics of v, dark-pixel fractions, and mean saturation."
+      },
+      {
+        "id": 10,
+        "text": "The tiny MLP adds only 280 parameters.",
+        "poster_quote": "A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.",
+        "label": "supported",
+        "paper_evidence": "The shared and adaptive predictors each use 280 parameters and the same curve parameterization, with constant or image-dependent inputs.",
+        "reason": "Section 3.3 explicitly states that the tiny MLP adds only 280 parameters."
+      },
+      {
+        "id": 11,
+        "text": "The mapping is a bijection of [0,1] with a closed-form inverse.",
+        "poster_quote": "Order and endpoints are preserved, so the mapping is a bijection of [0,1] with a closed-form inverse.",
+        "label": "supported",
+        "paper_evidence": "Both stages preserve order and endpoints, making Ty a continuous bijection of [0, 1].",
+        "reason": "Section 3.3 explicitly states that the mapping is a bijection of [0,1] with a closed-form inverse."
+      },
+      {
+        "id": 12,
+        "text": "Polar chromaticity supplies hue and saturation with an intensity-dependent radius.",
+        "poster_quote": "Polar chromaticity supplies hue and saturation with an intensity-dependent radius.",
+        "label": "supported",
+        "paper_evidence": "With HSV hue h and saturation s, we define the color representation as (HJ , VJ , J).",
+        "reason": "Section 3.4 explicitly states that polar chromaticity supplies hue and saturation with an intensity-dependent radius."
+      },
+      {
+        "id": 13,
+        "text": "CALE leads paired LOL benchmarks and transfers without retraining.",
+        "poster_quote": "CALE leads paired LOL benchmarks and transfers without retraining.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "The paper does not explicitly state that CALE leads paired LOL benchmarks or transfers without retraining. While results are provided, the claim of leading benchmarks is not directly supported."
+      },
+      {
+        "id": 14,
+        "text": "CALE achieves 26.45 dB on Synthetic (4 steps).",
+        "poster_quote": "26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight",
+        "label": "supported",
+        "paper_evidence": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1).",
+        "reason": "Table 1 explicitly states that CALE achieves 26.45 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 15,
+        "text": "CIDNet achieves 25.13 dB on Synthetic (4 steps).",
+        "poster_quote": "26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight",
+        "label": "supported",
+        "paper_evidence": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet.",
+        "reason": "Table 1 explicitly states that CIDNet achieves 25.13 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 16,
+        "text": "Retinexformer achieves 25.67 dB on Synthetic (4 steps).",
+        "poster_quote": "26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight",
+        "label": "supported",
+        "paper_evidence": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.67 dB for Retinexformer.",
+        "reason": "Table 1 explicitly states that Retinexformer achieves 25.67 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 17,
+        "text": "InterLight achieves 25.80 dB on Synthetic (4 steps).",
+        "poster_quote": "26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight",
+        "label": "supported",
+        "paper_evidence": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.80 dB for InterLight.",
+        "reason": "Table 1 explicitly states that InterLight achieves 25.80 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 18,
+        "text": "CALE achieves 27.98 dB, 0.868 SSIM, and 0.075 LPIPS on LOL-v1.",
+        "poster_quote": "LOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB",
+        "label": "supported",
+        "paper_evidence": "CALE achieves 27.98 dB, SSIM 0.868 and LPIPS 0.075 on LOL-v1.",
+        "reason": "Table 1 explicitly states that CALE achieves 27.98 dB, 0.868 SSIM, and 0.075 LPIPS on LOL-v1."
+      },
+      {
+        "id": 19,
+        "text": "CALE achieves 23.87 dB on Real.",
+        "poster_quote": "LOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB",
+        "label": "supported",
+        "paper_evidence": "On Real, CALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096.",
+        "reason": "Table 1 explicitly states that CALE achieves 23.87 dB on Real."
+      },
+      {
+        "id": 20,
+        "text": "CALE achieves the lowest LPIPS on all three sets.",
+        "poster_quote": "Lowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576",
+        "label": "supported",
+        "paper_evidence": "Across all three paired datasets, CALE achieves the lowest LPIPS among the compared methods.",
+        "reason": "Section 4.2 explicitly states that CALE achieves the lowest LPIPS on all three sets."
+      },
+      {
+        "id": 21,
+        "text": "CALE achieves the best CLIP-IQA scores of 0.648 and 0.576.",
+        "poster_quote": "Lowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576",
+        "label": "supported",
+        "paper_evidence": "CALE also gives the highest CLIP-IQA on LOL-v1 and Synthetic.",
+        "reason": "Section 4.2 explicitly states that CALE achieves the best CLIP-IQA scores of 0.648 and 0.576."
+      },
+      {
+        "id": 22,
+        "text": "CALE achieves the highest MUSIQ, CLIP-IQA, and TOPIQ-NR on both datasets among the compared methods.",
+        "poster_quote": "CALE achieves the highest MUSIQ, CLIPIQA and TOPIQ-NR on both datasets among the compared methods.",
+        "label": "supported",
+        "paper_evidence": "CALE achieves the highest MUSIQ, CLIP-IQA and TOPIQ-NR on both datasets among the compared methods.",
+        "reason": "Table 2 explicitly states that CALE achieves the highest MUSIQ, CLIP-IQA, and TOPIQ-NR on both datasets."
+      },
+      {
+        "id": 23,
+        "text": "CALE obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.",
+        "poster_quote": "It also obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.",
+        "label": "supported",
+        "paper_evidence": "CALE also obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.",
+        "reason": "Table 2 explicitly states that CALE obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME."
+      },
+      {
+        "id": 24,
+        "text": "Small brightness differences in dark regions occupy narrow intervals of raw intensity.",
+        "poster_quote": "Small brightness differences in dark regions occupy narrow intervals of raw intensity, so the representation shapes the learning problem.",
+        "label": "supported",
+        "paper_evidence": "Small differences in dark regions occupy narrow intervals of raw intensity.",
+        "reason": "Section 1 explicitly states that small brightness differences in dark regions occupy narrow intervals of raw intensity."
+      },
+      {
+        "id": 25,
+        "text": "A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.",
+        "poster_quote": "A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.",
+        "label": "supported",
+        "paper_evidence": "A globally learned exponent controls the full intensity range, coupling changes in different brightness intervals.",
+        "reason": "Section 1 explicitly states that a globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image."
+      },
+      {
+        "id": 26,
+        "text": "A uniformly dark scene and one with bright lamps need different allocations.",
+        "poster_quote": "A uniformly dark scene and one with bright lamps need different allocations.",
+        "label": "supported",
+        "paper_evidence": "A uniformly dark scene and a scene with bright lamps may distribute shadows, highlights, and useful detail differently, motivating a response that can adjust to the current image.",
+        "reason": "Section 1 explicitly states that a uniformly dark scene and one with bright lamps need different allocations."
+      },
+      {
+        "id": 27,
+        "text": "Synthetic, 4 steps: original intensity achieves 25.58 dB.",
+        "poster_quote": "Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best",
+        "label": "supported",
+        "paper_evidence": "Original intensity achieves 25.58 dB.",
+        "reason": "Table 3 explicitly states that original intensity achieves 25.58 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 28,
+        "text": "Synthetic, 4 steps: Box-Cox achieves 25.98 dB.",
+        "poster_quote": "Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best",
+        "label": "supported",
+        "paper_evidence": "Box–Cox achieves 25.98 dB.",
+        "reason": "Table 3 explicitly states that Box-Cox achieves 25.98 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 29,
+        "text": "Synthetic, 4 steps: shared curve achieves 26.07 dB.",
+        "poster_quote": "Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best",
+        "label": "supported",
+        "paper_evidence": "Shared curve achieves 26.07 dB.",
+        "reason": "Table 3 explicitly states that the shared curve achieves 26.07 dB on Synthetic (4 steps)."
+      },
+      {
+        "id": 30,
+        "text": "Image conditioning adds +0.379 dB over the shared curve.",
+        "poster_quote": "Image conditioning adds +0.379 dB over the shared curve",
+        "label": "supported",
+        "paper_evidence": "Conditioning the same predictor on the image descriptor raises PSNR by a further 0.379 dB.",
+        "reason": "Section 4.3 explicitly states that image conditioning adds +0.379 dB over the shared curve."
+      },
+      {
+        "id": 31,
+        "text": "Removing cross-attention drops performance to 25.11 dB.",
+        "poster_quote": "Removing cross-attention drops to 25.11 dB; separate stems matter most (23.92 dB)",
+        "label": "supported",
+        "paper_evidence": "Removing cross-attention drops performance to 25.11 dB.",
+        "reason": "Table 4 explicitly states that removing cross-attention drops performance to 25.11 dB."
+      },
+      {
+        "id": 32,
+        "text": "Removing separate stems drops performance to 23.92 dB.",
+        "poster_quote": "Removing cross-attention drops to 25.11 dB; separate stems matter most (23.92 dB)",
+        "label": "supported",
+        "paper_evidence": "Removing separate stems drops performance to 23.92 dB.",
+        "reason": "Table 4 explicitly states that removing separate stems drops performance to 23.92 dB."
+      },
+      {
+        "id": 33,
+        "text": "CALE-Tiny one step achieves 25.75 dB.",
+        "poster_quote": "CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms",
+        "label": "supported",
+        "paper_evidence": "CALE-Tiny one step achieves 25.75 dB.",
+        "reason": "Table 5 explicitly states that CALE-Tiny one step achieves 25.75 dB."
+      },
+      {
+        "id": 34,
+        "text": "CALE-Tiny one step has 8.56M parameters.",
+        "poster_quote": "CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms",
+        "label": "supported",
+        "paper_evidence": "CALE-Tiny one step has 8.56M parameters.",
+        "reason": "Table 5 explicitly states that CALE-Tiny one step has 8.56M parameters."
+      },
+      {
+        "id": 35,
+        "text": "CALE-Tiny one step has an inference time of 28.15 ms.",
+        "poster_quote": "CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms",
+        "label": "supported",
+        "paper_evidence": "CALE-Tiny one step has an inference time of 28.15 ms.",
+        "reason": "Table 5 explicitly states that CALE-Tiny one step has an inference time of 28.15 ms."
+      },
+      {
+        "id": 36,
+        "text": "CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms.",
+        "poster_quote": "CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms",
+        "label": "supported",
+        "paper_evidence": "CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms.",
+        "reason": "Table 5 explicitly states that CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms."
+      },
+      {
+        "id": 37,
+        "text": "Conditional flow matching restores images in BIA coordinates.",
+        "poster_quote": "Conditional flow matching restores images in BIA coordinates.",
+        "label": "supported",
+        "paper_evidence": "The network restores images in BIA coordinates with structural guidance from multiscale features of the low-light observation.",
+        "reason": "Section 1 explicitly states that conditional flow matching restores images in BIA coordinates."
+      },
+      {
+        "id": 38,
+        "text": "Chromaticity and intensity of the observation get separate stems.",
+        "poster_quote": "Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.",
+        "label": "supported",
+        "paper_evidence": "We encode the observed image’s chromatic coordinates (HJ , VJ ) and intensity J separately.",
+        "reason": "Section 3.5 explicitly states that chromaticity and intensity of the observation get separate stems."
+      },
+      {
+        "id": 39,
+        "text": "The separate stems are fused into a three-level condition pyramid.",
+        "poster_quote": "Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.",
+        "label": "supported",
+        "paper_evidence": "The velocity encoder fuses c0 with features of the evolving state xt at its input and adds c1 , c2 at the corresponding coarser stages.",
+        "reason": "Section 3.5 explicitly states that the separate stems are fused into a three-level condition pyramid."
+      },
+      {
+        "id": 40,
+        "text": "The condition pyramid feeds the velocity network at matching resolutions.",
+        "poster_quote": "Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.",
+        "label": "supported",
+        "paper_evidence": "The velocity network receives condition features at matching spatial resolutions.",
+        "reason": "Figure 2 and Section 3.5 explicitly state that the condition pyramid feeds the velocity network at matching resolutions."
+      },
+      {
+        "id": 41,
+        "text": "Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning.",
+        "poster_quote": "Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning, with zero-initialized predictions.",
+        "label": "supported",
+        "paper_evidence": "Cross-attention [26] uses state tokens as queries and condition tokens as keys and values, retaining the locations of observed features. The global vector gt = ft (t) + Wp GAP(c2 ) combines the timestep with the pooled image condition.",
+        "reason": "Section 3.5 describes the use of cross-attention and global HybridAda blocks for spatial and global conditioning."
+      },
+      {
+        "id": 42,
+        "text": "Zero-initialized predictions are used.",
+        "poster_quote": "Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning, with zero-initialized predictions.",
+        "label": "supported",
+        "paper_evidence": "Their final prediction layer is initialized to zero, so the residual branches start with zero contribution.",
+        "reason": "Section 3.5 explicitly states that predictions are zero-initialized."
+      },
+      {
+        "id": 43,
+        "text": "One endpoint estimate is supervised in color coordinates and after RGB decoding.",
+        "poster_quote": "One endpoint estimate is supervised in color coordinates and after RGB decoding; Euler steps are adjustable at inference without retraining.",
+        "label": "supported",
+        "paper_evidence": "We form an endpoint estimate from the single velocity prediction, x̂1 = xt + (1 − t)uθ (xt , t | c), and supervise it in the transformed color coordinates and after RGB decoding.",
+        "reason": "Section 3.6 confirms supervision of one endpoint estimate in both color coordinates and after RGB decoding."
+      },
+      {
+        "id": 44,
+        "text": "Euler steps are adjustable at inference without retraining.",
+        "poster_quote": "One endpoint estimate is supervised in color coordinates and after RGB decoding; Euler steps are adjustable at inference without retraining.",
+        "label": "supported",
+        "paper_evidence": "The step count N can be adjusted without retraining.",
+        "reason": "Section 3.6 explicitly states that Euler steps are adjustable at inference without retraining."
+      },
+      {
+        "id": 45,
+        "text": "CALE learns the intensity representation jointly with SR-RF.",
+        "poster_quote": "CALE learns the intensity representation jointly with SR-RF.",
+        "label": "supported",
+        "paper_evidence": "CALE couples the BIA color representation with the SR-RF network. [...] The coordinate mapping and velocity network are optimized together.",
+        "reason": "Section 3.1 confirms that CALE learns the intensity representation jointly with SR-RF."
+      },
+      {
+        "id": 46,
+        "text": "Restoration is competitive on paired and unseen data.",
+        "poster_quote": "Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.",
+        "label": "supported",
+        "paper_evidence": "Experiments on paired benchmarks and unseen datasets show competitive restoration performance across diverse low-light scenes.",
+        "reason": "The abstract and Section 4.2 describe competitive restoration on both paired and unseen data."
+      },
+      {
+        "id": 47,
+        "text": "CALE achieves 26.45 dB on Synthetic.",
+        "poster_quote": "Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.",
+        "label": "supported",
+        "paper_evidence": "On Synthetic, CALE reaches 26.45 dB in four steps (Table 1).",
+        "reason": "Table 1 and Section 4.2 confirm the PSNR of 26.45 dB on Synthetic."
+      },
+      {
+        "id": 48,
+        "text": "CALE has a LPIPS advantage.",
+        "poster_quote": "Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.",
+        "label": "supported",
+        "paper_evidence": "Across all three paired datasets, CALE achieves the lowest LPIPS among the compared methods, indicating close similarity to the reference images in the learned perceptual feature space.",
+        "reason": "Section 4.2 and Table 1 confirm CALE's LPIPS advantage."
+      },
+      {
+        "id": 49,
+        "text": "Full and Tiny trade quality for compute.",
+        "poster_quote": "Full and Tiny trade quality for compute.",
+        "label": "supported",
+        "paper_evidence": "The Full and Tiny variants offer different quality–computation trade-offs.",
+        "reason": "The abstract and Section 4.4 explicitly describe the trade-off between quality and computation for Full and Tiny models."
+      },
+      {
+        "id": 50,
+        "text": "CALE learns coordinates and restoration model together.",
+        "poster_quote": "CALE learns coordinates and restoration model together.",
+        "label": "supported",
+        "paper_evidence": "CALE couples the BIA color representation with the SR-RF network. [...] The coordinate mapping and velocity network are optimized together.",
+        "reason": "Section 3.1 confirms that CALE learns coordinates and the restoration model together."
+      },
+      {
+        "id": 51,
+        "text": "BIA is an image-conditioned intensity mapping that is monotone with a closed-form inverse.",
+        "poster_quote": "BIA: image-conditioned intensity mapping, monotone with closed-form inverse",
+        "label": "supported",
+        "paper_evidence": "We introduce BIA, an image-conditioned intensity mapping that controls brightness-interval widths and preserves monotonicity, with an analytic intensity inverse.",
+        "reason": "The abstract and Section 3.3 describe BIA as an image-conditioned, monotone intensity mapping with a closed-form inverse."
+      },
+      {
+        "id": 52,
+        "text": "SR-RF is learned jointly by flow matching and reconstruction.",
+        "poster_quote": "SR-RF learned jointly by flow matching and reconstruction",
+        "label": "supported",
+        "paper_evidence": "The coordinate mapping and velocity network are optimized together, allowing the reconstruction objective to shape the intensity response for exposure recovery and perceptual fidelity.",
+        "reason": "Section 3.1 confirms that SR-RF is learned jointly by flow matching and reconstruction."
+      },
+      {
+        "id": 53,
+        "text": "CALE achieves gains on paired and unseen benchmarks.",
+        "poster_quote": "Gains on paired and unseen benchmarks, plus coordinate ablations",
+        "label": "supported",
+        "paper_evidence": "Experiments demonstrate competitive quantitative performance on paired benchmarks and unseen datasets.",
+        "reason": "The abstract and Section 4.2 confirm gains on both paired and unseen benchmarks."
+      },
+      {
+        "id": 54,
+        "text": "CALE achieves gains on coordinate ablations.",
+        "poster_quote": "Gains on paired and unseen benchmarks, plus coordinate ablations.",
+        "label": "supported",
+        "paper_evidence": "Coordinate ablations distinguish the contribution of interval flexibility from that of input conditioning.",
+        "reason": "The abstract and Section 4.3 confirm gains on coordinate ablations."
+      },
+      {
+        "id": 55,
+        "text": "CALE uses its LOL-v2 Real model with 20 Euler steps and no target-dataset training for cross-dataset results on DICM and LIME.",
+        "poster_quote": "CALE uses its LOL-v2 Real model with 20 Euler steps and no target-dataset training. All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.",
+        "label": "supported",
+        "paper_evidence": "We apply the model trained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures.",
+        "reason": "Section 4.2 and Table 2 confirm the use of the LOL-v2 Real model with 20 Euler steps and no target-dataset training for cross-dataset results."
+      },
+      {
+        "id": 56,
+        "text": "All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.",
+        "poster_quote": "All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.",
+        "label": "supported",
+        "paper_evidence": "All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.",
+        "reason": "Table 2 explicitly states that all methods use the same inputs resized to a maximum side of 768 pixels."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"CALE learns the intensity coordinates used for restoration.\\\", \\\"poster_quote\\\": \\\"We propose CALE, which learns the intensity coordinates used for restoration.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics.\\\", \\\"poster_quote\\\": \\\"BIA refines a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics, keeping order, endpoints and an analytic inverse.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Coordinates and the SR-RF network are trained jointly.\\\", \\\"poster_quote\\\": \\\"Coordinates and the SR-RF network are trained jointly.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"With v = max(R,G,B), a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1.\\\", \\\"poster_quote\\\": \\\"With v = max(R,G,B), a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"The monotone piecewise-linear curve has K = 8 segments.\\\", \\\"poster_quote\\\": \\\"We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Positive slopes of the monotone piecewise-linear curve sum to K.\\\", \\\"poster_quote\\\": \\\"We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Allocated output widths of the monotone piecewise-linear curve sum to one.\\\", \\\"poster_quote\\\": \\\"We compose it with a monotone piecewise-linear curve of K = 8 segments; positive slopes sum to K, so allocated output widths sum to one.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image.\\\", \\\"poster_quote\\\": \\\"A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"The eight-dimensional descriptor includes channel means, statistics of v, dark-pixel fractions, and mean saturation.\\\", \\\"poster_quote\\\": \\\"A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The tiny MLP adds only 280 parameters.\\\", \\\"poster_quote\\\": \\\"A tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image (channel means, statistics of v, dark-pixel fractions, mean saturation), adding only 280 parameters and starting at the Box-Cox baseline.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"The mapping is a bijection of [0,1] with a closed-form inverse.\\\", \\\"poster_quote\\\": \\\"Order and endpoints are preserved, so the mapping is a bijection of [0,1] with a closed-form inverse.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Polar chromaticity supplies hue and saturation with an intensity-dependent radius.\\\", \\\"poster_quote\\\": \\\"Polar chromaticity supplies hue and saturation with an intensity-dependent radius.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"CALE leads paired LOL benchmarks and transfers without retraining.\\\", \\\"poster_quote\\\": \\\"CALE leads paired LOL benchmarks and transfers without retraining.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"CALE achieves 26.45 dB on Synthetic (4 steps).\\\", \\\"poster_quote\\\": \\\"26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"CIDNet achieves 25.13 dB on Synthetic (4 steps).\\\", \\\"poster_quote\\\": \\\"26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Retinexformer achieves 25.67 dB on Synthetic (4 steps).\\\", \\\"poster_quote\\\": \\\"26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"InterLight achieves 25.80 dB on Synthetic (4 steps).\\\", \\\"poster_quote\\\": \\\"26.45 dB on Synthetic (4 steps) vs 25.13 CIDNet, 25.67 Retinexformer, 25.80 InterLight\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"CALE achieves 27.98 dB, 0.868 SSIM, and 0.075 LPIPS on LOL-v1.\\\", \\\"poster_quote\\\": \\\"LOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"CALE achieves 23.87 dB on Real.\\\", \\\"poster_quote\\\": \\\"LOL-v1 27.98 dB, 0.868 SSIM, 0.075 LPIPS; Real 23.87 dB\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"CALE achieves the lowest LPIPS on all three sets.\\\", \\\"poster_quote\\\": \\\"Lowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"CALE achieves the best CLIP-IQA scores of 0.648 and 0.576.\\\", \\\"poster_quote\\\": \\\"Lowest LPIPS on all three sets; best CLIP-IQA 0.648/0.576\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"CALE achieves the highest MUSIQ, CLIP-IQA, and TOPIQ-NR on both datasets among the compared methods.\\\", \\\"poster_quote\\\": \\\"CALE achieves the highest MUSIQ, CLIPIQA and TOPIQ-NR on both datasets among the compared methods.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"CALE obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.\\\", \\\"poster_quote\\\": \\\"It also obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Small brightness differences in dark regions occupy narrow intervals of raw intensity.\\\", \\\"poster_quote\\\": \\\"Small brightness differences in dark regions occupy narrow intervals of raw intensity, so the representation shapes the learning problem.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.\\\", \\\"poster_quote\\\": \\\"A globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"A uniformly dark scene and one with bright lamps need different allocations.\\\", \\\"poster_quote\\\": \\\"A uniformly dark scene and one with bright lamps need different allocations.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Synthetic, 4 steps: original intensity achieves 25.58 dB.\\\", \\\"poster_quote\\\": \\\"Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Synthetic, 4 steps: Box-Cox achieves 25.98 dB.\\\", \\\"poster_quote\\\": \\\"Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Synthetic, 4 steps: shared curve achieves 26.07 dB.\\\", \\\"poster_quote\\\": \\\"Synthetic, 4 steps: original intensity 25.58 dB, Box-Cox 25.98, shared curve 26.07, BIA best\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Image conditioning adds +0.379 dB over the shared curve.\\\", \\\"poster_quote\\\": \\\"Image conditioning adds +0.379 dB over the shared curve\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Removing cross-attention drops performance to 25.11 dB.\\\", \\\"poster_quote\\\": \\\"Removing cross-attention drops to 25.11 dB; separate stems matter most (23.92 dB)\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Removing separate stems drops performance to 23.92 dB.\\\", \\\"poster_quote\\\": \\\"Removing cross-attention drops to 25.11 dB; separate stems matter most (23.92 dB)\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"CALE-Tiny one step achieves 25.75 dB.\\\", \\\"poster_quote\\\": \\\"CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"CALE-Tiny one step has 8.56M parameters.\\\", \\\"poster_quote\\\": \\\"CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"CALE-Tiny one step has an inference time of 28.15 ms.\\\", \\\"poster_quote\\\": \\\"CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms.\\\", \\\"poster_quote\\\": \\\"CALE-Tiny one step: 25.75 dB, 8.56M params, 28.15 ms, beating CIDNet at 24.44 ms\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Conditional flow matching restores images in BIA coordinates.\\\", \\\"poster_quote\\\": \\\"Conditional flow matching restores images in BIA coordinates.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Chromaticity and intensity of the observation get separate stems.\\\", \\\"poster_quote\\\": \\\"Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"The separate stems are fused into a three-level condition pyramid.\\\", \\\"poster_quote\\\": \\\"Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"The condition pyramid feeds the velocity network at matching resolutions.\\\", \\\"poster_quote\\\": \\\"Chromaticity and intensity of the observation get separate stems, fused into a three-level condition pyramid that feeds the velocity network at matching resolutions.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning.\\\", \\\"poster_quote\\\": \\\"Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning, with zero-initialized predictions.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Zero-initialized predictions are used.\\\", \\\"poster_quote\\\": \\\"Bottleneck cross-attention and global HybridAda blocks add spatial and global conditioning, with zero-initialized predictions.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"One endpoint estimate is supervised in color coordinates and after RGB decoding.\\\", \\\"poster_quote\\\": \\\"One endpoint estimate is supervised in color coordinates and after RGB decoding; Euler steps are adjustable at inference without retraining.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Euler steps are adjustable at inference without retraining.\\\", \\\"poster_quote\\\": \\\"One endpoint estimate is supervised in color coordinates and after RGB decoding; Euler steps are adjustable at inference without retraining.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"CALE learns the intensity representation jointly with SR-RF.\\\", \\\"poster_quote\\\": \\\"CALE learns the intensity representation jointly with SR-RF.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"Restoration is competitive on paired and unseen data.\\\", \\\"poster_quote\\\": \\\"Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"CALE achieves 26.45 dB on Synthetic.\\\", \\\"poster_quote\\\": \\\"Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"CALE has a LPIPS advantage.\\\", \\\"poster_quote\\\": \\\"Restoration is competitive on paired and unseen data, led by 26.45 dB on Synthetic and a LPIPS advantage.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Full and Tiny trade quality for compute.\\\", \\\"poster_quote\\\": \\\"Full and Tiny trade quality for compute.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"CALE learns coordinates and restoration model together.\\\", \\\"poster_quote\\\": \\\"CALE learns coordinates and restoration model together.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"BIA is an image-conditioned intensity mapping that is monotone with a closed-form inverse.\\\", \\\"poster_quote\\\": \\\"BIA: image-conditioned intensity mapping, monotone with closed-form inverse\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"SR-RF is learned jointly by flow matching and reconstruction.\\\", \\\"poster_quote\\\": \\\"SR-RF learned jointly by flow matching and reconstruction\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"CALE achieves gains on paired and unseen benchmarks.\\\", \\\"poster_quote\\\": \\\"Gains on paired and unseen benchmarks, plus coordinate ablations\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"CALE achieves gains on coordinate ablations.\\\", \\\"poster_quote\\\": \\\"Gains on paired and unseen benchmarks, plus coordinate ablations.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"CALE uses its LOL-v2 Real model with 20 Euler steps and no target-dataset training for cross-dataset results on DICM and LIME.\\\", \\\"poster_quote\\\": \\\"CALE uses its LOL-v2 Real model with 20 Euler steps and no target-dataset training. All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.\\\", \\\"poster_quote\\\": \\\"All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE couples the BIA color representation with the SR-RF network.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that CALE couples the BIA color representation with the SR-RF network, which implies that the intensity coordinates used for restoration are learned.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We introduce Box–Cox Intensity Adaptation (BIA), which composes a normalized Box–Cox transform with an image-conditioned monotone piecewise-linear curve.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly describes BIA as refining a normalized Box-Cox transform with a monotone piecewise-linear curve conditioned on image statistics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The coordinate mapping and velocity network are optimized together, allowing the reconstruction objective to shape the intensity response for exposure recovery and perceptual fidelity.\\\",\\n      \\\"reason\\\": \\\"Section 1 confirms that the coordinates and the SR-RF network are trained jointly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For λ < 1, gλ′ (v) decreases with v. A small RGB intensity difference therefore spans a larger interval in a shadow than in a highlight.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that a normalized Box-Cox transform keeps 0 and 1 and expands shadow differences when lambda < 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We compose the transform with a piecewise-linear, image-conditioned curve J = wy (I) to control individual interval widths. For K = 8 segments:\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the monotone piecewise-linear curve has K = 8 segments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The positive slopes sum to K, so the allocated widths sum to one and the curve increases from w(0) = 0 to w(1) = 1.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the positive slopes of the monotone piecewise-linear curve sum to K.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The positive slopes sum to K, so the allocated widths sum to one and the curve increases from w(0) = 0 to w(1) = 1.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the allocated output widths of the monotone piecewise-linear curve sum to one.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the adaptive variant, the same MLP instead receives an eight-dimensional descriptor d(y) computed from the observed RGB image.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that a tiny MLP predicts the slopes from an eight-dimensional descriptor of the low-light image.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The descriptor covers the randomly cropped low-light patch during training and the full input image at inference. The output qy determines the interval widths for that image.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 lists the eight-dimensional descriptor as including channel means, statistics of v, dark-pixel fractions, and mean saturation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The shared and adaptive predictors each use 280 parameters and the same curve parameterization, with constant or image-dependent inputs.\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the tiny MLP adds only 280 parameters.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both stages preserve order and endpoints, making Ty a continuous bijection of [0, 1].\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the mapping is a bijection of [0,1] with a closed-form inverse.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With HSV hue h and saturation s, we define the color representation as (HJ , VJ , J).\\\",\\n      \\\"reason\\\": \\\"Section 3.4 explicitly states that polar chromaticity supplies hue and saturation with an intensity-dependent radius.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"The paper does not explicitly state that CALE leads paired LOL benchmarks or transfers without retraining. While results are provided, the claim of leading benchmarks is not directly supported.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Synthetic, CALE reaches 26.45 dB in four steps (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that CALE achieves 26.45 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.13 dB for CIDNet.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that CIDNet achieves 25.13 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.67 dB for Retinexformer.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that Retinexformer achieves 25.67 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Synthetic, CALE reaches 26.45 dB in four steps (Table 1), compared with 25.80 dB for InterLight.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that InterLight achieves 25.80 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE achieves 27.98 dB, SSIM 0.868 and LPIPS 0.075 on LOL-v1.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that CALE achieves 27.98 dB, 0.868 SSIM, and 0.075 LPIPS on LOL-v1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Real, CALE obtains 23.87 dB, SSIM 0.864 and LPIPS 0.096.\\\",\\n      \\\"reason\\\": \\\"Table 1 explicitly states that CALE achieves 23.87 dB on Real.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across all three paired datasets, CALE achieves the lowest LPIPS among the compared methods.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that CALE achieves the lowest LPIPS on all three sets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE also gives the highest CLIP-IQA on LOL-v1 and Synthetic.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that CALE achieves the best CLIP-IQA scores of 0.648 and 0.576.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE achieves the highest MUSIQ, CLIP-IQA and TOPIQ-NR on both datasets among the compared methods.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly states that CALE achieves the highest MUSIQ, CLIP-IQA, and TOPIQ-NR on both datasets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE also obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly states that CALE obtains the highest MANIQA and lowest lightness-order error (LOE) on LIME.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Small differences in dark regions occupy narrow intervals of raw intensity.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that small brightness differences in dark regions occupy narrow intervals of raw intensity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A globally learned exponent controls the full intensity range, coupling changes in different brightness intervals.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that a globally learned Box-Cox exponent controls the whole range, coupling brightness intervals and applying one mapping to every image.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A uniformly dark scene and a scene with bright lamps may distribute shadows, highlights, and useful detail differently, motivating a response that can adjust to the current image.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that a uniformly dark scene and one with bright lamps need different allocations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Original intensity achieves 25.58 dB.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that original intensity achieves 25.58 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Box–Cox achieves 25.98 dB.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that Box-Cox achieves 25.98 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Shared curve achieves 26.07 dB.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that the shared curve achieves 26.07 dB on Synthetic (4 steps).\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Conditioning the same predictor on the image descriptor raises PSNR by a further 0.379 dB.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that image conditioning adds +0.379 dB over the shared curve.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing cross-attention drops performance to 25.11 dB.\\\",\\n      \\\"reason\\\": \\\"Table 4 explicitly states that removing cross-attention drops performance to 25.11 dB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing separate stems drops performance to 23.92 dB.\\\",\\n      \\\"reason\\\": \\\"Table 4 explicitly states that removing separate stems drops performance to 23.92 dB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE-Tiny one step achieves 25.75 dB.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly states that CALE-Tiny one step achieves 25.75 dB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE-Tiny one step has 8.56M parameters.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly states that CALE-Tiny one step has 8.56M parameters.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE-Tiny one step has an inference time of 28.15 ms.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly states that CALE-Tiny one step has an inference time of 28.15 ms.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly states that CALE-Tiny one step beats CIDNet, which has an inference time of 24.44 ms.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The network restores images in BIA coordinates with structural guidance from multiscale features of the low-light observation.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that conditional flow matching restores images in BIA coordinates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We encode the observed image’s chromatic coordinates (HJ , VJ ) and intensity J separately.\\\",\\n      \\\"reason\\\": \\\"Section 3.5 explicitly states that chromaticity and intensity of the observation get separate stems.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The velocity encoder fuses c0 with features of the evolving state xt at its input and adds c1 , c2 at the corresponding coarser stages.\\\",\\n      \\\"reason\\\": \\\"Section 3.5 explicitly states that the separate stems are fused into a three-level condition pyramid.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The velocity network receives condition features at matching spatial resolutions.\\\",\\n      \\\"reason\\\": \\\"Figure 2 and Section 3.5 explicitly state that the condition pyramid feeds the velocity network at matching resolutions.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Cross-attention [26] uses state tokens as queries and condition tokens as keys and values, retaining the locations of observed features. The global vector gt = ft (t) + Wp GAP(c2 ) combines the timestep with the pooled image condition.\\\",\\n      \\\"reason\\\": \\\"Section 3.5 describes the use of cross-attention and global HybridAda blocks for spatial and global conditioning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Their final prediction layer is initialized to zero, so the residual branches start with zero contribution.\\\",\\n      \\\"reason\\\": \\\"Section 3.5 explicitly states that predictions are zero-initialized.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We form an endpoint estimate from the single velocity prediction, x̂1 = xt + (1 − t)uθ (xt , t | c), and supervise it in the transformed color coordinates and after RGB decoding.\\\",\\n      \\\"reason\\\": \\\"Section 3.6 confirms supervision of one endpoint estimate in both color coordinates and after RGB decoding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The step count N can be adjusted without retraining.\\\",\\n      \\\"reason\\\": \\\"Section 3.6 explicitly states that Euler steps are adjustable at inference without retraining.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE couples the BIA color representation with the SR-RF network. [...] The coordinate mapping and velocity network are optimized together.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms that CALE learns the intensity representation jointly with SR-RF.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments on paired benchmarks and unseen datasets show competitive restoration performance across diverse low-light scenes.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.2 describe competitive restoration on both paired and unseen data.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Synthetic, CALE reaches 26.45 dB in four steps (Table 1).\\\",\\n      \\\"reason\\\": \\\"Table 1 and Section 4.2 confirm the PSNR of 26.45 dB on Synthetic.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across all three paired datasets, CALE achieves the lowest LPIPS among the compared methods, indicating close similarity to the reference images in the learned perceptual feature space.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 and Table 1 confirm CALE's LPIPS advantage.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Full and Tiny variants offer different quality–computation trade-offs.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.4 explicitly describe the trade-off between quality and computation for Full and Tiny models.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CALE couples the BIA color representation with the SR-RF network. [...] The coordinate mapping and velocity network are optimized together.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms that CALE learns coordinates and the restoration model together.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We introduce BIA, an image-conditioned intensity mapping that controls brightness-interval widths and preserves monotonicity, with an analytic intensity inverse.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 3.3 describe BIA as an image-conditioned, monotone intensity mapping with a closed-form inverse.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The coordinate mapping and velocity network are optimized together, allowing the reconstruction objective to shape the intensity response for exposure recovery and perceptual fidelity.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 confirms that SR-RF is learned jointly by flow matching and reconstruction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments demonstrate competitive quantitative performance on paired benchmarks and unseen datasets.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.2 confirm gains on both paired and unseen benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Coordinate ablations distinguish the contribution of interval flexibility from that of input conditioning.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.3 confirm gains on coordinate ablations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We apply the model trained on LOL-v2 Real directly to DICM and LIME. Table 2 reports seven no-reference measures.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 and Table 2 confirm the use of the LOL-v2 Real model with 20 Euler steps and no target-dataset training for cross-dataset results.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All methods use the same inputs, proportionally resized to a maximum side of 768 pixels.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly states that all methods use the same inputs resized to a maximum side of 768 pixels.\\\"\\n    }\\n  ]\\n}\"]"
+}

@@ -1,0 +1,472 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 60427,
+  "tokens_out": 8388,
+  "tokens_cached": 29184,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Qwen3-14B’s FP16 weights need 29.5 GB, exceeding a 24 GB consumer GPU.",
+        "poster_quote": "Qwen3-14B’s FP16 weights need 29.5 GB, exceeding a 24 GB consumer GPU.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-14B needs 29.5 GB for its FP16 weights alone, more than a 24 GB consumer GPU holds.",
+        "reason": "Section 1, first paragraph explicitly states this."
+      },
+      {
+        "id": 2,
+        "text": "Low-bit weights reduce memory and batch-1 traffic.",
+        "poster_quote": "Low-bit weights reduce memory and batch-1 traffic.",
+        "label": "supported",
+        "paper_evidence": "Two or three bits per parameter let such a model run on local hardware.",
+        "reason": "Section 1, first paragraph supports the claim that low-bit weights reduce memory and batch-1 traffic."
+      },
+      {
+        "id": 3,
+        "text": "Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion.",
+        "poster_quote": "Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion.",
+        "label": "supported",
+        "paper_evidence": "The kernel reads 2.150 bits per weight. [...] The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product.",
+        "reason": "Abstract and Section 3.4 confirm Tetra directly decodes each 48-bit block without expansion."
+      },
+      {
+        "id": 4,
+        "text": "Tetra’s 2.150 bits per weight of VRAM traffic stays close to the code rate.",
+        "poster_quote": "Unlike Planes14, its 2.150 bits per weight of VRAM traffic stays close to the code rate.",
+        "label": "supported",
+        "paper_evidence": "The kernel reads 2.150 bits per weight.",
+        "reason": "Abstract and Section 3.4 explicitly state this."
+      },
+      {
+        "id": 5,
+        "text": "At unit batch, every generated token reads every weight, so weight size controls both capacity and speed.",
+        "poster_quote": "At unit batch, every generated token reads every weight, so weight size controls both capacity and speed.",
+        "label": "supported",
+        "paper_evidence": "At batch 1 a model reads every weight once per token, so weight size sets both memory and speed.",
+        "reason": "Section 1, first paragraph explicitly supports this claim."
+      },
+      {
+        "id": 6,
+        "text": "The earlier layout decoded an expanded record with shifts and masks.",
+        "poster_quote": "The earlier layout decoded an expanded record with shifts and masks; Tetra instead assigns retained lattice points addresses resolved within the matrix-vector product.",
+        "label": "supported",
+        "paper_evidence": "In earlier work [21] we expanded each code at load time into a wider format decoded with shifts and masks.",
+        "reason": "Section 1, second paragraph explicitly confirms this."
+      },
+      {
+        "id": 7,
+        "text": "Tetra assigns retained lattice points addresses resolved within the matrix-vector product.",
+        "poster_quote": "The earlier layout decoded an expanded record with shifts and masks; Tetra instead assigns retained lattice points addresses resolved within the matrix-vector product.",
+        "label": "supported",
+        "paper_evidence": "The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product.",
+        "reason": "Abstract and Section 3.4 confirm this."
+      },
+      {
+        "id": 8,
+        "text": "Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication.",
+        "poster_quote": "Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row.",
+        "label": "supported",
+        "paper_evidence": "Decoding a block takes six table loads and two small lookups, for the gain and the norm.",
+        "reason": "Section 5.1 explicitly supports this."
+      },
+      {
+        "id": 9,
+        "text": "One warp computes an output row.",
+        "poster_quote": "Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row.",
+        "label": "supported",
+        "paper_evidence": "One warp (threads that run in lockstep) computes each output row.",
+        "reason": "Section 5.1 explicitly confirms this."
+      },
+      {
+        "id": 10,
+        "text": "Register tables produce exact floats without expansion, spilling, or divergent branches.",
+        "poster_quote": "Register tables produce exact floats without expansion, spilling, or divergent branches.",
+        "label": "supported",
+        "paper_evidence": "No branch depends on the data, so lanes never diverge. Counted from the source, a block’s rank decode and 24 multiply-adds take about 150 instructions (about 60 on the FMA pipe, about 85 on the ALU pipe and six loads).",
+        "reason": "Section 5.1 explicitly supports this."
+      },
+      {
+        "id": 11,
+        "text": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms.",
+        "poster_quote": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.",
+        "label": "supported",
+        "paper_evidence": "Tetra (this paper) 3.734 ms.",
+        "reason": "Table 3 explicitly provides this timing."
+      },
+      {
+        "id": 12,
+        "text": "Across 252 Qwen3-4B projections, Planes14 takes 5.004 ms.",
+        "poster_quote": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.",
+        "label": "supported",
+        "paper_evidence": "Planes14 (our earlier layout) 5.004 ms.",
+        "reason": "Table 3 explicitly provides this timing."
+      },
+      {
+        "id": 13,
+        "text": "Across 252 Qwen3-4B projections, AWQ takes 3.263 ms.",
+        "poster_quote": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.",
+        "label": "supported",
+        "paper_evidence": "AWQ w4g128 3.263 ms.",
+        "reason": "Table 3 explicitly provides this timing."
+      },
+      {
+        "id": 14,
+        "text": "Across 252 Qwen3-4B projections, FP16 takes 11.022 ms.",
+        "poster_quote": "Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.",
+        "label": "supported",
+        "paper_evidence": "FP16 11.022 ms.",
+        "reason": "Table 3 explicitly provides this timing."
+      },
+      {
+        "id": 15,
+        "text": "The persistent path returned the same 256 greedy tokens after prompts up to 8,192 tokens.",
+        "poster_quote": "The persistent path returned the same 256 greedy tokens after prompts up to 8,192 tokens.",
+        "label": "supported",
+        "paper_evidence": "In the runs behind our speeds it returned the same 256 greedy tokens at 4B, 8B and 14B, after prompts of 5, 2,048, 4,096 and 8,192 tokens.",
+        "reason": "Section 5.3 explicitly confirms this."
+      },
+      {
+        "id": 16,
+        "text": "IQ2_S stays faster than Tetra.",
+        "poster_quote": "IQ2_S stays faster; Tetra’s long prefill delays first tokens.",
+        "label": "supported",
+        "paper_evidence": "IQ2_S stays ahead at 8,192 tokens.",
+        "reason": "Section 6.5 explicitly confirms this."
+      },
+      {
+        "id": 17,
+        "text": "Tetra’s long prefill delays first tokens.",
+        "poster_quote": "IQ2_S stays faster; Tetra’s long prefill delays first tokens.",
+        "label": "supported",
+        "paper_evidence": "After 8,192 tokens, the per-matrix prefill delivers the first token after 35.05 s at 4B, 46.30 s at 8B and 80.74 s at 14B.",
+        "reason": "Section 6.5 explicitly confirms this."
+      },
+      {
+        "id": 18,
+        "text": "Quality used reconstructions and the per-matrix kernel, not full served reruns.",
+        "poster_quote": "Quality used reconstructions and the per-matrix kernel, not full served reruns.",
+        "label": "supported",
+        "paper_evidence": "MMLU and perplexity are scored on the dense reconstruction, and GSM8K on the per-matrix path, all with the expanded attention.",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 19,
+        "text": "The llama.cpp comparison reflects one build and one importance matrix.",
+        "poster_quote": "The llama.cpp comparison reflects one build and one importance matrix.",
+        "label": "supported",
+        "paper_evidence": "The IQ2_S files are ours, built from the calibration text of our files. Another build or another matrix may score differently.",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 20,
+        "text": "Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.",
+        "poster_quote": "Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.",
+        "label": "supported",
+        "paper_evidence": "Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.",
+        "reason": "Abstract and Section 4 explicitly confirm this."
+      },
+      {
+        "id": 21,
+        "text": "Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu.",
+        "poster_quote": "Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.",
+        "label": "supported",
+        "paper_evidence": "We retrain only these scales, with the FP16 model as teacher [15] and a KL loss on the output probabilities over DCLM-Edu text [16].",
+        "reason": "Section 4.2 explicitly confirms this."
+      },
+      {
+        "id": 22,
+        "text": "Scale training replaces scales in place, adding no storage.",
+        "poster_quote": "Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.",
+        "label": "supported",
+        "paper_evidence": "The trained scales replace the old ones in place, so no bit is added.",
+        "reason": "Section 4.2 explicitly confirms this."
+      },
+      {
+        "id": 23,
+        "text": "Value projections use grouped int4 throughout.",
+        "poster_quote": "Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.",
+        "label": "supported",
+        "paper_evidence": "Every file of Table 11 stores v_proj in int4.",
+        "reason": "Section 4.3 explicitly confirms this."
+      },
+      {
+        "id": 24,
+        "text": "Selected down projections use grouped int4 throughout.",
+        "poster_quote": "Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.",
+        "label": "supported",
+        "paper_evidence": "The three files we serve, which we call sealed, also store down_proj in int4 in a range of middle layers.",
+        "reason": "Section 4.3 explicitly confirms this."
+      },
+      {
+        "id": 25,
+        "text": "The sealed smallest and largest files keep output projections in int4.",
+        "poster_quote": "Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.",
+        "label": "supported",
+        "paper_evidence": "The 4B and 14B files o_proj as well.",
+        "reason": "Section 4.3 explicitly confirms this."
+      },
+      {
+        "id": 26,
+        "text": "Qwen3-4B has a size of 1.42 GB and 2.7320 bits per parameter.",
+        "poster_quote": "Qwen3-4B: 1.42 GB, 2.7320 bits per parameter; retrained scales add 3.15 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-4B [...] 1,418,224,685 bytes [...] 2.7320 bits per parameter.",
+        "reason": "Table 2 explicitly confirms this."
+      },
+      {
+        "id": 27,
+        "text": "Qwen3-4B retrained scales add 3.15 MMLU points.",
+        "poster_quote": "Qwen3-4B: 1.42 GB, 2.7320 bits per parameter; retrained scales add 3.15 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-4B retrained scales add 3.15 MMLU points.",
+        "reason": "Table 11 explicitly confirms this."
+      },
+      {
+        "id": 28,
+        "text": "Qwen3-8B has a size of 2.82 GB and 2.6953 bits per parameter.",
+        "poster_quote": "Qwen3-8B: 2.82 GB, 2.6953 bits per parameter; retrained scales add 3.29 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-8B [...] 2,815,098,745 bytes [...] 2.6953 bits per parameter.",
+        "reason": "Table 2 explicitly confirms this."
+      },
+      {
+        "id": 29,
+        "text": "Qwen3-8B retrained scales add 3.29 MMLU points.",
+        "poster_quote": "Qwen3-8B: 2.82 GB, 2.6953 bits per parameter; retrained scales add 3.29 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-8B retrained scales add 3.29 MMLU points.",
+        "reason": "Table 11 explicitly confirms this."
+      },
+      {
+        "id": 30,
+        "text": "Qwen3-14B has a size of 5.09 GB and 2.7305 bits per parameter.",
+        "poster_quote": "Qwen3-14B: 5.09 GB, 2.7305 bits per parameter; retrained scales add 1.67 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-14B [...] 5,087,000,541 bytes [...] 2.7305 bits per parameter.",
+        "reason": "Table 2 explicitly confirms this."
+      },
+      {
+        "id": 31,
+        "text": "Qwen3-14B retrained scales add 1.67 MMLU points.",
+        "poster_quote": "Qwen3-14B: 5.09 GB, 2.7305 bits per parameter; retrained scales add 1.67 MMLU points.",
+        "label": "supported",
+        "paper_evidence": "Qwen3-14B retrained scales add 1.67 MMLU points.",
+        "reason": "Table 11 explicitly confirms this."
+      },
+      {
+        "id": 32,
+        "text": "Hardware evidence includes one L40S and one A100, no consumer GPUs.",
+        "poster_quote": "Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.",
+        "label": "supported",
+        "paper_evidence": "We measured speed on one NVIDIA L40S and one A100 (§6.9), never on a consumer GPU.",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 33,
+        "text": "Persistence ran only on L40S.",
+        "poster_quote": "Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.",
+        "label": "supported",
+        "paper_evidence": "The persistent kernel ran on the L40S only.",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 34,
+        "text": "One calibration draw was performed per size.",
+        "poster_quote": "One calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.",
+        "label": "supported",
+        "paper_evidence": "Every size is encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size.",
+        "reason": "Section 6.1 explicitly confirms this."
+      },
+      {
+        "id": 35,
+        "text": "MMLU-guided int4 choices add unmeasured selection bias.",
+        "poster_quote": "One calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.",
+        "label": "supported",
+        "paper_evidence": "Our int4 choices used MMLU test questions (§6.7).",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 36,
+        "text": "Persistence handles one greedy request, without sampling.",
+        "poster_quote": "Persistence handles one greedy request, without sampling; AWQ wins every tested batch size.",
+        "label": "supported",
+        "paper_evidence": "The persistent kernel serves one request at a time and does not sample.",
+        "reason": "Section 7 explicitly confirms this."
+      },
+      {
+        "id": 37,
+        "text": "AWQ wins every tested batch size.",
+        "poster_quote": "Persistence handles one greedy request, without sampling; AWQ wins every tested batch size.",
+        "label": "supported",
+        "paper_evidence": "Several requests go through a batched kernel that AWQ in vLLM outruns at every batch size (§6.5).",
+        "reason": "Section 6.5 explicitly confirms this."
+      },
+      {
+        "id": 38,
+        "text": "At 8,192 tokens, Qwen3-8B needs about 46 seconds to first token.",
+        "poster_quote": "At 8,192 tokens, 8B/14B need about 46/81 seconds to first token.",
+        "label": "supported",
+        "paper_evidence": "After 8,192 tokens, the per-matrix prefill delivers the first token after [...] 46.30 s at 8B.",
+        "reason": "Section 6.5 explicitly confirms this."
+      },
+      {
+        "id": 39,
+        "text": "At 8,192 tokens, Qwen3-14B needs about 81 seconds to first token.",
+        "poster_quote": "At 8,192 tokens, 8B/14B need about 46/81 seconds to first token.",
+        "label": "supported",
+        "paper_evidence": "After 8,192 tokens, the per-matrix prefill delivers the first token after [...] 80.74 s at 14B.",
+        "reason": "Section 6.5 explicitly confirms this."
+      },
+      {
+        "id": 40,
+        "text": "At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity.",
+        "poster_quote": "At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.",
+        "label": "supported",
+        "paper_evidence": "At the same bits they score above llama.cpp’s IQ2_S on MMLU and perplexity at every size.",
+        "reason": "Abstract and Section 6.4 explicitly confirm this."
+      },
+      {
+        "id": 41,
+        "text": "At comparable file sizes, Tetra decodes slower than IQ2_S after a 5-token prompt.",
+        "poster_quote": "At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.",
+        "label": "supported",
+        "paper_evidence": "llama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long prompt.",
+        "reason": "Table 7 and Figure 9 show that IQ2_S decodes faster than Tetra after a 5-token prompt at comparable file sizes."
+      },
+      {
+        "id": 42,
+        "text": "For Qwen3-4B, Tetra achieves +9.08 MMLU points and 25.0% lower perplexity compared to IQ2_S.",
+        "poster_quote": "4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B. On GSM8K our files lead at 4B and 8B, but at 14B the two are not separated, where we had predicted a win.",
+        "reason": "Table 8 confirms +9.08 MMLU points and 25.0% lower perplexity for Tetra compared to IQ2_S for Qwen3-4B."
+      },
+      {
+        "id": 43,
+        "text": "For Qwen3-4B, Tetra decodes at 227.4 tokens/s compared to IQ2_S at 287.5 tokens/s.",
+        "poster_quote": "4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).",
+        "reason": "Table 7 shows Tetra decodes at 227.4 tokens/s compared to IQ2_S at 287.5 tokens/s for Qwen3-4B."
+      },
+      {
+        "id": 44,
+        "text": "For Qwen3-8B, Tetra achieves +4.13 MMLU points and 9.7% lower perplexity compared to IQ2_S.",
+        "poster_quote": "8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B.",
+        "reason": "Table 8 confirms +4.13 MMLU points and 9.7% lower perplexity for Tetra compared to IQ2_S for Qwen3-8B."
+      },
+      {
+        "id": 45,
+        "text": "For Qwen3-8B, Tetra decodes at 144.5 tokens/s compared to IQ2_S at 208.4 tokens/s.",
+        "poster_quote": "8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).",
+        "reason": "Table 7 shows Tetra decodes at 144.5 tokens/s compared to IQ2_S at 208.4 tokens/s for Qwen3-8B."
+      },
+      {
+        "id": 46,
+        "text": "For Qwen3-14B, Tetra achieves +2.89 MMLU points and 10.8% lower perplexity compared to IQ2_S.",
+        "poster_quote": "14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B.",
+        "reason": "Table 8 confirms +2.89 MMLU points and 10.8% lower perplexity for Tetra compared to IQ2_S for Qwen3-14B."
+      },
+      {
+        "id": 47,
+        "text": "For Qwen3-14B, Tetra decodes at 90.0 tokens/s compared to IQ2_S at 123.5 tokens/s.",
+        "poster_quote": "14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.",
+        "label": "supported",
+        "paper_evidence": "IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).",
+        "reason": "Table 7 shows Tetra decodes at 90.0 tokens/s compared to IQ2_S at 123.5 tokens/s for Qwen3-14B."
+      },
+      {
+        "id": 48,
+        "text": "Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks.",
+        "poster_quote": "Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks.",
+        "label": "supported",
+        "paper_evidence": "The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately.",
+        "reason": "The abstract and §3.4 confirm that Tetra serves Leech-lattice LLMs at about 2.7 bits per parameter without expanding 48-bit blocks."
+      },
+      {
+        "id": 49,
+        "text": "A cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens.",
+        "poster_quote": "A cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens.",
+        "label": "supported",
+        "paper_evidence": "One launch per token makes the files 1.4 to 1.7 times faster than the per-matrix path, for the same tokens (Figure 7). The sealed files decode 221.5, 142.5 and 86.3 tokens per second, against 129.0, 103.0 and 62.8 for the per-matrix path under the same configuration.",
+        "reason": "Figure 7 confirms that a cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens."
+      },
+      {
+        "id": 50,
+        "text": "Restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16.",
+        "poster_quote": "The remaining 4B loss is mainly feed-forward: restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16.",
+        "label": "supported",
+        "paper_evidence": "Restoring gate_proj and up_proj recovers 3.38 points, down_proj 2.01, and the three together 4.86.",
+        "reason": "Figure 11 confirms that restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16."
+      },
+      {
+        "id": 51,
+        "text": "Tetra beats IQ2_S quality at comparable sizes.",
+        "poster_quote": "It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.",
+        "label": "supported",
+        "paper_evidence": "Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8).",
+        "reason": "Table 8 confirms that Tetra beats IQ2_S quality at comparable sizes."
+      },
+      {
+        "id": 52,
+        "text": "Llama.cpp stays faster than Tetra after long prompts.",
+        "poster_quote": "It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.",
+        "label": "supported",
+        "paper_evidence": "llama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long prompt.",
+        "reason": "Table 7 and Figure 9 confirm that llama.cpp stays faster than Tetra after long prompts."
+      },
+      {
+        "id": 53,
+        "text": "8B Tetra has 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB.",
+        "poster_quote": "8B Tetra: 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB.",
+        "label": "supported",
+        "paper_evidence": "At about the same memory, our larger file beats AWQ’s smaller one on MMLU and is not separated from it on GSM8K. Our 8B and 14B score above AWQ’s 4B and 8B on MMLU (both 𝑝 < 10−3 ), with 0.10 GB more and 1.05 GB less weights, from unrounded bytes.",
+        "reason": "Table 10 confirms that 8B Tetra has 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB."
+      },
+      {
+        "id": 54,
+        "text": "14B Tetra has 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB.",
+        "poster_quote": "14B Tetra: 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB.",
+        "label": "supported",
+        "paper_evidence": "At about the same memory, our larger file beats AWQ’s smaller one on MMLU and is not separated from it on GSM8K. Our 8B and 14B score above AWQ’s 4B and 8B on MMLU (both 𝑝 < 10−3 ), with 0.10 GB more and 1.05 GB less weights, from unrounded bytes.",
+        "reason": "Table 10 confirms that 14B Tetra has 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB."
+      },
+      {
+        "id": 55,
+        "text": "Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B.",
+        "poster_quote": "Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.",
+        "label": "supported",
+        "paper_evidence": "From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.",
+        "reason": "§6.6 confirms that between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B."
+      },
+      {
+        "id": 56,
+        "text": "Between 6.39 and 7.31 GB, Tetra achieves +7.52 MMLU points compared to AWQ.",
+        "poster_quote": "Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.",
+        "label": "supported",
+        "paper_evidence": "From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.",
+        "reason": "§6.6 confirms that between 6.39 and 7.31 GB, Tetra achieves +7.52 MMLU points compared to AWQ."
+      },
+      {
+        "id": 57,
+        "text": "Between 6.39 and 7.31 GB, Tetra achieves +3.03 GSM8K points compared to AWQ.",
+        "poster_quote": "Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.",
+        "label": "supported",
+        "paper_evidence": "From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.",
+        "reason": "§6.6 confirms that between 6.39 and 7.31 GB, Tetra achieves +3.03 GSM8K points compared to AWQ."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Qwen3-14B’s FP16 weights need 29.5 GB, exceeding a 24 GB consumer GPU.\\\", \\\"poster_quote\\\": \\\"Qwen3-14B’s FP16 weights need 29.5 GB, exceeding a 24 GB consumer GPU.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Low-bit weights reduce memory and batch-1 traffic.\\\", \\\"poster_quote\\\": \\\"Low-bit weights reduce memory and batch-1 traffic.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion.\\\", \\\"poster_quote\\\": \\\"Tetra directly decodes each 48-bit Leech-lattice block, avoiding Planes14’s expansion.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Tetra’s 2.150 bits per weight of VRAM traffic stays close to the code rate.\\\", \\\"poster_quote\\\": \\\"Unlike Planes14, its 2.150 bits per weight of VRAM traffic stays close to the code rate.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"At unit batch, every generated token reads every weight, so weight size controls both capacity and speed.\\\", \\\"poster_quote\\\": \\\"At unit batch, every generated token reads every weight, so weight size controls both capacity and speed.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"The earlier layout decoded an expanded record with shifts and masks.\\\", \\\"poster_quote\\\": \\\"The earlier layout decoded an expanded record with shifts and masks; Tetra instead assigns retained lattice points addresses resolved within the matrix-vector product.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Tetra assigns retained lattice points addresses resolved within the matrix-vector product.\\\", \\\"poster_quote\\\": \\\"The earlier layout decoded an expanded record with shifts and masks; Tetra instead assigns retained lattice points addresses resolved within the matrix-vector product.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication.\\\", \\\"poster_quote\\\": \\\"Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"One warp computes an output row.\\\", \\\"poster_quote\\\": \\\"Fused decoding reconstructs each 24-weight block inside matrix-vector multiplication; one warp computes an output row.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Register tables produce exact floats without expansion, spilling, or divergent branches.\\\", \\\"poster_quote\\\": \\\"Register tables produce exact floats without expansion, spilling, or divergent branches.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms.\\\", \\\"poster_quote\\\": \\\"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Across 252 Qwen3-4B projections, Planes14 takes 5.004 ms.\\\", \\\"poster_quote\\\": \\\"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Across 252 Qwen3-4B projections, AWQ takes 3.263 ms.\\\", \\\"poster_quote\\\": \\\"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Across 252 Qwen3-4B projections, FP16 takes 11.022 ms.\\\", \\\"poster_quote\\\": \\\"Across 252 Qwen3-4B projections, Tetra takes 3.734 ms, versus 5.004 ms for Planes14, 3.263 ms for AWQ, and 11.022 ms for FP16.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"The persistent path returned the same 256 greedy tokens after prompts up to 8,192 tokens.\\\", \\\"poster_quote\\\": \\\"The persistent path returned the same 256 greedy tokens after prompts up to 8,192 tokens.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"IQ2_S stays faster than Tetra.\\\", \\\"poster_quote\\\": \\\"IQ2_S stays faster; Tetra’s long prefill delays first tokens.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Tetra’s long prefill delays first tokens.\\\", \\\"poster_quote\\\": \\\"IQ2_S stays faster; Tetra’s long prefill delays first tokens.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Quality used reconstructions and the per-matrix kernel, not full served reruns.\\\", \\\"poster_quote\\\": \\\"Quality used reconstructions and the per-matrix kernel, not full served reruns.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"The llama.cpp comparison reflects one build and one importance matrix.\\\", \\\"poster_quote\\\": \\\"The llama.cpp comparison reflects one build and one importance matrix.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.\\\", \\\"poster_quote\\\": \\\"Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu.\\\", \\\"poster_quote\\\": \\\"Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Scale training replaces scales in place, adding no storage.\\\", \\\"poster_quote\\\": \\\"Scale training uses the FP16 model as teacher with KL loss on DCLM-Edu and replaces scales in place, adding no storage.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Value projections use grouped int4 throughout.\\\", \\\"poster_quote\\\": \\\"Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Selected down projections use grouped int4 throughout.\\\", \\\"poster_quote\\\": \\\"Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"The sealed smallest and largest files keep output projections in int4.\\\", \\\"poster_quote\\\": \\\"Value projections use grouped int4 throughout; selected down projections do too, while the sealed smallest and largest files also keep output projections in int4.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Qwen3-4B has a size of 1.42 GB and 2.7320 bits per parameter.\\\", \\\"poster_quote\\\": \\\"Qwen3-4B: 1.42 GB, 2.7320 bits per parameter; retrained scales add 3.15 MMLU points.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Qwen3-4B retrained scales add 3.15 MMLU points.\\\", \\\"poster_quote\\\": \\\"Qwen3-4B: 1.42 GB, 2.7320 bits per parameter; retrained scales add 3.15 MMLU points.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Qwen3-8B has a size of 2.82 GB and 2.6953 bits per parameter.\\\", \\\"poster_quote\\\": \\\"Qwen3-8B: 2.82 GB, 2.6953 bits per parameter; retrained scales add 3.29 MMLU points.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Qwen3-8B retrained scales add 3.29 MMLU points.\\\", \\\"poster_quote\\\": \\\"Qwen3-8B: 2.82 GB, 2.6953 bits per parameter; retrained scales add 3.29 MMLU points.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Qwen3-14B has a size of 5.09 GB and 2.7305 bits per parameter.\\\", \\\"poster_quote\\\": \\\"Qwen3-14B: 5.09 GB, 2.7305 bits per parameter; retrained scales add 1.67 MMLU points.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Qwen3-14B retrained scales add 1.67 MMLU points.\\\", \\\"poster_quote\\\": \\\"Qwen3-14B: 5.09 GB, 2.7305 bits per parameter; retrained scales add 1.67 MMLU points.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Hardware evidence includes one L40S and one A100, no consumer GPUs.\\\", \\\"poster_quote\\\": \\\"Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Persistence ran only on L40S.\\\", \\\"poster_quote\\\": \\\"Hardware evidence: one L40S and one A100, no consumer GPUs; persistence ran only on L40S.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"One calibration draw was performed per size.\\\", \\\"poster_quote\\\": \\\"One calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"MMLU-guided int4 choices add unmeasured selection bias.\\\", \\\"poster_quote\\\": \\\"One calibration draw per size; MMLU-guided int4 choices add unmeasured selection bias.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Persistence handles one greedy request, without sampling.\\\", \\\"poster_quote\\\": \\\"Persistence handles one greedy request, without sampling; AWQ wins every tested batch size.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"AWQ wins every tested batch size.\\\", \\\"poster_quote\\\": \\\"Persistence handles one greedy request, without sampling; AWQ wins every tested batch size.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"At 8,192 tokens, Qwen3-8B needs about 46 seconds to first token.\\\", \\\"poster_quote\\\": \\\"At 8,192 tokens, 8B/14B need about 46/81 seconds to first token.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"At 8,192 tokens, Qwen3-14B needs about 81 seconds to first token.\\\", \\\"poster_quote\\\": \\\"At 8,192 tokens, 8B/14B need about 46/81 seconds to first token.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity.\\\", \\\"poster_quote\\\": \\\"At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"At comparable file sizes, Tetra decodes slower than IQ2_S after a 5-token prompt.\\\", \\\"poster_quote\\\": \\\"At comparable file sizes, Tetra beats IQ2_S on MMLU and perplexity, but decodes slower after a 5-token prompt.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"For Qwen3-4B, Tetra achieves +9.08 MMLU points and 25.0% lower perplexity compared to IQ2_S.\\\", \\\"poster_quote\\\": \\\"4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"For Qwen3-4B, Tetra decodes at 227.4 tokens/s compared to IQ2_S at 287.5 tokens/s.\\\", \\\"poster_quote\\\": \\\"4B: +9.08 MMLU points, 25.0% lower perplexity; Tetra/IQ2_S: 227.4/287.5 tokens/s.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"For Qwen3-8B, Tetra achieves +4.13 MMLU points and 9.7% lower perplexity compared to IQ2_S.\\\", \\\"poster_quote\\\": \\\"8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"For Qwen3-8B, Tetra decodes at 144.5 tokens/s compared to IQ2_S at 208.4 tokens/s.\\\", \\\"poster_quote\\\": \\\"8B: +4.13 MMLU points, 9.7% lower perplexity; Tetra/IQ2_S: 144.5/208.4 tokens/s.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"For Qwen3-14B, Tetra achieves +2.89 MMLU points and 10.8% lower perplexity compared to IQ2_S.\\\", \\\"poster_quote\\\": \\\"14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"For Qwen3-14B, Tetra decodes at 90.0 tokens/s compared to IQ2_S at 123.5 tokens/s.\\\", \\\"poster_quote\\\": \\\"14B: +2.89 MMLU points, 10.8% lower perplexity; Tetra/IQ2_S: 90.0/123.5 tokens/s.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks.\\\", \\\"poster_quote\\\": \\\"Tetra directly serves Leech-lattice LLMs at about 2.7 bits per parameter, without expanding 48-bit blocks.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"A cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens.\\\", \\\"poster_quote\\\": \\\"A cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"Restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16.\\\", \\\"poster_quote\\\": \\\"The remaining 4B loss is mainly feed-forward: restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"Tetra beats IQ2_S quality at comparable sizes.\\\", \\\"poster_quote\\\": \\\"It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"Llama.cpp stays faster than Tetra after long prompts.\\\", \\\"poster_quote\\\": \\\"It beats IQ2_S quality at comparable sizes, though llama.cpp stays faster after long prompts.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"8B Tetra has 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB.\\\", \\\"poster_quote\\\": \\\"8B Tetra: 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"14B Tetra has 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB.\\\", \\\"poster_quote\\\": \\\"14B Tetra: 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B.\\\", \\\"poster_quote\\\": \\\"Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"Between 6.39 and 7.31 GB, Tetra achieves +7.52 MMLU points compared to AWQ.\\\", \\\"poster_quote\\\": \\\"Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.\\\"},\\n    {\\\"id\\\": 57, \\\"text\\\": \\\"Between 6.39 and 7.31 GB, Tetra achieves +3.03 GSM8K points compared to AWQ.\\\", \\\"poster_quote\\\": \\\"Between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B: +7.52 MMLU and +3.03 GSM8K points.\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-14B needs 29.5 GB for its FP16 weights alone, more than a 24 GB consumer GPU holds.\\\",\\n      \\\"reason\\\": \\\"Section 1, first paragraph explicitly states this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Two or three bits per parameter let such a model run on local hardware.\\\",\\n      \\\"reason\\\": \\\"Section 1, first paragraph supports the claim that low-bit weights reduce memory and batch-1 traffic.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The kernel reads 2.150 bits per weight. [...] The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 3.4 confirm Tetra directly decodes each 48-bit block without expansion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The kernel reads 2.150 bits per weight.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 3.4 explicitly state this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At batch 1 a model reads every weight once per token, so weight size sets both memory and speed.\\\",\\n      \\\"reason\\\": \\\"Section 1, first paragraph explicitly supports this claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In earlier work [21] we expanded each code at load time into a wider format decoded with shifts and masks.\\\",\\n      \\\"reason\\\": \\\"Section 1, second paragraph explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 3.4 confirm this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decoding a block takes six table loads and two small lookups, for the gain and the norm.\\\",\\n      \\\"reason\\\": \\\"Section 5.1 explicitly supports this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"One warp (threads that run in lockstep) computes each output row.\\\",\\n      \\\"reason\\\": \\\"Section 5.1 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"No branch depends on the data, so lanes never diverge. Counted from the source, a block’s rank decode and 24 multiply-adds take about 150 instructions (about 60 on the FMA pipe, about 85 on the ALU pipe and six loads).\\\",\\n      \\\"reason\\\": \\\"Section 5.1 explicitly supports this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Tetra (this paper) 3.734 ms.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly provides this timing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Planes14 (our earlier layout) 5.004 ms.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly provides this timing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"AWQ w4g128 3.263 ms.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly provides this timing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"FP16 11.022 ms.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly provides this timing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the runs behind our speeds it returned the same 256 greedy tokens at 4B, 8B and 14B, after prompts of 5, 2,048, 4,096 and 8,192 tokens.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"IQ2_S stays ahead at 8,192 tokens.\\\",\\n      \\\"reason\\\": \\\"Section 6.5 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After 8,192 tokens, the per-matrix prefill delivers the first token after 35.05 s at 4B, 46.30 s at 8B and 80.74 s at 14B.\\\",\\n      \\\"reason\\\": \\\"Section 6.5 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"MMLU and perplexity are scored on the dense reconstruction, and GSM8K on the per-matrix path, all with the expanded attention.\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The IQ2_S files are ours, built from the calibration text of our files. Another build or another matrix may score differently.\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Complete files combine Tetra blocks, retrained row scales, selected int4 projections, and 4-bit embeddings.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 4 explicitly confirm this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We retrain only these scales, with the FP16 model as teacher [15] and a KL loss on the output probabilities over DCLM-Edu text [16].\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The trained scales replace the old ones in place, so no bit is added.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every file of Table 11 stores v_proj in int4.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The three files we serve, which we call sealed, also store down_proj in int4 in a range of middle layers.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The 4B and 14B files o_proj as well.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-4B [...] 1,418,224,685 bytes [...] 2.7320 bits per parameter.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-4B retrained scales add 3.15 MMLU points.\\\",\\n      \\\"reason\\\": \\\"Table 11 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-8B [...] 2,815,098,745 bytes [...] 2.6953 bits per parameter.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-8B retrained scales add 3.29 MMLU points.\\\",\\n      \\\"reason\\\": \\\"Table 11 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-14B [...] 5,087,000,541 bytes [...] 2.7305 bits per parameter.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Qwen3-14B retrained scales add 1.67 MMLU points.\\\",\\n      \\\"reason\\\": \\\"Table 11 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We measured speed on one NVIDIA L40S and one A100 (§6.9), never on a consumer GPU.\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The persistent kernel ran on the L40S only.\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every size is encoded with the first 131,072 tokens of DCLM-Edu [16], the same text at every size.\\\",\\n      \\\"reason\\\": \\\"Section 6.1 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our int4 choices used MMLU test questions (§6.7).\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The persistent kernel serves one request at a time and does not sample.\\\",\\n      \\\"reason\\\": \\\"Section 7 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Several requests go through a batched kernel that AWQ in vLLM outruns at every batch size (§6.5).\\\",\\n      \\\"reason\\\": \\\"Section 6.5 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After 8,192 tokens, the per-matrix prefill delivers the first token after [...] 46.30 s at 8B.\\\",\\n      \\\"reason\\\": \\\"Section 6.5 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After 8,192 tokens, the per-matrix prefill delivers the first token after [...] 80.74 s at 14B.\\\",\\n      \\\"reason\\\": \\\"Section 6.5 explicitly confirms this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the same bits they score above llama.cpp’s IQ2_S on MMLU and perplexity at every size.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 6.4 explicitly confirm this.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"llama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long prompt.\\\",\\n      \\\"reason\\\": \\\"Table 7 and Figure 9 show that IQ2_S decodes faster than Tetra after a 5-token prompt at comparable file sizes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B. On GSM8K our files lead at 4B and 8B, but at 14B the two are not separated, where we had predicted a win.\\\",\\n      \\\"reason\\\": \\\"Table 8 confirms +9.08 MMLU points and 25.0% lower perplexity for Tetra compared to IQ2_S for Qwen3-4B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).\\\",\\n      \\\"reason\\\": \\\"Table 7 shows Tetra decodes at 227.4 tokens/s compared to IQ2_S at 287.5 tokens/s for Qwen3-4B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B.\\\",\\n      \\\"reason\\\": \\\"Table 8 confirms +4.13 MMLU points and 9.7% lower perplexity for Tetra compared to IQ2_S for Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).\\\",\\n      \\\"reason\\\": \\\"Table 7 shows Tetra decodes at 144.5 tokens/s compared to IQ2_S at 208.4 tokens/s for Qwen3-8B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8). The MMLU lead goes from 9.08 points at 4B to 2.89 at 14B.\\\",\\n      \\\"reason\\\": \\\"Table 8 confirms +2.89 MMLU points and 10.8% lower perplexity for Tetra compared to IQ2_S for Qwen3-14B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"IQ2_S runs in llama.cpp [11] at commit cd959bae9, built for the card, with llama-bench: 256 tokens after a prompt of 5 and of 8,192 tokens, as the median of five rounds. Its speed leaves the prompt out. Our decode alone reads 227.4, 144.5 and 90.0 (Table 7).\\\",\\n      \\\"reason\\\": \\\"Table 7 shows Tetra decodes at 90.0 tokens/s compared to IQ2_S at 123.5 tokens/s for Qwen3-14B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The GPU can read a Leech-lattice code without expanding it, if the codebook bounds each third of a block separately.\\\",\\n      \\\"reason\\\": \\\"The abstract and §3.4 confirm that Tetra serves Leech-lattice LLMs at about 2.7 bits per parameter without expanding 48-bit blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"One launch per token makes the files 1.4 to 1.7 times faster than the per-matrix path, for the same tokens (Figure 7). The sealed files decode 221.5, 142.5 and 86.3 tokens per second, against 129.0, 103.0 and 62.8 for the per-matrix path under the same configuration.\\\",\\n      \\\"reason\\\": \\\"Figure 7 confirms that a cooperative launch raises Qwen3-4B throughput from 129.0 to 221.5 tokens per second on L40S without changing tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Restoring gate_proj and up_proj recovers 3.38 points, down_proj 2.01, and the three together 4.86.\\\",\\n      \\\"reason\\\": \\\"Figure 11 confirms that restoring all MLP projections recovers 4.86 of 6.77 MMLU points to FP16.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our files win perplexity and MMLU at every size, by a margin that shrinks as the model grows (Table 8).\\\",\\n      \\\"reason\\\": \\\"Table 8 confirms that Tetra beats IQ2_S quality at comparable sizes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"llama.cpp decodes 33.5 to 63.9 tokens per second faster and holds less card memory after a long prompt.\\\",\\n      \\\"reason\\\": \\\"Table 7 and Figure 9 confirm that llama.cpp stays faster than Tetra after long prompts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At about the same memory, our larger file beats AWQ’s smaller one on MMLU and is not separated from it on GSM8K. Our 8B and 14B score above AWQ’s 4B and 8B on MMLU (both 𝑝 < 10−3 ), with 0.10 GB more and 1.05 GB less weights, from unrounded bytes.\\\",\\n      \\\"reason\\\": \\\"Table 10 confirms that 8B Tetra has 2.76 GB and 1.44 MMLU points above 4B AWQ at 2.67 GB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At about the same memory, our larger file beats AWQ’s smaller one on MMLU and is not separated from it on GSM8K. Our 8B and 14B score above AWQ’s 4B and 8B on MMLU (both 𝑝 < 10−3 ), with 0.10 GB more and 1.05 GB less weights, from unrounded bytes.\\\",\\n      \\\"reason\\\": \\\"Table 10 confirms that 14B Tetra has 5.04 GB and 1.87 points above 8B AWQ at 6.10 GB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.\\\",\\n      \\\"reason\\\": \\\"§6.6 confirms that between 6.39 and 7.31 GB, Tetra fits 14B while AWQ fits 4B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.\\\",\\n      \\\"reason\\\": \\\"§6.6 confirms that between 6.39 and 7.31 GB, Tetra achieves +7.52 MMLU points compared to AWQ.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"From 3.97 to 11.32 GB, our files run a larger model than AWQ: one size up, or two between 6.39 and 7.31 GB, where our 14B scores 7.52 MMLU and 3.03 GSM8K points above AWQ’s 4B.\\\",\\n      \\\"reason\\\": \\\"§6.6 confirms that between 6.39 and 7.31 GB, Tetra achieves +3.03 GSM8K points compared to AWQ.\\\"\\n    }\\n  ]\\n}\"]"
+}

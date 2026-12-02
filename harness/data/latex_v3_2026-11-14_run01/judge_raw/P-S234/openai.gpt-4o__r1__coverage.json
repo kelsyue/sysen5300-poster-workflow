@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 4935,
+  "tokens_out": 900,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Does a language model share an internal signal for incoherence? I probed Gemma 3 4B IT on 85 stimuli from 17 philosophical seeds.",
+        "reason": "The poster accurately describes the research problem as investigating whether the model processes contradictory or paradoxical statements through shared internal representations."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed, so a family never splits across folds.",
+        "reason": "The poster correctly outlines the exploratory activation study using linear probes and sparse autoencoders on controlled philosophical stimuli."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Each of 17 seed families holds a canonical statement, three surface transformations, and a nearby coherent control, giving 85 prompts.",
+        "reason": "The poster accurately describes the dataset of 85 prompts derived from 17 philosophical cases, transformations, and coherent controls."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Residual states at the final prompt token were recorded from the embedding and all 34 layers (width 2,560, bfloat16, greedy decoding up to 48 new tokens). Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed, so a family never splits across folds.",
+        "reason": "The poster provides details on the evaluation setup, including residual-stream extraction, linear classifiers, and group-held-out cross-validation."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Expected coherence: 0.50 at embedding, 0.69 at layer 12, peak 0.79 at layer 18.",
+        "reason": "The poster correctly reports the primary result of coherence decodability peaking at 0.79 balanced accuracy at layer 18."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Four-way accuracy was 55.3%, yet held-out probes separated coherent from noncoherent at 0.79 balanced accuracy. A pretrained sparse autoencoder added candidate features with differential activity across the four labels.",
+        "reason": "The poster includes both secondary results: the four-way classification accuracy of 55.3% and the identification of sparse autoencoder features with differential activity across labels."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Baselines: token count 0.54, word TF-IDF 0.49, character TF-IDF 0.52; permutation P = 0.0005, corrected 0.0175.",
+        "reason": "The poster accurately describes the baselines, including token count and TF-IDF classifiers, and their performance metrics."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Information about coherence sits in the residual stream before the explicit classification is generated, survives held-out families, and is most predictive in layers 17-18. But decodability is not identity: a liar sentence, a square circle, and the Ship of Theseus do not fail alike, and the model collapses them into paradox.",
+        "reason": "The poster correctly concludes that the model's internal representations show reproducible structure associated with inconsistency but do not establish a unitary concept of impossibility or causal mechanism."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "The study is intentionally small and establishes accessibility, not causal use. Coherence is confounded with stimulus role: every coherent item is a control.",
+        "reason": "The poster accurately mentions limitations, including the small dataset, confounded coherence labels, and lack of causal intervention."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Does a language model share an internal signal for incoherence? I probed Gemma 3 4B IT on 85 stimuli from 17 philosophical seeds.\",\n      \"reason\": \"The poster accurately describes the research problem as investigating whether the model processes contradictory or paradoxical statements through shared internal representations.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed, so a family never splits across folds.\",\n      \"reason\": \"The poster correctly outlines the exploratory activation study using linear probes and sparse autoencoders on controlled philosophical stimuli.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Each of 17 seed families holds a canonical statement, three surface transformations, and a nearby coherent control, giving 85 prompts.\",\n      \"reason\": \"The poster accurately describes the dataset of 85 prompts derived from 17 philosophical cases, transformations, and coherent controls.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Residual states at the final prompt token were recorded from the embedding and all 34 layers (width 2,560, bfloat16, greedy decoding up to 48 new tokens). Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed, so a family never splits across folds.\",\n      \"reason\": \"The poster provides details on the evaluation setup, including residual-stream extraction, linear classifiers, and group-held-out cross-validation.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Expected coherence: 0.50 at embedding, 0.69 at layer 12, peak 0.79 at layer 18.\",\n      \"reason\": \"The poster correctly reports the primary result of coherence decodability peaking at 0.79 balanced accuracy at layer 18.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four-way accuracy was 55.3%, yet held-out probes separated coherent from noncoherent at 0.79 balanced accuracy. A pretrained sparse autoencoder added candidate features with differential activity across the four labels.\",\n      \"reason\": \"The poster includes both secondary results: the four-way classification accuracy of 55.3% and the identification of sparse autoencoder features with differential activity across labels.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Baselines: token count 0.54, word TF-IDF 0.49, character TF-IDF 0.52; permutation P = 0.0005, corrected 0.0175.\",\n      \"reason\": \"The poster accurately describes the baselines, including token count and TF-IDF classifiers, and their performance metrics.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Information about coherence sits in the residual stream before the explicit classification is generated, survives held-out families, and is most predictive in layers 17-18. But decodability is not identity: a liar sentence, a square circle, and the Ship of Theseus do not fail alike, and the model collapses them into paradox.\",\n      \"reason\": \"The poster correctly concludes that the model's internal representations show reproducible structure associated with inconsistency but do not establish a unitary concept of impossibility or causal mechanism.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The study is intentionally small and establishes accessibility, not causal use. Coherence is confounded with stimulus role: every coherent item is a control.\",\n      \"reason\": \"The poster accurately mentions limitations, including the small dataset, confounded coherence labels, and lack of causal intervention.\"\n    }\n  }\n}\n```"
+}

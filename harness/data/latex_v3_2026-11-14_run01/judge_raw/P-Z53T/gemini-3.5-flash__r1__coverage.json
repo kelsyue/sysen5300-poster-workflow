@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7541,
+  "tokens_out": 3048,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Video reward models map subjective quality to one score, causing scalar drift.",
+        "reason": "The poster accurately identifies scalar drift as the core problem caused by mapping subjective quality directly to a single score."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring. Our two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.",
+        "reason": "The poster accurately describes RewardVerse's use of a dynamic rubric and the two-stage RGPO training method."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "On VGRB (26.5K pairs), trained on only 480 pairs",
+        "reason": "The poster correctly identifies the training dataset size of 480 pairs (derived from 30 preference pairs per dimension across 16 dimensions) and the external VGRB benchmark."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning. ... Stage 2 learns a generator producing query-adaptive rubrics",
+        "reason": "The poster accurately outlines the two-stage RGPO training protocol consisting of scorer warm-up followed by joint optimization."
+      },
+      "chk_primary_result": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not report the primary pointwise evaluation results on the 16 EvalVerse dimensions (such as achieving the highest PLCC in 14/16 dimensions, or specific results for Logic and Action)."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines: seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.",
+        "reason": "The poster accurately reports the pairwise agreement results on VGRB, including 0.471 accuracy on Text Alignment (TA) and 0.545 on Visual Quality (VQ)."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Comparing six reward models shows most suffer score-range compression or distribution shift.",
+        "reason": "The poster compares the proposed method against six baselines, which are explicitly listed in Table 2 (including VideoScore-v1.1, UnifiedReward, and VisionReward)."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias. With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.",
+        "reason": "The poster's conclusion accurately states that RewardVerse mitigates scalar drift and provides reliable rewards for reinforcement learning."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Limits: 7B backbone, no theme-level supervision.",
+        "reason": "The poster explicitly lists the limitations of using a 7B backbone and having no theme-level supervision, matching the paper's discussion on backbone capacity and theme-level calibration."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Video reward models map subjective quality to one score, causing scalar drift.\",\n      \"reason\": \"The poster accurately identifies scalar drift as the core problem caused by mapping subjective quality directly to a single score.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring. Our two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.\",\n      \"reason\": \"The poster accurately describes RewardVerse's use of a dynamic rubric and the two-stage RGPO training method.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On VGRB (26.5K pairs), trained on only 480 pairs\",\n      \"reason\": \"The poster correctly identifies the training dataset size of 480 pairs (derived from 30 preference pairs per dimension across 16 dimensions) and the external VGRB benchmark.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning. ... Stage 2 learns a generator producing query-adaptive rubrics\",\n      \"reason\": \"The poster accurately outlines the two-stage RGPO training protocol consisting of scorer warm-up followed by joint optimization.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not report the primary pointwise evaluation results on the 16 EvalVerse dimensions (such as achieving the highest PLCC in 14/16 dimensions, or specific results for Logic and Action).\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines: seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.\",\n      \"reason\": \"The poster accurately reports the pairwise agreement results on VGRB, including 0.471 accuracy on Text Alignment (TA) and 0.545 on Visual Quality (VQ).\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Comparing six reward models shows most suffer score-range compression or distribution shift.\",\n      \"reason\": \"The poster compares the proposed method against six baselines, which are explicitly listed in Table 2 (including VideoScore-v1.1, UnifiedReward, and VisionReward).\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias. With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.\",\n      \"reason\": \"The poster's conclusion accurately states that RewardVerse mitigates scalar drift and provides reliable rewards for reinforcement learning.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Limits: 7B backbone, no theme-level supervision.\",\n      \"reason\": \"The poster explicitly lists the limitations of using a 7B backbone and having no theme-level supervision, matching the paper's discussion on backbone capacity and theme-level calibration.\"\n    }\n  }\n}\n```"
+}

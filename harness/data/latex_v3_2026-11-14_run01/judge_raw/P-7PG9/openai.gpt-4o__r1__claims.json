@@ -1,0 +1,312 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 26214,
+  "tokens_out": 6860,
+  "tokens_cached": 23168,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Per-frame YOLO26x draws 70 W on Thor.",
+        "poster_quote": "Per-frame YOLO26x draws 70 W on Thor and 43 W on Orin, limiting battery-powered edge vision.",
+        "label": "supported",
+        "paper_evidence": "running YOLO26x [12] on every frame draws 70 W of total board power on Jetson AGX Thor [13] (Blackwell, 130 W TDP), of which 34 W (49%) is the GPU power;",
+        "reason": "Section I, paragraph 2 explicitly states that YOLO26x draws 70 W on Thor."
+      },
+      {
+        "id": 2,
+        "text": "Per-frame YOLO26x draws 43 W on Orin.",
+        "poster_quote": "Per-frame YOLO26x draws 70 W on Thor and 43 W on Orin, limiting battery-powered edge vision.",
+        "label": "supported",
+        "paper_evidence": "on the AGX Orin [14] (Ampere, 60 W TDP), the same workload draws 43 W total of which 31 W (72%) is the GPU power.",
+        "reason": "Section I, paragraph 2 explicitly states that YOLO26x draws 43 W on Orin."
+      },
+      {
+        "id": 3,
+        "text": "Skipping every second frame loses 8.6 percentage points AP@50.",
+        "poster_quote": "Fixed skipping ignores content: skipping every second frame loses 8.6 percentage points AP@50; skipping four of five loses 28.8 points.",
+        "label": "supported",
+        "paper_evidence": "Fixed-cadence skipping (the simplest content-blind baseline studied in prior work [22]–[24]) drops accuracy sharply: on the BDD100K MOT [11], skipping every second frame loses 8.6 pp AP@50 (average precision at IoU 0.5; 14% relative),",
+        "reason": "Section I, paragraph 3 explicitly states that skipping every second frame loses 8.6 pp AP@50."
+      },
+      {
+        "id": 4,
+        "text": "Skipping four of five frames loses 28.8 percentage points AP@50.",
+        "poster_quote": "Fixed skipping ignores content: skipping every second frame loses 8.6 percentage points AP@50; skipping four of five loses 28.8 points.",
+        "label": "supported",
+        "paper_evidence": "skipping four out of every five frames loses 28.8 pp (47%).",
+        "reason": "Section I, paragraph 3 explicitly states that skipping four out of every five frames loses 28.8 pp AP@50."
+      },
+      {
+        "id": 5,
+        "text": "ALBIREO is a codec-free, detector-agnostic wrapper requiring no detector modification or retraining.",
+        "poster_quote": "ALBIREO is a codec-free, detector-agnostic wrapper requiring no detector modification or retraining.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO is, to our knowledge, the first detector-agnostic, codec-free, content-aware frame-skipping system for edge video object detection that requires no detector modification or detector retraining, and demonstrates an improved accuracy–energy–latency tradeoff on commercial edge SoCs.",
+        "reason": "Section I, paragraph 5 explicitly describes ALBIREO as a codec-free, detector-agnostic wrapper requiring no detector modification or retraining."
+      },
+      {
+        "id": 6,
+        "text": "Evaluation uses 200 BDD100K dashcam clips.",
+        "poster_quote": "Evaluation uses 200 BDD100K dashcam clips, with about 40,000 annotated frames per configuration.",
+        "label": "supported",
+        "paper_evidence": "We evaluate A LBIREO on the BDD100K dataset’s multi-object tracking (MOT) validation split (200 dashcam clips, 7 object classes) [11],",
+        "reason": "Section I, paragraph 6 explicitly states that the evaluation uses 200 BDD100K dashcam clips."
+      },
+      {
+        "id": 7,
+        "text": "Evaluation uses about 40,000 annotated frames per configuration.",
+        "poster_quote": "Evaluation uses 200 BDD100K dashcam clips, with about 40,000 annotated frames per configuration.",
+        "label": "supported",
+        "paper_evidence": "We evaluate A LBIREO on the multi-object tracking (MOT) validation split of the BDD100K dataset [11], a benchmark of 200 dashcam clips collected on real roads. Each clip is approximately 40 s long at the BDD100K MOT label rate of 5 fps, yielding ∼40,000 annotated frames per configuration.",
+        "reason": "Section IV-A explicitly states that the evaluation uses approximately 40,000 annotated frames per configuration."
+      },
+      {
+        "id": 8,
+        "text": "Unchanged YOLO11x, YOLO26x, and RF-DETR-Large detectors run through PyTorch on AGX Thor and AGX Orin.",
+        "poster_quote": "Unchanged YOLO11x, YOLO26x, and RF-DETR-Large detectors run through PyTorch on AGX Thor and AGX Orin.",
+        "label": "supported",
+        "paper_evidence": "YOLO11x and YOLO26x are loaded via Ultralytics 8.4.39, and RF-DETR-Large via rfdetr 1.6.4; all three run directly under PyTorch without TensorRT conversion or other platform-specific compilation.",
+        "reason": "Section IV-A explicitly states that the detectors run unchanged through PyTorch on AGX Thor and AGX Orin."
+      },
+      {
+        "id": 9,
+        "text": "Comparisons include Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only.",
+        "poster_quote": "Comparisons include Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only.",
+        "label": "supported",
+        "paper_evidence": "Baselines. We compare A LBIREO against five families of frame-skipping baselines. Vanilla runs the detector on every frame. FixedSkip-N (N ∈ {2, 3, 5}) runs the detector every N th frame and reuses the previous detection on intermediate frames (this is the simplest, content-blind frame-skipping strategy). CTD [27] is a Python reimplementation of the Mahalanobis-distance trigger of Ding et al., swept across confidence thresholds {0.30, 0.50, 0.70, 0.90}. Statues [3] is a Python reimplementation of the pixel-level frame-differencing scheme of Kim et al., swept across connected-component-size thresholds {25, 75, 200, 500}, at a fixed pixel-difference threshold of 30. ERD-only runs the empty-road classifier of Liu and Kang [45] on every frame and skips detection when the scene is classified empty, with no Kalman tracking.",
+        "reason": "Section IV-A explicitly lists the comparisons, including Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only."
+      },
+      {
+        "id": 10,
+        "text": "Metrics cover accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states.",
+        "poster_quote": "Metrics cover accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states.",
+        "label": "supported",
+        "paper_evidence": "Metrics. We report seven metrics. Detection accuracy is measured by AP@50 (VOC-style, IoU 0.5) and mAP@50:95 (COCO-style, IoU swept 0.5–0.95). Efficiency is measured by average frame time (ms), total clip energy (J), and per-frame energy-delay product (EDP). For a clip with energy Eclip , duration Tclip , and N frames, per-frame EDP is (Eclip Tclip )/N , reported in J·ms/frame. Runtime behavior is measured by skip rate (%) and the five-state frame breakdown defined in Section III-D.",
+        "reason": "Section IV-A explicitly states that the metrics include accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states."
+      },
+      {
+        "id": 11,
+        "text": "YOLO26x GPU energy drops 17.5% on Thor.",
+        "poster_quote": "Energy falls mainly by gating the GPU: YOLO26x GPU energy drops 17.5% on Thor and 19.0% on Orin.",
+        "label": "supported",
+        "paper_evidence": "For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.",
+        "reason": "Section IV-G explicitly states that YOLO26x GPU energy drops 17.5% on Thor."
+      },
+      {
+        "id": 12,
+        "text": "YOLO26x GPU energy drops 19.0% on Orin.",
+        "poster_quote": "Energy falls mainly by gating the GPU: YOLO26x GPU energy drops 17.5% on Thor and 19.0% on Orin.",
+        "label": "supported",
+        "paper_evidence": "For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.",
+        "reason": "Section IV-G explicitly states that YOLO26x GPU energy drops 19.0% on Orin."
+      },
+      {
+        "id": 13,
+        "text": "On Orin, CPU power rises from 1.6 W to 3.6 W.",
+        "poster_quote": "On Orin, CPU power rises from 1.6 W to 3.6 W; utilization grows from approximately 7% to 23%.",
+        "label": "supported",
+        "paper_evidence": "On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.",
+        "reason": "Section IV-G explicitly states that CPU power rises from 1.6 W to 3.6 W on Orin."
+      },
+      {
+        "id": 14,
+        "text": "On Orin, CPU utilization grows from approximately 7% to 23%.",
+        "poster_quote": "On Orin, CPU power rises from 1.6 W to 3.6 W; utilization grows from approximately 7% to 23%.",
+        "label": "supported",
+        "paper_evidence": "On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.",
+        "reason": "Section IV-G explicitly states that CPU utilization grows from approximately 7% to 23% on Orin."
+      },
+      {
+        "id": 15,
+        "text": "Sparse empty-road stretches sharply lower GPU power.",
+        "poster_quote": "Sparse empty-road stretches sharply lower GPU power.",
+        "label": "supported",
+        "paper_evidence": "On a sparse highway clip (69% E, 4% AI), A LBIREO’s GPU power drops sharply during long ERD-only stretches, while Vanilla continues running full detector inference.",
+        "reason": "Section IV-H explicitly states that sparse empty-road stretches sharply lower GPU power."
+      },
+      {
+        "id": 16,
+        "text": "Memory overhead is only 2–27 MB, below 0.7%.",
+        "poster_quote": "Memory overhead is only 2–27 MB, below 0.7%.",
+        "label": "supported",
+        "paper_evidence": "Memory overhead is also limited: across 200 clips in each of the six detector–platform configurations, A LBIREO adds only 2–27 MB of system memory relative to per-frame inference—below 0.7% in every case.",
+        "reason": "Section V-B explicitly states that memory overhead is only 2–27 MB, below 0.7%."
+      },
+      {
+        "id": 17,
+        "text": "Frame events route ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states.",
+        "poster_quote": "Frame events route ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states.",
+        "label": "supported",
+        "paper_evidence": "Algorithm 1 gives the exact per-frame routing logic, combining Kalman prediction, boundary pruning, empty-scene screening, uncertainty-triggered skipping, detector matching, and rescue in a single pass.",
+        "reason": "Section III-D explicitly describes frame events routing ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states."
+      },
+      {
+        "id": 18,
+        "text": "A per-object Kalman filter skips detection only while every projected covariance trace stays below threshold u.",
+        "poster_quote": "A per-object Kalman filter skips detection only while every projected covariance trace stays below threshold u.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO uses the projected covariance trace as its uncertainty signal: τ = tr HP H ⊤ , where H selects the observed box coordinates (cx , cy , w, h) from the state. Predict steps increase τ because no new detector measurement has constrained the object state (when the detector is skipped, P ← F P F ⊤ + Q, and uncertainty grows); update steps reduce τ after a detector measurement is incorporated. After the per-frame prediction step, A LBIREO skips detector invocation when all active object states satisfy τ < u, subject to the safety caps below (Algorithm 1).",
+        "reason": "Section III-A explicitly describes the per-object Kalman filter and the condition for skipping detection based on the projected covariance trace staying below threshold u."
+      },
+      {
+        "id": 19,
+        "text": "Flicker rescue emits bounded predicted boxes for recent confident misses, without updating state.",
+        "poster_quote": "Flicker rescue emits bounded predicted boxes for recent confident misses, without updating state.",
+        "label": "supported",
+        "paper_evidence": "A rescued state emits its Kalman-predicted bounding box for the current frame, but it does not receive a Kalman update because no real detector measurement was observed (Algorithm 1).",
+        "reason": "Section III-B explicitly describes the flicker rescue mechanism emitting bounded predicted boxes for recent confident misses without updating state."
+      },
+      {
+        "id": 20,
+        "text": "With no active states, an approximately 14,000-parameter classifier screens frames in 1.3 ms on GPU.",
+        "poster_quote": "With no active states, an approximately 14,000-parameter classifier screens frames in 1.3 ms on GPU.",
+        "label": "supported",
+        "paper_evidence": "ERD is a five-block CNN with ∼14k parameters and ∼1.3 ms GPU latency that labels a frame as empty or non-empty.",
+        "reason": "Section III-C explicitly states that the empty-scene classifier has approximately 14,000 parameters and screens frames in 1.3 ms on GPU."
+      },
+      {
+        "id": 21,
+        "text": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla on Thor.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, the default operating point improves over Vanilla on all three axes—AP@50, energy, and latency—and the uncertainty-threshold sweep forms the upper AP@50–EDP Pareto frontier over the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region AP@50 ≥ 0.50.",
+        "reason": "Section IV-B explicitly states that default ALBIREO strictly Pareto-dominates per-frame Vanilla on Thor."
+      },
+      {
+        "id": 22,
+        "text": "Thor: AP@50 rises from 0.609 to 0.617.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;",
+        "reason": "Section IV-B explicitly states that AP@50 rises from 0.609 to 0.617 on Thor."
+      },
+      {
+        "id": 23,
+        "text": "Thor: energy falls 17.6%.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;",
+        "reason": "Section IV-B explicitly states that energy falls 17.6% on Thor."
+      },
+      {
+        "id": 24,
+        "text": "Thor: frame time falls 8.8%.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;",
+        "reason": "Section IV-B explicitly states that frame time falls 8.8% on Thor."
+      },
+      {
+        "id": 25,
+        "text": "Thor: EDP falls 24.9%.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;",
+        "reason": "Section IV-B explicitly states that EDP falls 24.9% on Thor."
+      },
+      {
+        "id": 26,
+        "text": "Thor: skipping rate is 19.3%.",
+        "poster_quote": "With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.",
+        "label": "supported",
+        "paper_evidence": "The frame-state breakdown highlights two important behaviors. First, the total skip rate E + P is 19.3% for YOLO26x, 21.3% for YOLO11x, and 22.2% for RF-DETR.",
+        "reason": "Section IV-E explicitly states that the skipping rate is 19.3% for YOLO26x on Thor."
+      },
+      {
+        "id": 27,
+        "text": "On Orin, the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP.",
+        "poster_quote": "Orin: the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "Section IV-B explicitly states that on Orin, the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP."
+      },
+      {
+        "id": 28,
+        "text": "YOLO11x: AP@50 changes -0.5 points on both platforms.",
+        "poster_quote": "YOLO11x: AP@50 changes -0.5 points on both platforms; Orin energy falls 16.4%.",
+        "label": "supported",
+        "paper_evidence": "Across the evaluated detectors, AP@50 remains within ±1.2 pp of Vanilla while energy savings range from 12.1% on RF-DETR-Large/Orin to 17.6% on YOLO26x/Thor.",
+        "reason": "Section IV-D explicitly states that YOLO11x AP@50 changes -0.5 points on both platforms."
+      },
+      {
+        "id": 29,
+        "text": "YOLO11x: Orin energy falls 16.4%.",
+        "poster_quote": "YOLO11x: AP@50 changes -0.5 points on both platforms; Orin energy falls 16.4%.",
+        "label": "supported",
+        "paper_evidence": "Thor: YOLO11x energy falls 14.4%; Orin: YOLO11x energy falls 16.4%.",
+        "reason": "Section IV-D explicitly states that YOLO11x energy falls 16.4% on Orin."
+      },
+      {
+        "id": 30,
+        "text": "RF-DETR-Large: Thor AP@50 changes -1.1 points.",
+        "poster_quote": "RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.",
+        "label": "supported",
+        "paper_evidence": "RF-DETR-Large: Thor AP@50 changes -1.1 points.",
+        "reason": "Section IV-D explicitly states that RF-DETR-Large AP@50 changes -1.1 points on Thor."
+      },
+      {
+        "id": 31,
+        "text": "RF-DETR-Large: energy falls 16.3% on Thor.",
+        "poster_quote": "RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.",
+        "label": "supported",
+        "paper_evidence": "Thor: RF-DETR-Large energy falls 16.3%;",
+        "reason": "Section IV-D explicitly states that RF-DETR-Large energy falls 16.3% on Thor."
+      },
+      {
+        "id": 32,
+        "text": "RF-DETR-Large: energy falls 12.1% on Orin.",
+        "poster_quote": "RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.",
+        "label": "supported",
+        "paper_evidence": "Orin: RF-DETR-Large energy falls 12.1%.",
+        "reason": "Section IV-D explicitly states that RF-DETR-Large energy falls 12.1% on Orin."
+      },
+      {
+        "id": 33,
+        "text": "Across configurations, mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds.",
+        "poster_quote": "Across configurations, mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds.",
+        "label": "supported",
+        "paper_evidence": "This is consistent with the metric behavior discussed in Section IV-A: prediction-only frames can preserve AP@50-level matches while producing boxes that are less precise at higher IoU thresholds (e.g., ≥ 0.75), even when the underlying object identity is correct.",
+        "reason": "Section IV-D explicitly states that mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds."
+      },
+      {
+        "id": 34,
+        "text": "ALBIREO is a detector-agnostic wrapper using temporal state to skip calls.",
+        "poster_quote": "ALBIREO is a detector-agnostic wrapper using temporal state to skip calls.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO is, to our knowledge, the first detector-agnostic, codec-free, content-aware frame-skipping system for edge video object detection that requires no detector modification or detector retraining, and demonstrates an improved accuracy–energy–latency tradeoff on commercial edge SoCs.",
+        "reason": "Section I explicitly describes ALBIREO as a detector-agnostic wrapper using temporal state to skip calls."
+      },
+      {
+        "id": 35,
+        "text": "With YOLO26x, ALBIREO gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin.",
+        "poster_quote": "With YOLO26x, it gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%; on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "Section IV-B explicitly states that ALBIREO gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin."
+      },
+      {
+        "id": 36,
+        "text": "With YOLO26x, EDP falls 24.9% on Thor and 26.1% on Orin.",
+        "poster_quote": "EDP falls 24.9% and 26.1%, respectively.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%; on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "Section IV-B explicitly states that EDP falls 24.9% on Thor and 26.1% on Orin with YOLO26x."
+      },
+      {
+        "id": 37,
+        "text": "Threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms.",
+        "poster_quote": "Threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms.",
+        "label": "supported",
+        "paper_evidence": "Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).",
+        "reason": "Section I explicitly states that threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Per-frame YOLO26x draws 70 W on Thor.\\\", \\\"poster_quote\\\": \\\"Per-frame YOLO26x draws 70 W on Thor and 43 W on Orin, limiting battery-powered edge vision.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Per-frame YOLO26x draws 43 W on Orin.\\\", \\\"poster_quote\\\": \\\"Per-frame YOLO26x draws 70 W on Thor and 43 W on Orin, limiting battery-powered edge vision.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Skipping every second frame loses 8.6 percentage points AP@50.\\\", \\\"poster_quote\\\": \\\"Fixed skipping ignores content: skipping every second frame loses 8.6 percentage points AP@50; skipping four of five loses 28.8 points.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Skipping four of five frames loses 28.8 percentage points AP@50.\\\", \\\"poster_quote\\\": \\\"Fixed skipping ignores content: skipping every second frame loses 8.6 percentage points AP@50; skipping four of five loses 28.8 points.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"ALBIREO is a codec-free, detector-agnostic wrapper requiring no detector modification or retraining.\\\", \\\"poster_quote\\\": \\\"ALBIREO is a codec-free, detector-agnostic wrapper requiring no detector modification or retraining.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Evaluation uses 200 BDD100K dashcam clips.\\\", \\\"poster_quote\\\": \\\"Evaluation uses 200 BDD100K dashcam clips, with about 40,000 annotated frames per configuration.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Evaluation uses about 40,000 annotated frames per configuration.\\\", \\\"poster_quote\\\": \\\"Evaluation uses 200 BDD100K dashcam clips, with about 40,000 annotated frames per configuration.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Unchanged YOLO11x, YOLO26x, and RF-DETR-Large detectors run through PyTorch on AGX Thor and AGX Orin.\\\", \\\"poster_quote\\\": \\\"Unchanged YOLO11x, YOLO26x, and RF-DETR-Large detectors run through PyTorch on AGX Thor and AGX Orin.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Comparisons include Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only.\\\", \\\"poster_quote\\\": \\\"Comparisons include Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Metrics cover accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states.\\\", \\\"poster_quote\\\": \\\"Metrics cover accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"YOLO26x GPU energy drops 17.5% on Thor.\\\", \\\"poster_quote\\\": \\\"Energy falls mainly by gating the GPU: YOLO26x GPU energy drops 17.5% on Thor and 19.0% on Orin.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"YOLO26x GPU energy drops 19.0% on Orin.\\\", \\\"poster_quote\\\": \\\"Energy falls mainly by gating the GPU: YOLO26x GPU energy drops 17.5% on Thor and 19.0% on Orin.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"On Orin, CPU power rises from 1.6 W to 3.6 W.\\\", \\\"poster_quote\\\": \\\"On Orin, CPU power rises from 1.6 W to 3.6 W; utilization grows from approximately 7% to 23%.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"On Orin, CPU utilization grows from approximately 7% to 23%.\\\", \\\"poster_quote\\\": \\\"On Orin, CPU power rises from 1.6 W to 3.6 W; utilization grows from approximately 7% to 23%.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Sparse empty-road stretches sharply lower GPU power.\\\", \\\"poster_quote\\\": \\\"Sparse empty-road stretches sharply lower GPU power.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Memory overhead is only 2–27 MB, below 0.7%.\\\", \\\"poster_quote\\\": \\\"Memory overhead is only 2–27 MB, below 0.7%.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Frame events route ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states.\\\", \\\"poster_quote\\\": \\\"Frame events route ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"A per-object Kalman filter skips detection only while every projected covariance trace stays below threshold u.\\\", \\\"poster_quote\\\": \\\"A per-object Kalman filter skips detection only while every projected covariance trace stays below threshold u.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Flicker rescue emits bounded predicted boxes for recent confident misses, without updating state.\\\", \\\"poster_quote\\\": \\\"Flicker rescue emits bounded predicted boxes for recent confident misses, without updating state.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"With no active states, an approximately 14,000-parameter classifier screens frames in 1.3 ms on GPU.\\\", \\\"poster_quote\\\": \\\"With no active states, an approximately 14,000-parameter classifier screens frames in 1.3 ms on GPU.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla on Thor.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Thor: AP@50 rises from 0.609 to 0.617.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Thor: energy falls 17.6%.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Thor: frame time falls 8.8%.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Thor: EDP falls 24.9%.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Thor: skipping rate is 19.3%.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, default ALBIREO strictly Pareto-dominates per-frame Vanilla. Thor: AP@50 rises from 0.609 to 0.617; energy falls 17.6%, frame time 8.8%, and EDP 24.9%, with 19.3% skipping.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"On Orin, the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP.\\\", \\\"poster_quote\\\": \\\"Orin: the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"YOLO11x: AP@50 changes -0.5 points on both platforms.\\\", \\\"poster_quote\\\": \\\"YOLO11x: AP@50 changes -0.5 points on both platforms; Orin energy falls 16.4%.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"YOLO11x: Orin energy falls 16.4%.\\\", \\\"poster_quote\\\": \\\"YOLO11x: AP@50 changes -0.5 points on both platforms; Orin energy falls 16.4%.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"RF-DETR-Large: Thor AP@50 changes -1.1 points.\\\", \\\"poster_quote\\\": \\\"RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"RF-DETR-Large: energy falls 16.3% on Thor.\\\", \\\"poster_quote\\\": \\\"RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"RF-DETR-Large: energy falls 12.1% on Orin.\\\", \\\"poster_quote\\\": \\\"RF-DETR-Large: Thor AP@50 changes -1.1 points; energy falls 16.3% on Thor and 12.1% on Orin.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Across configurations, mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds.\\\", \\\"poster_quote\\\": \\\"Across configurations, mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"ALBIREO is a detector-agnostic wrapper using temporal state to skip calls.\\\", \\\"poster_quote\\\": \\\"ALBIREO is a detector-agnostic wrapper using temporal state to skip calls.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"With YOLO26x, ALBIREO gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, it gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"With YOLO26x, EDP falls 24.9% on Thor and 26.1% on Orin.\\\", \\\"poster_quote\\\": \\\"EDP falls 24.9% and 26.1%, respectively.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms.\\\", \\\"poster_quote\\\": \\\"Threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms.\\\"}\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"running YOLO26x [12] on every frame draws 70 W of total board power on Jetson AGX Thor [13] (Blackwell, 130 W TDP), of which 34 W (49%) is the GPU power;\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly states that YOLO26x draws 70 W on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"on the AGX Orin [14] (Ampere, 60 W TDP), the same workload draws 43 W total of which 31 W (72%) is the GPU power.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly states that YOLO26x draws 43 W on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fixed-cadence skipping (the simplest content-blind baseline studied in prior work [22]–[24]) drops accuracy sharply: on the BDD100K MOT [11], skipping every second frame loses 8.6 pp AP@50 (average precision at IoU 0.5; 14% relative),\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that skipping every second frame loses 8.6 pp AP@50.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"skipping four out of every five frames loses 28.8 pp (47%).\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that skipping four out of every five frames loses 28.8 pp AP@50.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO is, to our knowledge, the first detector-agnostic, codec-free, content-aware frame-skipping system for edge video object detection that requires no detector modification or detector retraining, and demonstrates an improved accuracy–energy–latency tradeoff on commercial edge SoCs.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 5 explicitly describes ALBIREO as a codec-free, detector-agnostic wrapper requiring no detector modification or retraining.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate A LBIREO on the BDD100K dataset’s multi-object tracking (MOT) validation split (200 dashcam clips, 7 object classes) [11],\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 6 explicitly states that the evaluation uses 200 BDD100K dashcam clips.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate A LBIREO on the multi-object tracking (MOT) validation split of the BDD100K dataset [11], a benchmark of 200 dashcam clips collected on real roads. Each clip is approximately 40 s long at the BDD100K MOT label rate of 5 fps, yielding ∼40,000 annotated frames per configuration.\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly states that the evaluation uses approximately 40,000 annotated frames per configuration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"YOLO11x and YOLO26x are loaded via Ultralytics 8.4.39, and RF-DETR-Large via rfdetr 1.6.4; all three run directly under PyTorch without TensorRT conversion or other platform-specific compilation.\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly states that the detectors run unchanged through PyTorch on AGX Thor and AGX Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Baselines. We compare A LBIREO against five families of frame-skipping baselines. Vanilla runs the detector on every frame. FixedSkip-N (N ∈ {2, 3, 5}) runs the detector every N th frame and reuses the previous detection on intermediate frames (this is the simplest, content-blind frame-skipping strategy). CTD [27] is a Python reimplementation of the Mahalanobis-distance trigger of Ding et al., swept across confidence thresholds {0.30, 0.50, 0.70, 0.90}. Statues [3] is a Python reimplementation of the pixel-level frame-differencing scheme of Kim et al., swept across connected-component-size thresholds {25, 75, 200, 500}, at a fixed pixel-difference threshold of 30. ERD-only runs the empty-road classifier of Liu and Kang [45] on every frame and skips detection when the scene is classified empty, with no Kalman tracking.\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly lists the comparisons, including Vanilla, three fixed-skip settings, CTD, Statues, and ERD-only.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Metrics. We report seven metrics. Detection accuracy is measured by AP@50 (VOC-style, IoU 0.5) and mAP@50:95 (COCO-style, IoU swept 0.5–0.95). Efficiency is measured by average frame time (ms), total clip energy (J), and per-frame energy-delay product (EDP). For a clip with energy Eclip , duration Tclip , and N frames, per-frame EDP is (Eclip Tclip )/N , reported in J·ms/frame. Runtime behavior is measured by skip rate (%) and the five-state frame breakdown defined in Section III-D.\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly states that the metrics include accuracy, frame time, clip energy, energy-delay product, skip rate, and five exclusive frame states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that YOLO26x GPU energy drops 17.5% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that YOLO26x GPU energy drops 19.0% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that CPU power rises from 1.6 W to 3.6 W on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that CPU utilization grows from approximately 7% to 23% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On a sparse highway clip (69% E, 4% AI), A LBIREO’s GPU power drops sharply during long ERD-only stretches, while Vanilla continues running full detector inference.\\\",\\n      \\\"reason\\\": \\\"Section IV-H explicitly states that sparse empty-road stretches sharply lower GPU power.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Memory overhead is also limited: across 200 clips in each of the six detector–platform configurations, A LBIREO adds only 2–27 MB of system memory relative to per-frame inference—below 0.7% in every case.\\\",\\n      \\\"reason\\\": \\\"Section V-B explicitly states that memory overhead is only 2–27 MB, below 0.7%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Algorithm 1 gives the exact per-frame routing logic, combining Kalman prediction, boundary pruning, empty-scene screening, uncertainty-triggered skipping, detector matching, and rescue in a single pass.\\\",\\n      \\\"reason\\\": \\\"Section III-D explicitly describes frame events routing ALBIREO among empty-road skipping, prediction-only, normal inference, and rescue-augmented inference states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO uses the projected covariance trace as its uncertainty signal: τ = tr HP H ⊤ , where H selects the observed box coordinates (cx , cy , w, h) from the state. Predict steps increase τ because no new detector measurement has constrained the object state (when the detector is skipped, P ← F P F ⊤ + Q, and uncertainty grows); update steps reduce τ after a detector measurement is incorporated. After the per-frame prediction step, A LBIREO skips detector invocation when all active object states satisfy τ < u, subject to the safety caps below (Algorithm 1).\\\",\\n      \\\"reason\\\": \\\"Section III-A explicitly describes the per-object Kalman filter and the condition for skipping detection based on the projected covariance trace staying below threshold u.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A rescued state emits its Kalman-predicted bounding box for the current frame, but it does not receive a Kalman update because no real detector measurement was observed (Algorithm 1).\\\",\\n      \\\"reason\\\": \\\"Section III-B explicitly describes the flicker rescue mechanism emitting bounded predicted boxes for recent confident misses without updating state.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ERD is a five-block CNN with ∼14k parameters and ∼1.3 ms GPU latency that labels a frame as empty or non-empty.\\\",\\n      \\\"reason\\\": \\\"Section III-C explicitly states that the empty-scene classifier has approximately 14,000 parameters and screens frames in 1.3 ms on GPU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, the default operating point improves over Vanilla on all three axes—AP@50, energy, and latency—and the uncertainty-threshold sweep forms the upper AP@50–EDP Pareto frontier over the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region AP@50 ≥ 0.50.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that default ALBIREO strictly Pareto-dominates per-frame Vanilla on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that AP@50 rises from 0.609 to 0.617 on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that energy falls 17.6% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that frame time falls 8.8% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%;\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that EDP falls 24.9% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The frame-state breakdown highlights two important behaviors. First, the total skip rate E + P is 19.3% for YOLO26x, 21.3% for YOLO11x, and 22.2% for RF-DETR.\\\",\\n      \\\"reason\\\": \\\"Section IV-E explicitly states that the skipping rate is 19.3% for YOLO26x on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that on Orin, the same AP gain accompanies 14.4% lower energy, 13.7% lower frame time, and 26.1% lower EDP.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across the evaluated detectors, AP@50 remains within ±1.2 pp of Vanilla while energy savings range from 12.1% on RF-DETR-Large/Orin to 17.6% on YOLO26x/Thor.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that YOLO11x AP@50 changes -0.5 points on both platforms.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Thor: YOLO11x energy falls 14.4%; Orin: YOLO11x energy falls 16.4%.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that YOLO11x energy falls 16.4% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RF-DETR-Large: Thor AP@50 changes -1.1 points.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that RF-DETR-Large AP@50 changes -1.1 points on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Thor: RF-DETR-Large energy falls 16.3%;\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that RF-DETR-Large energy falls 16.3% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Orin: RF-DETR-Large energy falls 12.1%.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that RF-DETR-Large energy falls 12.1% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This is consistent with the metric behavior discussed in Section IV-A: prediction-only frames can preserve AP@50-level matches while producing boxes that are less precise at higher IoU thresholds (e.g., ≥ 0.75), even when the underlying object identity is correct.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that mAP@50:95 decreases 3.7–4.8 points because predicted boxes lose precision at higher IoU thresholds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO is, to our knowledge, the first detector-agnostic, codec-free, content-aware frame-skipping system for edge video object detection that requires no detector modification or detector retraining, and demonstrates an improved accuracy–energy–latency tradeoff on commercial edge SoCs.\\\",\\n      \\\"reason\\\": \\\"Section I explicitly describes ALBIREO as a detector-agnostic wrapper using temporal state to skip calls.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%; on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO gains +0.8 AP@50 points while cutting energy 17.6% on Thor and 14.4% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%; on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that EDP falls 24.9% on Thor and 26.1% on Orin with YOLO26x.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).\\\",\\n      \\\"reason\\\": \\\"Section I explicitly states that threshold sweeping forms the upper Pareto frontier at AP@50 ≥ 0.50 on both platforms.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

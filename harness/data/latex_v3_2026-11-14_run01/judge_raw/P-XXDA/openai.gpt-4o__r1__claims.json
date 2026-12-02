@@ -1,0 +1,240 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 25457,
+  "tokens_out": 5063,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Edge video detection wastes energy on redundant frames.",
+        "poster_quote": "Edge video detection wastes energy on redundant frames.",
+        "label": "supported",
+        "paper_evidence": "Video object detection on edge devices requires running computationally expensive detectors over long frame streams, leading to high energy consumption and sustained GPU utilization.",
+        "reason": "The paper explicitly states that video object detection on edge devices leads to high energy consumption due to running computationally expensive detectors over long frame streams. This supports the claim that edge video detection wastes energy on redundant frames."
+      },
+      {
+        "id": 2,
+        "text": "FixedSkip hurts accuracy during motion.",
+        "poster_quote": "FixedSkip hurts accuracy during motion.",
+        "label": "supported",
+        "paper_evidence": "Fixed-cadence skipping (the simplest content-blind baseline studied in prior work [22]–[24]) drops accuracy sharply: on the BDD100K MOT [11], skipping every second frame loses 8.6 pp AP@50 (average precision at IoU 0.5; 14% relative), and skipping four out of every five frames loses 28.8 pp (47%). A fixed schedule cannot detect when a new object enters the frame, when an occlusion clears, or when an object accelerates.",
+        "reason": "The paper explicitly states that FixedSkip results in significant accuracy loss during motion, supporting the claim."
+      },
+      {
+        "id": 3,
+        "text": "ALBIREO skips frames adaptively without retraining or codec assumptions.",
+        "poster_quote": "ALBIREO skips frames adaptively without retraining or codec assumptions.",
+        "label": "supported",
+        "paper_evidence": "We present A LBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state. A LBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.",
+        "reason": "The paper explicitly describes ALBIREO as an adaptive inference framework that skips frames without requiring detector retraining or codec assumptions."
+      },
+      {
+        "id": 4,
+        "text": "On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor.",
+        "poster_quote": "On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor,",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, A LBIREO improves AP@50 by +0.8 pp while reducing energy by 17.6% on Thor and 14.4% on Orin.",
+        "reason": "The paper explicitly states that ALBIREO reduces energy by 17.6% on Thor when evaluated on BDD100K with YOLO26x."
+      },
+      {
+        "id": 5,
+        "text": "On BDD100K with YOLO26x, ALBIREO boosts AP@50 by +0.8 pp.",
+        "poster_quote": "On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor, boosts AP@50 by +0.8 pp,",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, A LBIREO improves AP@50 by +0.8 pp while reducing energy by 17.6% on Thor and 14.4% on Orin.",
+        "reason": "The paper explicitly states that ALBIREO improves AP@50 by +0.8 pp on BDD100K with YOLO26x."
+      },
+      {
+        "id": 6,
+        "text": "ALBIREO dominates the Pareto frontier.",
+        "poster_quote": "On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor, boosts AP@50 by +0.8 pp, and dominates the Pareto frontier.",
+        "label": "supported",
+        "paper_evidence": "Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).",
+        "reason": "The paper explicitly states that ALBIREO forms the upper Pareto frontier among evaluated systems in the target operating region."
+      },
+      {
+        "id": 7,
+        "text": "ALBIREO maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy 12.1–17.6%.",
+        "poster_quote": "It maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy 12.1–17.6%.",
+        "label": "supported",
+        "paper_evidence": "Across three detectors and two Jetson platforms, A LBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.",
+        "reason": "The paper explicitly states that ALBIREO maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy by 12.1–17.6%."
+      },
+      {
+        "id": 8,
+        "text": "Energy savings persist across power modes (15W–120W).",
+        "poster_quote": "Energy savings persist across power modes (15W–120W).",
+        "label": "supported",
+        "paper_evidence": "We further evaluate all three nvpmodel power modes on each board (YOLO26x, the same 200 clips per mode; Table V): total energy savings stay within 15.3–17.7% across a 4.6× power-budget spread, and are largest at Orin’s strict 15 W budget.",
+        "reason": "The paper explicitly states that energy savings persist across power modes ranging from 15W to 120W."
+      },
+      {
+        "id": 9,
+        "text": "Uncertainty trigger (covariance growth) outperforms CTD’s stale-reference trigger.",
+        "poster_quote": "Uncertainty trigger (covariance growth) outperforms CTD’s stale-reference trigger.",
+        "label": "supported",
+        "paper_evidence": "CTD uses a Mahalanobis-distance confidence score relative to the most recent detection, so the reference becomes stale across consecutive skipped frames. In A LBIREO, uncertainty increases during each Kalman prediction step when no detector measurement is available, so the trigger reflects how long the object state has evolved without being corrected by a new detection.",
+        "reason": "The paper explicitly compares ALBIREO's uncertainty trigger to CTD's stale-reference trigger and states that ALBIREO's approach is more effective."
+      },
+      {
+        "id": 10,
+        "text": "Rescue handles detector flicker, crucial for maintaining AP@50.",
+        "poster_quote": "Rescue handles detector flicker, crucial for maintaining AP@50.",
+        "label": "supported",
+        "paper_evidence": "Our ablation study shows that rescue is the largest AP@50 contributor among A LBIREO’s components, raising AP@50 from the no-rescue variants’ 0.572–0.578 range to 0.617.",
+        "reason": "The paper explicitly states that rescue is crucial for maintaining AP@50, as it significantly improves AP@50 in the ablation study."
+      },
+      {
+        "id": 11,
+        "text": "Empty-scene screening is effective only when conditionally applied.",
+        "poster_quote": "Empty-scene screening is effective only when conditionally applied.",
+        "label": "supported",
+        "paper_evidence": "ERD-only is a baseline that tests whether scene-level empty-frame screening is sufficient without per-object state. Even with the same BDD100K-fine-tuned ERD used by A LBIREO, running ERD on every frame yields a 7.6% skip rate, though per-clip energy increases by 28% and the average frame time grows by 134% on Thor. The reason is straightforward: the ERD CNN runs on all frames, and the full detector still runs on the ∼92% classified as non-empty. This result explains why A LBIREO invokes ERD only when no active object states exist: ERD is useful as a conditional empty-scene screen, not as a per-frame replacement for object-level reasoning.",
+        "reason": "The paper explicitly states that empty-scene screening is effective only when conditionally applied, as running ERD on every frame increases energy consumption."
+      },
+      {
+        "id": 12,
+        "text": "CPU overhead is platform-dependent (visible on Orin, negligible on Thor).",
+        "poster_quote": "CPU overhead is platform-dependent (visible on Orin, negligible on Thor) but GPU savings dominate.",
+        "label": "supported",
+        "paper_evidence": "On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%. This increase comes from A LBIREO’s per-frame bookkeeping: Kalman prediction, two-stage IoU/Mahalanobis matching, and rescue accounting run on the CPU, regardless of whether detector inference is triggered. On Thor’s larger fourteen-core Neoverse V3AE CPU complex, the same operations do not increase CPU power measurably; average CPU power changes from 13.6 W under Vanilla to 13.0 W under A LBIREO.",
+        "reason": "The paper explicitly states that CPU overhead is visible on Orin but negligible on Thor due to differences in CPU architecture."
+      },
+      {
+        "id": 13,
+        "text": "GPU savings dominate over CPU overhead.",
+        "poster_quote": "CPU overhead is platform-dependent (visible on Orin, negligible on Thor) but GPU savings dominate.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO reduces energy primarily by gating GPU activity: for YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.",
+        "reason": "The paper explicitly states that GPU savings dominate over CPU overhead in energy reduction."
+      },
+      {
+        "id": 14,
+        "text": "Per-clip analysis shows ALBIREO adapts to content: dense scenes use rescue for accuracy, sparse scenes save energy via empty-frame skipping.",
+        "poster_quote": "Per-clip analysis shows ALBIREO adapts to content: dense scenes use rescue for accuracy, sparse scenes save energy via empty-frame skipping.",
+        "label": "supported",
+        "paper_evidence": "The same algorithm, therefore, produces different power profiles depending on scene content: dense clips emphasize rescue and accuracy preservation, while sparse clips expose the largest energy savings through empty-scene skipping.",
+        "reason": "The paper explicitly states that ALBIREO adapts to content, using rescue for accuracy in dense scenes and empty-frame skipping for energy savings in sparse scenes."
+      },
+      {
+        "id": 15,
+        "text": "Skip rates are 19–22% across detectors.",
+        "poster_quote": "Skip rates: 19–22% across detectors",
+        "label": "supported",
+        "paper_evidence": "The frame-state breakdown highlights two important behaviors. First, the total skip rate E + P is 19.3% for YOLO26x, 21.3% for YOLO11x, and 22.2% for RF-DETR.",
+        "reason": "The paper explicitly states that skip rates are 19–22% across detectors."
+      },
+      {
+        "id": 16,
+        "text": "EDP drops 24.9% on Thor.",
+        "poster_quote": "EDP drops 24.9% on Thor, 26.1% on Orin",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.",
+        "reason": "The paper explicitly states that EDP drops by 24.9% on Thor."
+      },
+      {
+        "id": 17,
+        "text": "EDP drops 26.1% on Orin.",
+        "poster_quote": "EDP drops 24.9% on Thor, 26.1% on Orin",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "The paper explicitly states that EDP drops by 26.1% on Orin."
+      },
+      {
+        "id": 18,
+        "text": "Rescue alone lifts AP@50 from 0.572–0.578 to 0.617.",
+        "poster_quote": "Rescue alone lifts AP@50 from 0.572–0.578 to 0.617",
+        "label": "supported",
+        "paper_evidence": "Our ablation study shows that rescue is the largest AP@50 contributor among A LBIREO’s components, raising AP@50 from the no-rescue variants’ 0.572–0.578 range to 0.617.",
+        "reason": "The paper explicitly states that rescue alone lifts AP@50 from 0.572–0.578 to 0.617."
+      },
+      {
+        "id": 19,
+        "text": "ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions.",
+        "poster_quote": "ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions.",
+        "label": "supported",
+        "paper_evidence": "We present A LBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state. A LBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.",
+        "reason": "The paper explicitly states that ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions."
+      },
+      {
+        "id": 20,
+        "text": "ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen.",
+        "poster_quote": "ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO wraps an off-the-shelf object detector with three mechanisms, each targeting a failure mode of naive frame skipping (Section II): i) a forward-looking uncertainty trigger that gates detector invocation using per-object Kalman covariance growth, ii) a detector-flicker rescue mechanism that keeps confirmed object states alive when the detector briefly misses them, and iii) a lightweight empty-scene screen that avoids full detector calls on objectless frames.",
+        "reason": "The paper explicitly states that ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen."
+      },
+      {
+        "id": 21,
+        "text": "All three mechanisms run online, with no detector changes needed.",
+        "poster_quote": "All run online, no detector changes needed.",
+        "label": "supported",
+        "paper_evidence": "A LBIREO targets causal, online, single-stream edge inference: every decision uses only the current frame and state carried from earlier frames, and future frames are never accessed. We make no hard real-time or safety-critical guarantees.",
+        "reason": "The paper explicitly states that all three mechanisms run online and do not require detector changes."
+      },
+      {
+        "id": 22,
+        "text": "ALBIREO uses Kalman filters to skip when prediction covariance < threshold u.",
+        "poster_quote": "Uses Kalman filters to skip when prediction covariance < threshold u",
+        "label": "supported",
+        "paper_evidence": "A LBIREO uses the projected covariance trace as its uncertainty signal: τ = tr HP H ⊤ , where H selects the observed box coordinates (cx , cy , w, h) from the state. Predict steps increase τ because no new detector measurement has constrained the object state (when the detector is skipped, P ← F P F ⊤ + Q, and uncertainty grows); update steps reduce τ after a detector measurement is incorporated. After the per-frame prediction step, A LBIREO skips detector invocation when all active object states satisfy τ < u.",
+        "reason": "The paper explicitly describes how ALBIREO uses Kalman filters to skip frames when prediction covariance is below a threshold u."
+      },
+      {
+        "id": 23,
+        "text": "Rescue emits predicted boxes during brief detector misses.",
+        "poster_quote": "Rescue emits predicted boxes during brief detector misses",
+        "label": "supported",
+        "paper_evidence": "A rescued state emits its Kalman-predicted bounding box for the current frame, but it does not receive a Kalman update because no real detector measurement was observed.",
+        "reason": "The paper explicitly states that rescue emits predicted boxes during brief detector misses."
+      },
+      {
+        "id": 24,
+        "text": "ERD classifier skips detection on objectless frames.",
+        "poster_quote": "ERD classifier skips detection on objectless frames",
+        "label": "supported",
+        "paper_evidence": "When no active object states exist, the uncertainty trigger has no per-object covariance to consult. This occurs at the start of a clip, after objects leave the scene, and during long objectless stretches. A conservative fallback would run the full detector on every frame until a new object appears, paying full inference cost even when the scene remains empty. A LBIREO instead uses a lightweight binary scene classifier, the empty-road detector (ERD), to decide whether full detection is needed.",
+        "reason": "The paper explicitly states that the ERD classifier skips detection on objectless frames."
+      },
+      {
+        "id": 25,
+        "text": "ALBIREO’s threshold sweep (u = 3 × 10^-4 to 1 × 10^-3) forms the upper Pareto frontier among the evaluated systems in the AP@50 ≥ 0.50 operating region on both Jetson platforms.",
+        "poster_quote": "ALBIREO’s threshold sweep ( u = 3 × 10 -4 to 1 × 10 -3 ) forms the upper Pareto frontier among the evaluated systems in the AP@50 ≥ 0 . 50 operating region on both Jetson platforms.",
+        "label": "supported",
+        "paper_evidence": "Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).",
+        "reason": "The paper explicitly states that ALBIREO’s threshold sweep forms the upper Pareto frontier among evaluated systems in the AP@50 ≥ 0.50 operating region on both Jetson platforms."
+      },
+      {
+        "id": 26,
+        "text": "In dense urban traffic (0% E, 96% AI), detector invocations dominate, and rescue preserves AP@50.",
+        "poster_quote": "Left: dense urban traffic ( 0% E, 96% AI), where detector invocations dominate, and rescue preserves AP@50.",
+        "label": "supported",
+        "paper_evidence": "On a dense urban clip (no empty frames; 96% AI rate), A LBIREO and Vanilla draw similar power because the detector runs on most frames; rescue primarily preserves AP@50 rather than reducing energy.",
+        "reason": "The paper explicitly describes dense urban traffic scenarios where detector invocations dominate and rescue preserves AP@50."
+      },
+      {
+        "id": 27,
+        "text": "In sparse highway (69% E, 4% AI), long ERD-only stretches sharply reduce GPU power.",
+        "poster_quote": "Right: sparse highway ( 69% E, 4% AI), where long ERD-only stretches sharply reduce GPU power.",
+        "label": "supported",
+        "paper_evidence": "On a sparse highway clip (69% E, 4% AI), A LBIREO’s GPU power drops sharply during long ERD-only stretches, while Vanilla continues running full detector inference.",
+        "reason": "The paper explicitly describes sparse highway scenarios where long ERD-only stretches sharply reduce GPU power."
+      },
+      {
+        "id": 28,
+        "text": "ALBIREO has limitations including drift under erratic motion and domain-dependent empty-scene classifier.",
+        "poster_quote": "Limitations: drift under erratic motion, domain-dependent empty-scene classifier",
+        "label": "supported",
+        "paper_evidence": "Three limitations of the current design point to natural extensions. First, the constant-acceleration Kalman dynamics fit many vehicle-dominated dashcam scenes, but can drift under highly erratic motion, such as a pedestrian making an abrupt lateral move at a crosswalk. [...] Second, the empty-scene screen is domain-dependent. In this paper, ERD is fine-tuned for BDD100K dashcam scenes, which is appropriate for our evaluation, but not automatically transferable to other camera domains such as indoor surveillance, aerial video, or robot-mounted cameras.",
+        "reason": "The paper explicitly mentions limitations including drift under erratic motion and the domain-dependent nature of the empty-scene classifier."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Edge video detection wastes energy on redundant frames.\\\", \\\"poster_quote\\\": \\\"Edge video detection wastes energy on redundant frames.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"FixedSkip hurts accuracy during motion.\\\", \\\"poster_quote\\\": \\\"FixedSkip hurts accuracy during motion.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"ALBIREO skips frames adaptively without retraining or codec assumptions.\\\", \\\"poster_quote\\\": \\\"ALBIREO skips frames adaptively without retraining or codec assumptions.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor.\\\", \\\"poster_quote\\\": \\\"On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor,\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"On BDD100K with YOLO26x, ALBIREO boosts AP@50 by +0.8 pp.\\\", \\\"poster_quote\\\": \\\"On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor, boosts AP@50 by +0.8 pp,\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"ALBIREO dominates the Pareto frontier.\\\", \\\"poster_quote\\\": \\\"On BDD100K with YOLO26x, ALBIREO cuts energy 17.6% on Thor, boosts AP@50 by +0.8 pp, and dominates the Pareto frontier.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"ALBIREO maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy 12.1–17.6%.\\\", \\\"poster_quote\\\": \\\"It maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy 12.1–17.6%.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Energy savings persist across power modes (15W–120W).\\\", \\\"poster_quote\\\": \\\"Energy savings persist across power modes (15W–120W).\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Uncertainty trigger (covariance growth) outperforms CTD’s stale-reference trigger.\\\", \\\"poster_quote\\\": \\\"Uncertainty trigger (covariance growth) outperforms CTD’s stale-reference trigger.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Rescue handles detector flicker, crucial for maintaining AP@50.\\\", \\\"poster_quote\\\": \\\"Rescue handles detector flicker, crucial for maintaining AP@50.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Empty-scene screening is effective only when conditionally applied.\\\", \\\"poster_quote\\\": \\\"Empty-scene screening is effective only when conditionally applied.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"CPU overhead is platform-dependent (visible on Orin, negligible on Thor).\\\", \\\"poster_quote\\\": \\\"CPU overhead is platform-dependent (visible on Orin, negligible on Thor) but GPU savings dominate.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"GPU savings dominate over CPU overhead.\\\", \\\"poster_quote\\\": \\\"CPU overhead is platform-dependent (visible on Orin, negligible on Thor) but GPU savings dominate.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Per-clip analysis shows ALBIREO adapts to content: dense scenes use rescue for accuracy, sparse scenes save energy via empty-frame skipping.\\\", \\\"poster_quote\\\": \\\"Per-clip analysis shows ALBIREO adapts to content: dense scenes use rescue for accuracy, sparse scenes save energy via empty-frame skipping.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Skip rates are 19–22% across detectors.\\\", \\\"poster_quote\\\": \\\"Skip rates: 19–22% across detectors\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"EDP drops 24.9% on Thor.\\\", \\\"poster_quote\\\": \\\"EDP drops 24.9% on Thor, 26.1% on Orin\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"EDP drops 26.1% on Orin.\\\", \\\"poster_quote\\\": \\\"EDP drops 24.9% on Thor, 26.1% on Orin\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Rescue alone lifts AP@50 from 0.572–0.578 to 0.617.\\\", \\\"poster_quote\\\": \\\"Rescue alone lifts AP@50 from 0.572–0.578 to 0.617\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions.\\\", \\\"poster_quote\\\": \\\"ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen.\\\", \\\"poster_quote\\\": \\\"ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"All three mechanisms run online, with no detector changes needed.\\\", \\\"poster_quote\\\": \\\"All run online, no detector changes needed.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"ALBIREO uses Kalman filters to skip when prediction covariance < threshold u.\\\", \\\"poster_quote\\\": \\\"Uses Kalman filters to skip when prediction covariance < threshold u\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Rescue emits predicted boxes during brief detector misses.\\\", \\\"poster_quote\\\": \\\"Rescue emits predicted boxes during brief detector misses\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"ERD classifier skips detection on objectless frames.\\\", \\\"poster_quote\\\": \\\"ERD classifier skips detection on objectless frames\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"ALBIREO’s threshold sweep (u = 3 × 10^-4 to 1 × 10^-3) forms the upper Pareto frontier among the evaluated systems in the AP@50 ≥ 0.50 operating region on both Jetson platforms.\\\", \\\"poster_quote\\\": \\\"ALBIREO’s threshold sweep ( u = 3 × 10 -4 to 1 × 10 -3 ) forms the upper Pareto frontier among the evaluated systems in the AP@50 ≥ 0 . 50 operating region on both Jetson platforms.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"In dense urban traffic (0% E, 96% AI), detector invocations dominate, and rescue preserves AP@50.\\\", \\\"poster_quote\\\": \\\"Left: dense urban traffic ( 0% E, 96% AI), where detector invocations dominate, and rescue preserves AP@50.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"In sparse highway (69% E, 4% AI), long ERD-only stretches sharply reduce GPU power.\\\", \\\"poster_quote\\\": \\\"Right: sparse highway ( 69% E, 4% AI), where long ERD-only stretches sharply reduce GPU power.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"ALBIREO has limitations including drift under erratic motion and domain-dependent empty-scene classifier.\\\", \\\"poster_quote\\\": \\\"Limitations: drift under erratic motion, domain-dependent empty-scene classifier\\\"}\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Video object detection on edge devices requires running computationally expensive detectors over long frame streams, leading to high energy consumption and sustained GPU utilization.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that video object detection on edge devices leads to high energy consumption due to running computationally expensive detectors over long frame streams. This supports the claim that edge video detection wastes energy on redundant frames.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fixed-cadence skipping (the simplest content-blind baseline studied in prior work [22]–[24]) drops accuracy sharply: on the BDD100K MOT [11], skipping every second frame loses 8.6 pp AP@50 (average precision at IoU 0.5; 14% relative), and skipping four out of every five frames loses 28.8 pp (47%). A fixed schedule cannot detect when a new object enters the frame, when an occlusion clears, or when an object accelerates.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that FixedSkip results in significant accuracy loss during motion, supporting the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present A LBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state. A LBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes ALBIREO as an adaptive inference framework that skips frames without requiring detector retraining or codec assumptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, A LBIREO improves AP@50 by +0.8 pp while reducing energy by 17.6% on Thor and 14.4% on Orin.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO reduces energy by 17.6% on Thor when evaluated on BDD100K with YOLO26x.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, A LBIREO improves AP@50 by +0.8 pp while reducing energy by 17.6% on Thor and 14.4% on Orin.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO improves AP@50 by +0.8 pp on BDD100K with YOLO26x.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO forms the upper Pareto frontier among evaluated systems in the target operating region.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across three detectors and two Jetson platforms, A LBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO maintains AP@50 within ±1.2 pp of per-frame inference across detectors while reducing energy by 12.1–17.6%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further evaluate all three nvpmodel power modes on each board (YOLO26x, the same 200 clips per mode; Table V): total energy savings stay within 15.3–17.7% across a 4.6× power-budget spread, and are largest at Orin’s strict 15 W budget.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that energy savings persist across power modes ranging from 15W to 120W.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"CTD uses a Mahalanobis-distance confidence score relative to the most recent detection, so the reference becomes stale across consecutive skipped frames. In A LBIREO, uncertainty increases during each Kalman prediction step when no detector measurement is available, so the trigger reflects how long the object state has evolved without being corrected by a new detection.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly compares ALBIREO's uncertainty trigger to CTD's stale-reference trigger and states that ALBIREO's approach is more effective.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our ablation study shows that rescue is the largest AP@50 contributor among A LBIREO’s components, raising AP@50 from the no-rescue variants’ 0.572–0.578 range to 0.617.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that rescue is crucial for maintaining AP@50, as it significantly improves AP@50 in the ablation study.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ERD-only is a baseline that tests whether scene-level empty-frame screening is sufficient without per-object state. Even with the same BDD100K-fine-tuned ERD used by A LBIREO, running ERD on every frame yields a 7.6% skip rate, though per-clip energy increases by 28% and the average frame time grows by 134% on Thor. The reason is straightforward: the ERD CNN runs on all frames, and the full detector still runs on the ∼92% classified as non-empty. This result explains why A LBIREO invokes ERD only when no active object states exist: ERD is useful as a conditional empty-scene screen, not as a per-frame replacement for object-level reasoning.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that empty-scene screening is effective only when conditionally applied, as running ERD on every frame increases energy consumption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, average CPU power roughly doubles under A LBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%. This increase comes from A LBIREO’s per-frame bookkeeping: Kalman prediction, two-stage IoU/Mahalanobis matching, and rescue accounting run on the CPU, regardless of whether detector inference is triggered. On Thor’s larger fourteen-core Neoverse V3AE CPU complex, the same operations do not increase CPU power measurably; average CPU power changes from 13.6 W under Vanilla to 13.0 W under A LBIREO.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that CPU overhead is visible on Orin but negligible on Thor due to differences in CPU architecture.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO reduces energy primarily by gating GPU activity: for YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that GPU savings dominate over CPU overhead in energy reduction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The same algorithm, therefore, produces different power profiles depending on scene content: dense clips emphasize rescue and accuracy preservation, while sparse clips expose the largest energy savings through empty-scene skipping.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO adapts to content, using rescue for accuracy in dense scenes and empty-frame skipping for energy savings in sparse scenes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The frame-state breakdown highlights two important behaviors. First, the total skip rate E + P is 19.3% for YOLO26x, 21.3% for YOLO11x, and 22.2% for RF-DETR.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that skip rates are 19–22% across detectors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that EDP drops by 24.9% on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, at its default operating point, A LBIREO improves the accuracy–energy–latency tradeoff over Vanilla per-frame inference: on Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that EDP drops by 26.1% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our ablation study shows that rescue is the largest AP@50 contributor among A LBIREO’s components, raising AP@50 from the no-rescue variants’ 0.572–0.578 range to 0.617.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that rescue alone lifts AP@50 from 0.572–0.578 to 0.617.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present A LBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state. A LBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO targets the gap with a software wrapper that uses per-object uncertainty to gate off-the-shelf detectors without fixed-camera or codec assumptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO wraps an off-the-shelf object detector with three mechanisms, each targeting a failure mode of naive frame skipping (Section II): i) a forward-looking uncertainty trigger that gates detector invocation using per-object Kalman covariance growth, ii) a detector-flicker rescue mechanism that keeps confirmed object states alive when the detector briefly misses them, and iii) a lightweight empty-scene screen that avoids full detector calls on objectless frames.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO wraps detectors with three mechanisms: uncertainty trigger, flicker rescue, and empty-scene screen.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO targets causal, online, single-stream edge inference: every decision uses only the current frame and state carried from earlier frames, and future frames are never accessed. We make no hard real-time or safety-critical guarantees.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that all three mechanisms run online and do not require detector changes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A LBIREO uses the projected covariance trace as its uncertainty signal: τ = tr HP H ⊤ , where H selects the observed box coordinates (cx , cy , w, h) from the state. Predict steps increase τ because no new detector measurement has constrained the object state (when the detector is skipped, P ← F P F ⊤ + Q, and uncertainty grows); update steps reduce τ after a detector measurement is incorporated. After the per-frame prediction step, A LBIREO skips detector invocation when all active object states satisfy τ < u.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes how ALBIREO uses Kalman filters to skip frames when prediction covariance is below a threshold u.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A rescued state emits its Kalman-predicted bounding box for the current frame, but it does not receive a Kalman update because no real detector measurement was observed.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that rescue emits predicted boxes during brief detector misses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When no active object states exist, the uncertainty trigger has no per-object covariance to consult. This occurs at the start of a clip, after objects leave the scene, and during long objectless stretches. A conservative fallback would run the full detector on every frame until a new object appears, paying full inference cost even when the scene remains empty. A LBIREO instead uses a lightweight binary scene classifier, the empty-road detector (ERD), to decide whether full detection is needed.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the ERD classifier skips detection on objectless frames.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Sweeping the primary uncertainty threshold on YOLO26x traces an AP@50–EDP Pareto frontier that dominates the evaluated frame-skipping baselines (FixedSkip-N , CTD, Statues) within the target operating region (AP@50 ≥ 0.50).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that ALBIREO’s threshold sweep forms the upper Pareto frontier among evaluated systems in the AP@50 ≥ 0.50 operating region on both Jetson platforms.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On a dense urban clip (no empty frames; 96% AI rate), A LBIREO and Vanilla draw similar power because the detector runs on most frames; rescue primarily preserves AP@50 rather than reducing energy.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes dense urban traffic scenarios where detector invocations dominate and rescue preserves AP@50.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On a sparse highway clip (69% E, 4% AI), A LBIREO’s GPU power drops sharply during long ERD-only stretches, while Vanilla continues running full detector inference.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes sparse highway scenarios where long ERD-only stretches sharply reduce GPU power.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Three limitations of the current design point to natural extensions. First, the constant-acceleration Kalman dynamics fit many vehicle-dominated dashcam scenes, but can drift under highly erratic motion, such as a pedestrian making an abrupt lateral move at a crosswalk. [...] Second, the empty-scene screen is domain-dependent. In this paper, ERD is fine-tuned for BDD100K dashcam scenes, which is appropriate for our evaluation, but not automatically transferable to other camera domains such as indoor surveillance, aerial video, or robot-mounted cameras.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly mentions limitations including drift under erratic motion and the domain-dependent nature of the empty-scene classifier.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

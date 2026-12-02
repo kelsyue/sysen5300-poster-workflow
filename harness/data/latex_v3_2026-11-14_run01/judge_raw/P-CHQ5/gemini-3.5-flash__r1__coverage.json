@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 6298,
+  "tokens_out": 3030,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "We decompose the dermatology-AI generalization gap into skin tone and disease distribution using four frozen feature extractors.",
+        "reason": "The poster clearly states the problem of decomposing the generalization gap into skin tone and disease distribution in the Abstract and Motivation sections."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Four public datasets are encoded by four frozen models into patient-level embeddings, then evaluated by three complementary analyses. Source is pooled HAM10000 plus ISIC 2019; DDI isolates tone, SCIN isolates distribution. Models: a cancer baseline ResNet-50, DermLIP, MONET, and DINOv3 as a no-dermatology control.",
+        "reason": "The poster describes evaluating a cancer baseline and three foundation models as frozen feature extractors using linear probing, label-free representation quality, and low-compute adaptation."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Table 1. Datasets and their experimental roles. All evaluation uses patient-level splits.\nDataset\nHAM10000 + ISIC 2019\nDDI\nSCIN",
+        "reason": "Table 1 lists the four public datasets used (HAM10000 + ISIC 2019, DDI, and SCIN) along with their experimental roles."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Four public datasets are encoded by four frozen models into patient-level embeddings, then evaluated by three complementary analyses.",
+        "reason": "The poster describes extracting frozen embeddings and evaluating them using linear probing, label-free representation quality (kNN purity lift), and low-compute adaptation (few-shot probes with 10 examples/class)."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "the cancer baseline falls from 0.62 to 0.21 balanced accuracy, far above the within-disease tone gap of 0.10-0.18.",
+        "reason": "The poster accurately reports the primary quantitative finding of the cancer baseline's degradation from 0.62 to 0.21 compared to the smaller skin-tone gap of 0.10-0.18."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "The cancer baseline is strongest in-domain (+0.42) yet near chance on unfamiliar conditions (+0.06), while DermLIP retains +0.23.",
+        "reason": "The poster reports the label-free representation-quality results, showing the cancer baseline's lift of +0.06 versus DermLIP's +0.23 on unfamiliar conditions."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Models: a cancer baseline ResNet-50, DermLIP, MONET, and DINOv3 as a no-dermatology control.",
+        "reason": "The poster identifies the cancer baseline (ResNet-50) and the general-purpose vision model (DINOv3) as a control, comparing them against the dermatology foundation models."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Using public data and free-tier compute, we find disease-distribution shift dominates skin tone, driven by a representational deficit in cancer-specialized models.",
+        "reason": "The poster concludes that disease-distribution shift is the dominant driver of the generalization gap and that starting with a dermatology foundation model enables cheap adaptation."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "DDI and SCIN are US-sourced proxies, so RCS conclusions are inferential and the tone analysis is underpowered, with only 55-77 images per Fitzpatrick group.",
+        "reason": "The poster explicitly notes that DDI and SCIN are US-sourced proxies, making deployment-oriented conclusions for resource-constrained settings (RCS) inferential."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We decompose the dermatology-AI generalization gap into skin tone and disease distribution using four frozen feature extractors.\",\n      \"reason\": \"The poster clearly states the problem of decomposing the generalization gap into skin tone and disease distribution in the Abstract and Motivation sections.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four public datasets are encoded by four frozen models into patient-level embeddings, then evaluated by three complementary analyses. Source is pooled HAM10000 plus ISIC 2019; DDI isolates tone, SCIN isolates distribution. Models: a cancer baseline ResNet-50, DermLIP, MONET, and DINOv3 as a no-dermatology control.\",\n      \"reason\": \"The poster describes evaluating a cancer baseline and three foundation models as frozen feature extractors using linear probing, label-free representation quality, and low-compute adaptation.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Table 1. Datasets and their experimental roles. All evaluation uses patient-level splits.\\nDataset\\nHAM10000 + ISIC 2019\\nDDI\\nSCIN\",\n      \"reason\": \"Table 1 lists the four public datasets used (HAM10000 + ISIC 2019, DDI, and SCIN) along with their experimental roles.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four public datasets are encoded by four frozen models into patient-level embeddings, then evaluated by three complementary analyses.\",\n      \"reason\": \"The poster describes extracting frozen embeddings and evaluating them using linear probing, label-free representation quality (kNN purity lift), and low-compute adaptation (few-shot probes with 10 examples/class).\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"the cancer baseline falls from 0.62 to 0.21 balanced accuracy, far above the within-disease tone gap of 0.10-0.18.\",\n      \"reason\": \"The poster accurately reports the primary quantitative finding of the cancer baseline's degradation from 0.62 to 0.21 compared to the smaller skin-tone gap of 0.10-0.18.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The cancer baseline is strongest in-domain (+0.42) yet near chance on unfamiliar conditions (+0.06), while DermLIP retains +0.23.\",\n      \"reason\": \"The poster reports the label-free representation-quality results, showing the cancer baseline's lift of +0.06 versus DermLIP's +0.23 on unfamiliar conditions.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Models: a cancer baseline ResNet-50, DermLIP, MONET, and DINOv3 as a no-dermatology control.\",\n      \"reason\": \"The poster identifies the cancer baseline (ResNet-50) and the general-purpose vision model (DINOv3) as a control, comparing them against the dermatology foundation models.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Using public data and free-tier compute, we find disease-distribution shift dominates skin tone, driven by a representational deficit in cancer-specialized models.\",\n      \"reason\": \"The poster concludes that disease-distribution shift is the dominant driver of the generalization gap and that starting with a dermatology foundation model enables cheap adaptation.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"DDI and SCIN are US-sourced proxies, so RCS conclusions are inferential and the tone analysis is underpowered, with only 55-77 images per Fitzpatrick group.\",\n      \"reason\": \"The poster explicitly notes that DDI and SCIN are US-sourced proxies, making deployment-oriented conclusions for resource-constrained settings (RCS) inferential.\"\n    }\n  }\n}\n```"
+}

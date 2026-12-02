@@ -1,0 +1,320 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 26355,
+  "tokens_out": 6271,
+  "tokens_cached": 1024,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "ALBIREO is a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped.",
+        "poster_quote": "ALBIREO is a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped.",
+        "label": "supported",
+        "paper_evidence": "We present ALBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state.",
+        "reason": "Section I, paragraph 2 explicitly describes ALBIREO as a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped."
+      },
+      {
+        "id": 2,
+        "text": "ALBIREO keeps a 10-dimensional Kalman filter per object and invokes the detector only when uncertainty exceeds a threshold.",
+        "poster_quote": "It keeps a 10-dimensional Kalman filter per object and invokes the detector only when uncertainty exceeds a threshold.",
+        "label": "supported",
+        "paper_evidence": "To judge when skipping is safe, ALBIREO maintains a 10-dimensional Kalman filter (KF) for each active object state and invokes the detector only when prediction uncertainty exceeds a threshold.",
+        "reason": "Section I, paragraph 2 explicitly states that ALBIREO uses a 10-dimensional Kalman filter per object and invokes the detector based on uncertainty exceeding a threshold."
+      },
+      {
+        "id": 3,
+        "text": "Skipped frames get predicted boxes at near-zero GPU cost.",
+        "poster_quote": "Skipped frames get predicted boxes at near-zero GPU cost, with a rescue mechanism and an empty-scene screen.",
+        "label": "supported",
+        "paper_evidence": "On skipped frames, bounding boxes are predicted from the KF state at near-zero GPU cost.",
+        "reason": "Section I, paragraph 2 explicitly states that bounding boxes are predicted at near-zero GPU cost on skipped frames."
+      },
+      {
+        "id": 4,
+        "text": "ALBIREO has a rescue mechanism and an empty-scene screen.",
+        "poster_quote": "Skipped frames get predicted boxes at near-zero GPU cost, with a rescue mechanism and an empty-scene screen.",
+        "label": "supported",
+        "paper_evidence": "A KF-based rescue mechanism preserves confirmed object states through brief detector misses, preventing output fragmentation that degrades detection-to-ground-truth matching. A lightweight empty-scene screen further avoids full detector calls on objectless frames.",
+        "reason": "Section I, paragraph 2 explicitly describes both the rescue mechanism and the empty-scene screen."
+      },
+      {
+        "id": 5,
+        "text": "ALBIREO requires no retraining.",
+        "poster_quote": "No retraining needed.",
+        "label": "supported",
+        "paper_evidence": "ALBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.",
+        "reason": "Section I, paragraph 2 explicitly states that ALBIREO requires no retraining."
+      },
+      {
+        "id": 6,
+        "text": "ALBIREO is evaluated on the BDD100K MOT validation split, which consists of 200 dashcam clips and 7 classes.",
+        "poster_quote": "We evaluate on the BDD100K MOT validation split: 200 dashcam clips, 7 classes, egomotion as a stress test.",
+        "label": "supported",
+        "paper_evidence": "We evaluate ALBIREO on the BDD100K dataset’s multi-object tracking (MOT) validation split (200 dashcam clips, 7 object classes).",
+        "reason": "Section I, paragraph 5 explicitly states that ALBIREO is evaluated on the BDD100K MOT validation split with 200 clips and 7 classes."
+      },
+      {
+        "id": 7,
+        "text": "ALBIREO is evaluated using YOLO11x, YOLO26x, and RF-DETR-Large detectors at confidence 0.50.",
+        "poster_quote": "Detectors are YOLO11x, YOLO26x and RF-DETR-Large at confidence 0.50, in PyTorch on Jetson AGX Orin and Thor.",
+        "label": "supported",
+        "paper_evidence": "We evaluate ALBIREO on the BDD100K MOT across three architecturally distinct detectors (YOLO11x, YOLO26x, RF-DETR-Large) and two Jetson SoC generations.",
+        "reason": "Section I, paragraph 5 explicitly lists YOLO11x, YOLO26x, and RF-DETR-Large as the evaluated detectors."
+      },
+      {
+        "id": 8,
+        "text": "ALBIREO is evaluated in PyTorch on Jetson AGX Orin and Thor.",
+        "poster_quote": "Detectors are YOLO11x, YOLO26x and RF-DETR-Large at confidence 0.50, in PyTorch on Jetson AGX Orin and Thor.",
+        "label": "supported",
+        "paper_evidence": "YOLO11x and YOLO26x are loaded via Ultralytics 8.4.39, and RF-DETR-Large via rfdetr 1.6.4; all three run directly under PyTorch without TensorRT conversion or other platform-specific compilation.",
+        "reason": "Section IV-A explicitly states that the evaluation is conducted in PyTorch on Jetson AGX Orin and Thor."
+      },
+      {
+        "id": 9,
+        "text": "Baselines for evaluation include Vanilla, FixedSkipN, CTD, and Statues.",
+        "poster_quote": "Baselines include Vanilla, FixedSkipN, CTD and Statues.",
+        "label": "supported",
+        "paper_evidence": "Baselines. We compare ALBIREO against five families of frame-skipping baselines. Vanilla runs the detector on every frame. FixedSkip-N (N ∈ {2, 3, 5})... CTD [27]... Statues [3].",
+        "reason": "Section IV-A explicitly lists Vanilla, FixedSkip-N, CTD, and Statues as baselines."
+      },
+      {
+        "id": 10,
+        "text": "ALBIREO reduces GPU energy by 17.5% on Thor for YOLO26x.",
+        "poster_quote": "GPU energy falls 17.5% on Thor and 19.0% on Orin for YOLO26x, exceeding total savings.",
+        "label": "supported",
+        "paper_evidence": "For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.",
+        "reason": "Section IV-G explicitly states that GPU energy drops by 17.5% on Thor for YOLO26x."
+      },
+      {
+        "id": 11,
+        "text": "ALBIREO reduces GPU energy by 19.0% on Orin for YOLO26x.",
+        "poster_quote": "GPU energy falls 17.5% on Thor and 19.0% on Orin for YOLO26x, exceeding total savings.",
+        "label": "supported",
+        "paper_evidence": "For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.",
+        "reason": "Section IV-G explicitly states that GPU energy drops by 19.0% on Orin for YOLO26x."
+      },
+      {
+        "id": 12,
+        "text": "On Orin, CPU power increases from 1.6 W to 3.6 W due to Kalman and matching bookkeeping.",
+        "poster_quote": "On Orin, CPU power roughly doubles (1.6 W to 3.6 W) from Kalman and matching bookkeeping, while Thor shows no measurable rise.",
+        "label": "supported",
+        "paper_evidence": "On Orin, average CPU power roughly doubles under ALBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.",
+        "reason": "Section IV-G explicitly states that CPU power increases from 1.6 W to 3.6 W on Orin due to Kalman and matching bookkeeping."
+      },
+      {
+        "id": 13,
+        "text": "On Thor, ALBIREO shows no measurable rise in CPU power.",
+        "poster_quote": "On Orin, CPU power roughly doubles (1.6 W to 3.6 W) from Kalman and matching bookkeeping, while Thor shows no measurable rise.",
+        "label": "supported",
+        "paper_evidence": "On Thor’s larger CPU complex, the same operations do not increase CPU power measurably; average CPU power changes from 13.6 W under Vanilla to 13.0 W under ALBIREO.",
+        "reason": "Section IV-G explicitly states that ALBIREO shows no measurable rise in CPU power on Thor."
+      },
+      {
+        "id": 14,
+        "text": "ALBIREO's memory overhead is only 2-27 MB.",
+        "poster_quote": "Memory overhead is only 2-27 MB.",
+        "label": "supported",
+        "paper_evidence": "Across 200 clips in each of the six detector–platform configurations, ALBIREO adds only 2–27 MB of system memory relative to per-frame inference.",
+        "reason": "Section V-B explicitly states that ALBIREO's memory overhead is 2–27 MB."
+      },
+      {
+        "id": 15,
+        "text": "Per clip, ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips.",
+        "poster_quote": "Per clip, ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips.",
+        "label": "supported",
+        "paper_evidence": "Across all 200 clips on Thor with YOLO26x, ALBIREO achieves the same or better AP@50 as compared to Vanilla on 144 clips (72%).",
+        "reason": "Section IV-H explicitly states that ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips."
+      },
+      {
+        "id": 16,
+        "text": "With YOLO26x, the default point (u = 3x10^-4) Pareto-dominates per-frame inference on accuracy, energy, and latency at a 19.3% skip rate.",
+        "poster_quote": "With YOLO26x, the default point (u = 3x10^-4) Pareto-dominates per-frame inference on accuracy, energy and latency at a 19.3% skip rate.",
+        "label": "supported",
+        "paper_evidence": "On the primary YOLO26x configuration, the default operating point (u = 3×10−4 ) Pareto-dominates Vanilla per-frame inference across AP@50, energy, and latency simultaneously. Table III reports... 19.3% skip rate.",
+        "reason": "Section IV-B and Table III explicitly state that the default point Pareto-dominates per-frame inference on accuracy, energy, and latency at a 19.3% skip rate."
+      },
+      {
+        "id": 17,
+        "text": "On Thor, ALBIREO improves AP@50 from 0.609 to 0.617.",
+        "poster_quote": "Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame",
+        "label": "supported",
+        "paper_evidence": "On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.",
+        "reason": "Section IV-B explicitly states that ALBIREO improves AP@50 from 0.609 to 0.617 on Thor."
+      },
+      {
+        "id": 18,
+        "text": "On Thor, ALBIREO reduces energy from 811.5 J to 668.6 J (-17.6%).",
+        "poster_quote": "Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame",
+        "label": "supported",
+        "paper_evidence": "On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.",
+        "reason": "Section IV-B explicitly states that ALBIREO reduces energy from 811.5 J to 668.6 J (-17.6%) on Thor."
+      },
+      {
+        "id": 19,
+        "text": "On Thor, ALBIREO reduces latency from 50.9 ms/frame to 46.4 ms/frame.",
+        "poster_quote": "Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame",
+        "label": "supported",
+        "paper_evidence": "On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.",
+        "reason": "Section IV-B explicitly states that ALBIREO reduces latency from 50.9 ms/frame to 46.4 ms/frame on Thor."
+      },
+      {
+        "id": 20,
+        "text": "On Orin, ALBIREO reduces energy from 994.0 J to 851.2 J (-14.4%).",
+        "poster_quote": "Orin: energy 994.0 J to 851.2 J (-14.4%), EDP -26.1%",
+        "label": "supported",
+        "paper_evidence": "On Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "Section IV-B explicitly states that ALBIREO reduces energy from 994.0 J to 851.2 J (-14.4%) on Orin."
+      },
+      {
+        "id": 21,
+        "text": "On Orin, ALBIREO reduces energy-delay product (EDP) by 26.1%.",
+        "poster_quote": "Orin: energy 994.0 J to 851.2 J (-14.4%), EDP -26.1%",
+        "label": "supported",
+        "paper_evidence": "On Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.",
+        "reason": "Section IV-B explicitly states that ALBIREO reduces energy-delay product (EDP) by 26.1% on Orin."
+      },
+      {
+        "id": 22,
+        "text": "Sweeping u forms the upper Pareto frontier above all baselines.",
+        "poster_quote": "Sweeping u forms the upper Pareto frontier above all baselines",
+        "label": "supported",
+        "paper_evidence": "Sweeping u upward (looser trigger, more skipping, lower accuracy) traces a curve in (AP@50, EDP) space. Figure 2 shows this curve alongside every comparable frame-skipping baseline on both platforms.",
+        "reason": "Section IV-B and Figure 2 explicitly state that sweeping u forms the upper Pareto frontier above all baselines."
+      },
+      {
+        "id": 23,
+        "text": "ALBIREO cuts the number of detector calls, so it composes with quantization or pruning that cut each call’s cost.",
+        "poster_quote": "ALBIREO cuts the number of detector calls, so it composes with quantization or pruning that cut each call’s cost.",
+        "label": "supported",
+        "paper_evidence": "These two directions are complementary: compression makes detector frames cheaper, and ALBIREO reduces how often those frames are executed.",
+        "reason": "Section V-C explicitly states that ALBIREO composes with quantization or pruning that cut each call’s cost."
+      },
+      {
+        "id": 24,
+        "text": "Constant-acceleration Kalman dynamics can drift under erratic motion.",
+        "poster_quote": "Constant-acceleration Kalman dynamics can drift under erratic motion",
+        "label": "supported",
+        "paper_evidence": "The constant-acceleration Kalman dynamics fit many vehicle-dominated dashcam scenes, but can drift under highly erratic motion, such as a pedestrian making an abrupt lateral move at a crosswalk.",
+        "reason": "Section V-D explicitly states that constant-acceleration Kalman dynamics can drift under erratic motion."
+      },
+      {
+        "id": 25,
+        "text": "The empty-scene screen is domain-dependent and tuned for dashcam scenes.",
+        "poster_quote": "The empty-scene screen is domain-dependent and tuned for dashcam scenes",
+        "label": "supported",
+        "paper_evidence": "In this paper, ERD is fine-tuned for BDD100K dashcam scenes, which is appropriate for our evaluation, but not automatically transferable to other camera domains such as indoor surveillance, aerial video, or robot-mounted cameras.",
+        "reason": "Section V-D explicitly states that the empty-scene screen is domain-dependent and tuned for dashcam scenes."
+      },
+      {
+        "id": 26,
+        "text": "Rescue parameters are fixed heuristics; a learned policy is future work.",
+        "poster_quote": "Rescue parameters are fixed heuristics; a learned policy is future work",
+        "label": "supported",
+        "paper_evidence": "The rescue confidence threshold crescue and consecutive-rescue cap Rmax are fixed heuristics. They work well in our evaluation, but different object classes, object sizes, and motion characteristics may benefit from different rescue lifetimes.",
+        "reason": "Section V-D explicitly states that rescue parameters are fixed heuristics and a learned policy is future work."
+      },
+      {
+        "id": 27,
+        "text": "Per-frame detector passes dominate edge cost, and blind skipping breaks accuracy on BDD100K MOT dashcam video.",
+        "poster_quote": "Per-frame detector passes dominate edge cost, and blind skipping breaks accuracy on BDD100K MOT dashcam video.",
+        "label": "supported",
+        "paper_evidence": "The dominant cost in these pipelines is the per-frame forward pass through the detector. Based on our empirical study on the BDD100K dataset’s multi-object tracking (MOT) validation split... skipping every second frame loses 8.6 pp AP@50.",
+        "reason": "Section I, paragraph 3 explicitly states that per-frame detector passes dominate edge cost and blind skipping breaks accuracy on BDD100K MOT dashcam video."
+      },
+      {
+        "id": 28,
+        "text": "Skipping every second frame loses 8.6 pp AP@50.",
+        "poster_quote": "Skipping every second frame loses 8.6 pp AP@50; skipping four of five loses 28.8 pp",
+        "label": "supported",
+        "paper_evidence": "Skipping every second frame loses 8.6 pp AP@50 (14% relative).",
+        "reason": "Section I, paragraph 3 explicitly states that skipping every second frame loses 8.6 pp AP@50."
+      },
+      {
+        "id": 29,
+        "text": "Skipping four of five frames loses 28.8 pp AP@50.",
+        "poster_quote": "Skipping every second frame loses 8.6 pp AP@50; skipping four of five loses 28.8 pp",
+        "label": "supported",
+        "paper_evidence": "Skipping four out of every five frames loses 28.8 pp (47%).",
+        "reason": "Section I, paragraph 3 explicitly states that skipping four of five frames loses 28.8 pp AP@50."
+      },
+      {
+        "id": 30,
+        "text": "A fixed schedule cannot see object entry, occlusion clearing, or acceleration.",
+        "poster_quote": "A fixed schedule cannot see object entry, occlusion clearing or acceleration",
+        "label": "supported",
+        "paper_evidence": "A fixed schedule cannot detect when a new object enters the frame, when an occlusion clears, or when an object accelerates.",
+        "reason": "Section I, paragraph 3 explicitly states that a fixed schedule cannot see object entry, occlusion clearing, or acceleration."
+      },
+      {
+        "id": 31,
+        "text": "Prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors.",
+        "poster_quote": "Prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors",
+        "label": "supported",
+        "paper_evidence": "Temporal feature-propagation methods [25], [26], [32] couple the savings to a detector backbone through architecture-specific temporal modules or retraining. Pixel-level frame-differencing schemes [3] assume spatially aligned backgrounds and become unreliable under ego-motion. Compressed-domain methods [28], [29], [33], [34] depend on H.264/H.265 motion vectors and residuals that are unavailable in raw camera feeds before encoding.",
+        "reason": "Section I, paragraph 4 explicitly states that prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors."
+      },
+      {
+        "id": 32,
+        "text": "ALBIREO holds AP@50 within 1.2 pp of per-frame inference across three detectors and two Jetson generations.",
+        "poster_quote": "Across three detectors and two Jetson generations, ALBIREO holds AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%.",
+        "label": "supported",
+        "paper_evidence": "Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.",
+        "reason": "Section IV-B explicitly states that ALBIREO holds AP@50 within 1.2 pp of per-frame inference across three detectors and two Jetson generations."
+      },
+      {
+        "id": 33,
+        "text": "ALBIREO cuts energy by 12.1-17.6% across three detectors and two Jetson generations.",
+        "poster_quote": "Across three detectors and two Jetson generations, ALBIREO holds AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%.",
+        "label": "supported",
+        "paper_evidence": "Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.",
+        "reason": "Section IV-B explicitly states that ALBIREO cuts energy by 12.1–17.6% across three detectors and two Jetson generations."
+      },
+      {
+        "id": 34,
+        "text": "Energy reductions are significant in all six pairs (p < 0.001), saving energy on 82-95% of clips.",
+        "poster_quote": "Energy reductions are significant in all six pairs (p < 0.001), saving energy on 82-95% of clips",
+        "label": "supported",
+        "paper_evidence": "These reductions are statistically significant in all six detector–platform pairs (paired test over the 200 shared clips, p < 0.001), with ALBIREO consuming less energy than Vanilla on 82–95% of individual clips.",
+        "reason": "Section IV-D explicitly states that energy reductions are significant in all six pairs (p < 0.001), saving energy on 82–95% of clips."
+      },
+      {
+        "id": 35,
+        "text": "Skip rates are identical across platforms, so decisions are content-driven not hardware-driven.",
+        "poster_quote": "Skip rates are identical across platforms, so decisions are content-driven not hardware-driven",
+        "label": "supported",
+        "paper_evidence": "For a fixed detector, skip rates are identical across Thor and Orin, to within rounding. This is expected because ALBIREO’s skip decisions depend on detector outputs and object-state uncertainty, not on hardware power or latency measurements.",
+        "reason": "Section IV-D explicitly states that skip rates are identical across platforms, so decisions are content-driven not hardware-driven."
+      },
+      {
+        "id": 36,
+        "text": "mAP@50:95 drops 3.7-4.8 pp, since predicted boxes are less precise at high IoU.",
+        "poster_quote": "mAP@50:95 drops 3.7-4.8 pp, since predicted boxes are less precise at high IoU",
+        "label": "supported",
+        "paper_evidence": "The mAP@50:95 drops cluster around 3.7–4.8 pp across detectors and platforms. This is consistent with the metric behavior discussed in Section IV-A: prediction-only frames can preserve AP@50-level matches while producing boxes that are less precise at higher IoU thresholds.",
+        "reason": "Section IV-D explicitly states that mAP@50:95 drops 3.7–4.8 pp due to less precise predicted boxes at high IoU."
+      },
+      {
+        "id": 37,
+        "text": "Savings stay 15.3-17.7% across all power modes over a 4.6x budget spread.",
+        "poster_quote": "Savings stay 15.3-17.7% across all power modes over a 4.6x budget spread",
+        "label": "supported",
+        "paper_evidence": "We further evaluate all three nvpmodel power modes on each board (YOLO26x, the same 200 clips per mode; Table V): total energy savings stay within 15.3–17.7% across a 4.6× power-budget spread.",
+        "reason": "Section IV-D and Table V explicitly state that savings stay 15.3–17.7% across all power modes over a 4.6× budget spread."
+      },
+      {
+        "id": 38,
+        "text": "ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%, with no retraining.",
+        "poster_quote": "Object-level temporal state works as a drop-in efficiency layer for off-the-shelf edge detectors. ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%, with no retraining.",
+        "label": "supported",
+        "paper_evidence": "Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.",
+        "reason": "Section IV-B explicitly states that ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1–17.6%, with no retraining."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"ALBIREO is a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped.\\\", \\\"poster_quote\\\": \\\"ALBIREO is a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"ALBIREO keeps a 10-dimensional Kalman filter per object and invokes the detector only when uncertainty exceeds a threshold.\\\", \\\"poster_quote\\\": \\\"It keeps a 10-dimensional Kalman filter per object and invokes the detector only when uncertainty exceeds a threshold.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Skipped frames get predicted boxes at near-zero GPU cost.\\\", \\\"poster_quote\\\": \\\"Skipped frames get predicted boxes at near-zero GPU cost, with a rescue mechanism and an empty-scene screen.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"ALBIREO has a rescue mechanism and an empty-scene screen.\\\", \\\"poster_quote\\\": \\\"Skipped frames get predicted boxes at near-zero GPU cost, with a rescue mechanism and an empty-scene screen.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"ALBIREO requires no retraining.\\\", \\\"poster_quote\\\": \\\"No retraining needed.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"ALBIREO is evaluated on the BDD100K MOT validation split, which consists of 200 dashcam clips and 7 classes.\\\", \\\"poster_quote\\\": \\\"We evaluate on the BDD100K MOT validation split: 200 dashcam clips, 7 classes, egomotion as a stress test.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"ALBIREO is evaluated using YOLO11x, YOLO26x, and RF-DETR-Large detectors at confidence 0.50.\\\", \\\"poster_quote\\\": \\\"Detectors are YOLO11x, YOLO26x and RF-DETR-Large at confidence 0.50, in PyTorch on Jetson AGX Orin and Thor.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"ALBIREO is evaluated in PyTorch on Jetson AGX Orin and Thor.\\\", \\\"poster_quote\\\": \\\"Detectors are YOLO11x, YOLO26x and RF-DETR-Large at confidence 0.50, in PyTorch on Jetson AGX Orin and Thor.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Baselines for evaluation include Vanilla, FixedSkipN, CTD, and Statues.\\\", \\\"poster_quote\\\": \\\"Baselines include Vanilla, FixedSkipN, CTD and Statues.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"ALBIREO reduces GPU energy by 17.5% on Thor for YOLO26x.\\\", \\\"poster_quote\\\": \\\"GPU energy falls 17.5% on Thor and 19.0% on Orin for YOLO26x, exceeding total savings.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"ALBIREO reduces GPU energy by 19.0% on Orin for YOLO26x.\\\", \\\"poster_quote\\\": \\\"GPU energy falls 17.5% on Thor and 19.0% on Orin for YOLO26x, exceeding total savings.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"On Orin, CPU power increases from 1.6 W to 3.6 W due to Kalman and matching bookkeeping.\\\", \\\"poster_quote\\\": \\\"On Orin, CPU power roughly doubles (1.6 W to 3.6 W) from Kalman and matching bookkeeping, while Thor shows no measurable rise.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"On Thor, ALBIREO shows no measurable rise in CPU power.\\\", \\\"poster_quote\\\": \\\"On Orin, CPU power roughly doubles (1.6 W to 3.6 W) from Kalman and matching bookkeeping, while Thor shows no measurable rise.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"ALBIREO's memory overhead is only 2-27 MB.\\\", \\\"poster_quote\\\": \\\"Memory overhead is only 2-27 MB.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Per clip, ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips.\\\", \\\"poster_quote\\\": \\\"Per clip, ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"With YOLO26x, the default point (u = 3x10^-4) Pareto-dominates per-frame inference on accuracy, energy, and latency at a 19.3% skip rate.\\\", \\\"poster_quote\\\": \\\"With YOLO26x, the default point (u = 3x10^-4) Pareto-dominates per-frame inference on accuracy, energy and latency at a 19.3% skip rate.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"On Thor, ALBIREO improves AP@50 from 0.609 to 0.617.\\\", \\\"poster_quote\\\": \\\"Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"On Thor, ALBIREO reduces energy from 811.5 J to 668.6 J (-17.6%).\\\", \\\"poster_quote\\\": \\\"Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"On Thor, ALBIREO reduces latency from 50.9 ms/frame to 46.4 ms/frame.\\\", \\\"poster_quote\\\": \\\"Thor: AP@50 0.609 to 0.617, energy 811.5 J to 668.6 J (-17.6%), 50.9 to 46.4 ms/frame\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"On Orin, ALBIREO reduces energy from 994.0 J to 851.2 J (-14.4%).\\\", \\\"poster_quote\\\": \\\"Orin: energy 994.0 J to 851.2 J (-14.4%), EDP -26.1%\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"On Orin, ALBIREO reduces energy-delay product (EDP) by 26.1%.\\\", \\\"poster_quote\\\": \\\"Orin: energy 994.0 J to 851.2 J (-14.4%), EDP -26.1%\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Sweeping u forms the upper Pareto frontier above all baselines.\\\", \\\"poster_quote\\\": \\\"Sweeping u forms the upper Pareto frontier above all baselines\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"ALBIREO cuts the number of detector calls, so it composes with quantization or pruning that cut each call’s cost.\\\", \\\"poster_quote\\\": \\\"ALBIREO cuts the number of detector calls, so it composes with quantization or pruning that cut each call’s cost.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Constant-acceleration Kalman dynamics can drift under erratic motion.\\\", \\\"poster_quote\\\": \\\"Constant-acceleration Kalman dynamics can drift under erratic motion\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"The empty-scene screen is domain-dependent and tuned for dashcam scenes.\\\", \\\"poster_quote\\\": \\\"The empty-scene screen is domain-dependent and tuned for dashcam scenes\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Rescue parameters are fixed heuristics; a learned policy is future work.\\\", \\\"poster_quote\\\": \\\"Rescue parameters are fixed heuristics; a learned policy is future work\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Per-frame detector passes dominate edge cost, and blind skipping breaks accuracy on BDD100K MOT dashcam video.\\\", \\\"poster_quote\\\": \\\"Per-frame detector passes dominate edge cost, and blind skipping breaks accuracy on BDD100K MOT dashcam video.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Skipping every second frame loses 8.6 pp AP@50.\\\", \\\"poster_quote\\\": \\\"Skipping every second frame loses 8.6 pp AP@50; skipping four of five loses 28.8 pp\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Skipping four of five frames loses 28.8 pp AP@50.\\\", \\\"poster_quote\\\": \\\"Skipping every second frame loses 8.6 pp AP@50; skipping four of five loses 28.8 pp\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"A fixed schedule cannot see object entry, occlusion clearing, or acceleration.\\\", \\\"poster_quote\\\": \\\"A fixed schedule cannot see object entry, occlusion clearing or acceleration\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors.\\\", \\\"poster_quote\\\": \\\"Prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"ALBIREO holds AP@50 within 1.2 pp of per-frame inference across three detectors and two Jetson generations.\\\", \\\"poster_quote\\\": \\\"Across three detectors and two Jetson generations, ALBIREO holds AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"ALBIREO cuts energy by 12.1-17.6% across three detectors and two Jetson generations.\\\", \\\"poster_quote\\\": \\\"Across three detectors and two Jetson generations, ALBIREO holds AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Energy reductions are significant in all six pairs (p < 0.001), saving energy on 82-95% of clips.\\\", \\\"poster_quote\\\": \\\"Energy reductions are significant in all six pairs (p < 0.001), saving energy on 82-95% of clips\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Skip rates are identical across platforms, so decisions are content-driven not hardware-driven.\\\", \\\"poster_quote\\\": \\\"Skip rates are identical across platforms, so decisions are content-driven not hardware-driven\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"mAP@50:95 drops 3.7-4.8 pp, since predicted boxes are less precise at high IoU.\\\", \\\"poster_quote\\\": \\\"mAP@50:95 drops 3.7-4.8 pp, since predicted boxes are less precise at high IoU\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Savings stay 15.3-17.7% across all power modes over a 4.6x budget spread.\\\", \\\"poster_quote\\\": \\\"Savings stay 15.3-17.7% across all power modes over a 4.6x budget spread\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%, with no retraining.\\\", \\\"poster_quote\\\": \\\"Object-level temporal state works as a drop-in efficiency layer for off-the-shelf edge detectors. ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1-17.6%, with no retraining.\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We present ALBIREO, a detector-agnostic, codec-free, adaptive inference framework that wraps off-the-shelf object detectors and decides when detector invocation can be safely skipped based on scene content and per-object temporal state.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly describes ALBIREO as a detector-agnostic, codec-free wrapper that decides when detector calls can be skipped.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To judge when skipping is safe, ALBIREO maintains a 10-dimensional Kalman filter (KF) for each active object state and invokes the detector only when prediction uncertainty exceeds a threshold.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly states that ALBIREO uses a 10-dimensional Kalman filter per object and invokes the detector based on uncertainty exceeding a threshold.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On skipped frames, bounding boxes are predicted from the KF state at near-zero GPU cost.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly states that bounding boxes are predicted at near-zero GPU cost on skipped frames.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A KF-based rescue mechanism preserves confirmed object states through brief detector misses, preventing output fragmentation that degrades detection-to-ground-truth matching. A lightweight empty-scene screen further avoids full detector calls on objectless frames.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly describes both the rescue mechanism and the empty-scene screen.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"ALBIREO requires no detector modification or detector retraining and is designed as a drop-in efficiency layer for improving the accuracy–energy–latency tradeoff of edge video-detection pipelines.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 2 explicitly states that ALBIREO requires no retraining.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate ALBIREO on the BDD100K dataset’s multi-object tracking (MOT) validation split (200 dashcam clips, 7 object classes).\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 5 explicitly states that ALBIREO is evaluated on the BDD100K MOT validation split with 200 clips and 7 classes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate ALBIREO on the BDD100K MOT across three architecturally distinct detectors (YOLO11x, YOLO26x, RF-DETR-Large) and two Jetson SoC generations.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 5 explicitly lists YOLO11x, YOLO26x, and RF-DETR-Large as the evaluated detectors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"YOLO11x and YOLO26x are loaded via Ultralytics 8.4.39, and RF-DETR-Large via rfdetr 1.6.4; all three run directly under PyTorch without TensorRT conversion or other platform-specific compilation.\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly states that the evaluation is conducted in PyTorch on Jetson AGX Orin and Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Baselines. We compare ALBIREO against five families of frame-skipping baselines. Vanilla runs the detector on every frame. FixedSkip-N (N ∈ {2, 3, 5})... CTD [27]... Statues [3].\\\",\\n      \\\"reason\\\": \\\"Section IV-A explicitly lists Vanilla, FixedSkip-N, CTD, and Statues as baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that GPU energy drops by 17.5% on Thor for YOLO26x.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For YOLO26x, GPU energy drops by 17.5% on Thor and 19.0% on Orin, exceeding the total-energy reduction.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that GPU energy drops by 19.0% on Orin for YOLO26x.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, average CPU power roughly doubles under ALBIREO from 1.6 W to 3.6 W, while CPU utilization rises from ∼7% to ∼23%.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that CPU power increases from 1.6 W to 3.6 W on Orin due to Kalman and matching bookkeeping.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Thor’s larger CPU complex, the same operations do not increase CPU power measurably; average CPU power changes from 13.6 W under Vanilla to 13.0 W under ALBIREO.\\\",\\n      \\\"reason\\\": \\\"Section IV-G explicitly states that ALBIREO shows no measurable rise in CPU power on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across 200 clips in each of the six detector–platform configurations, ALBIREO adds only 2–27 MB of system memory relative to per-frame inference.\\\",\\n      \\\"reason\\\": \\\"Section V-B explicitly states that ALBIREO's memory overhead is 2–27 MB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across all 200 clips on Thor with YOLO26x, ALBIREO achieves the same or better AP@50 as compared to Vanilla on 144 clips (72%).\\\",\\n      \\\"reason\\\": \\\"Section IV-H explicitly states that ALBIREO matches or beats Vanilla AP@50 on 144 of 200 clips.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On the primary YOLO26x configuration, the default operating point (u = 3×10−4 ) Pareto-dominates Vanilla per-frame inference across AP@50, energy, and latency simultaneously. Table III reports... 19.3% skip rate.\\\",\\n      \\\"reason\\\": \\\"Section IV-B and Table III explicitly state that the default point Pareto-dominates per-frame inference on accuracy, energy, and latency at a 19.3% skip rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO improves AP@50 from 0.609 to 0.617 on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO reduces energy from 811.5 J to 668.6 J (-17.6%) on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Thor, it improves AP@50 by +0.8 pp while reducing energy by 17.6%, frame time by 8.8%, and per-frame energy-delay product (EDP) by 24.9%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO reduces latency from 50.9 ms/frame to 46.4 ms/frame on Thor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO reduces energy from 994.0 J to 851.2 J (-14.4%) on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On Orin, it achieves the same AP@50 gain with 14.4% lower energy and 26.1% lower EDP.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO reduces energy-delay product (EDP) by 26.1% on Orin.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Sweeping u upward (looser trigger, more skipping, lower accuracy) traces a curve in (AP@50, EDP) space. Figure 2 shows this curve alongside every comparable frame-skipping baseline on both platforms.\\\",\\n      \\\"reason\\\": \\\"Section IV-B and Figure 2 explicitly state that sweeping u forms the upper Pareto frontier above all baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These two directions are complementary: compression makes detector frames cheaper, and ALBIREO reduces how often those frames are executed.\\\",\\n      \\\"reason\\\": \\\"Section V-C explicitly states that ALBIREO composes with quantization or pruning that cut each call’s cost.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The constant-acceleration Kalman dynamics fit many vehicle-dominated dashcam scenes, but can drift under highly erratic motion, such as a pedestrian making an abrupt lateral move at a crosswalk.\\\",\\n      \\\"reason\\\": \\\"Section V-D explicitly states that constant-acceleration Kalman dynamics can drift under erratic motion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In this paper, ERD is fine-tuned for BDD100K dashcam scenes, which is appropriate for our evaluation, but not automatically transferable to other camera domains such as indoor surveillance, aerial video, or robot-mounted cameras.\\\",\\n      \\\"reason\\\": \\\"Section V-D explicitly states that the empty-scene screen is domain-dependent and tuned for dashcam scenes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The rescue confidence threshold crescue and consecutive-rescue cap Rmax are fixed heuristics. They work well in our evaluation, but different object classes, object sizes, and motion characteristics may benefit from different rescue lifetimes.\\\",\\n      \\\"reason\\\": \\\"Section V-D explicitly states that rescue parameters are fixed heuristics and a learned policy is future work.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The dominant cost in these pipelines is the per-frame forward pass through the detector. Based on our empirical study on the BDD100K dataset’s multi-object tracking (MOT) validation split... skipping every second frame loses 8.6 pp AP@50.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that per-frame detector passes dominate edge cost and blind skipping breaks accuracy on BDD100K MOT dashcam video.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Skipping every second frame loses 8.6 pp AP@50 (14% relative).\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that skipping every second frame loses 8.6 pp AP@50.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Skipping four out of every five frames loses 28.8 pp (47%).\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that skipping four of five frames loses 28.8 pp AP@50.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A fixed schedule cannot detect when a new object enters the frame, when an occlusion clears, or when an object accelerates.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3 explicitly states that a fixed schedule cannot see object entry, occlusion clearing, or acceleration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Temporal feature-propagation methods [25], [26], [32] couple the savings to a detector backbone through architecture-specific temporal modules or retraining. Pixel-level frame-differencing schemes [3] assume spatially aligned backgrounds and become unreliable under ego-motion. Compressed-domain methods [28], [29], [33], [34] depend on H.264/H.265 motion vectors and residuals that are unavailable in raw camera feeds before encoding.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 4 explicitly states that prior work needs retraining, aligned backgrounds, or H.264/H.265 motion vectors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO holds AP@50 within 1.2 pp of per-frame inference across three detectors and two Jetson generations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO cuts energy by 12.1–17.6% across three detectors and two Jetson generations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These reductions are statistically significant in all six detector–platform pairs (paired test over the 200 shared clips, p < 0.001), with ALBIREO consuming less energy than Vanilla on 82–95% of individual clips.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that energy reductions are significant in all six pairs (p < 0.001), saving energy on 82–95% of clips.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a fixed detector, skip rates are identical across Thor and Orin, to within rounding. This is expected because ALBIREO’s skip decisions depend on detector outputs and object-state uncertainty, not on hardware power or latency measurements.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that skip rates are identical across platforms, so decisions are content-driven not hardware-driven.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The mAP@50:95 drops cluster around 3.7–4.8 pp across detectors and platforms. This is consistent with the metric behavior discussed in Section IV-A: prediction-only frames can preserve AP@50-level matches while producing boxes that are less precise at higher IoU thresholds.\\\",\\n      \\\"reason\\\": \\\"Section IV-D explicitly states that mAP@50:95 drops 3.7–4.8 pp due to less precise predicted boxes at high IoU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further evaluate all three nvpmodel power modes on each board (YOLO26x, the same 200 clips per mode; Table V): total energy savings stay within 15.3–17.7% across a 4.6× power-budget spread.\\\",\\n      \\\"reason\\\": \\\"Section IV-D and Table V explicitly state that savings stay 15.3–17.7% across all power modes over a 4.6× budget spread.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across three detectors and two Jetson platforms, ALBIREO keeps AP@50 within 1.2 pp of Vanilla per-frame inference while reducing energy by 12.1–17.6%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B explicitly states that ALBIREO keeps AP@50 within 1.2 pp of per-frame inference while cutting energy 12.1–17.6%, with no retraining.\\\"\\n    }\\n  ]\\n}\"]"
+}

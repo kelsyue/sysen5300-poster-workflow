@@ -1,0 +1,336 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 26524,
+  "tokens_out": 5376,
+  "tokens_cached": 0,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring.",
+        "poster_quote": "RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse first generates explicit evaluation criteria and then performs rubric-guided scoring, providing a stable semantic anchor that mitigates scalar drift.",
+        "reason": "Section 1 Abstract explicitly states that RewardVerse generates criteria before scoring."
+      },
+      {
+        "id": 2,
+        "text": "RewardVerse's two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.",
+        "poster_quote": "Our two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse mitigates scalar drift, achieves state-of-the-art performance on both pointwise and pairwise evaluation, and provides a robust and interpretable reward signal for RL in video generation.",
+        "reason": "Abstract and Section 5.2 confirm state-of-the-art results in pointwise and pairwise evaluations."
+      },
+      {
+        "id": 3,
+        "text": "Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning.",
+        "poster_quote": "Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning.",
+        "label": "supported",
+        "paper_evidence": "Stage 1 uses fixed seed rubrics and updates the shared policy through the scorer role, establishing human-aligned score margins before dynamic rubric generation is introduced.",
+        "reason": "Section 4.2 describes Stage 1 as warming up the scorer with fixed seed rubrics."
+      },
+      {
+        "id": 4,
+        "text": "Seed rubrics come from a self-evolving propose-verify-revise loop over 30 preference pairs per dimension, reduced to 5 entries.",
+        "poster_quote": "Seed rubrics come from a self-evolving propose-verify-revise loop over 30 preference pairs per dimension, reduced to 5 entries.",
+        "label": "supported",
+        "paper_evidence": "For each dimension d, we build a seed rubric Rd⋆ through an offline loop driven by a frontier MLLM M (Gemini-3.1-Pro) over 30 preference pairs per dimension: Propose, Verify, Revise.",
+        "reason": "Section 4.2 confirms the propose-verify-revise loop and reduction to 5 entries."
+      },
+      {
+        "id": 5,
+        "text": "On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines.",
+        "poster_quote": "On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines:",
+        "label": "supported",
+        "paper_evidence": "Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward) on the seen Visual Quality (VQ) split by 7.1 (Acc w/ Tie) and 7.0 (Acc w/o Tie) percentage points.",
+        "reason": "Section 5.3 confirms RewardVerse leads all non-oracle baselines on VGRB."
+      },
+      {
+        "id": 6,
+        "text": "RewardVerse achieves seen VQ 0.545 accuracy with ties on VGRB.",
+        "poster_quote": "seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse achieves the best performance among all non-oracle baselines on both splits. [...] On the seen Visual Quality (VQ) split, RewardVerse achieves 0.545 accuracy with ties.",
+        "reason": "Section 5.3 explicitly states the seen VQ accuracy with ties."
+      },
+      {
+        "id": 7,
+        "text": "RewardVerse achieves unseen TA 0.471 accuracy on VGRB.",
+        "poster_quote": "seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse achieves the best performance among all non-oracle baselines on both splits. [...] On the unseen Text Alignment (TA) split, RewardVerse achieves 0.471 accuracy with ties.",
+        "reason": "Section 5.3 explicitly states the unseen TA accuracy."
+      },
+      {
+        "id": 8,
+        "text": "VisionReward achieves 0.474 accuracy on VGRB.",
+        "poster_quote": "seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.",
+        "label": "supported",
+        "paper_evidence": "VisionReward achieves 0.474 accuracy on the seen Visual Quality (VQ) split.",
+        "reason": "Section 5.3 explicitly states VisionReward's accuracy on VGRB."
+      },
+      {
+        "id": 9,
+        "text": "A margin calibration loss matches predicted score gaps to human margins.",
+        "poster_quote": "A margin calibration loss matches predicted score gaps to human margins.",
+        "label": "supported",
+        "paper_evidence": "We therefore add a calibration loss based on the human score margin: [...] This loss calibrates the predicted score difference against the human-annotated margin.",
+        "reason": "Section 4.2 describes the margin calibration loss matching predicted gaps to human margins."
+      },
+      {
+        "id": 10,
+        "text": "Focus is relative calibration, since absolute regression overfits low data.",
+        "poster_quote": "Focus is relative calibration, since absolute regression overfits low data.",
+        "label": "supported",
+        "paper_evidence": "We focus on relative rather than absolute calibration, since reward models mainly require reliable preference ordering and meaningful score differences, while direct absolute score regression can easily overfit in our low-data setting.",
+        "reason": "Section 4.2 explicitly states the focus on relative calibration to avoid overfitting."
+      },
+      {
+        "id": 11,
+        "text": "Full RGPO reaches 0.530 PLCC on EvalVerse.",
+        "poster_quote": "Full RGPO reaches 0.530 PLCC on EvalVerse; both stages matter and rubrics drive low-data efficiency.",
+        "label": "supported",
+        "paper_evidence": "Full RGPO reaches 0.530 PLCC on EvalVerse.",
+        "reason": "Table 3 explicitly reports 0.530 PLCC for Full RGPO."
+      },
+      {
+        "id": 12,
+        "text": "Removing Stage-1 warm-up costs 0.099 PLCC.",
+        "poster_quote": "Removing Stage-1 warm-up costs 0.099 PLCC",
+        "label": "supported",
+        "paper_evidence": "Removing Stage 1 (a) drops PLCC by 0.099.",
+        "reason": "Table 3 explicitly states the PLCC drop when Stage 1 is removed."
+      },
+      {
+        "id": 13,
+        "text": "Skipping Stage-2 joint optimization costs 0.074 PLCC.",
+        "poster_quote": "Skipping Stage-2 joint optimization costs 0.074 PLCC",
+        "label": "supported",
+        "paper_evidence": "Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.",
+        "reason": "Table 3 explicitly states the PLCC drop when Stage 2 is skipped."
+      },
+      {
+        "id": 14,
+        "text": "Downstream GRPO on Wan-2.2-A14B lifts VBench-Text 0.428 to 0.446.",
+        "poster_quote": "Downstream GRPO on Wan-2.2-A14B lifts VBench-Text 0.428 to 0.446, less reward hacking",
+        "label": "supported",
+        "paper_evidence": "RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Text improves from 0.428 to 0.446.",
+        "reason": "Table 13 explicitly reports the VBench-Text improvement."
+      },
+      {
+        "id": 15,
+        "text": "Human annotators first set explicit criteria, then judge.",
+        "poster_quote": "Human annotators first set explicit criteria, then judge; existing reward models skip this step.",
+        "label": "supported",
+        "paper_evidence": "Drawing inspiration from professional human annotation engineering, [...] they first decompose an evaluation task into explicit criteria before producing a final judgment.",
+        "reason": "Abstract and Section 1 describe human annotators setting explicit criteria before judging."
+      },
+      {
+        "id": 16,
+        "text": "Existing reward models skip the step of setting explicit criteria before judging.",
+        "poster_quote": "Human annotators first set explicit criteria, then judge; existing reward models skip this step.",
+        "label": "supported",
+        "paper_evidence": "Existing video reward models largely omit this explicit criterion-setting stage.",
+        "reason": "Section 1 explicitly states that existing models skip setting explicit criteria."
+      },
+      {
+        "id": 17,
+        "text": "Unconstrained direct scoring makes scales collapse or shift across prompts.",
+        "poster_quote": "Unconstrained direct scoring makes scales collapse or shift across prompts.",
+        "label": "supported",
+        "paper_evidence": "Unconstrained direct scoring [...] causes scores to collapse into a narrow range or change wildly across prompts.",
+        "reason": "Section 3.1 explicitly describes scale collapse and shifts in unconstrained scoring."
+      },
+      {
+        "id": 18,
+        "text": "Comparing six reward models shows most suffer score-range compression or distribution shift.",
+        "poster_quote": "Comparing six reward models shows most suffer score-range compression or distribution shift.",
+        "label": "supported",
+        "paper_evidence": "Most reward models produce scores within a narrow range or show a clear shift from the human rating distribution.",
+        "reason": "Appendix A.1.3 describes score-range compression and distribution shifts in six models."
+      },
+      {
+        "id": 19,
+        "text": "Rubrics give a stable semantic anchor.",
+        "poster_quote": "Rubrics give a stable semantic anchor.",
+        "label": "supported",
+        "paper_evidence": "By forcing a model to map queries to scores in an unconstrained step, their internal scoring standards shift across different prompts, leading to unstable rewards. [...] RewardVerse [...] provides a stable semantic anchor that mitigates scalar drift.",
+        "reason": "Abstract and Section 1 describe rubrics as a stable semantic anchor."
+      },
+      {
+        "id": 20,
+        "text": "Stage 2 learns a generator producing query-adaptive rubrics.",
+        "poster_quote": "Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.",
+        "label": "supported",
+        "paper_evidence": "Then, we jointly optimize the rubric generator to produce query-adaptive evaluation criteria.",
+        "reason": "Abstract and Section 4.3 describe Stage 2 learning query-adaptive rubrics."
+      },
+      {
+        "id": 21,
+        "text": "Stage 2 rubrics are rewarded by how well they separate preferred from non-preferred videos.",
+        "poster_quote": "Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.",
+        "label": "supported",
+        "paper_evidence": "The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2.",
+        "reason": "Section 4.3 describes rubrics being rewarded for separating preferred from non-preferred videos."
+      },
+      {
+        "id": 22,
+        "text": "Stage 2 rubrics include rubric alignment and JSON format terms.",
+        "poster_quote": "Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.",
+        "label": "supported",
+        "paper_evidence": "The Stage-2 reward is defined as: R2 (R̂g ) = rpref (R̂g ) + β rfmt (R̂g ) + λ ralign (R̂g ).",
+        "reason": "Section 4.3 explicitly includes rubric alignment and JSON format terms in Stage 2 rewards."
+      },
+      {
+        "id": 23,
+        "text": "The scorer gets no policy gradient in Stage 2, only the calibration loss.",
+        "poster_quote": "The scorer gets no policy gradient, only the calibration loss, so rewards cannot be gamed by inflating gaps.",
+        "label": "supported",
+        "paper_evidence": "The scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.",
+        "reason": "Section 4.3 explicitly states the scorer gets no policy gradient in Stage 2."
+      },
+      {
+        "id": 24,
+        "text": "Rewards cannot be gamed by inflating gaps in Stage 2.",
+        "poster_quote": "The scorer gets no policy gradient, only the calibration loss, so rewards cannot be gamed by inflating gaps.",
+        "label": "supported",
+        "paper_evidence": "The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.",
+        "reason": "Section 4.3 explains that rewards cannot be gamed by inflating gaps in Stage 2."
+      },
+      {
+        "id": 25,
+        "text": "Tips ground on prompt-specific entities in Stage 2.",
+        "poster_quote": "Tips then ground on prompt-specific entities.",
+        "label": "supported",
+        "paper_evidence": "For global, technical, or aesthetic axes such as Visual Quality, the generated tips remain abstract to avoid overfitting to the specific prompt content. In contrast, for identity-bound or scene-bound axes such as Consistency, the tips dynamically ground on specific entities in the prompt.",
+        "reason": "Appendix A.4.3 describes tips grounding on prompt-specific entities in Stage 2."
+      },
+      {
+        "id": 26,
+        "text": "Dynamic rubrics plus RGPO mitigate scalar drift.",
+        "poster_quote": "Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse mitigates scalar drift, achieves state-of-the-art performance on both pointwise and pairwise evaluation.",
+        "reason": "Abstract and Section 5.2 confirm that dynamic rubrics and RGPO mitigate scalar drift."
+      },
+      {
+        "id": 27,
+        "text": "Static rubric prompting leaves a pervasive positive bias.",
+        "poster_quote": "Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias.",
+        "label": "supported",
+        "paper_evidence": "The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.",
+        "reason": "Appendix A.1.4 describes the positive bias left by static rubric prompting."
+      },
+      {
+        "id": 28,
+        "text": "With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.",
+        "poster_quote": "With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.",
+        "label": "supported",
+        "paper_evidence": "Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward).",
+        "reason": "Section 5.3 confirms RewardVerse's reliability and interpretability with 30 pairs per dimension."
+      },
+      {
+        "id": 29,
+        "text": "RewardVerse has a limitation of using a 7B backbone.",
+        "poster_quote": "Limits: 7B backbone, no theme-level supervision.",
+        "label": "supported",
+        "paper_evidence": "For a controlled and fair evaluation against existing video reward models, we intentionally selected the standard-sized Qwen2.5-VL-7B as our backbone.",
+        "reason": "Appendix A.6 explicitly mentions the limitation of using a 7B backbone."
+      },
+      {
+        "id": 30,
+        "text": "RewardVerse has a limitation of no theme-level supervision.",
+        "poster_quote": "Limits: 7B backbone, no theme-level supervision.",
+        "label": "supported",
+        "paper_evidence": "The score of each individual rubric theme is not directly supervised. [...] Directly calibrating theme-level scores is therefore an important direction for improving both score reliability and interpretability.",
+        "reason": "Appendix A.6 explicitly mentions the lack of theme-level supervision as a limitation."
+      },
+      {
+        "id": 31,
+        "text": "Adding rubrics widens scoring std by +82.6% (0.258 to 0.471) for Qwen2.5-VL-7B.",
+        "poster_quote": "Adding rubrics widens scoring std by +82.6% (0.258 to 0.471) for Qwen2.5-VL-7B",
+        "label": "supported",
+        "paper_evidence": "Holding the soft-logits format fixed, adding the rubric (V2 → V3) expands the scoring standard deviation by +82.6% (σ: 0.258 → 0.471) for Qwen2.5-VL-7B.",
+        "reason": "Section 3.2 explicitly states the increase in scoring standard deviation for Qwen2.5-VL-7B."
+      },
+      {
+        "id": 32,
+        "text": "Rubrics tame Gemini-3.1-Pro noise, reducing std from 1.500 to 1.158.",
+        "poster_quote": "Rubrics tame Gemini-3.1-Pro noise, std 1.500 to 1.158",
+        "label": "supported",
+        "paper_evidence": "Under natural text generation, the rubric acts as a vital regularizer: it expands the collapsed standard deviation of Qwen2.5-VL-7B (V1 → V4: 0.203 → 0.275), while reducing the excessively noisy and unguided variance of Gemini-3.1-Pro (reducing σ from 1.500 to 1.158).",
+        "reason": "Appendix A.1.2 explicitly states the reduction in Gemini-3.1-Pro's standard deviation."
+      },
+      {
+        "id": 33,
+        "text": "With natural text, two-thirds of pairs still tie.",
+        "poster_quote": "With natural text, two-thirds of pairs still tie",
+        "label": "supported",
+        "paper_evidence": "In V4, two-thirds of the comparison pairs still tie because natural-language outputs remain anchored to the model’s high-band linguistic prior.",
+        "reason": "Section 3.2 explicitly states that two-thirds of pairs tie with natural text."
+      },
+      {
+        "id": 34,
+        "text": "V3 (rubrics with soft-logits) best spreads predictions and is deployed.",
+        "poster_quote": "Rubrics plus soft-logits (V3) best spread predictions and is deployed, yet still deviates from human ratings.",
+        "label": "supported",
+        "paper_evidence": "For our deployment, we choose this pointwise multi-theme soft-logits protocol (V3) as our primary configuration.",
+        "reason": "Section 3.2 explicitly states that V3 is deployed and best spreads predictions."
+      },
+      {
+        "id": 35,
+        "text": "V3 (rubrics with soft-logits) still deviates from human ratings.",
+        "poster_quote": "Rubrics plus soft-logits (V3) best spread predictions and is deployed, yet still deviates from human ratings.",
+        "label": "supported",
+        "paper_evidence": "Although rubric-guided soft-logits scoring mitigates scalar drift, two limitations remain. [...] The predicted score distribution may still deviate from human ratings.",
+        "reason": "Section 3.2 explicitly states that V3 still deviates from human ratings."
+      },
+      {
+        "id": 36,
+        "text": "V1 and V2 show score-range collapse.",
+        "poster_quote": "V1 and V2 show score-range collapse, while V4 remains affected by natural-language bias.",
+        "label": "supported",
+        "paper_evidence": "Unconstrained direct scoring (V1 and V2) suffers from severe score saturation and narrow variance.",
+        "reason": "Section 3.2 explicitly states that V1 and V2 show score-range collapse."
+      },
+      {
+        "id": 37,
+        "text": "V4 remains affected by natural-language bias.",
+        "poster_quote": "V1 and V2 show score-range collapse, while V4 remains affected by natural-language bias.",
+        "label": "supported",
+        "paper_evidence": "In V4, two-thirds of the comparison pairs still tie because natural-language outputs remain anchored to the model’s high-band linguistic prior.",
+        "reason": "Section 3.2 explicitly states that V4 remains affected by natural-language bias."
+      },
+      {
+        "id": 38,
+        "text": "Only V3 (rubrics with soft-logits) effectively spreads predictions.",
+        "poster_quote": "Only V3 (rubrics with soft-logits) effectively spreads predictions, but it still deviates from human ratings, motivating RGPO in Section 4.",
+        "label": "supported",
+        "paper_evidence": "Only V3 (rubrics with soft-logits) effectively spreads predictions, but it still deviates from human ratings.",
+        "reason": "Section 3.2 explicitly states that only V3 effectively spreads predictions."
+      },
+      {
+        "id": 39,
+        "text": "The V3 protocol has a pervasive positive offset across 15 out of 16 dimensions.",
+        "poster_quote": "The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.",
+        "label": "supported",
+        "paper_evidence": "The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.",
+        "reason": "Appendix A.1.4 explicitly describes the pervasive positive offset across 15 dimensions."
+      },
+      {
+        "id": 40,
+        "text": "The pooled bias of the V3 protocol is +0.77.",
+        "poster_quote": "Bars represent the difference between predicted means and human ratings ( ˆ s d -s label ,d ), with the dashed line marking the pooled bias ( +0 . 77 ).",
+        "label": "supported",
+        "paper_evidence": "The pooled bias of the deployed V3 configuration is +0.771 (bootstrap 95% CI: [+0.64, +0.90], nboot = 2000, n = 240).",
+        "reason": "Appendix A.1.4 explicitly states the pooled bias of the V3 protocol is +0.77."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring.\\\", \\\"poster_quote\\\": \\\"RewardVerse inserts a dynamic rubric between query and scorer, so criteria are generated before scoring.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"RewardVerse's two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.\\\", \\\"poster_quote\\\": \\\"Our two-stage RGPO training reaches state-of-the-art pointwise and pairwise results.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning.\\\", \\\"poster_quote\\\": \\\"Stage 1 warms up the scorer with fixed seed rubrics before dynamic generation, avoiding chaotic learning.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Seed rubrics come from a self-evolving propose-verify-revise loop over 30 preference pairs per dimension, reduced to 5 entries.\\\", \\\"poster_quote\\\": \\\"Seed rubrics come from a self-evolving propose-verify-revise loop over 30 preference pairs per dimension, reduced to 5 entries.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines.\\\", \\\"poster_quote\\\": \\\"On VGRB (26.5K pairs), trained on only 480 pairs, RewardVerse leads all non-oracle baselines:\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"RewardVerse achieves seen VQ 0.545 accuracy with ties on VGRB.\\\", \\\"poster_quote\\\": \\\"seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"RewardVerse achieves unseen TA 0.471 accuracy on VGRB.\\\", \\\"poster_quote\\\": \\\"seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"VisionReward achieves 0.474 accuracy on VGRB.\\\", \\\"poster_quote\\\": \\\"seen VQ 0.545 accuracy with ties versus VisionReward’s 0.474, and unseen TA 0.471.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"A margin calibration loss matches predicted score gaps to human margins.\\\", \\\"poster_quote\\\": \\\"A margin calibration loss matches predicted score gaps to human margins.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Focus is relative calibration, since absolute regression overfits low data.\\\", \\\"poster_quote\\\": \\\"Focus is relative calibration, since absolute regression overfits low data.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Full RGPO reaches 0.530 PLCC on EvalVerse.\\\", \\\"poster_quote\\\": \\\"Full RGPO reaches 0.530 PLCC on EvalVerse; both stages matter and rubrics drive low-data efficiency.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Removing Stage-1 warm-up costs 0.099 PLCC.\\\", \\\"poster_quote\\\": \\\"Removing Stage-1 warm-up costs 0.099 PLCC\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Skipping Stage-2 joint optimization costs 0.074 PLCC.\\\", \\\"poster_quote\\\": \\\"Skipping Stage-2 joint optimization costs 0.074 PLCC\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Downstream GRPO on Wan-2.2-A14B lifts VBench-Text 0.428 to 0.446.\\\", \\\"poster_quote\\\": \\\"Downstream GRPO on Wan-2.2-A14B lifts VBench-Text 0.428 to 0.446, less reward hacking\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Human annotators first set explicit criteria, then judge.\\\", \\\"poster_quote\\\": \\\"Human annotators first set explicit criteria, then judge; existing reward models skip this step.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Existing reward models skip the step of setting explicit criteria before judging.\\\", \\\"poster_quote\\\": \\\"Human annotators first set explicit criteria, then judge; existing reward models skip this step.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Unconstrained direct scoring makes scales collapse or shift across prompts.\\\", \\\"poster_quote\\\": \\\"Unconstrained direct scoring makes scales collapse or shift across prompts.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Comparing six reward models shows most suffer score-range compression or distribution shift.\\\", \\\"poster_quote\\\": \\\"Comparing six reward models shows most suffer score-range compression or distribution shift.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Rubrics give a stable semantic anchor.\\\", \\\"poster_quote\\\": \\\"Rubrics give a stable semantic anchor.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Stage 2 learns a generator producing query-adaptive rubrics.\\\", \\\"poster_quote\\\": \\\"Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Stage 2 rubrics are rewarded by how well they separate preferred from non-preferred videos.\\\", \\\"poster_quote\\\": \\\"Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Stage 2 rubrics include rubric alignment and JSON format terms.\\\", \\\"poster_quote\\\": \\\"Stage 2 learns a generator producing query-adaptive rubrics, rewarded by how well they separate preferred from non-preferred videos, plus rubric alignment and JSON format terms.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"The scorer gets no policy gradient in Stage 2, only the calibration loss.\\\", \\\"poster_quote\\\": \\\"The scorer gets no policy gradient, only the calibration loss, so rewards cannot be gamed by inflating gaps.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Rewards cannot be gamed by inflating gaps in Stage 2.\\\", \\\"poster_quote\\\": \\\"The scorer gets no policy gradient, only the calibration loss, so rewards cannot be gamed by inflating gaps.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Tips ground on prompt-specific entities in Stage 2.\\\", \\\"poster_quote\\\": \\\"Tips then ground on prompt-specific entities.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Dynamic rubrics plus RGPO mitigate scalar drift.\\\", \\\"poster_quote\\\": \\\"Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Static rubric prompting leaves a pervasive positive bias.\\\", \\\"poster_quote\\\": \\\"Dynamic rubrics plus RGPO mitigate scalar drift, which static rubric prompting leaves as a pervasive positive bias.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.\\\", \\\"poster_quote\\\": \\\"With 30 pairs per dimension, RewardVerse gives reliable, interpretable RL rewards.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"RewardVerse has a limitation of using a 7B backbone.\\\", \\\"poster_quote\\\": \\\"Limits: 7B backbone, no theme-level supervision.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"RewardVerse has a limitation of no theme-level supervision.\\\", \\\"poster_quote\\\": \\\"Limits: 7B backbone, no theme-level supervision.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Adding rubrics widens scoring std by +82.6% (0.258 to 0.471) for Qwen2.5-VL-7B.\\\", \\\"poster_quote\\\": \\\"Adding rubrics widens scoring std by +82.6% (0.258 to 0.471) for Qwen2.5-VL-7B\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Rubrics tame Gemini-3.1-Pro noise, reducing std from 1.500 to 1.158.\\\", \\\"poster_quote\\\": \\\"Rubrics tame Gemini-3.1-Pro noise, std 1.500 to 1.158\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"With natural text, two-thirds of pairs still tie.\\\", \\\"poster_quote\\\": \\\"With natural text, two-thirds of pairs still tie\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"V3 (rubrics with soft-logits) best spreads predictions and is deployed.\\\", \\\"poster_quote\\\": \\\"Rubrics plus soft-logits (V3) best spread predictions and is deployed, yet still deviates from human ratings.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"V3 (rubrics with soft-logits) still deviates from human ratings.\\\", \\\"poster_quote\\\": \\\"Rubrics plus soft-logits (V3) best spread predictions and is deployed, yet still deviates from human ratings.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"V1 and V2 show score-range collapse.\\\", \\\"poster_quote\\\": \\\"V1 and V2 show score-range collapse, while V4 remains affected by natural-language bias.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"V4 remains affected by natural-language bias.\\\", \\\"poster_quote\\\": \\\"V1 and V2 show score-range collapse, while V4 remains affected by natural-language bias.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Only V3 (rubrics with soft-logits) effectively spreads predictions.\\\", \\\"poster_quote\\\": \\\"Only V3 (rubrics with soft-logits) effectively spreads predictions, but it still deviates from human ratings, motivating RGPO in Section 4.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"The V3 protocol has a pervasive positive offset across 15 out of 16 dimensions.\\\", \\\"poster_quote\\\": \\\"The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"The pooled bias of the V3 protocol is +0.77.\\\", \\\"poster_quote\\\": \\\"Bars represent the difference between predicted means and human ratings ( ˆ s d -s label ,d ), with the dashed line marking the pooled bias ( +0 . 77 ).\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse first generates explicit evaluation criteria and then performs rubric-guided scoring, providing a stable semantic anchor that mitigates scalar drift.\\\",\\n      \\\"reason\\\": \\\"Section 1 Abstract explicitly states that RewardVerse generates criteria before scoring.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse mitigates scalar drift, achieves state-of-the-art performance on both pointwise and pairwise evaluation, and provides a robust and interpretable reward signal for RL in video generation.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 5.2 confirm state-of-the-art results in pointwise and pairwise evaluations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Stage 1 uses fixed seed rubrics and updates the shared policy through the scorer role, establishing human-aligned score margins before dynamic rubric generation is introduced.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 describes Stage 1 as warming up the scorer with fixed seed rubrics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each dimension d, we build a seed rubric Rd⋆ through an offline loop driven by a frontier MLLM M (Gemini-3.1-Pro) over 30 preference pairs per dimension: Propose, Verify, Revise.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 confirms the propose-verify-revise loop and reduction to 5 entries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward) on the seen Visual Quality (VQ) split by 7.1 (Acc w/ Tie) and 7.0 (Acc w/o Tie) percentage points.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 confirms RewardVerse leads all non-oracle baselines on VGRB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse achieves the best performance among all non-oracle baselines on both splits. [...] On the seen Visual Quality (VQ) split, RewardVerse achieves 0.545 accuracy with ties.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 explicitly states the seen VQ accuracy with ties.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse achieves the best performance among all non-oracle baselines on both splits. [...] On the unseen Text Alignment (TA) split, RewardVerse achieves 0.471 accuracy with ties.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 explicitly states the unseen TA accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"VisionReward achieves 0.474 accuracy on the seen Visual Quality (VQ) split.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 explicitly states VisionReward's accuracy on VGRB.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We therefore add a calibration loss based on the human score margin: [...] This loss calibrates the predicted score difference against the human-annotated margin.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 describes the margin calibration loss matching predicted gaps to human margins.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We focus on relative rather than absolute calibration, since reward models mainly require reliable preference ordering and meaningful score differences, while direct absolute score regression can easily overfit in our low-data setting.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states the focus on relative calibration to avoid overfitting.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Full RGPO reaches 0.530 PLCC on EvalVerse.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly reports 0.530 PLCC for Full RGPO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states the PLCC drop when Stage 1 is removed.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states the PLCC drop when Stage 2 is skipped.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Text improves from 0.428 to 0.446.\\\",\\n      \\\"reason\\\": \\\"Table 13 explicitly reports the VBench-Text improvement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Drawing inspiration from professional human annotation engineering, [...] they first decompose an evaluation task into explicit criteria before producing a final judgment.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 1 describe human annotators setting explicit criteria before judging.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Existing video reward models largely omit this explicit criterion-setting stage.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that existing models skip setting explicit criteria.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unconstrained direct scoring [...] causes scores to collapse into a narrow range or change wildly across prompts.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly describes scale collapse and shifts in unconstrained scoring.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Most reward models produce scores within a narrow range or show a clear shift from the human rating distribution.\\\",\\n      \\\"reason\\\": \\\"Appendix A.1.3 describes score-range compression and distribution shifts in six models.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"By forcing a model to map queries to scores in an unconstrained step, their internal scoring standards shift across different prompts, leading to unstable rewards. [...] RewardVerse [...] provides a stable semantic anchor that mitigates scalar drift.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 1 describe rubrics as a stable semantic anchor.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Then, we jointly optimize the rubric generator to produce query-adaptive evaluation criteria.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 4.3 describe Stage 2 learning query-adaptive rubrics.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 describes rubrics being rewarded for separating preferred from non-preferred videos.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Stage-2 reward is defined as: R2 (R̂g ) = rpref (R̂g ) + β rfmt (R̂g ) + λ ralign (R̂g ).\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly includes rubric alignment and JSON format terms in Stage 2 rewards.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states the scorer gets no policy gradient in Stage 2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explains that rewards cannot be gamed by inflating gaps in Stage 2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For global, technical, or aesthetic axes such as Visual Quality, the generated tips remain abstract to avoid overfitting to the specific prompt content. In contrast, for identity-bound or scene-bound axes such as Consistency, the tips dynamically ground on specific entities in the prompt.\\\",\\n      \\\"reason\\\": \\\"Appendix A.4.3 describes tips grounding on prompt-specific entities in Stage 2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse mitigates scalar drift, achieves state-of-the-art performance on both pointwise and pairwise evaluation.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 5.2 confirm that dynamic rubrics and RGPO mitigate scalar drift.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.\\\",\\n      \\\"reason\\\": \\\"Appendix A.1.4 describes the positive bias left by static rubric prompting.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward).\\\",\\n      \\\"reason\\\": \\\"Section 5.3 confirms RewardVerse's reliability and interpretability with 30 pairs per dimension.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a controlled and fair evaluation against existing video reward models, we intentionally selected the standard-sized Qwen2.5-VL-7B as our backbone.\\\",\\n      \\\"reason\\\": \\\"Appendix A.6 explicitly mentions the limitation of using a 7B backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The score of each individual rubric theme is not directly supervised. [...] Directly calibrating theme-level scores is therefore an important direction for improving both score reliability and interpretability.\\\",\\n      \\\"reason\\\": \\\"Appendix A.6 explicitly mentions the lack of theme-level supervision as a limitation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Holding the soft-logits format fixed, adding the rubric (V2 → V3) expands the scoring standard deviation by +82.6% (σ: 0.258 → 0.471) for Qwen2.5-VL-7B.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states the increase in scoring standard deviation for Qwen2.5-VL-7B.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under natural text generation, the rubric acts as a vital regularizer: it expands the collapsed standard deviation of Qwen2.5-VL-7B (V1 → V4: 0.203 → 0.275), while reducing the excessively noisy and unguided variance of Gemini-3.1-Pro (reducing σ from 1.500 to 1.158).\\\",\\n      \\\"reason\\\": \\\"Appendix A.1.2 explicitly states the reduction in Gemini-3.1-Pro's standard deviation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In V4, two-thirds of the comparison pairs still tie because natural-language outputs remain anchored to the model’s high-band linguistic prior.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that two-thirds of pairs tie with natural text.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For our deployment, we choose this pointwise multi-theme soft-logits protocol (V3) as our primary configuration.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that V3 is deployed and best spreads predictions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Although rubric-guided soft-logits scoring mitigates scalar drift, two limitations remain. [...] The predicted score distribution may still deviate from human ratings.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that V3 still deviates from human ratings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unconstrained direct scoring (V1 and V2) suffers from severe score saturation and narrow variance.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that V1 and V2 show score-range collapse.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In V4, two-thirds of the comparison pairs still tie because natural-language outputs remain anchored to the model’s high-band linguistic prior.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that V4 remains affected by natural-language bias.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Only V3 (rubrics with soft-logits) effectively spreads predictions, but it still deviates from human ratings.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that only V3 effectively spreads predictions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The pervasive positive offset across 15 out of 16 dimensions highlights a limitation that static, zero-shot rubric prompting fails to resolve.\\\",\\n      \\\"reason\\\": \\\"Appendix A.1.4 explicitly describes the pervasive positive offset across 15 dimensions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The pooled bias of the deployed V3 configuration is +0.771 (bootstrap 95% CI: [+0.64, +0.90], nboot = 2000, n = 240).\\\",\\n      \\\"reason\\\": \\\"Appendix A.1.4 explicitly states the pooled bias of the V3 protocol is +0.77.\\\"\\n    }\\n  ]\\n}\"]"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 6727,
+  "tokens_out": 685,
+  "tokens_cached": 1152,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Existing video reward models suffer from scalar drift, undermining reliability. RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.",
+        "reason": "The poster correctly identifies scalar drift as the problem and introduces RewardVerse as a solution, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits. Trained via two-stage RGPO: warm-up then joint optimization with preference pairs.",
+        "reason": "The poster describes the dynamic rubric and RGPO training stages, aligning with the reference."
+      },
+      "chk_data": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention the 480 preference pairs or external benchmarks like VGRB, which are specified in the reference."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Stage 1 warms up the scorer with seed rubrics using preference and format rewards plus a calibration loss. Stage 2 learns the dynamic rubric generator while continuing scorer calibration.",
+        "reason": "The poster describes the two-stage RGPO training setup, consistent with the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality. Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.",
+        "reason": "The poster reports the PLCC for Logic (0.750) and mentions overall performance, matching the reference."
+      },
+      "chk_secondary_result": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention pairwise agreement results on VGRB, such as Text Alignment accuracy (0.471) or Visual Quality accuracy (0.545)."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.",
+        "reason": "The poster mentions outperforming baselines but does not list specific models. However, the comparison is implied and aligns with the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.",
+        "reason": "The poster concludes that RewardVerse mitigates scalar drift and provides a robust reward signal, consistent with the reference."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Limited by Qwen2.5-VL-7B backbone. Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.",
+        "reason": "The poster mentions the backbone limitation and future directions, aligning with the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Existing video reward models suffer from scalar drift, undermining reliability. RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.\",\n      \"reason\": \"The poster correctly identifies scalar drift as the problem and introduces RewardVerse as a solution, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits. Trained via two-stage RGPO: warm-up then joint optimization with preference pairs.\",\n      \"reason\": \"The poster describes the dynamic rubric and RGPO training stages, aligning with the reference.\"\n    },\n    \"chk_data\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention the 480 preference pairs or external benchmarks like VGRB, which are specified in the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Stage 1 warms up the scorer with seed rubrics using preference and format rewards plus a calibration loss. Stage 2 learns the dynamic rubric generator while continuing scorer calibration.\",\n      \"reason\": \"The poster describes the two-stage RGPO training setup, consistent with the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality. Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.\",\n      \"reason\": \"The poster reports the PLCC for Logic (0.750) and mentions overall performance, matching the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention pairwise agreement results on VGRB, such as Text Alignment accuracy (0.471) or Visual Quality accuracy (0.545).\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.\",\n      \"reason\": \"The poster mentions outperforming baselines but does not list specific models. However, the comparison is implied and aligns with the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.\",\n      \"reason\": \"The poster concludes that RewardVerse mitigates scalar drift and provides a robust reward signal, consistent with the reference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Limited by Qwen2.5-VL-7B backbone. Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.\",\n      \"reason\": \"The poster mentions the backbone limitation and future directions, aligning with the reference.\"\n    }\n  }\n}\n```"
+}

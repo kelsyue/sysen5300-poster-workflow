@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 9868,
+  "tokens_out": 1235,
+  "tokens_cached": 1152,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Qwen3-14B needs 29.5 GB in FP16, more than a 24 GB consumer GPU. At batch 1 weight size sets memory and speed. Our earlier Leech kernel expanded codes at load time and lost the saving; Tetra reads 1.07× its code bits.",
+        "reason": "The poster accurately describes the research problem of reducing memory bandwidth waste and improving efficiency in Leech-lattice quantization, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Tetra, a new Leech-lattice codebook, lets the kernel read 2.150 bits per weight instead of our earlier 4.804, while a block of 24 weights still takes 48 bits. Fields index a 64-state Golay trellis and three rank-vector rows. A block decodes in six table loads and two small lookups; tables total 18,816 B.",
+        "reason": "The poster correctly describes the Tetra codebook and its decoding mechanism, aligning with the reference."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Qwen3-4B, 8B and 14B, each encoded with the first 131,072 tokens of DCLM-Edu, the same text at every size.",
+        "reason": "The poster specifies the dataset used for encoding, matching the reference."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "MMLU 5-shot on all 14,042 questions, answer read from the four answer-letter logits, paired bootstrap (10,000 draws) and McNemar; intervals 0.7 to 1.7 points wide. WikiText-2 perplexity over 12 windows of 4,096 tokens, paired per-window losses, 95 % t interval. GSM8K: all 1,319 problems, zero-shot greedy up to 1,024 tokens, boxed answer, scored through the kernel. Speed at batch 1 on one L40S (256 tokens after a 5-token prompt, medians of five rounds); baselines FP16, AWQ w4g128 in vLLM with Marlin, llama.cpp IQ2_S picked by a preregistered rule.",
+        "reason": "The poster provides detailed evaluation protocols, including datasets, metrics, and hardware, consistent with the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Qwen3 4B/8B/14B files: 2.73, 2.70, 2.73 bits per parameter. MMLU 63.37, 69.58, 75.66, up to 4.76 points below 4-bit AWQ. 221.5, 142.5 and 86.3 tokens/s on one L40S.",
+        "reason": "The poster correctly reports the primary results, including MMLU scores and generation speeds, matching the reference."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "9.08, 4.13, 2.89 MMLU points above llama.cpp IQ2_S. GSM8K loses 9.63, 4.62 and 3.26 points to FP16.",
+        "reason": "The poster includes secondary results comparing Tetra to llama.cpp and FP16, consistent with the reference."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Speed at batch 1 on one L40S (256 tokens after a 5-token prompt, medians of five rounds); baselines FP16, AWQ w4g128 in vLLM with Marlin, llama.cpp IQ2_S picked by a preregistered rule.",
+        "reason": "The poster identifies baselines (FP16, AWQ, llama.cpp IQ2_S) and their comparison, matching the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Our files lose quality to both baselines, but the gap shrinks with size. Perplexity sits 2.8 to 8.0 % above FP16; GSM8K loses 9.63, 4.62 and 3.26 points to FP16. Plotted against weight memory, our line sits up and to the left of llama.cpp’s, whose IQ2_XXS at 4B reaches only 39.78 MMLU; our decode alone reads 227.4, 144.5 and 90.0 tokens/s.",
+        "reason": "The poster summarizes the trade-offs and benefits of Tetra, aligning with the reference conclusion."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "Splitting the search into three 8-dimensional regions makes the six-load decode possible, and it costs quality. Retention 88.80 % against 91.98 % for Planes14, i.e. 9.2 % more squared error. Geometry predicts the same: 0.3666 dB, 8.81 % more squared error. Every decoded point stays in Λ24; three E8 quantizers would lose 9.0 %. On Qwen3-4B the two codebooks are not separated (2.11 points, p = 0.11).",
+        "reason": "The poster discusses specific limitations, including quality loss and trade-offs, consistent with the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Qwen3-14B needs 29.5 GB in FP16, more than a 24 GB consumer GPU. At batch 1 weight size sets memory and speed. Our earlier Leech kernel expanded codes at load time and lost the saving; Tetra reads 1.07× its code bits.\",\n      \"reason\": \"The poster accurately describes the research problem of reducing memory bandwidth waste and improving efficiency in Leech-lattice quantization, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra, a new Leech-lattice codebook, lets the kernel read 2.150 bits per weight instead of our earlier 4.804, while a block of 24 weights still takes 48 bits. Fields index a 64-state Golay trellis and three rank-vector rows. A block decodes in six table loads and two small lookups; tables total 18,816 B.\",\n      \"reason\": \"The poster correctly describes the Tetra codebook and its decoding mechanism, aligning with the reference.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Qwen3-4B, 8B and 14B, each encoded with the first 131,072 tokens of DCLM-Edu, the same text at every size.\",\n      \"reason\": \"The poster specifies the dataset used for encoding, matching the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"MMLU 5-shot on all 14,042 questions, answer read from the four answer-letter logits, paired bootstrap (10,000 draws) and McNemar; intervals 0.7 to 1.7 points wide. WikiText-2 perplexity over 12 windows of 4,096 tokens, paired per-window losses, 95 % t interval. GSM8K: all 1,319 problems, zero-shot greedy up to 1,024 tokens, boxed answer, scored through the kernel. Speed at batch 1 on one L40S (256 tokens after a 5-token prompt, medians of five rounds); baselines FP16, AWQ w4g128 in vLLM with Marlin, llama.cpp IQ2_S picked by a preregistered rule.\",\n      \"reason\": \"The poster provides detailed evaluation protocols, including datasets, metrics, and hardware, consistent with the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Qwen3 4B/8B/14B files: 2.73, 2.70, 2.73 bits per parameter. MMLU 63.37, 69.58, 75.66, up to 4.76 points below 4-bit AWQ. 221.5, 142.5 and 86.3 tokens/s on one L40S.\",\n      \"reason\": \"The poster correctly reports the primary results, including MMLU scores and generation speeds, matching the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"9.08, 4.13, 2.89 MMLU points above llama.cpp IQ2_S. GSM8K loses 9.63, 4.62 and 3.26 points to FP16.\",\n      \"reason\": \"The poster includes secondary results comparing Tetra to llama.cpp and FP16, consistent with the reference.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Speed at batch 1 on one L40S (256 tokens after a 5-token prompt, medians of five rounds); baselines FP16, AWQ w4g128 in vLLM with Marlin, llama.cpp IQ2_S picked by a preregistered rule.\",\n      \"reason\": \"The poster identifies baselines (FP16, AWQ, llama.cpp IQ2_S) and their comparison, matching the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Our files lose quality to both baselines, but the gap shrinks with size. Perplexity sits 2.8 to 8.0 % above FP16; GSM8K loses 9.63, 4.62 and 3.26 points to FP16. Plotted against weight memory, our line sits up and to the left of llama.cpp’s, whose IQ2_XXS at 4B reaches only 39.78 MMLU; our decode alone reads 227.4, 144.5 and 90.0 tokens/s.\",\n      \"reason\": \"The poster summarizes the trade-offs and benefits of Tetra, aligning with the reference conclusion.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Splitting the search into three 8-dimensional regions makes the six-load decode possible, and it costs quality. Retention 88.80 % against 91.98 % for Planes14, i.e. 9.2 % more squared error. Geometry predicts the same: 0.3666 dB, 8.81 % more squared error. Every decoded point stays in Λ24; three E8 quantizers would lose 9.0 %. On Qwen3-4B the two codebooks are not separated (2.11 points, p = 0.11).\",\n      \"reason\": \"The poster discusses specific limitations, including quality loss and trade-offs, consistent with the reference.\"\n    }\n  }\n}\n```"
+}

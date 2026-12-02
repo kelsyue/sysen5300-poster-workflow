@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 6066,
+  "tokens_out": 3630,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Dermatology AI training underrepresents skin tone and disease distribution in target settings. Failures may reflect tone, unseen diseases, or both. We separate these effects and test whether unfamiliar-condition failures arise from weak representations or missing labels.",
+        "reason": "The poster accurately describes the research gap and problem of separating skin tone and disease-distribution effects in dermatology AI."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Four frozen models encode four public datasets into patient-level embeddings for complementary analyses. Decompose skin-tone and disease-distribution effects. Test unfamiliar-condition structure using label-free nearest neighbors. Measure recovery with full and few-shot linear probes.",
+        "reason": "The poster outlines the evaluation of frozen models using linear probing, label-free nearest neighbors, and few-shot adaptation."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Four public datasets separate training, tone, and disease-distribution roles, with patient-level splits throughout. HAM10000 and ISIC 2019 train and test the shared eight-class cancer baseline. DDI broadly holds diagnosis fixed while varying Fitzpatrick tone. SCIN tests tone-diverse, predominantly non-neoplastic conditions absent from cancer training.",
+        "reason": "The poster explicitly lists and describes the roles of HAM10000, ISIC 2019, DDI, and SCIN."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Four frozen models encode four public datasets into patient-level embeddings for complementary analyses... Test unfamiliar-condition structure using label-free nearest neighbors. Measure recovery with full and few-shot linear probes.",
+        "reason": "The poster describes the evaluation protocol using frozen embeddings, linear probing, label-free nearest neighbors, and few-shot adaptation, matching draft (b)."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Disease-distribution shift dominates: the cancer baseline falls from 0.62 in-domain balanced accuracy to 0.21 on unfamiliar categories. Within-disease tone gaps are 0.10–0.18 without consistent direction.",
+        "reason": "The poster reports the exact balanced accuracy drop for the cancer baseline (0.62 to 0.21) and compares it to the smaller skin-tone gap (0.10-0.18)."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "The cancer baseline leads at home with +0.42, but collapses on SCIN to +0.06 kNN purity lift. This confirms a representational failure, not merely missing labels. DermLIP reaches +0.23; MONET and DINOv3 reach +0.14 and +0.16.",
+        "reason": "The poster reports the kNN purity lift values for the cancer baseline (+0.06) and DermLIP (+0.23) on SCIN, matching draft (a) and (b)."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Cancer baseline: cancer-fine-tuned ResNet-50, 0.673 validation balanced accuracy, and 2,048-dimensional features. DermLIP: dermatology vision-language model with 512-dimensional features. MONET: dermatology image-text model with 1,024-dimensional features. DINOv3: natural-image self-supervised control with 768-dimensional features.",
+        "reason": "The poster lists the cancer baseline, DermLIP, MONET, and DINOv3 as the evaluated models, matching draft (b)."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Disease-distribution shift dominates: the cancer baseline falls from 0.62 in-domain balanced accuracy to 0.21 on unfamiliar categories. Within-disease tone gaps are 0.10–0.18 without consistent direction. Prioritize broad disease-relevant representations and local disease coverage alongside skin-tone diversity.",
+        "reason": "The poster concludes that disease-distribution shift is the dominant driver and recommends prioritizing broad disease-relevant representations."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "DDI and SCIN are US proxies, not local deployment cohorts.",
+        "reason": "The poster explicitly lists this limitation under the dedicated 'Limitations' section."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Dermatology AI training underrepresents skin tone and disease distribution in target settings. Failures may reflect tone, unseen diseases, or both. We separate these effects and test whether unfamiliar-condition failures arise from weak representations or missing labels.\",\n      \"reason\": \"The poster accurately describes the research gap and problem of separating skin tone and disease-distribution effects in dermatology AI.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four frozen models encode four public datasets into patient-level embeddings for complementary analyses. Decompose skin-tone and disease-distribution effects. Test unfamiliar-condition structure using label-free nearest neighbors. Measure recovery with full and few-shot linear probes.\",\n      \"reason\": \"The poster outlines the evaluation of frozen models using linear probing, label-free nearest neighbors, and few-shot adaptation.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four public datasets separate training, tone, and disease-distribution roles, with patient-level splits throughout. HAM10000 and ISIC 2019 train and test the shared eight-class cancer baseline. DDI broadly holds diagnosis fixed while varying Fitzpatrick tone. SCIN tests tone-diverse, predominantly non-neoplastic conditions absent from cancer training.\",\n      \"reason\": \"The poster explicitly lists and describes the roles of HAM10000, ISIC 2019, DDI, and SCIN.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four frozen models encode four public datasets into patient-level embeddings for complementary analyses... Test unfamiliar-condition structure using label-free nearest neighbors. Measure recovery with full and few-shot linear probes.\",\n      \"reason\": \"The poster describes the evaluation protocol using frozen embeddings, linear probing, label-free nearest neighbors, and few-shot adaptation, matching draft (b).\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Disease-distribution shift dominates: the cancer baseline falls from 0.62 in-domain balanced accuracy to 0.21 on unfamiliar categories. Within-disease tone gaps are 0.10–0.18 without consistent direction.\",\n      \"reason\": \"The poster reports the exact balanced accuracy drop for the cancer baseline (0.62 to 0.21) and compares it to the smaller skin-tone gap (0.10-0.18).\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The cancer baseline leads at home with +0.42, but collapses on SCIN to +0.06 kNN purity lift. This confirms a representational failure, not merely missing labels. DermLIP reaches +0.23; MONET and DINOv3 reach +0.14 and +0.16.\",\n      \"reason\": \"The poster reports the kNN purity lift values for the cancer baseline (+0.06) and DermLIP (+0.23) on SCIN, matching draft (a) and (b).\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Cancer baseline: cancer-fine-tuned ResNet-50, 0.673 validation balanced accuracy, and 2,048-dimensional features. DermLIP: dermatology vision-language model with 512-dimensional features. MONET: dermatology image-text model with 1,024-dimensional features. DINOv3: natural-image self-supervised control with 768-dimensional features.\",\n      \"reason\": \"The poster lists the cancer baseline, DermLIP, MONET, and DINOv3 as the evaluated models, matching draft (b).\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Disease-distribution shift dominates: the cancer baseline falls from 0.62 in-domain balanced accuracy to 0.21 on unfamiliar categories. Within-disease tone gaps are 0.10–0.18 without consistent direction. Prioritize broad disease-relevant representations and local disease coverage alongside skin-tone diversity.\",\n      \"reason\": \"The poster concludes that disease-distribution shift is the dominant driver and recommends prioritizing broad disease-relevant representations.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"DDI and SCIN are US proxies, not local deployment cohorts.\",\n      \"reason\": \"The poster explicitly lists this limitation under the dedicated 'Limitations' section.\"\n    }\n  }\n}\n```"
+}

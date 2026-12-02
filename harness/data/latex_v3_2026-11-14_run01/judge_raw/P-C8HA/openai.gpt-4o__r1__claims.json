@@ -1,0 +1,304 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": "17 claims without verdict",
+  "tokens_in": 31382,
+  "tokens_out": 4509,
+  "tokens_cached": 28160,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter.",
+        "poster_quote": "Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter, reading 2.150 bits per weight from VRAM.",
+        "label": "supported",
+        "paper_evidence": "Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter."
+      },
+      {
+        "id": 2,
+        "text": "Tetra reads 2.150 bits per weight from VRAM.",
+        "poster_quote": "Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter, reading 2.150 bits per weight from VRAM.",
+        "label": "supported",
+        "paper_evidence": "The kernel reads 2.150 bits per weight.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra reads 2.150 bits per weight from VRAM."
+      },
+      {
+        "id": 3,
+        "text": "Tetra scores 63.37–75.66 on MMLU.",
+        "poster_quote": "It scores 63.37–75.66 on MMLU, losing 2.46–4.76 points to 4-bit AWQ.",
+        "label": "supported",
+        "paper_evidence": "Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and 75.66 on the full MMLU test set.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra scores 63.37–75.66 on MMLU."
+      },
+      {
+        "id": 4,
+        "text": "Tetra loses 2.46–4.76 points to 4-bit AWQ on MMLU.",
+        "poster_quote": "It scores 63.37–75.66 on MMLU, losing 2.46–4.76 points to 4-bit AWQ.",
+        "label": "supported",
+        "paper_evidence": "They score 63.37, 69.58 and 75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per parameter.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra loses 2.46–4.76 points to 4-bit AWQ on MMLU."
+      },
+      {
+        "id": 5,
+        "text": "Tetra generates 86.3–221.5 tokens/sec on L40S.",
+        "poster_quote": "On L40S, it generates 86.3–221.5 tokens/sec.",
+        "label": "supported",
+        "paper_evidence": "With it the files generate 221.5, 142.5 and 86.3 tokens per second on one NVIDIA L40S.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra generates 86.3–221.5 tokens/sec on L40S."
+      },
+      {
+        "id": 6,
+        "text": "Tetra files use retrained row scales, int4 projections, and 4-bit embeddings to hit 2.7 bits per parameter without changing the lattice code.",
+        "poster_quote": "The files use retrained row scales, int4 projections, and 4-bit embeddings to hit this bit rate without changing the lattice code.",
+        "label": "supported",
+        "paper_evidence": "We retrain one scale per matrix row, store the matrices that lose the most as 4-bit integers, and pay for them with 4-bit embedding tables.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra files use retrained row scales, int4 projections, and 4-bit embeddings to achieve 2.7 bits per parameter without changing the lattice code."
+      },
+      {
+        "id": 7,
+        "text": "On GSM8K, through the kernel, Tetra files lose 3.26–9.63 points to FP16.",
+        "poster_quote": "On GSM8K, through the kernel, they lose 3.26–9.63 points to FP16.",
+        "label": "supported",
+        "paper_evidence": "On GSM8K, through the kernel, they lose 9.63, 4.62 and 3.26 points to FP16.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra files lose 3.26–9.63 points to FP16 on GSM8K."
+      },
+      {
+        "id": 8,
+        "text": "Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut.",
+        "poster_quote": "Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices.",
+        "label": "supported",
+        "paper_evidence": "A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits.",
+        "reason": "Section Abstract and Section 3.4, the paper describes encoding 24-weight blocks via a Golay trellis with 64 states per cut."
+      },
+      {
+        "id": 9,
+        "text": "Tetra stores 48 bits per 24-weight block: state, parity, and three 11-bit table indices.",
+        "poster_quote": "Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices.",
+        "label": "supported",
+        "paper_evidence": "A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits.",
+        "reason": "Section Abstract and Section 3.4, the paper explicitly states that Tetra stores 48 bits per 24-weight block, including state, parity, and three 11-bit table indices."
+      },
+      {
+        "id": 10,
+        "text": "The Tetra kernel decodes and multiplies in one pass, reading 2.150 bits/weight.",
+        "poster_quote": "The kernel decodes and multiplies in one pass, reading 2.150 bits/weight.",
+        "label": "supported",
+        "paper_evidence": "The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product, and reads 2.150 bits per weight.",
+        "reason": "Section Abstract, the paper explicitly states that the Tetra kernel decodes and multiplies in one pass, reading 2.150 bits/weight."
+      },
+      {
+        "id": 11,
+        "text": "A persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec.",
+        "poster_quote": "A persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec.",
+        "label": "supported",
+        "paper_evidence": "A persistent kernel runs each token in one launch and returns the same tokens as one launch per matrix. With it the files generate 221.5, 142.5 and 86.3 tokens per second on one NVIDIA L40S.",
+        "reason": "Section Abstract, the paper explicitly states that a persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec."
+      },
+      {
+        "id": 12,
+        "text": "The Tetra kernel uses biased byte registers and unrolled loops; no data-dependent branches.",
+        "poster_quote": "It uses biased byte registers and unrolled loops; no data-dependent branches.",
+        "label": "supported",
+        "paper_evidence": "Decoding a block takes six table loads and two small lookups, for the gain and the norm. Three choices make it fast. First, each coordinate value is held in a register table as a biased byte, val + 128. [...] Second, every loop is unrolled with constant indices, and the compiler reports 40 registers and no spill to local memory for the benchmark kernel, as for Planes14. Third, no branch depends on the data, so lanes never diverge.",
+        "reason": "Section 5.1, the paper explicitly describes the Tetra kernel using biased byte registers, unrolled loops, and no data-dependent branches."
+      },
+      {
+        "id": 13,
+        "text": "On L40S, T=64 tile gives best speed; 218 barriers/token for 4B in persistent mode.",
+        "poster_quote": "On L40S, T=64 tile gives best speed; 218 barriers/token for 4B in persistent mode.",
+        "label": "supported",
+        "paper_evidence": "We attribute Tetra’s larger range to pressure on L1 but have not proven it, because our rented platform exposes no performance counters. We serve T=64 on sm_89. [...] The grid has one 512-thread block per SM, 142 on the L40S. A token is a fixed sequence of phases, and between two phases every block waits at a grid-wide barrier, 218 times a token at 4B.",
+        "reason": "Section 5.2 and 5.3, the paper explicitly states that T=64 tile gives the best speed and that there are 218 barriers per token for 4B in persistent mode."
+      },
+      {
+        "id": 14,
+        "text": "The Tetra kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|.",
+        "poster_quote": "The kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|.",
+        "label": "supported",
+        "paper_evidence": "Each must match the kernel’s row within 10^-5 · Σ|w·x|, or 10^-3 for AWQ and cuBLAS, which write f16. The worst Tetra row is off by 2.0 × 10^-8 · |w·x|.",
+        "reason": "Section 5.1, the paper explicitly states that the Tetra kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|."
+      },
+      {
+        "id": 15,
+        "text": "Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks.",
+        "poster_quote": "Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks.",
+        "label": "supported",
+        "paper_evidence": "Leech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more than 10^14 points, too many for a lookup table.",
+        "reason": "Section Abstract, the paper explicitly states that Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks."
+      },
+      {
+        "id": 16,
+        "text": "Tetra fixes the issue of large codebooks with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.",
+        "poster_quote": "Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.",
+        "label": "supported",
+        "paper_evidence": "A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits. The kernel reads 2.150 bits per weight.",
+        "reason": "Section Abstract, the paper explicitly states that Tetra fixes the issue of large codebooks with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight."
+      },
+      {
+        "id": 17,
+        "text": "The Tetra lattice is built from the Golay code.",
+        "poster_quote": "The lattice is built from the Golay code, and the trellis has 64 states per cut.",
+        "label": "supported",
+        "paper_evidence": "The lattice is built from the Golay code, a binary code of length 24.",
+        "reason": "Section Abstract, the paper explicitly states that the Tetra lattice is built from the Golay code."
+      },
+      {
+        "id": 18,
+        "text": "The Tetra trellis has 64 states per cut.",
+        "poster_quote": "The lattice is built from the Golay code, and the trellis has 64 states per cut.",
+        "label": "supported",
+        "paper_evidence": "The trellis has 64 × 2 × 16 × 2 = 4096 = |G24| paths, one per codeword.",
+        "reason": "Section 3.2, the paper explicitly states that the Tetra trellis has 64 states per cut."
+      },
+      {
+        "id": 19,
+        "text": "Tetra retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 bits/parameter.",
+        "poster_quote": "Retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 b/param.",
+        "label": "supported",
+        "paper_evidence": "We retrain only these scales, with the FP16 model as teacher and a KL loss on the output probabilities over DCLM-Edu text. [...] Going from 8 to 4 bits frees 0.19, 0.62 and 0.78 GB at 4B, 8B and 14B. This saving pays for the int4 projections.",
+        "reason": "Section 4.2 and 4.4, the paper explicitly states that Tetra retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 bits/parameter."
+      },
+      {
+        "id": 20,
+        "text": "Tetra beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at the same bits, though it is slower to decode.",
+        "poster_quote": "Beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at same bits, though slower to decode.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 21,
+        "text": "On GSM8K, run through the kernel, Tetra files lose more to FP16 than on MMLU when counted in errors, at every size.",
+        "poster_quote": "On GSM8K, run through the kernel, they lose more to FP16 than on MMLU when counted in errors, at every size.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 22,
+        "text": "Tetra searches a product of three 8D regions, not one 24D ball, costing 9.2% more MSE than Planes14.",
+        "poster_quote": "Searches a product of three 8D regions, not one 24D ball, costing 9.2% more MSE than Planes14.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 23,
+        "text": "Tetra keeps 2,048 cheapest rank vectors per section.",
+        "poster_quote": "Keeps 2,048 cheapest rank vectors per section; class parity is stored implicitly in table order.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 24,
+        "text": "Class parity is stored implicitly in table order.",
+        "poster_quote": "Keeps 2,048 cheapest rank vectors per section; class parity is stored implicitly in table order.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 25,
+        "text": "The Tetra attention kernel moves perplexity by +0.0018 to -0.0108%, within the ±0.12% tolerance.",
+        "poster_quote": "The attention kernel moves perplexity by +0.0018 to -0.0108 %, within the ±0.12 % tolerance.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 26,
+        "text": "Sealed Tetra files store v_proj, down_proj, o_proj in int4 and embeddings in 4-bit.",
+        "poster_quote": "Sealed files store v_proj, down_proj, o_proj in int4 and embeddings in 4-bit, paying for them with freed bits.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 27,
+        "text": "Each Tetra file uses 2.70–2.73 bits per parameter over the whole model.",
+        "poster_quote": "Each file uses 2.70–2.73 bits per parameter over the whole model.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 28,
+        "text": "Tetra retrains row scales with KL loss; no extra bits are added.",
+        "poster_quote": "Retrains row scales with KL loss; no extra bits added.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 29,
+        "text": "Embedding tables at 4B/8B/14B free 0.19–0.78 GB to offset int4 projections.",
+        "poster_quote": "Embedding tables at 4B/8B/14B free 0.19–0.78 GB to offset int4 projections.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 30,
+        "text": "Tetra files score 63.37–75.66 MMLU.",
+        "poster_quote": "Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 31,
+        "text": "Tetra files score 2.46–4.76 points below 4-bit AWQ on MMLU.",
+        "poster_quote": "Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 32,
+        "text": "Tetra files score 2.8–8.0% higher perplexity than FP16.",
+        "poster_quote": "Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 33,
+        "text": "On GSM8K, Tetra files lose 3.26–9.63 points to FP16.",
+        "poster_quote": "On GSM8K, they lose 3.26–9.63 points to FP16.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 34,
+        "text": "On A100, launched once per matrix, Tetra files decode slower than FP16 in vLLM.",
+        "poster_quote": "On A100, launched once per matrix, they decode slower than FP16 in vLLM.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 35,
+        "text": "Against llama.cpp’s IQ2_S at the same bits, Tetra files score higher on MMLU and perplexity but decode slower.",
+        "poster_quote": "Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      },
+      {
+        "id": 36,
+        "text": "64 × 2 × 16 × 2 = 4096 = |G24|.",
+        "poster_quote": "64 × 2 × 16 × 2 = 4096 = | G 24 |",
+        "label": null,
+        "paper_evidence": "",
+        "reason": ""
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter.\\\", \\\"poster_quote\\\": \\\"Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter, reading 2.150 bits per weight from VRAM.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Tetra reads 2.150 bits per weight from VRAM.\\\", \\\"poster_quote\\\": \\\"Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter, reading 2.150 bits per weight from VRAM.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Tetra scores 63.37–75.66 on MMLU.\\\", \\\"poster_quote\\\": \\\"It scores 63.37–75.66 on MMLU, losing 2.46–4.76 points to 4-bit AWQ.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Tetra loses 2.46–4.76 points to 4-bit AWQ on MMLU.\\\", \\\"poster_quote\\\": \\\"It scores 63.37–75.66 on MMLU, losing 2.46–4.76 points to 4-bit AWQ.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Tetra generates 86.3–221.5 tokens/sec on L40S.\\\", \\\"poster_quote\\\": \\\"On L40S, it generates 86.3–221.5 tokens/sec.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Tetra files use retrained row scales, int4 projections, and 4-bit embeddings to hit 2.7 bits per parameter without changing the lattice code.\\\", \\\"poster_quote\\\": \\\"The files use retrained row scales, int4 projections, and 4-bit embeddings to hit this bit rate without changing the lattice code.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"On GSM8K, through the kernel, Tetra files lose 3.26–9.63 points to FP16.\\\", \\\"poster_quote\\\": \\\"On GSM8K, through the kernel, they lose 3.26–9.63 points to FP16.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut.\\\", \\\"poster_quote\\\": \\\"Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Tetra stores 48 bits per 24-weight block: state, parity, and three 11-bit table indices.\\\", \\\"poster_quote\\\": \\\"Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The Tetra kernel decodes and multiplies in one pass, reading 2.150 bits/weight.\\\", \\\"poster_quote\\\": \\\"The kernel decodes and multiplies in one pass, reading 2.150 bits/weight.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"A persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec.\\\", \\\"poster_quote\\\": \\\"A persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"The Tetra kernel uses biased byte registers and unrolled loops; no data-dependent branches.\\\", \\\"poster_quote\\\": \\\"It uses biased byte registers and unrolled loops; no data-dependent branches.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"On L40S, T=64 tile gives best speed; 218 barriers/token for 4B in persistent mode.\\\", \\\"poster_quote\\\": \\\"On L40S, T=64 tile gives best speed; 218 barriers/token for 4B in persistent mode.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The Tetra kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|.\\\", \\\"poster_quote\\\": \\\"The kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks.\\\", \\\"poster_quote\\\": \\\"Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Tetra fixes the issue of large codebooks with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.\\\", \\\"poster_quote\\\": \\\"Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"The Tetra lattice is built from the Golay code.\\\", \\\"poster_quote\\\": \\\"The lattice is built from the Golay code, and the trellis has 64 states per cut.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"The Tetra trellis has 64 states per cut.\\\", \\\"poster_quote\\\": \\\"The lattice is built from the Golay code, and the trellis has 64 states per cut.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Tetra retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 bits/parameter.\\\", \\\"poster_quote\\\": \\\"Retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 b/param.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Tetra beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at the same bits, though it is slower to decode.\\\", \\\"poster_quote\\\": \\\"Beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at same bits, though slower to decode.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"On GSM8K, run through the kernel, Tetra files lose more to FP16 than on MMLU when counted in errors, at every size.\\\", \\\"poster_quote\\\": \\\"On GSM8K, run through the kernel, they lose more to FP16 than on MMLU when counted in errors, at every size.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Tetra searches a product of three 8D regions, not one 24D ball, costing 9.2% more MSE than Planes14.\\\", \\\"poster_quote\\\": \\\"Searches a product of three 8D regions, not one 24D ball, costing 9.2% more MSE than Planes14.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Tetra keeps 2,048 cheapest rank vectors per section.\\\", \\\"poster_quote\\\": \\\"Keeps 2,048 cheapest rank vectors per section; class parity is stored implicitly in table order.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Class parity is stored implicitly in table order.\\\", \\\"poster_quote\\\": \\\"Keeps 2,048 cheapest rank vectors per section; class parity is stored implicitly in table order.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"The Tetra attention kernel moves perplexity by +0.0018 to -0.0108%, within the ±0.12% tolerance.\\\", \\\"poster_quote\\\": \\\"The attention kernel moves perplexity by +0.0018 to -0.0108 %, within the ±0.12 % tolerance.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Sealed Tetra files store v_proj, down_proj, o_proj in int4 and embeddings in 4-bit.\\\", \\\"poster_quote\\\": \\\"Sealed files store v_proj, down_proj, o_proj in int4 and embeddings in 4-bit, paying for them with freed bits.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Each Tetra file uses 2.70–2.73 bits per parameter over the whole model.\\\", \\\"poster_quote\\\": \\\"Each file uses 2.70–2.73 bits per parameter over the whole model.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Tetra retrains row scales with KL loss; no extra bits are added.\\\", \\\"poster_quote\\\": \\\"Retrains row scales with KL loss; no extra bits added.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Embedding tables at 4B/8B/14B free 0.19–0.78 GB to offset int4 projections.\\\", \\\"poster_quote\\\": \\\"Embedding tables at 4B/8B/14B free 0.19–0.78 GB to offset int4 projections.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Tetra files score 63.37–75.66 MMLU.\\\", \\\"poster_quote\\\": \\\"Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Tetra files score 2.46–4.76 points below 4-bit AWQ on MMLU.\\\", \\\"poster_quote\\\": \\\"Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Tetra files score 2.8–8.0% higher perplexity than FP16.\\\", \\\"poster_quote\\\": \\\"Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"On GSM8K, Tetra files lose 3.26–9.63 points to FP16.\\\", \\\"poster_quote\\\": \\\"On GSM8K, they lose 3.26–9.63 points to FP16.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"On A100, launched once per matrix, Tetra files decode slower than FP16 in vLLM.\\\", \\\"poster_quote\\\": \\\"On A100, launched once per matrix, they decode slower than FP16 in vLLM.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Against llama.cpp’s IQ2_S at the same bits, Tetra files score higher on MMLU and perplexity but decode slower.\\\", \\\"poster_quote\\\": \\\"Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"64 × 2 × 16 × 2 = 4096 = |G24|.\\\", \\\"poster_quote\\\": \\\"64 × 2 × 16 × 2 = 4096 = | G 24 |\\\"}\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra serves Leech-lattice quantized LLMs at 2.7 bits per parameter.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The kernel reads 2.150 bits per weight.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra reads 2.150 bits per weight from VRAM.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our Qwen3-4B, 8B and 14B files hold 2.73, 2.70 and 2.73 bits per parameter over the whole model. They score 63.37, 69.58 and 75.66 on the full MMLU test set.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra scores 63.37–75.66 on MMLU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"They score 63.37, 69.58 and 75.66 on the full MMLU test set, 4.76, 4.21 and 2.46 points below 4-bit AWQ at 5.3 to 6.0 bits per parameter.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra loses 2.46–4.76 points to 4-bit AWQ on MMLU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With it the files generate 221.5, 142.5 and 86.3 tokens per second on one NVIDIA L40S.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra generates 86.3–221.5 tokens/sec on L40S.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We retrain one scale per matrix row, store the matrices that lose the most as 4-bit integers, and pay for them with 4-bit embedding tables.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra files use retrained row scales, int4 projections, and 4-bit embeddings to achieve 2.7 bits per parameter without changing the lattice code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On GSM8K, through the kernel, they lose 9.63, 4.62 and 3.26 points to FP16.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra files lose 3.26–9.63 points to FP16 on GSM8K.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits.\\\",\\n      \\\"reason\\\": \\\"Section Abstract and Section 3.4, the paper describes encoding 24-weight blocks via a Golay trellis with 64 states per cut.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits.\\\",\\n      \\\"reason\\\": \\\"Section Abstract and Section 3.4, the paper explicitly states that Tetra stores 48 bits per 24-weight block, including state, parity, and three 11-bit table indices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The kernel decodes a block with six table loads and two small lookups inside the matrix-vector product, and reads 2.150 bits per weight.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that the Tetra kernel decodes and multiplies in one pass, reading 2.150 bits/weight.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A persistent kernel runs each token in one launch and returns the same tokens as one launch per matrix. With it the files generate 221.5, 142.5 and 86.3 tokens per second on one NVIDIA L40S.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that a persistent kernel runs a full token in one launch, boosting 4B speed from 113.8 to 221.5 tokens/sec.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decoding a block takes six table loads and two small lookups, for the gain and the norm. Three choices make it fast. First, each coordinate value is held in a register table as a biased byte, val + 128. [...] Second, every loop is unrolled with constant indices, and the compiler reports 40 registers and no spill to local memory for the benchmark kernel, as for Planes14. Third, no branch depends on the data, so lanes never diverge.\\\",\\n      \\\"reason\\\": \\\"Section 5.1, the paper explicitly describes the Tetra kernel using biased byte registers, unrolled loops, and no data-dependent branches.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We attribute Tetra’s larger range to pressure on L1 but have not proven it, because our rented platform exposes no performance counters. We serve T=64 on sm_89. [...] The grid has one 512-thread block per SM, 142 on the L40S. A token is a fixed sequence of phases, and between two phases every block waits at a grid-wide barrier, 218 times a token at 4B.\\\",\\n      \\\"reason\\\": \\\"Section 5.2 and 5.3, the paper explicitly states that T=64 tile gives the best speed and that there are 218 barriers per token for 4B in persistent mode.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each must match the kernel’s row within 10^-5 · Σ|w·x|, or 10^-3 for AWQ and cuBLAS, which write f16. The worst Tetra row is off by 2.0 × 10^-8 · |w·x|.\\\",\\n      \\\"reason\\\": \\\"Section 5.1, the paper explicitly states that the Tetra kernel checks match f64 reconstructions within 10^-5 * Σ|w·x|.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Leech-lattice quantization gives good quality at two bits per weight, but its codebooks hold more than 10^14 points, too many for a lookup table.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A block is stored as its state, a few bits that choose the path and the gain, and three 11-bit indices into one 16 KiB table, still 48 bits. The kernel reads 2.150 bits per weight.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that Tetra fixes the issue of large codebooks with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The lattice is built from the Golay code, a binary code of length 24.\\\",\\n      \\\"reason\\\": \\\"Section Abstract, the paper explicitly states that the Tetra lattice is built from the Golay code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The trellis has 64 × 2 × 16 × 2 = 4096 = |G24| paths, one per codeword.\\\",\\n      \\\"reason\\\": \\\"Section 3.2, the paper explicitly states that the Tetra trellis has 64 states per cut.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We retrain only these scales, with the FP16 model as teacher and a KL loss on the output probabilities over DCLM-Edu text. [...] Going from 8 to 4 bits frees 0.19, 0.62 and 0.78 GB at 4B, 8B and 14B. This saving pays for the int4 projections.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 and 4.4, the paper explicitly states that Tetra retrains row scales, uses int4 for lossy projections, and 4-bit embeddings to hit 2.7 bits/parameter.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

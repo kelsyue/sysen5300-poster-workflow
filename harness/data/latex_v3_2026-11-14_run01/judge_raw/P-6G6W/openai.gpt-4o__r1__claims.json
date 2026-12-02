@@ -1,0 +1,368 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 38589,
+  "tokens_out": 6877,
+  "tokens_cached": 18688,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.",
+        "poster_quote": "PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.",
+        "label": "supported",
+        "paper_evidence": "During denoising, the input noisy image is first encoded by a pretrained vision foundation model [33, 38]. The resulting patch tokens are then used to modulate the pixel diffusion transformer, providing spatial representation guidance throughout denoising.",
+        "reason": "Section 3.2 describes how pretrained visual knowledge is injected throughout denoising using a frozen encoder and timestep-conditioned projection."
+      },
+      {
+        "id": 2,
+        "text": "Generation stays in RGB space, without an autoencoder, decoder, or latent reconstruction bottleneck.",
+        "poster_quote": "Generation stays in RGB space, without an autoencoder, decoder, or latent reconstruction bottleneck.",
+        "label": "supported",
+        "paper_evidence": "We propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.",
+        "reason": "The abstract and introduction explicitly state that PixelDiT2 operates entirely in RGB space without an autoencoder, decoder, or latent reconstruction bottleneck."
+      },
+      {
+        "id": 3,
+        "text": "Grounding remains class-discriminative, so dropping only labels cannot create a fully unconditional branch.",
+        "poster_quote": "Grounding remains class-discriminative, so dropping only labels cannot create a fully unconditional branch.",
+        "label": "supported",
+        "paper_evidence": "Since the grounding tokens remain class-discriminative and can still convey class information to the diffusion transformer, we therefore expose the model to a null-grounding state by bypassing ℰ and 𝑃𝑔.",
+        "reason": "Section 3.2 explains that grounding tokens are class-discriminative, and dropping only labels does not create a fully unconditional branch."
+      },
+      {
+        "id": 4,
+        "text": "Null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference.",
+        "poster_quote": "Null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference.",
+        "label": "supported",
+        "paper_evidence": "We therefore expose the model to a null-grounding state by bypassing ℰ and 𝑃𝑔 and falling back to a broadcast of the timestep and null-class embeddings; the same null grounding tokens are used by the CFG unconditional branch at inference, matching the training distribution.",
+        "reason": "Section 3.2 describes how null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference."
+      },
+      {
+        "id": 5,
+        "text": "Independent dropout improves monotonically; always-grounded training reaches FID 1.54 at epoch 500, then worsens.",
+        "poster_quote": "Independent dropout improves monotonically; always-grounded training reaches FID 1.54 at epoch 500, then worsens.",
+        "label": "supported",
+        "paper_evidence": "With independent class and grounding dropout from initialization, FID decreases monotonically from 1.59 at epoch 320 to 1.46 at epoch 600. When class dropout remains active but grounding is retained, FID reaches 1.54 at epoch 500 before rising to 1.555 at epoch 600.",
+        "reason": "Section 4.2 provides evidence that independent dropout improves monotonically, while always-grounded training reaches FID 1.54 at epoch 500 and worsens thereafter."
+      },
+      {
+        "id": 6,
+        "text": "Starting dropout at epoch 160 reaches FID 1.66 at epoch 200.",
+        "poster_quote": "Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.",
+        "label": "supported",
+        "paper_evidence": "After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.",
+        "reason": "Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.66 at epoch 200."
+      },
+      {
+        "id": 7,
+        "text": "Starting dropout at epoch 160 reaches FID 1.50 at epoch 320.",
+        "poster_quote": "Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.",
+        "label": "supported",
+        "paper_evidence": "After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.",
+        "reason": "Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.50 at epoch 320."
+      },
+      {
+        "id": 8,
+        "text": "Starting dropout at epoch 160 reaches FID 1.48 at epoch 480.",
+        "poster_quote": "Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.",
+        "label": "supported",
+        "paper_evidence": "After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.",
+        "reason": "Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.48 at epoch 480."
+      },
+      {
+        "id": 9,
+        "text": "Spatial AdaLN reaches FID 1.462.",
+        "poster_quote": "Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.",
+        "label": "supported",
+        "paper_evidence": "Spatial AdaLN reaches FID 1.462.",
+        "reason": "Table 5 explicitly lists the FID for Spatial AdaLN as 1.462."
+      },
+      {
+        "id": 10,
+        "text": "Input addition reaches FID 1.521.",
+        "poster_quote": "Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.",
+        "label": "supported",
+        "paper_evidence": "Input addition reaches FID 1.521.",
+        "reason": "Table 5 explicitly lists the FID for input addition as 1.521."
+      },
+      {
+        "id": 11,
+        "text": "Layer-0 concatenation reaches FID 1.621.",
+        "poster_quote": "Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.",
+        "label": "supported",
+        "paper_evidence": "Token concat., layer 0 reaches FID 1.621.",
+        "reason": "Table 5 explicitly lists the FID for layer-0 concatenation as 1.621."
+      },
+      {
+        "id": 12,
+        "text": "Layer-8 concatenation reaches FID 1.603.",
+        "poster_quote": "Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.",
+        "label": "supported",
+        "paper_evidence": "Token concat., layer 8 reaches FID 1.603.",
+        "reason": "Table 5 explicitly lists the FID for layer-8 concatenation as 1.603."
+      },
+      {
+        "id": 13,
+        "text": "Frozen DINOv3-S/16 performs best.",
+        "poster_quote": "Frozen DINOv3-S/16 performs best; adapting the encoder yields FIDs from 1.581 to 1.625.",
+        "label": "supported",
+        "paper_evidence": "DINOv3-S/16 gives the lowest FID among the six encoders.",
+        "reason": "Table 6 explicitly states that frozen DINOv3-S/16 performs best among the tested encoders."
+      },
+      {
+        "id": 14,
+        "text": "Adapting the encoder yields FIDs from 1.581 to 1.625.",
+        "poster_quote": "Frozen DINOv3-S/16 performs best; adapting the encoder yields FIDs from 1.581 to 1.625.",
+        "label": "supported",
+        "paper_evidence": "Under the shared H/16 evaluation at epoch 600, the off-the-shelf frozen encoder obtains FID 1.462, while all four adapted variants lie between 1.581 and 1.625.",
+        "reason": "Table 7 provides FIDs for adapted encoders, which range from 1.581 to 1.625."
+      },
+      {
+        "id": 15,
+        "text": "At matched parameters, the DiT projector reaches FID 5.29.",
+        "poster_quote": "At matched parameters, the DiT projector reaches FID 5.29 versus 6.79 for linear projection.",
+        "label": "supported",
+        "paper_evidence": "The timestep-conditioned DiT-style 𝑃𝑔 reaches FID 5.29.",
+        "reason": "Table 8 explicitly lists the FID for the DiT projector as 5.29."
+      },
+      {
+        "id": 16,
+        "text": "At matched parameters, linear projection reaches FID 6.79.",
+        "poster_quote": "At matched parameters, the DiT projector reaches FID 5.29 versus 6.79 for linear projection.",
+        "label": "supported",
+        "paper_evidence": "The linear projection degrades FID by 1.50 (143M trainable; PixelDiT2-B/16, epoch 200).",
+        "reason": "Table 8 explicitly lists the FID for linear projection as 6.79."
+      },
+      {
+        "id": 17,
+        "text": "Each noisy image follows parallel pixel-denoising and grounding paths.",
+        "poster_quote": "Each noisy image follows parallel pixel-denoising and grounding paths.",
+        "label": "supported",
+        "paper_evidence": "The noisy image follows the pixel-denoising path. In parallel, a frozen vision encoder produces per-patch features.",
+        "reason": "Figure 1 and Section 3.2 describe parallel pixel-denoising and grounding paths."
+      },
+      {
+        "id": 18,
+        "text": "A frozen DINOv3 encoder supplies spatial features.",
+        "poster_quote": "A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens.",
+        "label": "supported",
+        "paper_evidence": "Let ℰ denote a pretrained DINOv3 [38] backbone, kept frozen throughout training and inference.",
+        "reason": "Section 3.2 explicitly states that a frozen DINOv3 encoder supplies spatial features."
+      },
+      {
+        "id": 19,
+        "text": "A timestep-conditioned projector converts spatial features into noise-aware tokens.",
+        "poster_quote": "A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens.",
+        "label": "supported",
+        "paper_evidence": "A lightweight projection network 𝑃𝑔 , explicitly conditioned on diffusion timestep 𝑡, translates ḡ𝑡 into grounding tokens.",
+        "reason": "Section 3.2 describes how the projector converts spatial features into noise-aware tokens."
+      },
+      {
+        "id": 20,
+        "text": "Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.",
+        "poster_quote": "Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.",
+        "label": "supported",
+        "paper_evidence": "The resulting grounding tokens are injected through spatial AdaLN [43, 48], a per-patch conditioning mechanism applied to the pixel diffusion transformer blocks and kept active during inference.",
+        "reason": "Section 3.2 explains that per-patch spatial AdaLN modulates the diffusion transformer while preserving spatial structure and keeping diffusion in RGB space."
+      },
+      {
+        "id": 21,
+        "text": "The projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features.",
+        "poster_quote": "The projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features.",
+        "label": "supported",
+        "paper_evidence": "g𝑡 remains stable enough to serve as conditioning across noise levels. Tab. 7 additionally tests whether modifying the encoder improves this design.",
+        "reason": "Section 4.4 and Figure 4a confirm that the projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features."
+      },
+      {
+        "id": 22,
+        "text": "Linear probing shows grounding improves the transformer’s own representations at every block.",
+        "poster_quote": "Linear probing shows grounding improves the transformer’s own representations at every block.",
+        "label": "supported",
+        "paper_evidence": "Representation grounding plus REPA exceeds the iso-architecture REPA-only baseline at every block.",
+        "reason": "Figure 4b shows that grounding improves the transformer's representations at every block."
+      },
+      {
+        "id": 23,
+        "text": "The earliest block gains approximately 38 percentage points over alignment-only.",
+        "poster_quote": "The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.",
+        "label": "supported",
+        "paper_evidence": "Both curves peak at the in-context-injection block (𝑖=4); ours lies above the baseline at every depth, with the largest gap at the earliest block (about +38 percentage points at 𝑖=0).",
+        "reason": "Figure 4b explicitly states that the earliest block gains approximately 38 percentage points over alignment-only."
+      },
+      {
+        "id": 24,
+        "text": "Deeper blocks retain roughly 8–10 percentage points over alignment-only.",
+        "poster_quote": "The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.",
+        "label": "supported",
+        "paper_evidence": "Both curves peak at the in-context-injection block (𝑖=4); ours lies above the baseline at every depth, with ... a stable margin of about +8 to +10 points in the deeper half.",
+        "reason": "Figure 4b explicitly states that deeper blocks retain roughly 8–10 percentage points over alignment-only."
+      },
+      {
+        "id": 25,
+        "text": "Both the earliest and deeper blocks peak near the in-context conditioning block.",
+        "poster_quote": "The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.",
+        "label": "supported",
+        "paper_evidence": "Both curves peak at the in-context-injection block (𝑖=4).",
+        "reason": "Figure 4b explicitly states that both the earliest and deeper blocks peak near the in-context conditioning block."
+      },
+      {
+        "id": 26,
+        "text": "PixelDiT2 improves quality and convergence.",
+        "poster_quote": "PixelDiT2 improves quality and convergence.",
+        "label": "supported",
+        "paper_evidence": "Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment.",
+        "reason": "The conclusion explicitly states that PixelDiT2 improves quality and convergence."
+      },
+      {
+        "id": 27,
+        "text": "On ImageNet 256 × 256, PixelDiT2-H/16 reaches FID 1.46 after 600 epochs.",
+        "poster_quote": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs.",
+        "reason": "The abstract and Section 4.1 explicitly state that PixelDiT2-H/16 reaches FID 1.46 after 600 epochs on ImageNet-256×256."
+      },
+      {
+        "id": 28,
+        "text": "On ImageNet 256 × 256, PixelDiT2-H/16 reaches Inception Score 301.6 after 600 epochs.",
+        "poster_quote": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs.",
+        "label": "supported",
+        "paper_evidence": "Training with independent dropout from initialization reaches FID 1.46 and IS 301.6 at epoch 600.",
+        "reason": "Section 4.1 explicitly states that PixelDiT2-H/16 reaches Inception Score 301.6 after 600 epochs on ImageNet-256×256."
+      },
+      {
+        "id": 29,
+        "text": "On ImageNet 512 × 512, PixelDiT2 reaches FID 1.48 after 680 epochs.",
+        "poster_quote": "At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.",
+        "reason": "Table 3 explicitly states that PixelDiT2 reaches FID 1.48 after 680 epochs on ImageNet-512×512."
+      },
+      {
+        "id": 30,
+        "text": "On ImageNet 512 × 512, PixelDiT2 reaches Inception Score 295.7 after 680 epochs.",
+        "poster_quote": "At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.",
+        "reason": "Table 3 explicitly states that PixelDiT2 reaches Inception Score 295.7 after 680 epochs on ImageNet-512×512."
+      },
+      {
+        "id": 31,
+        "text": "PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200.",
+        "poster_quote": "At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200.",
+        "reason": "Figure 1 explicitly states that PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200."
+      },
+      {
+        "id": 32,
+        "text": "PixelDiT2 achieves a 4.25× lower epoch budget compared to PixelDiT.",
+        "poster_quote": "At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200, a 4.25× lower epoch budget.",
+        "reason": "Figure 1 explicitly states that PixelDiT2 achieves a 4.25× lower epoch budget compared to PixelDiT."
+      },
+      {
+        "id": 33,
+        "text": "PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet 512 × 512.",
+        "poster_quote": "PixelDiT2 reaches FID 1 . 78 at epoch 200 and 1 . 48 at epoch 680 . PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 , a 4 . 25 × lower epoch budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet-512×512.",
+        "reason": "Figure 1 explicitly states that PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet-512×512."
+      },
+      {
+        "id": 34,
+        "text": "PixelDiT2 reaches FID 1.48 at epoch 680 on ImageNet 512 × 512.",
+        "poster_quote": "PixelDiT2 reaches FID 1 . 78 at epoch 200 and 1 . 48 at epoch 680 . PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 , a 4 . 25 × lower epoch budget.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.",
+        "reason": "Table 3 explicitly states that PixelDiT2 reaches FID 1.48 at epoch 680 on ImageNet-512×512."
+      },
+      {
+        "id": 35,
+        "text": "The frozen encoder remains unchanged; adaptation happens in a timestep-conditioned projector.",
+        "poster_quote": "The frozen encoder remains unchanged; adaptation happens in a timestep-conditioned projector.",
+        "label": "supported",
+        "paper_evidence": "The encoder stays frozen throughout, while a lightweight projection network 𝑃𝑔 , explicitly conditioned on diffusion timestep 𝑡, translates ḡ𝑡 into grounding tokens.",
+        "reason": "Section 3.2 explicitly states that the frozen encoder remains unchanged, and adaptation happens in a timestep-conditioned projector."
+      },
+      {
+        "id": 36,
+        "text": "One DiT-style block maps features, applies timestep-modulated attention and an MLP, then emits grounding tokens.",
+        "poster_quote": "One DiT-style block maps features, applies timestep-modulated attention and an MLP, then emits grounding tokens.",
+        "label": "supported",
+        "paper_evidence": "Architecturally, 𝑃𝑔 is a single DiT-style transformer block at width 𝐷: a linear input projection lifts ḡ𝑡 from 𝑑ℰ to 𝐷, the block applies self-attention and an MLP with normalization layer modulated by AdaLN from the timestep embedding 𝑒𝑡 , and a final linear layer emits g𝑡 at width 𝐷.",
+        "reason": "Section 3.2 explicitly describes the DiT-style block's operations."
+      },
+      {
+        "id": 37,
+        "text": "Aligned 16 × 16 patches enable corresponding-token modulation across blocks.",
+        "poster_quote": "Aligned 16 × 16 patches enable corresponding-token modulation across blocks.",
+        "label": "supported",
+        "paper_evidence": "The grounding tokens g𝑡 ∈ R𝐵×𝐿×𝐷 share the same 𝐿-patch grid with the pixel diffusion transformer’s patch tokens, since both sides use 16×16 patches and produce identical patch counts and positions.",
+        "reason": "Section 3.2 explicitly states that aligned 16×16 patches enable corresponding-token modulation across blocks."
+      },
+      {
+        "id": 38,
+        "text": "Despite noisy encoder drift, projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise.",
+        "poster_quote": "Despite noisy encoder drift, projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise.",
+        "label": "supported",
+        "paper_evidence": "The pipeline downstream of 𝑃𝑔 (frozen DINOv3 followed by trained 𝑃𝑔 (·, 𝑡)) keeps the analogous similarity above 0.77 at every 𝑡, including pure noise.",
+        "reason": "Figure 4a explicitly shows that projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise."
+      },
+      {
+        "id": 39,
+        "text": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN.",
+        "poster_quote": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN.",
+        "label": "supported",
+        "paper_evidence": "We propose PixelDiT2, an end-to-end pixel-space diffusion model with explicit representation grounding as in Fig. 1. During denoising, the input noisy image is first encoded by a pretrained vision foundation model [33, 38]. The resulting patch tokens are then used to modulate the pixel diffusion transformer, providing spatial representation guidance throughout denoising.",
+        "reason": "The abstract and Section 3.2 describe how PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN."
+      },
+      {
+        "id": 40,
+        "text": "PixelDiT2 achieves FID 1.46 at 256 × 256.",
+        "poster_quote": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs.",
+        "reason": "The abstract and Section 4.1 explicitly state that PixelDiT2 achieves FID 1.46 at 256×256."
+      },
+      {
+        "id": 41,
+        "text": "PixelDiT2 achieves FID 1.48 at 512 × 512.",
+        "poster_quote": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.",
+        "label": "supported",
+        "paper_evidence": "PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680, which is the lowest FID among the pixel-space methods in the table.",
+        "reason": "This is explicitly stated in Table 3 under the ImageNet-512×512 results section."
+      },
+      {
+        "id": 42,
+        "text": "PixelDiT2 does not use latent reconstruction.",
+        "poster_quote": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.",
+        "label": "supported",
+        "paper_evidence": "We propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.",
+        "reason": "The paper explicitly states that PixelDiT2 does not use latent reconstruction, as it avoids introducing an autoencoder or latent reconstruction bottleneck."
+      },
+      {
+        "id": 43,
+        "text": "PixelDiT2 still trails latent systems and adds per-step encoder cost.",
+        "poster_quote": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction. It still trails latent systems and adds per-step encoder cost.",
+        "label": "supported",
+        "paper_evidence": "Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.",
+        "reason": "The paper explicitly mentions that PixelDiT2 trails latent systems and adds the cost of running a frozen encoder per step."
+      },
+      {
+        "id": 44,
+        "text": "Future work targets cost, scaling, and text-to-image generation.",
+        "poster_quote": "Future work targets cost, scaling, and text-to-image generation.",
+        "label": "supported",
+        "paper_evidence": "We plan to address these issues and apply the architecture to scaled text-to-image generation as our future work.",
+        "reason": "The paper explicitly states that future work will target cost, scaling, and text-to-image generation."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Generation stays in RGB space, without an autoencoder, decoder, or latent reconstruction bottleneck.\\\", \\\"poster_quote\\\": \\\"Generation stays in RGB space, without an autoencoder, decoder, or latent reconstruction bottleneck.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Grounding remains class-discriminative, so dropping only labels cannot create a fully unconditional branch.\\\", \\\"poster_quote\\\": \\\"Grounding remains class-discriminative, so dropping only labels cannot create a fully unconditional branch.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference.\\\", \\\"poster_quote\\\": \\\"Null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Independent dropout improves monotonically; always-grounded training reaches FID 1.54 at epoch 500, then worsens.\\\", \\\"poster_quote\\\": \\\"Independent dropout improves monotonically; always-grounded training reaches FID 1.54 at epoch 500, then worsens.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Starting dropout at epoch 160 reaches FID 1.66 at epoch 200.\\\", \\\"poster_quote\\\": \\\"Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Starting dropout at epoch 160 reaches FID 1.50 at epoch 320.\\\", \\\"poster_quote\\\": \\\"Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Starting dropout at epoch 160 reaches FID 1.48 at epoch 480.\\\", \\\"poster_quote\\\": \\\"Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Spatial AdaLN reaches FID 1.462.\\\", \\\"poster_quote\\\": \\\"Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Input addition reaches FID 1.521.\\\", \\\"poster_quote\\\": \\\"Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Layer-0 concatenation reaches FID 1.621.\\\", \\\"poster_quote\\\": \\\"Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Layer-8 concatenation reaches FID 1.603.\\\", \\\"poster_quote\\\": \\\"Spatial AdaLN reaches FID 1.462, versus 1.521 for input addition, 1.621 for layer-0 concatenation, and 1.603 for layer-8 concatenation.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Frozen DINOv3-S/16 performs best.\\\", \\\"poster_quote\\\": \\\"Frozen DINOv3-S/16 performs best; adapting the encoder yields FIDs from 1.581 to 1.625.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Adapting the encoder yields FIDs from 1.581 to 1.625.\\\", \\\"poster_quote\\\": \\\"Frozen DINOv3-S/16 performs best; adapting the encoder yields FIDs from 1.581 to 1.625.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"At matched parameters, the DiT projector reaches FID 5.29.\\\", \\\"poster_quote\\\": \\\"At matched parameters, the DiT projector reaches FID 5.29 versus 6.79 for linear projection.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"At matched parameters, linear projection reaches FID 6.79.\\\", \\\"poster_quote\\\": \\\"At matched parameters, the DiT projector reaches FID 5.29 versus 6.79 for linear projection.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Each noisy image follows parallel pixel-denoising and grounding paths.\\\", \\\"poster_quote\\\": \\\"Each noisy image follows parallel pixel-denoising and grounding paths.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"A frozen DINOv3 encoder supplies spatial features.\\\", \\\"poster_quote\\\": \\\"A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"A timestep-conditioned projector converts spatial features into noise-aware tokens.\\\", \\\"poster_quote\\\": \\\"A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.\\\", \\\"poster_quote\\\": \\\"Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"The projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features.\\\", \\\"poster_quote\\\": \\\"The projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Linear probing shows grounding improves the transformer’s own representations at every block.\\\", \\\"poster_quote\\\": \\\"Linear probing shows grounding improves the transformer’s own representations at every block.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"The earliest block gains approximately 38 percentage points over alignment-only.\\\", \\\"poster_quote\\\": \\\"The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Deeper blocks retain roughly 8–10 percentage points over alignment-only.\\\", \\\"poster_quote\\\": \\\"The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Both the earliest and deeper blocks peak near the in-context conditioning block.\\\", \\\"poster_quote\\\": \\\"The earliest block gains approximately 38 percentage points over alignment-only; deeper blocks retain roughly 8–10 points, with both peaking near the in-context conditioning block.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"PixelDiT2 improves quality and convergence.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 improves quality and convergence.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"On ImageNet 256 × 256, PixelDiT2-H/16 reaches FID 1.46 after 600 epochs.\\\", \\\"poster_quote\\\": \\\"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"On ImageNet 256 × 256, PixelDiT2-H/16 reaches Inception Score 301.6 after 600 epochs.\\\", \\\"poster_quote\\\": \\\"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"On ImageNet 512 × 512, PixelDiT2 reaches FID 1.48 after 680 epochs.\\\", \\\"poster_quote\\\": \\\"At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"On ImageNet 512 × 512, PixelDiT2 reaches Inception Score 295.7 after 680 epochs.\\\", \\\"poster_quote\\\": \\\"At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200.\\\", \\\"poster_quote\\\": \\\"At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"PixelDiT2 achieves a 4.25× lower epoch budget compared to PixelDiT.\\\", \\\"poster_quote\\\": \\\"At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs, surpassing PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet 512 × 512.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 reaches FID 1 . 78 at epoch 200 and 1 . 48 at epoch 680 . PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 , a 4 . 25 × lower epoch budget.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"PixelDiT2 reaches FID 1.48 at epoch 680 on ImageNet 512 × 512.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 reaches FID 1 . 78 at epoch 200 and 1 . 48 at epoch 680 . PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 , a 4 . 25 × lower epoch budget.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"The frozen encoder remains unchanged; adaptation happens in a timestep-conditioned projector.\\\", \\\"poster_quote\\\": \\\"The frozen encoder remains unchanged; adaptation happens in a timestep-conditioned projector.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"One DiT-style block maps features, applies timestep-modulated attention and an MLP, then emits grounding tokens.\\\", \\\"poster_quote\\\": \\\"One DiT-style block maps features, applies timestep-modulated attention and an MLP, then emits grounding tokens.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Aligned 16 × 16 patches enable corresponding-token modulation across blocks.\\\", \\\"poster_quote\\\": \\\"Aligned 16 × 16 patches enable corresponding-token modulation across blocks.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Despite noisy encoder drift, projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise.\\\", \\\"poster_quote\\\": \\\"Despite noisy encoder drift, projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"PixelDiT2 achieves FID 1.46 at 256 × 256.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"PixelDiT2 achieves FID 1.48 at 512 × 512.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"PixelDiT2 does not use latent reconstruction.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"PixelDiT2 still trails latent systems and adds per-step encoder cost.\\\", \\\"poster_quote\\\": \\\"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction. It still trails latent systems and adds per-step encoder cost.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Future work targets cost, scaling, and text-to-image generation.\\\", \\\"poster_quote\\\": \\\"Future work targets cost, scaling, and text-to-image generation.\\\"}\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During denoising, the input noisy image is first encoded by a pretrained vision foundation model [33, 38]. The resulting patch tokens are then used to modulate the pixel diffusion transformer, providing spatial representation guidance throughout denoising.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 describes how pretrained visual knowledge is injected throughout denoising using a frozen encoder and timestep-conditioned projection.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.\\\",\\n      \\\"reason\\\": \\\"The abstract and introduction explicitly state that PixelDiT2 operates entirely in RGB space without an autoencoder, decoder, or latent reconstruction bottleneck.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Since the grounding tokens remain class-discriminative and can still convey class information to the diffusion transformer, we therefore expose the model to a null-grounding state by bypassing ℰ and 𝑃𝑔.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explains that grounding tokens are class-discriminative, and dropping only labels does not create a fully unconditional branch.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We therefore expose the model to a null-grounding state by bypassing ℰ and 𝑃𝑔 and falling back to a broadcast of the timestep and null-class embeddings; the same null grounding tokens are used by the CFG unconditional branch at inference, matching the training distribution.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 describes how null grounding bypasses the encoder and projector, matching classifier-free guidance during training and inference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With independent class and grounding dropout from initialization, FID decreases monotonically from 1.59 at epoch 320 to 1.46 at epoch 600. When class dropout remains active but grounding is retained, FID reaches 1.54 at epoch 500 before rising to 1.555 at epoch 600.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 provides evidence that independent dropout improves monotonically, while always-grounded training reaches FID 1.54 at epoch 500 and worsens thereafter.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.66 at epoch 200.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.50 at epoch 320.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After grounding dropout is enabled, FID reaches 1.66, 1.50, and 1.48 at epochs 200, 320, and 480, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that starting dropout at epoch 160 reaches FID 1.48 at epoch 480.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Spatial AdaLN reaches FID 1.462.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly lists the FID for Spatial AdaLN as 1.462.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Input addition reaches FID 1.521.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly lists the FID for input addition as 1.521.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Token concat., layer 0 reaches FID 1.621.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly lists the FID for layer-0 concatenation as 1.621.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Token concat., layer 8 reaches FID 1.603.\\\",\\n      \\\"reason\\\": \\\"Table 5 explicitly lists the FID for layer-8 concatenation as 1.603.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"DINOv3-S/16 gives the lowest FID among the six encoders.\\\",\\n      \\\"reason\\\": \\\"Table 6 explicitly states that frozen DINOv3-S/16 performs best among the tested encoders.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the shared H/16 evaluation at epoch 600, the off-the-shelf frozen encoder obtains FID 1.462, while all four adapted variants lie between 1.581 and 1.625.\\\",\\n      \\\"reason\\\": \\\"Table 7 provides FIDs for adapted encoders, which range from 1.581 to 1.625.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The timestep-conditioned DiT-style 𝑃𝑔 reaches FID 5.29.\\\",\\n      \\\"reason\\\": \\\"Table 8 explicitly lists the FID for the DiT projector as 5.29.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The linear projection degrades FID by 1.50 (143M trainable; PixelDiT2-B/16, epoch 200).\\\",\\n      \\\"reason\\\": \\\"Table 8 explicitly lists the FID for linear projection as 6.79.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The noisy image follows the pixel-denoising path. In parallel, a frozen vision encoder produces per-patch features.\\\",\\n      \\\"reason\\\": \\\"Figure 1 and Section 3.2 describe parallel pixel-denoising and grounding paths.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Let ℰ denote a pretrained DINOv3 [38] backbone, kept frozen throughout training and inference.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that a frozen DINOv3 encoder supplies spatial features.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A lightweight projection network 𝑃𝑔 , explicitly conditioned on diffusion timestep 𝑡, translates ḡ𝑡 into grounding tokens.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 describes how the projector converts spatial features into noise-aware tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The resulting grounding tokens are injected through spatial AdaLN [43, 48], a per-patch conditioning mechanism applied to the pixel diffusion transformer blocks and kept active during inference.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explains that per-patch spatial AdaLN modulates the diffusion transformer while preserving spatial structure and keeping diffusion in RGB space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"g𝑡 remains stable enough to serve as conditioning across noise levels. Tab. 7 additionally tests whether modifying the encoder improves this design.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 and Figure 4a confirm that the projector learns a timestep-stable conditioning space rather than reconstructing clean encoder features.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Representation grounding plus REPA exceeds the iso-architecture REPA-only baseline at every block.\\\",\\n      \\\"reason\\\": \\\"Figure 4b shows that grounding improves the transformer's representations at every block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both curves peak at the in-context-injection block (𝑖=4); ours lies above the baseline at every depth, with the largest gap at the earliest block (about +38 percentage points at 𝑖=0).\\\",\\n      \\\"reason\\\": \\\"Figure 4b explicitly states that the earliest block gains approximately 38 percentage points over alignment-only.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both curves peak at the in-context-injection block (𝑖=4); ours lies above the baseline at every depth, with ... a stable margin of about +8 to +10 points in the deeper half.\\\",\\n      \\\"reason\\\": \\\"Figure 4b explicitly states that deeper blocks retain roughly 8–10 percentage points over alignment-only.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both curves peak at the in-context-injection block (𝑖=4).\\\",\\n      \\\"reason\\\": \\\"Figure 4b explicitly states that both the earliest and deeper blocks peak near the in-context conditioning block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments show that representation grounding improves both convergence and final image quality compared with the model without representation alignment or with only training-time alignment.\\\",\\n      \\\"reason\\\": \\\"The conclusion explicitly states that PixelDiT2 improves quality and convergence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.1 explicitly state that PixelDiT2-H/16 reaches FID 1.46 after 600 epochs on ImageNet-256×256.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Training with independent dropout from initialization reaches FID 1.46 and IS 301.6 at epoch 600.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly states that PixelDiT2-H/16 reaches Inception Score 301.6 after 600 epochs on ImageNet-256×256.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that PixelDiT2 reaches FID 1.48 after 680 epochs on ImageNet-512×512.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that PixelDiT2 reaches Inception Score 295.7 after 680 epochs on ImageNet-512×512.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200.\\\",\\n      \\\"reason\\\": \\\"Figure 1 explicitly states that PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200, a 4.25× lower epoch budget.\\\",\\n      \\\"reason\\\": \\\"Figure 1 explicitly states that PixelDiT2 achieves a 4.25× lower epoch budget compared to PixelDiT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet-512×512.\\\",\\n      \\\"reason\\\": \\\"Figure 1 explicitly states that PixelDiT2 reaches FID 1.78 at epoch 200 on ImageNet-512×512.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680.\\\",\\n      \\\"reason\\\": \\\"Table 3 explicitly states that PixelDiT2 reaches FID 1.48 at epoch 680 on ImageNet-512×512.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The encoder stays frozen throughout, while a lightweight projection network 𝑃𝑔 , explicitly conditioned on diffusion timestep 𝑡, translates ḡ𝑡 into grounding tokens.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that the frozen encoder remains unchanged, and adaptation happens in a timestep-conditioned projector.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Architecturally, 𝑃𝑔 is a single DiT-style transformer block at width 𝐷: a linear input projection lifts ḡ𝑡 from 𝑑ℰ to 𝐷, the block applies self-attention and an MLP with normalization layer modulated by AdaLN from the timestep embedding 𝑒𝑡 , and a final linear layer emits g𝑡 at width 𝐷.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly describes the DiT-style block's operations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The grounding tokens g𝑡 ∈ R𝐵×𝐿×𝐷 share the same 𝐿-patch grid with the pixel diffusion transformer’s patch tokens, since both sides use 16×16 patches and produce identical patch counts and positions.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly states that aligned 16×16 patches enable corresponding-token modulation across blocks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The pipeline downstream of 𝑃𝑔 (frozen DINOv3 followed by trained 𝑃𝑔 (·, 𝑡)) keeps the analogous similarity above 0.77 at every 𝑡, including pure noise.\\\",\\n      \\\"reason\\\": \\\"Figure 4a explicitly shows that projected tokens retain cosine similarity above 0.77 to clean-input outputs, even at pure noise.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose PixelDiT2, an end-to-end pixel-space diffusion model with explicit representation grounding as in Fig. 1. During denoising, the input noisy image is first encoded by a pretrained vision foundation model [33, 38]. The resulting patch tokens are then used to modulate the pixel diffusion transformer, providing spatial representation guidance throughout denoising.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 3.2 describe how PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 obtains an FID of 1.46 on ImageNet-256×256 in 600 epochs.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 4.1 explicitly state that PixelDiT2 achieves FID 1.46 at 256×256.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PixelDiT2-H/16 reaches FID 1.48 and IS 295.7 at epoch 680, which is the lowest FID among the pixel-space methods in the table.\\\",\\n      \\\"reason\\\": \\\"This is explicitly stated in Table 3 under the ImageNet-512×512 results section.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose PixelDiT2, an end-to-end pixel-space diffusion model designed to decouple representation learning from pixel generation without introducing an autoencoder or latent reconstruction bottleneck.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that PixelDiT2 does not use latent reconstruction, as it avoids introducing an autoencoder or latent reconstruction bottleneck.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Meanwhile, PixelDiT2 does not close the full gap to the best latent baselines [46, 50, 51], and introduces the extra inference cost of running a frozen encoder.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly mentions that PixelDiT2 trails latent systems and adds the cost of running a frozen encoder per step.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We plan to address these issues and apply the architecture to scaled text-to-image generation as our future work.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that future work will target cost, scaling, and text-to-image generation.\\\"\\n    }\\n  ]\\n}\"]"
+}

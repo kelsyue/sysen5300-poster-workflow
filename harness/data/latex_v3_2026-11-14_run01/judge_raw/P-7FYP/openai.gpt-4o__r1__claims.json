@@ -1,0 +1,280 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 14755,
+  "tokens_out": 5455,
+  "tokens_cached": 12032,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.",
+        "poster_quote": "Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.",
+        "label": "supported",
+        "paper_evidence": "Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.",
+        "reason": "The claim is directly supported by the statement in the introduction section of the paper, which explicitly mentions that existing multimodal RAG methods flatten structured documents, erasing the document hierarchy."
+      },
+      {
+        "id": 2,
+        "text": "Topically relevant images may still come from the wrong section, step, or explanation.",
+        "poster_quote": "Topically relevant images may still come from the wrong section, step, or explanation.",
+        "label": "supported",
+        "paper_evidence": "An image can be topically related to the query but still be wrong if it is taken from a different section, a different step, or a different local explanation.",
+        "reason": "The claim is directly supported by the statement in the introduction section of the paper, which explicitly mentions that topically relevant images may come from the wrong section, step, or explanation."
+      },
+      {
+        "id": 3,
+        "text": "Faithful answers must preserve textual scope, ground visuals in local context, and place each image beside supporting text.",
+        "poster_quote": "Faithful answers must preserve textual scope, ground visuals in local context, and place each image beside supporting text.",
+        "label": "supported",
+        "paper_evidence": "A structure-faithful multimodal RAG system should select images and place them where their surrounding text is supported by the original document.",
+        "reason": "The claim is supported by the statement in the introduction section, which emphasizes the need for preserving textual scope, grounding visuals in local context, and placing images beside supporting text for faithful answers."
+      },
+      {
+        "id": 4,
+        "text": "Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.",
+        "poster_quote": "Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "reason": "The claim is supported by the statement in the introduction section, which explicitly states that HAM-RAG better preserves source hierarchy and local text-image alignment compared to baselines."
+      },
+      {
+        "id": 5,
+        "text": "HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.",
+        "poster_quote": "HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation, contextualizing textual and visual evidence and preserving source position and local text-image relations in the prompt.",
+        "reason": "The claim is directly supported by the abstract and introduction sections, which describe how HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction."
+      },
+      {
+        "id": 6,
+        "text": "Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.",
+        "poster_quote": "Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.",
+        "label": "supported",
+        "paper_evidence": "Each document is parsed into a hierarchy tree 𝑇𝐷 = (𝑉𝐷 , 𝐸 𝐷 ), where internal nodes represent the document, sections, subsections, or procedural steps, leaf nodes represent retrievable text and image units, and edges encode parent–child relations.",
+        "reason": "The claim is supported by the description in Section 3.1, which explains how trees connect document, section, subsection, and step nodes to retrievable text and image leaves."
+      },
+      {
+        "id": 7,
+        "text": "Each unit records its heading path, context, source position, and local evidence relation.",
+        "poster_quote": "Each unit records its heading path, context, source position, and local evidence relation.",
+        "label": "supported",
+        "paper_evidence": "For each retrievable leaf unit, HAM-RAG constructs a structured evidence object 𝑒 𝑖 = {𝑥𝑖 , 𝑚 𝑖 , 𝑝 𝑖 , 𝑎 𝑖 , 𝑙𝑖 , 𝑟 𝑖 }, where 𝑥𝑖 is the original text or image content, 𝑚 𝑖 is its modality, 𝑝 𝑖 is the path from the document root to the unit, 𝑎 𝑖 contains ancestor headings and section context, 𝑙𝑖 contains nearby text-image context, and 𝑟 𝑖 records the unit’s local relation to surrounding evidence.",
+        "reason": "The claim is supported by the description in Section 3.1, which details the structured evidence object and its components, including heading path, context, source position, and local evidence relation."
+      },
+      {
+        "id": 8,
+        "text": "The offline stage indexes these representations.",
+        "poster_quote": "The offline stage indexes these representations.",
+        "label": "supported",
+        "paper_evidence": "Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata such as document identifier, source position, modality, and image reference.",
+        "reason": "The claim is supported by the description in Section 3.2, which explains that the offline stage indexes the structured representations of text and image evidence."
+      },
+      {
+        "id": 9,
+        "text": "The online stage organizes retrieved evidence for interleaved generation.",
+        "poster_quote": "The online stage organizes retrieved evidence for interleaved generation.",
+        "label": "supported",
+        "paper_evidence": "The selected evidence is assembled into a structured prompt 𝑃ham = Assemble(𝑞, E ∗ ), where E ∗ contains the ranked text and image evidence.",
+        "reason": "The claim is supported by the description in Section 3.3, which explains how the online stage organizes retrieved evidence for interleaved generation."
+      },
+      {
+        "id": 10,
+        "text": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.",
+        "poster_quote": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.",
+        "label": "supported",
+        "paper_evidence": "Using GPT-4o on 540 Wukong questions, we separately ablate the hierarchy encoded in image and text representations. [...] The full model has the highest mean on all three metrics.",
+        "reason": "The claim is supported by the ablation study in Section 5.3, which reports that the full system leads in Image F1, Image Context BERTScore, and average score on 540 Wukong questions."
+      },
+      {
+        "id": 11,
+        "text": "Removing image-side hierarchy causes sharp drops in performance.",
+        "poster_quote": "Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.",
+        "label": "supported",
+        "paper_evidence": "Replacing SI with LI sharply reduces both image metrics.",
+        "reason": "The claim is supported by the ablation study in Section 5.3, which shows that removing image-side hierarchy causes sharp drops in performance."
+      },
+      {
+        "id": 12,
+        "text": "Weakening text hierarchy causes smaller, consistent declines in performance.",
+        "poster_quote": "Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.",
+        "label": "supported",
+        "paper_evidence": "SI+ST yields smaller declines, whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.",
+        "reason": "The claim is supported by the ablation study in Section 5.3, which shows that weakening text hierarchy causes smaller, consistent declines in performance."
+      },
+      {
+        "id": 13,
+        "text": "Weakening both image-side and text hierarchies yields the lowest average performance.",
+        "poster_quote": "Weakening both yields the lowest average.",
+        "label": "supported",
+        "paper_evidence": "LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.",
+        "reason": "The claim is supported by the ablation study in Section 5.3, which shows that weakening both image-side and text hierarchies yields the lowest average performance."
+      },
+      {
+        "id": 14,
+        "text": "Among 57,123 runs, 38 failures give a 0.067% failure rate.",
+        "poster_quote": "Among 57,123 runs, 38 failures give a 0.067% rate.",
+        "label": "supported",
+        "paper_evidence": "Across 57,123 main-experiment generation runs, the four evaluated frameworks produced only 38 failures, corresponding to a failure rate of approximately 0.067%.",
+        "reason": "The claim is supported by the robustness and cost analysis in Section 5.4, which reports 38 failures out of 57,123 runs, resulting in a 0.067% failure rate."
+      },
+      {
+        "id": 15,
+        "text": "HAM-RAG records two failures, versus 29 for LLM-Based and seven for MLLM-Based.",
+        "poster_quote": "HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG produced only 2 failures, fewer than LLM-Based (29) and MLLM-Based (7).",
+        "reason": "The claim is supported by the robustness and cost analysis in Section 5.4, which reports the number of failures for each framework, including HAM-RAG, LLM-Based, and MLLM-Based."
+      },
+      {
+        "id": 16,
+        "text": "HAM-RAG costs 3.578 cents per question under GPT-4o pricing.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "Macro-averaged across the four subsets under the GPT-4o pricing model, HAM-RAG has an estimated cost of 3.578 cents per question.",
+        "reason": "The claim is supported by the robustness and cost analysis in Section 5.4, which provides the estimated cost of HAM-RAG per question under the GPT-4o pricing model."
+      },
+      {
+        "id": 17,
+        "text": "HAM-RAG costs less than LLM-Based and MLLM-Based but more than Rule-Based.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.",
+        "reason": "The claim is supported by the robustness and cost analysis in Section 5.4, which compares the cost of HAM-RAG to other frameworks."
+      },
+      {
+        "id": 18,
+        "text": "Text units combine source wording with titles, heading paths, section context, and neighboring evidence.",
+        "poster_quote": "Text units combine source wording with titles, heading paths, section context, and neighboring evidence.",
+        "label": "supported",
+        "paper_evidence": "For a text unit, HAM-RAG serializes the original content together with its document title, heading path, section context, and neighboring evidence into a hierarchy-aware textual representation.",
+        "reason": "The claim is supported by the description in Section 3.2, which explains how text units are represented with source wording, titles, heading paths, section context, and neighboring evidence."
+      },
+      {
+        "id": 19,
+        "text": "Image units retain position, captions or alt text, nearby text, and context-aware descriptions.",
+        "poster_quote": "Image units retain position, captions or alt text, nearby text, and context-aware descriptions.",
+        "label": "supported",
+        "paper_evidence": "For an image unit, the framework retains its source position, heading path, caption or alt text, and nearby textual context. It additionally generates a context-aware visual description conditioned on both the image and its surrounding document evidence.",
+        "reason": "The claim is supported by the description in Section 3.2, which explains how image units retain position, captions or alt text, nearby text, and context-aware descriptions."
+      },
+      {
+        "id": 20,
+        "text": "Both text and image units enter a shared vector store with provenance metadata.",
+        "poster_quote": "Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.",
+        "label": "supported",
+        "paper_evidence": "Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata such as document identifier, source position, modality, and image reference.",
+        "reason": "The claim is supported by the description in Section 3.2, which explains that both text and image units are stored in a shared vector store with provenance metadata."
+      },
+      {
+        "id": 21,
+        "text": "Hierarchy shapes the indexed representation in the shared vector store.",
+        "poster_quote": "Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.",
+        "label": "supported",
+        "paper_evidence": "Consequently, hierarchy affects retrieval through the indexed representation rather than being appended only after retrieval.",
+        "reason": "The claim is supported by the description in Section 3.2, which explains how hierarchy shapes the indexed representation in the shared vector store."
+      },
+      {
+        "id": 22,
+        "text": "At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.",
+        "poster_quote": "At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.",
+        "label": "supported",
+        "paper_evidence": "As shown in Figure 2(b), the online stage receives a user query and retrieves the top-ranked textual and visual evidence under separate budgets 𝑘 𝑡 and 𝑘 𝑣 .",
+        "reason": "The claim is supported by the description in Section 3.3 and Figure 2(b), which explain how separate text and image budgets are used to produce ranked, structured evidence for grounded placement."
+      },
+      {
+        "id": 23,
+        "text": "HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.",
+        "poster_quote": "Preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG preserves source hierarchy and local text-image alignment, producing more faithful and locally grounded interleaved answers.",
+        "reason": "The claim is supported by the introduction and Section 3.3, which describe how HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation."
+      },
+      {
+        "id": 24,
+        "text": "HAM-RAG introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.",
+        "poster_quote": "Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.",
+        "label": "supported",
+        "paper_evidence": "We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+        "reason": "The claim is supported by the abstract and Section 4.1, which describe HAM-Bench as a benchmark covering walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata."
+      },
+      {
+        "id": 25,
+        "text": "HAM-RAG evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.",
+        "poster_quote": "Evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.",
+        "label": "supported",
+        "paper_evidence": "Based on HAM-Bench, we evaluate hierarchy-aware multimodal RAG from multiple perspectives, including retrieval sufficiency, image selection, image-context alignment, and overall answer quality.",
+        "reason": "The claim is supported by the abstract and Section 4, which describe the evaluation of retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones."
+      },
+      {
+        "id": 26,
+        "text": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "poster_quote": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "label": "supported",
+        "paper_evidence": "Experiments across datasets and backbones show consistent gains in image grounding, local text-image alignment, and holistic answer quality.",
+        "reason": "The claim is supported by the conclusion and Section 5.2, which report consistent improvements in retrieval, image selection, local alignment, and holistic answer quality across datasets and backbones."
+      },
+      {
+        "id": 27,
+        "text": "Document hierarchy is a grounding signal, not optional metadata.",
+        "poster_quote": "Document hierarchy is a grounding signal, not optional metadata.",
+        "label": "supported",
+        "paper_evidence": "These findings highlight the value of hierarchy-aware grounding for reliable multimodal assistants that generate answers faithful to the source organization, procedural structure, and local text-image evidence of structured documents.",
+        "reason": "The claim is supported by the abstract and introduction, which emphasize that document hierarchy is a grounding signal and not optional metadata."
+      },
+      {
+        "id": 28,
+        "text": "Preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs.",
+        "poster_quote": "Preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs.",
+        "label": "supported",
+        "paper_evidence": "These findings support reliable assistants for industrial SOPs, maintenance guides, and operational manuals, where answers must remain faithful to procedural structure and local text-image evidence.",
+        "reason": "The claim is supported by the conclusion, which states that preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs."
+      },
+      {
+        "id": 29,
+        "text": "HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.",
+        "poster_quote": "HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.",
+        "label": "supported",
+        "paper_evidence": "HAM-Bench contains four diverse types of structured documents. [...] Table 2 shows that the four subsets pose complementary structural challenges.",
+        "reason": "The claim is supported by Section 4.1 and Table 2, which describe how HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure."
+      },
+      {
+        "id": 30,
+        "text": "Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.",
+        "poster_quote": "Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.",
+        "label": "supported",
+        "paper_evidence": "We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based—because MRAMG-Bench shares our goal of retrieval-augmented interleaved text-image generation.",
+        "reason": "The claim is supported by Section 5.1.1, which describes the three baselines—LLM-Based, MLLM-Based, and Rule-Based—tested across multiple generator backbones."
+      },
+      {
+        "id": 31,
+        "text": "All baselines use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "poster_quote": "All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "label": "supported",
+        "paper_evidence": "All methods use the same retrieval and generation budget. [...] For downstream generation, each method is allowed to use up to 15 retrieved text units and 10 images.",
+        "reason": "The claim is supported by Section 5.1.2, which specifies that all baselines use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images."
+      },
+      {
+        "id": 32,
+        "text": "Generation uses temperature 0.2 and a 4,000-token maximum.",
+        "poster_quote": "Generation uses temperature 0.2 and a 4,000-token maximum.",
+        "label": "supported",
+        "paper_evidence": "Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.",
+        "reason": "The claim is supported by Section 5.1.2, which describes the generation settings, including temperature 0.2 and a 4,000-token maximum."
+      },
+      {
+        "id": 33,
+        "text": "Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.",
+        "poster_quote": "Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.",
+        "label": "supported",
+        "paper_evidence": "For retrieval evaluation, we separately assess textual evidence coverage and visual evidence coverage. [...] For generation evaluation, the main table focuses on the metrics that directly reflect interleaved multimodal answer fidelity: image grounding, local text-image alignment, and overall answer quality.",
+        "reason": "The claim is supported by Section 5.1.3, which describes the metrics used to assess text sufficiency, image coverage, selection, local alignment, and overall quality."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.\\\",\\n      \\\"poster_quote\\\": \\\"Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Topically relevant images may still come from the wrong section, step, or explanation.\\\",\\n      \\\"poster_quote\\\": \\\"Topically relevant images may still come from the wrong section, step, or explanation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Faithful answers must preserve textual scope, ground visuals in local context, and place each image beside supporting text.\\\",\\n      \\\"poster_quote\\\": \\\"Faithful answers must preserve textual scope, ground visuals in local context, and place each image beside supporting text.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.\\\",\\n      \\\"poster_quote\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.\\\",\\n      \\\"poster_quote\\\": \\\"Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Each unit records its heading path, context, source position, and local evidence relation.\\\",\\n      \\\"poster_quote\\\": \\\"Each unit records its heading path, context, source position, and local evidence relation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"The offline stage indexes these representations.\\\",\\n      \\\"poster_quote\\\": \\\"The offline stage indexes these representations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"The online stage organizes retrieved evidence for interleaved generation.\\\",\\n      \\\"poster_quote\\\": \\\"The online stage organizes retrieved evidence for interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.\\\",\\n      \\\"poster_quote\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Removing image-side hierarchy causes sharp drops in performance.\\\",\\n      \\\"poster_quote\\\": \\\"Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Weakening text hierarchy causes smaller, consistent declines in performance.\\\",\\n      \\\"poster_quote\\\": \\\"Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Weakening both image-side and text hierarchies yields the lowest average performance.\\\",\\n      \\\"poster_quote\\\": \\\"Weakening both yields the lowest average.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Among 57,123 runs, 38 failures give a 0.067% failure rate.\\\",\\n      \\\"poster_quote\\\": \\\"Among 57,123 runs, 38 failures give a 0.067% rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"HAM-RAG records two failures, versus 29 for LLM-Based and seven for MLLM-Based.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"HAM-RAG costs 3.578 cents per question under GPT-4o pricing.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"HAM-RAG costs less than LLM-Based and MLLM-Based but more than Rule-Based.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Text units combine source wording with titles, heading paths, section context, and neighboring evidence.\\\",\\n      \\\"poster_quote\\\": \\\"Text units combine source wording with titles, heading paths, section context, and neighboring evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Image units retain position, captions or alt text, nearby text, and context-aware descriptions.\\\",\\n      \\\"poster_quote\\\": \\\"Image units retain position, captions or alt text, nearby text, and context-aware descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Both text and image units enter a shared vector store with provenance metadata.\\\",\\n      \\\"poster_quote\\\": \\\"Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Hierarchy shapes the indexed representation in the shared vector store.\\\",\\n      \\\"poster_quote\\\": \\\"Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.\\\",\\n      \\\"poster_quote\\\": \\\"At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\",\\n      \\\"poster_quote\\\": \\\"Preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"HAM-RAG introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.\\\",\\n      \\\"poster_quote\\\": \\\"Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"HAM-RAG evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.\\\",\\n      \\\"poster_quote\\\": \\\"Evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\",\\n      \\\"poster_quote\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Document hierarchy is a grounding signal, not optional metadata.\\\",\\n      \\\"poster_quote\\\": \\\"Document hierarchy is a grounding signal, not optional metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"Preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs.\\\",\\n      \\\"poster_quote\\\": \\\"Preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.\\\",\\n      \\\"poster_quote\\\": \\\"Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"All baselines use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\",\\n      \\\"poster_quote\\\": \\\"All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Generation uses temperature 0.2 and a 4,000-token maximum.\\\",\\n      \\\"poster_quote\\\": \\\"Generation uses temperature 0.2 and a 4,000-token maximum.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.\\\",\\n      \\\"poster_quote\\\": \\\"Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.\\\",\\n      \\\"reason\\\": \\\"The claim is directly supported by the statement in the introduction section of the paper, which explicitly mentions that existing multimodal RAG methods flatten structured documents, erasing the document hierarchy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An image can be topically related to the query but still be wrong if it is taken from a different section, a different step, or a different local explanation.\\\",\\n      \\\"reason\\\": \\\"The claim is directly supported by the statement in the introduction section of the paper, which explicitly mentions that topically relevant images may come from the wrong section, step, or explanation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A structure-faithful multimodal RAG system should select images and place them where their surrounding text is supported by the original document.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the statement in the introduction section, which emphasizes the need for preserving textual scope, grounding visuals in local context, and placing images beside supporting text for faithful answers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the statement in the introduction section, which explicitly states that HAM-RAG better preserves source hierarchy and local text-image alignment compared to baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation, contextualizing textual and visual evidence and preserving source position and local text-image relations in the prompt.\\\",\\n      \\\"reason\\\": \\\"The claim is directly supported by the abstract and introduction sections, which describe how HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each document is parsed into a hierarchy tree 𝑇𝐷 = (𝑉𝐷 , 𝐸 𝐷 ), where internal nodes represent the document, sections, subsections, or procedural steps, leaf nodes represent retrievable text and image units, and edges encode parent–child relations.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.1, which explains how trees connect document, section, subsection, and step nodes to retrievable text and image leaves.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each retrievable leaf unit, HAM-RAG constructs a structured evidence object 𝑒 𝑖 = {𝑥𝑖 , 𝑚 𝑖 , 𝑝 𝑖 , 𝑎 𝑖 , 𝑙𝑖 , 𝑟 𝑖 }, where 𝑥𝑖 is the original text or image content, 𝑚 𝑖 is its modality, 𝑝 𝑖 is the path from the document root to the unit, 𝑎 𝑖 contains ancestor headings and section context, 𝑙𝑖 contains nearby text-image context, and 𝑟 𝑖 records the unit’s local relation to surrounding evidence.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.1, which details the structured evidence object and its components, including heading path, context, source position, and local evidence relation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata such as document identifier, source position, modality, and image reference.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.2, which explains that the offline stage indexes the structured representations of text and image evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The selected evidence is assembled into a structured prompt 𝑃ham = Assemble(𝑞, E ∗ ), where E ∗ contains the ranked text and image evidence.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.3, which explains how the online stage organizes retrieved evidence for interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Using GPT-4o on 540 Wukong questions, we separately ablate the hierarchy encoded in image and text representations. [...] The full model has the highest mean on all three metrics.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the ablation study in Section 5.3, which reports that the full system leads in Image F1, Image Context BERTScore, and average score on 540 Wukong questions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Replacing SI with LI sharply reduces both image metrics.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the ablation study in Section 5.3, which shows that removing image-side hierarchy causes sharp drops in performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SI+ST yields smaller declines, whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the ablation study in Section 5.3, which shows that weakening text hierarchy causes smaller, consistent declines in performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the ablation study in Section 5.3, which shows that weakening both image-side and text hierarchies yields the lowest average performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across 57,123 main-experiment generation runs, the four evaluated frameworks produced only 38 failures, corresponding to a failure rate of approximately 0.067%.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the robustness and cost analysis in Section 5.4, which reports 38 failures out of 57,123 runs, resulting in a 0.067% failure rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG produced only 2 failures, fewer than LLM-Based (29) and MLLM-Based (7).\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the robustness and cost analysis in Section 5.4, which reports the number of failures for each framework, including HAM-RAG, LLM-Based, and MLLM-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Macro-averaged across the four subsets under the GPT-4o pricing model, HAM-RAG has an estimated cost of 3.578 cents per question.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the robustness and cost analysis in Section 5.4, which provides the estimated cost of HAM-RAG per question under the GPT-4o pricing model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the robustness and cost analysis in Section 5.4, which compares the cost of HAM-RAG to other frameworks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a text unit, HAM-RAG serializes the original content together with its document title, heading path, section context, and neighboring evidence into a hierarchy-aware textual representation.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.2, which explains how text units are represented with source wording, titles, heading paths, section context, and neighboring evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For an image unit, the framework retains its source position, heading path, caption or alt text, and nearby textual context. It additionally generates a context-aware visual description conditioned on both the image and its surrounding document evidence.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.2, which explains how image units retain position, captions or alt text, nearby text, and context-aware descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata such as document identifier, source position, modality, and image reference.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.2, which explains that both text and image units are stored in a shared vector store with provenance metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Consequently, hierarchy affects retrieval through the indexed representation rather than being appended only after retrieval.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.2, which explains how hierarchy shapes the indexed representation in the shared vector store.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Figure 2(b), the online stage receives a user query and retrieves the top-ranked textual and visual evidence under separate budgets 𝑘 𝑡 and 𝑘 𝑣 .\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the description in Section 3.3 and Figure 2(b), which explain how separate text and image budgets are used to produce ranked, structured evidence for grounded placement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG preserves source hierarchy and local text-image alignment, producing more faithful and locally grounded interleaved answers.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the introduction and Section 3.3, which describe how HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the abstract and Section 4.1, which describe HAM-Bench as a benchmark covering walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Based on HAM-Bench, we evaluate hierarchy-aware multimodal RAG from multiple perspectives, including retrieval sufficiency, image selection, image-context alignment, and overall answer quality.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the abstract and Section 4, which describe the evaluation of retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Experiments across datasets and backbones show consistent gains in image grounding, local text-image alignment, and holistic answer quality.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the conclusion and Section 5.2, which report consistent improvements in retrieval, image selection, local alignment, and holistic answer quality across datasets and backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These findings highlight the value of hierarchy-aware grounding for reliable multimodal assistants that generate answers faithful to the source organization, procedural structure, and local text-image evidence of structured documents.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the abstract and introduction, which emphasize that document hierarchy is a grounding signal and not optional metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These findings support reliable assistants for industrial SOPs, maintenance guides, and operational manuals, where answers must remain faithful to procedural structure and local text-image evidence.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by the conclusion, which states that preserving source organization supports reliable assistants for manuals, SOPs, maintenance guides, recipes, scientific documents, and operational walkthroughs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-Bench contains four diverse types of structured documents. [...] Table 2 shows that the four subsets pose complementary structural challenges.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by Section 4.1 and Table 2, which describe how HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based—because MRAMG-Bench shares our goal of retrieval-augmented interleaved text-image generation.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by Section 5.1.1, which describes the three baselines—LLM-Based, MLLM-Based, and Rule-Based—tested across multiple generator backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All methods use the same retrieval and generation budget. [...] For downstream generation, each method is allowed to use up to 15 retrieved text units and 10 images.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by Section 5.1.2, which specifies that all baselines use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by Section 5.1.2, which describes the generation settings, including temperature 0.2 and a 4,000-token maximum.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For retrieval evaluation, we separately assess textual evidence coverage and visual evidence coverage. [...] For generation evaluation, the main table focuses on the metrics that directly reflect interleaved multimodal answer fidelity: image grounding, local text-image alignment, and overall answer quality.\\\",\\n      \\\"reason\\\": \\\"The claim is supported by Section 5.1.3, which describes the metrics used to assess text sufficiency, image coverage, selection, local alignment, and overall quality.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 7908,
+  "tokens_out": 819,
+  "tokens_cached": 1152,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Pixel diffusion learns representations and pixel generation together, slowing convergence and demanding larger budgets. PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.",
+        "reason": "The poster accurately describes the problem of slow convergence and lack of explicit representation prior in pixel-space diffusion models."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Each noisy image follows parallel pixel-denoising and grounding paths. A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens. Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.",
+        "reason": "The poster correctly describes the method, including representation grounding, frozen encoder, and spatial AdaLN modulation."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs.",
+        "reason": "The poster specifies the class-conditional ImageNet dataset at 256x256 and 512x512 resolutions, matching the reference."
+      },
+      "chk_setup": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not provide details about the training setup, optimizer, batch size, or inference protocol described in the paper."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs.",
+        "reason": "The poster correctly reports the primary results, including FIDs and evaluation settings."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.",
+        "reason": "The poster includes the secondary result of delayed grounding dropout improving FID at earlier epochs."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.",
+        "reason": "The poster compares PixelDiT2 against PixelDiT and other baselines, as described in the paper."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction. It still trails latent systems and adds per-step encoder cost. Future work targets cost, scaling, and text-to-image generation.",
+        "reason": "The poster summarizes the conclusion about improved convergence and image quality, while noting limitations and future directions."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "It still trails latent systems and adds per-step encoder cost.",
+        "reason": "The poster explicitly mentions the limitation of trailing latent baselines and the extra inference cost."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Pixel diffusion learns representations and pixel generation together, slowing convergence and demanding larger budgets. PixelDiT2 injects pretrained visual knowledge from each noisy image throughout denoising.\",\n      \"reason\": \"The poster accurately describes the problem of slow convergence and lack of explicit representation prior in pixel-space diffusion models.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Each noisy image follows parallel pixel-denoising and grounding paths. A frozen DINOv3 encoder supplies spatial features, and a timestep-conditioned projector converts them into noise-aware tokens. Per-patch spatial AdaLN modulates the diffusion transformer, preserving spatial structure while keeping diffusion entirely in RGB space.\",\n      \"reason\": \"The poster correctly describes the method, including representation grounding, frozen encoder, and spatial AdaLN modulation.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs.\",\n      \"reason\": \"The poster specifies the class-conditional ImageNet dataset at 256x256 and 512x512 resolutions, matching the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not provide details about the training setup, optimizer, batch size, or inference protocol described in the paper.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On ImageNet 256 × 256, H/16 reaches FID 1.46 and Inception Score 301.6 after 600 epochs. At 512 × 512, it reaches FID 1.48 and Inception Score 295.7 after 680 epochs.\",\n      \"reason\": \"The poster correctly reports the primary results, including FIDs and evaluation settings.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Starting dropout at epoch 160 reaches FID 1.66, 1.50, and 1.48 at epochs 200, 320, and 480.\",\n      \"reason\": \"The poster includes the secondary result of delayed grounding dropout improving FID at earlier epochs.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"PixelDiT2 surpasses PixelDiT’s 850-epoch FID by epoch 200 with a 4.25× lower budget.\",\n      \"reason\": \"The poster compares PixelDiT2 against PixelDiT and other baselines, as described in the paper.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"PixelDiT2 grounds RGB diffusion with frozen vision features, timestep-aware projection, and spatial AdaLN. It achieves FID 1.46 at 256 × 256 and FID 1.48 at 512 × 512, without latent reconstruction. It still trails latent systems and adds per-step encoder cost. Future work targets cost, scaling, and text-to-image generation.\",\n      \"reason\": \"The poster summarizes the conclusion about improved convergence and image quality, while noting limitations and future directions.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"It still trails latent systems and adds per-step encoder cost.\",\n      \"reason\": \"The poster explicitly mentions the limitation of trailing latent baselines and the extra inference cost.\"\n    }\n  }\n}\n```"
+}

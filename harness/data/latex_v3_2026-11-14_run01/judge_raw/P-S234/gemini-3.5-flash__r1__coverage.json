@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 5306,
+  "tokens_out": 3053,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Does a language model share an internal signal for incoherence?",
+        "reason": "Located in the Abstract, this question directly addresses the core research problem of whether language models process contradictory/paradoxical statements via a shared internal representation."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "The model labeled each as coherent, contradiction, paradox, or underdetermined while residual states at the final prompt token were recorded from the embedding and all 34 layers... Probes were L2 logistic regressions... Layer-12 states encoded with the Gemma Scope 2 JumpReLU SAE",
+        "reason": "Located in the Methods section, this accurately describes the exploratory activation study using linear probes and sparse autoencoders on the philosophical stimuli."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Each of 17 seed families holds a canonical statement, three surface transformations, and a nearby coherent control, giving 85 prompts",
+        "reason": "Located in the Methods section, this matches the exact composition of the 85-prompt dataset."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "residual states at the final prompt token were recorded from the embedding and all 34 layers... Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed",
+        "reason": "Located in the Methods section, this describes the extraction of residual-stream states at the final token and the training of regularized linear classifiers with group-held-out cross-validation."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Expected coherence peaked at layer 18 (balanced accuracy 0.79)",
+        "reason": "Located in the caption of Figure 2 and under Probing Results, this matches the primary quantitative finding."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.",
+        "reason": "Located in the caption of Figure 1, this matches draft (a) of the secondary result."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Controls: token count, word 1-2-gram and character 3-5-gram TF-IDF",
+        "reason": "Located in the Methods section, this lists the exact baselines used for comparison."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "no unitary concept of impossibility and no causal mechanism are established.",
+        "reason": "Located in the Abstract, this matches the paper's substantive take-home conclusion."
+      },
+      "chk_limitation": {
+        "label": "accurate",
+        "poster_evidence": "The study is intentionally small and establishes accessibility, not causal use. One 4B model, 17 seeds, English, one prompt template and one SAE layer. Coherence is confounded with stimulus role: every coherent item is a control.",
+        "reason": "Located in the Limitations & Next Steps section, this covers both draft (a) and draft (b) of the limitations."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Does a language model share an internal signal for incoherence?\",\n      \"reason\": \"Located in the Abstract, this question directly addresses the core research problem of whether language models process contradictory/paradoxical statements via a shared internal representation.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The model labeled each as coherent, contradiction, paradox, or underdetermined while residual states at the final prompt token were recorded from the embedding and all 34 layers... Probes were L2 logistic regressions... Layer-12 states encoded with the Gemma Scope 2 JumpReLU SAE\",\n      \"reason\": \"Located in the Methods section, this accurately describes the exploratory activation study using linear probes and sparse autoencoders on the philosophical stimuli.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Each of 17 seed families holds a canonical statement, three surface transformations, and a nearby coherent control, giving 85 prompts\",\n      \"reason\": \"Located in the Methods section, this matches the exact composition of the 85-prompt dataset.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"residual states at the final prompt token were recorded from the embedding and all 34 layers... Probes were L2 logistic regressions (C = 0.1, class-balanced, standardized features) on labels collapsed to coherent vs. noncoherent, with GroupKFold by seed\",\n      \"reason\": \"Located in the Methods section, this describes the extraction of residual-stream states at the final token and the training of regularized linear classifiers with group-held-out cross-validation.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Expected coherence peaked at layer 18 (balanced accuracy 0.79)\",\n      \"reason\": \"Located in the caption of Figure 2 and under Probing Results, this matches the primary quantitative finding.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.\",\n      \"reason\": \"Located in the caption of Figure 1, this matches draft (a) of the secondary result.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Controls: token count, word 1-2-gram and character 3-5-gram TF-IDF\",\n      \"reason\": \"Located in the Methods section, this lists the exact baselines used for comparison.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"no unitary concept of impossibility and no causal mechanism are established.\",\n      \"reason\": \"Located in the Abstract, this matches the paper's substantive take-home conclusion.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The study is intentionally small and establishes accessibility, not causal use. One 4B model, 17 seeds, English, one prompt template and one SAE layer. Coherence is confounded with stimulus role: every coherent item is a control.\",\n      \"reason\": \"Located in the Limitations & Next Steps section, this covers both draft (a) and draft (b) of the limitations.\"\n    }\n  }\n}\n```"
+}

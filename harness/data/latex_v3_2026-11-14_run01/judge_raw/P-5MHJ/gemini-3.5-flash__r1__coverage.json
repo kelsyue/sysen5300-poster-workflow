@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 5424,
+  "tokens_out": 2756,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Four public datasets are used to isolate skin tone and disease distribution effects (Fig. 1).",
+        "reason": "The poster states the problem of decomposing the generalization gap into skin tone and disease distribution effects in the Introduction and Methodology sections."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Fig. 1. System architecture: four frozen models encode four public datasets into patient-level embeddings, evaluated by three complementary analyses.\n\nDecomposition (linear probes) | Representation (label-free kNN) | Adaptation (few-shot probes)",
+        "reason": "Figure 1 and its caption correctly identify the evaluation of frozen models using linear probing, label-free kNN representation analysis, and few-shot adaptation."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "Table 1. Datasets and their experimental roles. All evaluation uses patient-level splits.\nDataset | Images | Domain | Role\nHAM10000 + ISIC 2019 | 35,346 | Western, neoplastic | Source / in-domain reference\nDDI | 656 | Tone-stratified | Isolate tone effect\nSCIN | 6,517 | Tone-diverse, non-neoplastic | Isolate distribution effect",
+        "reason": "Table 1 lists all four datasets (HAM10000, ISIC 2019, DDI, SCIN) along with their sizes, domains, and experimental roles."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Fig. 1. System architecture: four frozen models encode four public datasets into patient-level embeddings, evaluated by three complementary analyses.\n\nDecomposition (linear probes) | Representation (label-free kNN) | Adaptation (few-shot probes)",
+        "reason": "The poster describes the evaluation protocol of extracting frozen embeddings and evaluating them using linear probing, label-free kNN, and few-shot adaptation, matching reference draft (b)."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Table 2 shows distribution shift dominates the generalization gap with a large drop of 0.41 in balanced accuracy. The tone gap is smaller at 0.10-0.18 and inconsistent in direction\n\nModel | In-domain | SCIN (distribution) | DDI tone gap\nCancer baseline | 0.62 | 0.21 | 0.14 (0.03-0.28)",
+        "reason": "Table 2 and the accompanying text report the cancer baseline's performance drop from 0.62 to 0.21 (a drop of 0.41) and the smaller tone gap of 0.10-0.18."
+      },
+      "chk_secondary_result": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not report the quantitative results for the label-free representation-quality analysis (such as the +0.06 and +0.23 kNN neighbor-purity lift values)."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Model | In-domain | SCIN (distribution) | DDI tone gap\nCancer baseline | 0.62 | 0.21 | 0.14 (0.03-0.28)\nDermLIP | 0.52 | 0.36 | 0.14 (0.03-0.26)\nMONET | 0.52 | 0.34 | 0.10 (0.02-0.20)\nDINOv3 | 0.47 | 0.31 | 0.18 (0.05-0.31)",
+        "reason": "Table 2 lists the cancer baseline, DermLIP, MONET, and DINOv3, which matches reference draft (b)."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Disease-distribution shift dominates skin tone; cheap adaptation works when the representation encodes target conditions.",
+        "reason": "The Conclusion section accurately summarizes that disease-distribution shift is the dominant driver and that cheap adaptation works when representations encode target conditions."
+      },
+      "chk_limitation": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention that DDI and SCIN are US-sourced proxies or that the deployment-oriented conclusions are inferential."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Four public datasets are used to isolate skin tone and disease distribution effects (Fig. 1).\",\n      \"reason\": \"The poster states the problem of decomposing the generalization gap into skin tone and disease distribution effects in the Introduction and Methodology sections.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Fig. 1. System architecture: four frozen models encode four public datasets into patient-level embeddings, evaluated by three complementary analyses.\\n\\nDecomposition (linear probes) | Representation (label-free kNN) | Adaptation (few-shot probes)\",\n      \"reason\": \"Figure 1 and its caption correctly identify the evaluation of frozen models using linear probing, label-free kNN representation analysis, and few-shot adaptation.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Table 1. Datasets and their experimental roles. All evaluation uses patient-level splits.\\nDataset | Images | Domain | Role\\nHAM10000 + ISIC 2019 | 35,346 | Western, neoplastic | Source / in-domain reference\\nDDI | 656 | Tone-stratified | Isolate tone effect\\nSCIN | 6,517 | Tone-diverse, non-neoplastic | Isolate distribution effect\",\n      \"reason\": \"Table 1 lists all four datasets (HAM10000, ISIC 2019, DDI, SCIN) along with their sizes, domains, and experimental roles.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Fig. 1. System architecture: four frozen models encode four public datasets into patient-level embeddings, evaluated by three complementary analyses.\\n\\nDecomposition (linear probes) | Representation (label-free kNN) | Adaptation (few-shot probes)\",\n      \"reason\": \"The poster describes the evaluation protocol of extracting frozen embeddings and evaluating them using linear probing, label-free kNN, and few-shot adaptation, matching reference draft (b).\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Table 2 shows distribution shift dominates the generalization gap with a large drop of 0.41 in balanced accuracy. The tone gap is smaller at 0.10-0.18 and inconsistent in direction\\n\\nModel | In-domain | SCIN (distribution) | DDI tone gap\\nCancer baseline | 0.62 | 0.21 | 0.14 (0.03-0.28)\",\n      \"reason\": \"Table 2 and the accompanying text report the cancer baseline's performance drop from 0.62 to 0.21 (a drop of 0.41) and the smaller tone gap of 0.10-0.18.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not report the quantitative results for the label-free representation-quality analysis (such as the +0.06 and +0.23 kNN neighbor-purity lift values).\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Model | In-domain | SCIN (distribution) | DDI tone gap\\nCancer baseline | 0.62 | 0.21 | 0.14 (0.03-0.28)\\nDermLIP | 0.52 | 0.36 | 0.14 (0.03-0.26)\\nMONET | 0.52 | 0.34 | 0.10 (0.02-0.20)\\nDINOv3 | 0.47 | 0.31 | 0.18 (0.05-0.31)\",\n      \"reason\": \"Table 2 lists the cancer baseline, DermLIP, MONET, and DINOv3, which matches reference draft (b).\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Disease-distribution shift dominates skin tone; cheap adaptation works when the representation encodes target conditions.\",\n      \"reason\": \"The Conclusion section accurately summarizes that disease-distribution shift is the dominant driver and that cheap adaptation works when representations encode target conditions.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention that DDI and SCIN are US-sourced proxies or that the deployment-oriented conclusions are inferential.\"\n    }\n  }\n}\n```"
+}

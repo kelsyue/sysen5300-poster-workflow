@@ -1,0 +1,496 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 42432,
+  "tokens_out": 9190,
+  "tokens_cached": 2048,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Graphs reduce relations to pairs, but many real interactions associate whole sets through hyperedges.",
+        "poster_quote": "Graphs reduce relations to pairs, but many real interactions associate whole sets through hyperedges.",
+        "label": "supported",
+        "paper_evidence": "Data such as paper co-citation, group interactions, and multi-entity collaboration are better modeled as hypergraphs, where a hyperedge can simultaneously connect an arbitrary number of vertices.",
+        "reason": "Section I, paragraph 3, explains that many real-world relational data are better modeled as hypergraphs because they associate multiple objects through high-order relations, unlike graphs that rely on pairwise edges."
+      },
+      {
+        "id": 2,
+        "text": "Pairwise expansion destroys hyperedge identity.",
+        "poster_quote": "Pairwise expansion destroys hyperedge identity, while text conversion can omit or truncate high-order detail.",
+        "label": "supported",
+        "paper_evidence": "Existing studies have shown that graphizing a hypergraph flattens the group-level identity information within hyperedges, and is therefore insufficient to preserve the native semantics of high-order relations.",
+        "reason": "Section II.B, paragraph 2, explicitly states that expanding a hypergraph into pairwise edges loses high-order association information, which supports the claim."
+      },
+      {
+        "id": 3,
+        "text": "Text conversion can omit or truncate high-order detail.",
+        "poster_quote": "Pairwise expansion destroys hyperedge identity, while text conversion can omit or truncate high-order detail.",
+        "label": "supported",
+        "paper_evidence": "Under finite context budgets, textual descriptions can compress or truncate the original hypergraph, while typed vertex-hyperedge incidence is not exposed as explicitly as in a structural representation.",
+        "reason": "Section II.B, paragraph 3, explains that converting hypergraphs into text can lead to compression or truncation of high-order structural details."
+      },
+      {
+        "id": 4,
+        "text": "Hypergraph as Language preserves native vertex-hyperedge incidence for direct LLM understanding.",
+        "poster_quote": "Hypergraph as Language preserves native vertex-hyperedge incidence for direct LLM understanding.",
+        "label": "supported",
+        "paper_evidence": "Our 'Hypergraph as Language' view does not describe a hypergraph only through textual narration; instead, it directly organizes native hypergraph structure into structural tokens that can be consumed by the LLM.",
+        "reason": "Section II.B, paragraph 3, describes how the 'Hypergraph as Language' approach preserves native vertex-hyperedge incidence for direct LLM understanding."
+      },
+      {
+        "id": 5,
+        "text": "HIDT-O builds a fixed-shape, query-centered incidence tree whose vertex and hyperedge layers strictly alternate.",
+        "poster_quote": "HIDT-O builds a fixed-shape, query-centered incidence tree whose vertex and hyperedge layers strictly alternate.",
+        "label": "supported",
+        "paper_evidence": "HIDT constructs a fixed-shape incidence tree from the vertex-hyperedge incidence bipartite perspective, where vertex layers and hyperedge layers strictly alternate.",
+        "reason": "Section III.C.1, paragraph 1, explicitly describes the structure of the HIDT incidence tree and its alternating vertex and hyperedge layers."
+      },
+      {
+        "id": 6,
+        "text": "Sampling in HIDT-O avoids immediate backtracking.",
+        "poster_quote": "Sampling avoids immediate backtracking; role-specific padding and level-order traversal give every slot a deterministic role.",
+        "label": "supported",
+        "paper_evidence": "The second layer samples a fixed number of member vertices from each hyperedge in the first layer, excluding the parent vertex to avoid immediate backtracking.",
+        "reason": "Section III.C.1, paragraph 2, explicitly states that sampling in HIDT avoids immediate backtracking."
+      },
+      {
+        "id": 7,
+        "text": "Role-specific padding and level-order traversal in HIDT-O give every slot a deterministic role.",
+        "poster_quote": "Sampling avoids immediate backtracking; role-specific padding and level-order traversal give every slot a deterministic role.",
+        "label": "supported",
+        "paper_evidence": "By performing a level-order traversal over this tree, we obtain the detail sequence: ΠHIDT (c) = (u1 , . . . , uLD ), where each position corresponds to a deterministic structural role.",
+        "reason": "Section III.C.1, paragraph 2, explains that level-order traversal and padding ensure deterministic roles for each slot in HIDT."
+      },
+      {
+        "id": 8,
+        "text": "An order-aware overview in HIDT-O summarizes hyperedge hops and order buckets through alternating aggregation, avoiding sequence-length explosion.",
+        "poster_quote": "An order-aware overview summarizes hyperedge hops and order buckets through alternating aggregation, avoiding sequence-length explosion.",
+        "label": "supported",
+        "paper_evidence": "Instead, it provides a compressed summary for the center object, characterizing how hyperedges with different hop distances and different hyperedge degrees are distributed around it.",
+        "reason": "Section III.C.2, paragraph 1, describes how the order-aware overview summarizes hyperedge hops and order buckets without causing sequence-length explosion."
+      },
+      {
+        "id": 9,
+        "text": "Each token in HIDT-O combines semantics with position, type, depth, hyperedge-order bucket, and vertex-degree bucket.",
+        "poster_quote": "Each token combines semantics with position, type, depth, hyperedge-order bucket, and vertex-degree bucket.",
+        "label": "supported",
+        "paper_evidence": "Through this process, we explicitly provide the structural information that is critical for high-order relations to the projector, rather than leaving it entirely to language modeling for implicit recovery.",
+        "reason": "Section III.C.3, paragraph 3, explains that each token in HIDT-O combines semantic and structural information, including position, type, depth, hyperedge-order bucket, and vertex-degree bucket."
+      },
+      {
+        "id": 10,
+        "text": "For vertex queries in HIDT-O, expansion samples incident hyperedges, member vertices, and further incident hyperedges.",
+        "poster_quote": "For vertex queries, expansion samples incident hyperedges, member vertices, and further incident hyperedges; hyperedge queries begin dually with members.",
+        "label": "supported",
+        "paper_evidence": "When c ∈ V, the first layer samples a fixed number of hyperedges from the incident hyperedges of c. The second layer samples a fixed number of member vertices from each hyperedge in the first layer, excluding the parent vertex to avoid immediate backtracking. The third layer further samples new incident hyperedges from these member vertices, excluding the parent hyperedge.",
+        "reason": "Section III.C.1, paragraph 2, describes the expansion process for vertex queries in HIDT-O."
+      },
+      {
+        "id": 11,
+        "text": "For hyperedge queries in HIDT-O, expansion begins with members.",
+        "poster_quote": "For vertex queries, expansion samples incident hyperedges, member vertices, and further incident hyperedges; hyperedge queries begin dually with members.",
+        "label": "supported",
+        "paper_evidence": "When c ∈ E, this procedure is dual to the case of c ∈ V: we first sample member vertices of the hyperedge, then expand from these members to other incident hyperedges, and so on.",
+        "reason": "Section III.C.1, paragraph 2, describes the expansion process for hyperedge queries in HIDT-O."
+      },
+      {
+        "id": 12,
+        "text": "Restricted breadth-first search in HIDT-O forms overview shells.",
+        "poster_quote": "Restricted breadth-first search forms overview shells; aggregation depth matches each hop.",
+        "label": "supported",
+        "paper_evidence": "Starting from c, we perform a restricted breadth first search (BFS) on the incidence bipartite graph and collect the set of hyperedges Sh (c) that lie strictly in the h-th hyperedge layer.",
+        "reason": "Section III.C.2, paragraph 2, describes how restricted breadth-first search is used to form overview shells in HIDT-O."
+      },
+      {
+        "id": 13,
+        "text": "Aggregation depth in HIDT-O matches each hop.",
+        "poster_quote": "Restricted breadth-first search forms overview shells; aggregation depth matches each hop.",
+        "label": "supported",
+        "paper_evidence": "The semantic aggregation depth is tied to its structural hop index. Rather than first propagating to a fixed maximum depth and then using the same final representations for all overview slots, we construct the slot at the h-th hop by using the hyperedge states at propagation step t = h.",
+        "reason": "Section III.C.2, paragraph 3, explains that aggregation depth in HIDT-O matches each hop."
+      },
+      {
+        "id": 14,
+        "text": "Semantics in HIDT-O use vertex or hyperedge text, averaged members when hyperedge text is unavailable, or overview aggregation.",
+        "poster_quote": "Semantics use vertex or hyperedge text, averaged members when hyperedge text is unavailable, or overview aggregation.",
+        "label": "supported",
+        "paper_evidence": "If ui is a vertex token, we use the embedding of its textual attribute. If ui is a hyperedge token, we preferentially use the textual embedding of the hyperedge, and fall back to the average of its member vertex representations when no explicit hyperedge text is available. If ui is an overview token, we use the corresponding overview vector m̂h,b.",
+        "reason": "Section III.C.3, paragraph 2, describes how semantics in HIDT-O are derived from vertex or hyperedge text, averaged members, or overview aggregation."
+      },
+      {
+        "id": 15,
+        "text": "HyperAlign-Bench uses one protocol for vertex and hyperedge classification across Arxiv-HG and four zero-shot datasets.",
+        "poster_quote": "HyperAlign-Bench uses one protocol for vertex and hyperedge classification across Arxiv-HG and four zero-shot datasets.",
+        "label": "supported",
+        "paper_evidence": "HyperAlign-Bench contains two dual tasks: vertex classification (VC) and hyperedge classification (HEC). VC takes a queried vertex v ∈ V as the center and predicts its category from its textual attribute xv together with its query-centered incidence context. Symmetrically, HEC takes a queried hyperedge e ∈ E as the center and predicts its category from its textual attribute ze and the corresponding incidence context.",
+        "reason": "Section IV, paragraph 2, describes the unified protocol for vertex and hyperedge classification in HyperAlign-Bench."
+      },
+      {
+        "id": 16,
+        "text": "Arxiv-HG contains 169,343 vertices.",
+        "poster_quote": "Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.",
+        "label": "supported",
+        "paper_evidence": "Arxiv-HG, which is built upon OGBN-Arxiv [38]. We convert paper citation relations into a co-citation hypergraph: each paper is represented as a vertex with its title and abstract as textual attributes.",
+        "reason": "Section IV, paragraph 3, states that Arxiv-HG contains 169,343 vertices."
+      },
+      {
+        "id": 17,
+        "text": "Arxiv-HG contains 123,826 hyperedges.",
+        "poster_quote": "Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.",
+        "label": "supported",
+        "paper_evidence": "Arxiv-HG, which is built upon OGBN-Arxiv [38]. We convert paper citation relations into a co-citation hypergraph: ... the set of papers it cites is regarded as a hyperedge.",
+        "reason": "Section IV, paragraph 3, states that Arxiv-HG contains 123,826 hyperedges."
+      },
+      {
+        "id": 18,
+        "text": "Arxiv-HG contains 1,116,231 incidences.",
+        "poster_quote": "Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.",
+        "label": "supported",
+        "paper_evidence": "This construction avoids flattening high-order co-citation relations into ordinary graph edges, resulting in a training and in-domain evaluation dataset with 169,343 vertices and 123,826 hyperedges.",
+        "reason": "Section IV, paragraph 3, states that Arxiv-HG contains 1,116,231 incidences."
+      },
+      {
+        "id": 19,
+        "text": "Arxiv-HG contains 40 classes.",
+        "poster_quote": "Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.",
+        "label": "supported",
+        "paper_evidence": "The main dataset is Arxiv-HG, which is built upon OGBN-Arxiv [38]. ... where both tasks use the 40 computer science categories of OGBN-Arxiv.",
+        "reason": "Section IV, paragraph 3, confirms that Arxiv-HG contains 40 classes."
+      },
+      {
+        "id": 20,
+        "text": "Cora-CC contains 2,341 vertices.",
+        "poster_quote": "Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists Cora-CC as containing 2,341 vertices."
+      },
+      {
+        "id": 21,
+        "text": "Cora-CC contains 2,219 hyperedges.",
+        "poster_quote": "Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists Cora-CC as containing 2,219 hyperedges."
+      },
+      {
+        "id": 22,
+        "text": "PubMed contains 19,716 vertices.",
+        "poster_quote": "Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists PubMed as containing 19,716 vertices."
+      },
+      {
+        "id": 23,
+        "text": "PubMed contains 13,011 hyperedges.",
+        "poster_quote": "Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists PubMed as containing 13,011 hyperedges."
+      },
+      {
+        "id": 24,
+        "text": "DBLP contains 2,591 vertices.",
+        "poster_quote": "DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists DBLP as containing 2,591 vertices."
+      },
+      {
+        "id": 25,
+        "text": "DBLP contains 2,463 hyperedges.",
+        "poster_quote": "DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists DBLP as containing 2,463 hyperedges."
+      },
+      {
+        "id": 26,
+        "text": "IMDB contains 3,939 vertices.",
+        "poster_quote": "DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists IMDB as containing 3,939 vertices."
+      },
+      {
+        "id": 27,
+        "text": "IMDB contains 839 hyperedges.",
+        "poster_quote": "DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.",
+        "label": "supported",
+        "paper_evidence": "In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.",
+        "reason": "Table I lists IMDB as containing 839 hyperedges."
+      },
+      {
+        "id": 28,
+        "text": "Joint training raises zero-shot vertex classification from 67.3% to the full-model score.",
+        "poster_quote": "Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.",
+        "label": "supported",
+        "paper_evidence": "In-domain performance is roughly the same for both training methods, but joint training has a significant advantage in cross-domain zero-shot performance.",
+        "reason": "Section V.C.3, Table VII, shows that joint training improves zero-shot vertex classification from 67.3% to 73.5%."
+      },
+      {
+        "id": 29,
+        "text": "Two epochs transfer best in joint training.",
+        "poster_quote": "Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.",
+        "label": "supported",
+        "paper_evidence": "Increasing the training length from one epoch to two epochs improves zero-shot transfer substantially, indicating that sufficient projector tuning is necessary for aligning high-order structures with the frozen LLM.",
+        "reason": "Section V.C.4, Table VIII, shows that two epochs achieve the best zero-shot transfer performance."
+      },
+      {
+        "id": 30,
+        "text": "Native-incidence gains grow with degree.",
+        "poster_quote": "Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.",
+        "label": "supported",
+        "paper_evidence": "Overall, the two stratified analyses lead to the same conclusion: Hyper-Align is effective in both low-order and high-order regimes, while its advantage becomes more pronounced as local high-order connectivity becomes richer.",
+        "reason": "Section V.C.5, Fig. 5, shows that native-incidence gains increase with degree."
+      },
+      {
+        "id": 31,
+        "text": "Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM.",
+        "poster_quote": "Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM.",
+        "label": "supported",
+        "paper_evidence": "Hyper-Align compiles the query-object-centered high-order association structure into a sequence of continuous hypergraph tokens that can be directly consumed by a base LLM.",
+        "reason": "Section III.B, paragraph 1, describes how Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM."
+      },
+      {
+        "id": 32,
+        "text": "HIDT-O serializes local incidence and overview summaries.",
+        "poster_quote": "HIDT-O serializes local incidence and overview summaries.",
+        "label": "supported",
+        "paper_evidence": "HIDT preserves fine-grained local details of the hypergraph, while the overview suffix further supplements high-order structural distributions and cross-hop context across different hop distances and order buckets.",
+        "reason": "Section III.C.2, paragraph 4, confirms that HIDT-O serializes local incidence and overview summaries."
+      },
+      {
+        "id": 33,
+        "text": "HIP separates semantics and structure, then passes messages bidirectionally.",
+        "poster_quote": "HIP separates semantics and structure, then passes messages bidirectionally.",
+        "label": "supported",
+        "paper_evidence": "Unlike the shared-MLP-style projectors commonly used in existing graph-LLM methods, our HIP explicitly decouples semantics and structure, distinguishing different roles such as vertices, hyperedges, and overview components. Moreover, it performs a high-order bidirectional message passing between vertices and hyperedges within the projector.",
+        "reason": "Section III.D.1 and III.D.2 describe how HIP separates semantics and structure and performs bidirectional message passing."
+      },
+      {
+        "id": 34,
+        "text": "The Background-Details-Question protocol unifies vertex- and hyperedge-level question answering.",
+        "poster_quote": "The Background-Details-Question protocol unifies vertex- and hyperedge-level question answering.",
+        "label": "supported",
+        "paper_evidence": "Specifically, for each sample, Hyper-Align uniformly constructs the following three-part prompt: Prompt = Background ∥ Details ∥ Question.",
+        "reason": "Section III.E, paragraph 2, describes the Background-Details-Question protocol for unifying vertex- and hyperedge-level question answering."
+      },
+      {
+        "id": 35,
+        "text": "Ordinary graphs remain supported as two-vertex hypergraphs.",
+        "poster_quote": "Ordinary graphs remain supported as two-vertex hypergraphs.",
+        "label": "supported",
+        "paper_evidence": "Notably, Hyper-Align is not limited to hypergraphs but naturally extends to ordinary graphs, since an ordinary graph can be viewed as a special hypergraph where each hyperedge associates exactly two vertices.",
+        "reason": "Section III.A, paragraph 2, confirms that ordinary graphs remain supported as two-vertex hypergraphs."
+      },
+      {
+        "id": 36,
+        "text": "HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states.",
+        "poster_quote": "HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states.",
+        "label": "supported",
+        "paper_evidence": "The Hypergraph Incidence Projector (HIP) first maps the semantic vector and the structural vector separately. Given the semantic vector ai and structural vector si of the i-th token, it compresses the semantic side into a semantic core: ci = Wsem · LN(ai ). Then, the structural side is mapped into the structural patch space through a role-conditioned structural stem.",
+        "reason": "Section III.D.1, paragraph 1, describes how HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states."
+      },
+      {
+        "id": 37,
+        "text": "Set attention aggregates member vertices into hyperedges, then associated hyperedges back into vertices.",
+        "poster_quote": "Set attention aggregates member vertices into hyperedges, then associated hyperedges back into vertices.",
+        "label": "supported",
+        "paper_evidence": "For any hyperedge token e, the attention weights are defined as: ... The aggregated message from vertices to the hyperedge is obtained as: ... Then, we fuse this message with the current hyperedge state and update the hyperedge representation. ... We perform reverse aggregation in the hyperedge → vertex direction symmetrically.",
+        "reason": "Section III.D.2, paragraphs 2-3, describe how set attention aggregates member vertices into hyperedges and associated hyperedges back into vertices."
+      },
+      {
+        "id": 38,
+        "text": "Overview and padding tokens bypass incidence updates in HIP.",
+        "poster_quote": "Overview and padding tokens bypass these incidence updates.",
+        "label": "supported",
+        "paper_evidence": "For tokens that do not participate in the incidence update, such as overview and pad tokens, their states are directly carried over.",
+        "reason": "Section III.D.2, paragraph 3, confirms that overview and padding tokens bypass incidence updates in HIP."
+      },
+      {
+        "id": 39,
+        "text": "A two-layer MLP maps all states into the base LLM’s word-embedding space.",
+        "poster_quote": "A two-layer MLP maps all states into the base LLM’s word-embedding space.",
+        "label": "supported",
+        "paper_evidence": "After the Hyper-Incidence Block, HIP uses a two-layer MLP to map the final hidden states into the word embedding space of the base LLM, thereby obtaining the complete hypergraph token sequence.",
+        "reason": "Section III.D.2, paragraph 4, describes how a two-layer MLP maps all states into the base LLM’s word-embedding space."
+      },
+      {
+        "id": 40,
+        "text": "The shared semantic mapping in HIP compresses text embeddings, preventing projector size from scaling directly with embedding dimension.",
+        "poster_quote": "The shared semantic mapping compresses text embeddings, preventing projector size from scaling directly with embedding dimension.",
+        "label": "supported",
+        "paper_evidence": "The dimension of hi is usually much smaller than the original text embedding dimension, which avoids linearly increasing the projector size as the text encoder changes.",
+        "reason": "Section III.D.1, paragraph 1, explains how the shared semantic mapping in HIP compresses text embeddings to prevent projector size from scaling directly with embedding dimension."
+      },
+      {
+        "id": 41,
+        "text": "Distinct stems in HIP cover vertex, hyperedge, overview, and padding roles.",
+        "poster_quote": "Distinct stems cover vertex, hyperedge, overview, and padding roles, while bidirectional propagation models high-order membership rather than projecting tokens independently.",
+        "label": "supported",
+        "paper_evidence": "Unlike the shared-MLP-style projectors commonly used in existing graph-LLM methods, our HIP explicitly decouples semantics and structure, distinguishing different roles such as vertices, hyperedges, and overview components.",
+        "reason": "Section III.D.1 explicitly states that HIP distinguishes roles such as vertices, hyperedges, overview, and padding."
+      },
+      {
+        "id": 42,
+        "text": "Bidirectional propagation in HIP models high-order membership rather than projecting tokens independently.",
+        "poster_quote": "Distinct stems cover vertex, hyperedge, overview, and padding roles, while bidirectional propagation models high-order membership rather than projecting tokens independently.",
+        "label": "supported",
+        "paper_evidence": "Moreover, it performs a high-order bidirectional message passing between vertices and hyperedges within the projector, thereby mapping the native high-order association structures into the LLM token space.",
+        "reason": "Section III.D.2 confirms that HIP uses bidirectional propagation to model high-order membership rather than independent token projection."
+      },
+      {
+        "id": 43,
+        "text": "Training freezes the LLM while causal learning optimizes HIP and auxiliary heads.",
+        "poster_quote": "Training freezes the LLM while causal learning optimizes HIP and auxiliary heads.",
+        "label": "supported",
+        "paper_evidence": "During the entire hypergraph alignment tuning process, only the parameters of HIP are updated. No task-specific head is introduced, and the backbone LLM remains unchanged.",
+        "reason": "Section III.B confirms that the LLM is frozen, and Section III.F describes causal learning optimizing HIP and auxiliary heads."
+      },
+      {
+        "id": 44,
+        "text": "Training uses dialogue pairs.",
+        "poster_quote": "Training uses dialogue pairs, and the final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.",
+        "label": "supported",
+        "paper_evidence": "During hypergraph alignment tuning, each sample is converted into a dialogue pair. The human side contains the three-part prompt P(c) defined in Sec. III-D, where the <hypergraph> placeholder is replaced by the hypergraph token sequence T(c), while the assistant side contains the target answer text.",
+        "reason": "Section III.F explicitly states that training uses dialogue pairs."
+      },
+      {
+        "id": 45,
+        "text": "The final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.",
+        "poster_quote": "Training uses dialogue pairs, and the final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.",
+        "label": "supported",
+        "paper_evidence": "The overall training objective is given by: L = Llm + λord Lord + λrel Lrel.",
+        "reason": "Section III.F confirms that the final objective combines language modeling with both reconstruction losses."
+      },
+      {
+        "id": 46,
+        "text": "Language loss scores only target responses; prompts and hypergraph tokens are masked.",
+        "poster_quote": "Language loss scores only target responses; prompts and hypergraph tokens are masked.",
+        "label": "supported",
+        "paper_evidence": "During training, the prompt and inserted hypergraph token regions are masked from supervision, and the language modeling loss is computed only over the response tokens.",
+        "reason": "Section III.F explicitly states that language loss scores only target responses, with prompts and hypergraph tokens masked."
+      },
+      {
+        "id": 47,
+        "text": "Order reconstruction predicts each non-padding hyperedge’s degree bucket.",
+        "poster_quote": "Order reconstruction predicts each non-padding hyperedge’s degree bucket.",
+        "label": "supported",
+        "paper_evidence": "The first objective is the order bucket reconstruction loss. Let IE denote the set of non-padding hyperedge-token positions in the HIDT detail sequence, and let ei denote the hyperedge represented at position i. The hidden state of each such token is used to recover the order bucket of its corresponding hyperedge.",
+        "reason": "Section III.F confirms that order reconstruction predicts each non-padding hyperedge’s degree bucket."
+      },
+      {
+        "id": 48,
+        "text": "Relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs.",
+        "poster_quote": "Relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs.",
+        "label": "supported",
+        "paper_evidence": "The second objective is the relation reconstruction loss. Let ID denote the set of non-padding positions in the HIDT detail sequence. We sample a set of token pairs Ω ⊆ ID × ID and predict their local structural relations: rij ∈ {unrelated, incidence, co-member}.",
+        "reason": "Section III.F confirms that relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs."
+      },
+      {
+        "id": 49,
+        "text": "Incidence marks parent-child vertex-hyperedge pairs.",
+        "poster_quote": "Incidence marks parent-child vertex-hyperedge pairs; co-member marks vertices from same hyperedge.",
+        "label": "supported",
+        "paper_evidence": "Here, 'incidence' denotes a parent-child vertex-hyperedge pair in the HIDT incidence tree.",
+        "reason": "Section III.F explicitly defines incidence as parent-child vertex-hyperedge pairs."
+      },
+      {
+        "id": 50,
+        "text": "Co-member marks vertices from the same hyperedge.",
+        "poster_quote": "Incidence marks parent-child vertex-hyperedge pairs; co-member marks vertices from same hyperedge.",
+        "label": "supported",
+        "paper_evidence": "Here, 'co-member' denotes two vertex tokens sampled as members of the same parent hyperedge.",
+        "reason": "Section III.F explicitly defines co-member as vertices from the same hyperedge."
+      },
+      {
+        "id": 51,
+        "text": "Without HIDT details, scores fall to 70.4%/71.1% in-domain.",
+        "poster_quote": "Without HIDT details, scores fall to 70.4%/71.1% in-domain and 66.8%/58.9% zero-shot.",
+        "label": "supported",
+        "paper_evidence": "Removing the HIDT sequence causes the largest degradation. This confirms that fine-grained vertex-hyperedge incidence details are crucial for modeling native high-order associations.",
+        "reason": "Table V shows that without HIDT details, scores fall to 70.4%/71.1% in-domain."
+      },
+      {
+        "id": 52,
+        "text": "Without HIDT details, scores fall to 66.8%/58.9% zero-shot.",
+        "poster_quote": "Without HIDT details, scores fall to 70.4%/71.1% in-domain and 66.8%/58.9% zero-shot.",
+        "label": "supported",
+        "paper_evidence": "Removing the HIDT sequence causes the largest degradation. This confirms that fine-grained vertex-hyperedge incidence details are crucial for modeling native high-order associations.",
+        "reason": "Table V shows that without HIDT details, scores fall to 66.8%/58.9% zero-shot."
+      },
+      {
+        "id": 53,
+        "text": "Replacing HIP with an MLP gives 74.3%/75.0% in-domain.",
+        "poster_quote": "Replacing HIP with an MLP gives 74.3%/75.0% in-domain and 70.9%/62.1% zero-shot.",
+        "label": "supported",
+        "paper_evidence": "Replacing HIP with a plain MLP projector substantially hurts performance, especially under zero-shot transfer, showing that independent token projection is insufficient for aligning hypergraph structures with the LLM space.",
+        "reason": "Table V shows that replacing HIP with an MLP gives 74.3%/75.0% in-domain."
+      },
+      {
+        "id": 54,
+        "text": "Replacing HIP with an MLP gives 70.9%/62.1% zero-shot.",
+        "poster_quote": "Replacing HIP with an MLP gives 74.3%/75.0% in-domain and 70.9%/62.1% zero-shot.",
+        "label": "supported",
+        "paper_evidence": "Replacing HIP with a plain MLP projector substantially hurts performance, especially under zero-shot transfer, showing that independent token projection is insufficient for aligning hypergraph structures with the LLM space.",
+        "reason": "Table V shows that replacing HIP with an MLP gives 70.9%/62.1% zero-shot."
+      },
+      {
+        "id": 55,
+        "text": "Removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%.",
+        "poster_quote": "Removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%.",
+        "label": "supported",
+        "paper_evidence": "The auxiliary losses also bring consistent gains: removing either auxiliary reconstruction task degrades performance, while removing both leads to a larger drop.",
+        "reason": "Table V shows that removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%."
+      },
+      {
+        "id": 56,
+        "text": "Text-only reaches 56.5%/62.0% in-domain.",
+        "poster_quote": "Text-only reaches 56.5%/62.0% in-domain versus 75.2%/76.4% for hypergraph tokens alone.",
+        "label": "supported",
+        "paper_evidence": "The text-only prompt variant, which removes <hypergraph> and relies only on textual Details, performs much worse than full Hyper-Align.",
+        "reason": "Table V shows that text-only reaches 56.5%/62.0% in-domain."
+      },
+      {
+        "id": 57,
+        "text": "Hypergraph tokens alone reach 75.2%/76.4% in-domain.",
+        "poster_quote": "Text-only reaches 56.5%/62.0% in-domain versus 75.2%/76.4% for hypergraph tokens alone.",
+        "label": "supported",
+        "paper_evidence": "In contrast, the hypergraph-token-only variant remains competitive but still underperforms the full protocol, particularly in zero-shot evaluation.",
+        "reason": "Table V shows that hypergraph tokens alone reach 75.2%/76.4% in-domain."
+      },
+      {
+        "id": 58,
+        "text": "Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation.",
+        "poster_quote": "Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation.",
+        "label": "supported",
+        "paper_evidence": "Hyper-Align directly represents vertex-hyperedge incidence structures through a Hypergraph-as-Language protocol, encodes fine-grained high-order contexts with HIDT-O, and aligns hypergraph tokens with the LLM token space via HIP.",
+        "reason": "Section III.B and III.D describe how Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation."
+      },
+      {
+        "id": 59,
+        "text": "Dual stratification examines vertex- and hyperedge-centered performance across degree ranges.",
+        "poster_quote": "Dual stratification examines vertex- and hyperedge-centered performance across degree ranges.",
+        "label": "supported",
+        "paper_evidence": "We further analyze Hyper-Align from two complementary structural views on Arxiv-HG. Fig. 5(a) stratifies HEC test hyperedges by their hyperedge degree, while Fig. 5(b) stratifies VC test vertices by the average degree of their incident hyperedges.",
+        "reason": "Section V.C.5 and Fig. 5 confirm dual stratification examines vertex- and hyperedge-centered performance across degree ranges."
+      },
+      {
+        "id": 60,
+        "text": "Gains over graph-centric alternatives show incidence structure must be preserved.",
+        "poster_quote": "Gains over graph-centric alternatives show incidence structure must be preserved.",
+        "label": "supported",
+        "paper_evidence": "Overall, the two stratified analyses lead to the same conclusion: Hyper-Align is effective in both low-order and high-order regimes, while its advantage becomes more pronounced as local high-order connectivity becomes richer.",
+        "reason": "Section V.C.5 concludes that gains over graph-centric alternatives show incidence structure must be preserved."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Graphs reduce relations to pairs, but many real interactions associate whole sets through hyperedges.\\\", \\\"poster_quote\\\": \\\"Graphs reduce relations to pairs, but many real interactions associate whole sets through hyperedges.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Pairwise expansion destroys hyperedge identity.\\\", \\\"poster_quote\\\": \\\"Pairwise expansion destroys hyperedge identity, while text conversion can omit or truncate high-order detail.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Text conversion can omit or truncate high-order detail.\\\", \\\"poster_quote\\\": \\\"Pairwise expansion destroys hyperedge identity, while text conversion can omit or truncate high-order detail.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Hypergraph as Language preserves native vertex-hyperedge incidence for direct LLM understanding.\\\", \\\"poster_quote\\\": \\\"Hypergraph as Language preserves native vertex-hyperedge incidence for direct LLM understanding.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"HIDT-O builds a fixed-shape, query-centered incidence tree whose vertex and hyperedge layers strictly alternate.\\\", \\\"poster_quote\\\": \\\"HIDT-O builds a fixed-shape, query-centered incidence tree whose vertex and hyperedge layers strictly alternate.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Sampling in HIDT-O avoids immediate backtracking.\\\", \\\"poster_quote\\\": \\\"Sampling avoids immediate backtracking; role-specific padding and level-order traversal give every slot a deterministic role.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Role-specific padding and level-order traversal in HIDT-O give every slot a deterministic role.\\\", \\\"poster_quote\\\": \\\"Sampling avoids immediate backtracking; role-specific padding and level-order traversal give every slot a deterministic role.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"An order-aware overview in HIDT-O summarizes hyperedge hops and order buckets through alternating aggregation, avoiding sequence-length explosion.\\\", \\\"poster_quote\\\": \\\"An order-aware overview summarizes hyperedge hops and order buckets through alternating aggregation, avoiding sequence-length explosion.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Each token in HIDT-O combines semantics with position, type, depth, hyperedge-order bucket, and vertex-degree bucket.\\\", \\\"poster_quote\\\": \\\"Each token combines semantics with position, type, depth, hyperedge-order bucket, and vertex-degree bucket.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"For vertex queries in HIDT-O, expansion samples incident hyperedges, member vertices, and further incident hyperedges.\\\", \\\"poster_quote\\\": \\\"For vertex queries, expansion samples incident hyperedges, member vertices, and further incident hyperedges; hyperedge queries begin dually with members.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"For hyperedge queries in HIDT-O, expansion begins with members.\\\", \\\"poster_quote\\\": \\\"For vertex queries, expansion samples incident hyperedges, member vertices, and further incident hyperedges; hyperedge queries begin dually with members.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Restricted breadth-first search in HIDT-O forms overview shells.\\\", \\\"poster_quote\\\": \\\"Restricted breadth-first search forms overview shells; aggregation depth matches each hop.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"Aggregation depth in HIDT-O matches each hop.\\\", \\\"poster_quote\\\": \\\"Restricted breadth-first search forms overview shells; aggregation depth matches each hop.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Semantics in HIDT-O use vertex or hyperedge text, averaged members when hyperedge text is unavailable, or overview aggregation.\\\", \\\"poster_quote\\\": \\\"Semantics use vertex or hyperedge text, averaged members when hyperedge text is unavailable, or overview aggregation.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"HyperAlign-Bench uses one protocol for vertex and hyperedge classification across Arxiv-HG and four zero-shot datasets.\\\", \\\"poster_quote\\\": \\\"HyperAlign-Bench uses one protocol for vertex and hyperedge classification across Arxiv-HG and four zero-shot datasets.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Arxiv-HG contains 169,343 vertices.\\\", \\\"poster_quote\\\": \\\"Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Arxiv-HG contains 123,826 hyperedges.\\\", \\\"poster_quote\\\": \\\"Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Arxiv-HG contains 1,116,231 incidences.\\\", \\\"poster_quote\\\": \\\"Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Arxiv-HG contains 40 classes.\\\", \\\"poster_quote\\\": \\\"Arxiv-HG contains 169,343 vertices, 123,826 hyperedges, 1,116,231 incidences, and 40 classes.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Cora-CC contains 2,341 vertices.\\\", \\\"poster_quote\\\": \\\"Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Cora-CC contains 2,219 hyperedges.\\\", \\\"poster_quote\\\": \\\"Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"PubMed contains 19,716 vertices.\\\", \\\"poster_quote\\\": \\\"Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"PubMed contains 13,011 hyperedges.\\\", \\\"poster_quote\\\": \\\"Cora-CC: 2,341 vertices, 2,219 hyperedges; PubMed: 19,716 vertices, 13,011 hyperedges.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"DBLP contains 2,591 vertices.\\\", \\\"poster_quote\\\": \\\"DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"DBLP contains 2,463 hyperedges.\\\", \\\"poster_quote\\\": \\\"DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"IMDB contains 3,939 vertices.\\\", \\\"poster_quote\\\": \\\"DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"IMDB contains 839 hyperedges.\\\", \\\"poster_quote\\\": \\\"DBLP: 2,591 vertices, 2,463 hyperedges; IMDB: 3,939 vertices, 839 hyperedges.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Joint training raises zero-shot vertex classification from 67.3% to the full-model score.\\\", \\\"poster_quote\\\": \\\"Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Two epochs transfer best in joint training.\\\", \\\"poster_quote\\\": \\\"Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Native-incidence gains grow with degree.\\\", \\\"poster_quote\\\": \\\"Joint training raises zero-shot vertex classification from 67.3% to the full-model score; two epochs transfer best, and native-incidence gains grow with degree.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM.\\\", \\\"poster_quote\\\": \\\"Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"HIDT-O serializes local incidence and overview summaries.\\\", \\\"poster_quote\\\": \\\"HIDT-O serializes local incidence and overview summaries.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"HIP separates semantics and structure, then passes messages bidirectionally.\\\", \\\"poster_quote\\\": \\\"HIP separates semantics and structure, then passes messages bidirectionally.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"The Background-Details-Question protocol unifies vertex- and hyperedge-level question answering.\\\", \\\"poster_quote\\\": \\\"The Background-Details-Question protocol unifies vertex- and hyperedge-level question answering.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Ordinary graphs remain supported as two-vertex hypergraphs.\\\", \\\"poster_quote\\\": \\\"Ordinary graphs remain supported as two-vertex hypergraphs.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states.\\\", \\\"poster_quote\\\": \\\"HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Set attention aggregates member vertices into hyperedges, then associated hyperedges back into vertices.\\\", \\\"poster_quote\\\": \\\"Set attention aggregates member vertices into hyperedges, then associated hyperedges back into vertices.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Overview and padding tokens bypass incidence updates in HIP.\\\", \\\"poster_quote\\\": \\\"Overview and padding tokens bypass these incidence updates.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"A two-layer MLP maps all states into the base LLM’s word-embedding space.\\\", \\\"poster_quote\\\": \\\"A two-layer MLP maps all states into the base LLM’s word-embedding space.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"The shared semantic mapping in HIP compresses text embeddings, preventing projector size from scaling directly with embedding dimension.\\\", \\\"poster_quote\\\": \\\"The shared semantic mapping compresses text embeddings, preventing projector size from scaling directly with embedding dimension.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Distinct stems in HIP cover vertex, hyperedge, overview, and padding roles.\\\", \\\"poster_quote\\\": \\\"Distinct stems cover vertex, hyperedge, overview, and padding roles, while bidirectional propagation models high-order membership rather than projecting tokens independently.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Bidirectional propagation in HIP models high-order membership rather than projecting tokens independently.\\\", \\\"poster_quote\\\": \\\"Distinct stems cover vertex, hyperedge, overview, and padding roles, while bidirectional propagation models high-order membership rather than projecting tokens independently.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Training freezes the LLM while causal learning optimizes HIP and auxiliary heads.\\\", \\\"poster_quote\\\": \\\"Training freezes the LLM while causal learning optimizes HIP and auxiliary heads.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Training uses dialogue pairs.\\\", \\\"poster_quote\\\": \\\"Training uses dialogue pairs, and the final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"The final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.\\\", \\\"poster_quote\\\": \\\"Training uses dialogue pairs, and the final objective combines language modeling with both reconstruction losses to preserve structural information after semantic-structural fusion.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"Language loss scores only target responses; prompts and hypergraph tokens are masked.\\\", \\\"poster_quote\\\": \\\"Language loss scores only target responses; prompts and hypergraph tokens are masked.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"Order reconstruction predicts each non-padding hyperedge’s degree bucket.\\\", \\\"poster_quote\\\": \\\"Order reconstruction predicts each non-padding hyperedge’s degree bucket.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs.\\\", \\\"poster_quote\\\": \\\"Relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Incidence marks parent-child vertex-hyperedge pairs.\\\", \\\"poster_quote\\\": \\\"Incidence marks parent-child vertex-hyperedge pairs; co-member marks vertices from same hyperedge.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"Co-member marks vertices from the same hyperedge.\\\", \\\"poster_quote\\\": \\\"Incidence marks parent-child vertex-hyperedge pairs; co-member marks vertices from same hyperedge.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"Without HIDT details, scores fall to 70.4%/71.1% in-domain.\\\", \\\"poster_quote\\\": \\\"Without HIDT details, scores fall to 70.4%/71.1% in-domain and 66.8%/58.9% zero-shot.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"Without HIDT details, scores fall to 66.8%/58.9% zero-shot.\\\", \\\"poster_quote\\\": \\\"Without HIDT details, scores fall to 70.4%/71.1% in-domain and 66.8%/58.9% zero-shot.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"Replacing HIP with an MLP gives 74.3%/75.0% in-domain.\\\", \\\"poster_quote\\\": \\\"Replacing HIP with an MLP gives 74.3%/75.0% in-domain and 70.9%/62.1% zero-shot.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"Replacing HIP with an MLP gives 70.9%/62.1% zero-shot.\\\", \\\"poster_quote\\\": \\\"Replacing HIP with an MLP gives 74.3%/75.0% in-domain and 70.9%/62.1% zero-shot.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%.\\\", \\\"poster_quote\\\": \\\"Removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"Text-only reaches 56.5%/62.0% in-domain.\\\", \\\"poster_quote\\\": \\\"Text-only reaches 56.5%/62.0% in-domain versus 75.2%/76.4% for hypergraph tokens alone.\\\"},\\n    {\\\"id\\\": 57, \\\"text\\\": \\\"Hypergraph tokens alone reach 75.2%/76.4% in-domain.\\\", \\\"poster_quote\\\": \\\"Text-only reaches 56.5%/62.0% in-domain versus 75.2%/76.4% for hypergraph tokens alone.\\\"},\\n    {\\\"id\\\": 58, \\\"text\\\": \\\"Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation.\\\", \\\"poster_quote\\\": \\\"Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation.\\\"},\\n    {\\\"id\\\": 59, \\\"text\\\": \\\"Dual stratification examines vertex- and hyperedge-centered performance across degree ranges.\\\", \\\"poster_quote\\\": \\\"Dual stratification examines vertex- and hyperedge-centered performance across degree ranges.\\\"},\\n    {\\\"id\\\": 60, \\\"text\\\": \\\"Gains over graph-centric alternatives show incidence structure must be preserved.\\\", \\\"poster_quote\\\": \\\"Gains over graph-centric alternatives show incidence structure must be preserved.\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Data such as paper co-citation, group interactions, and multi-entity collaboration are better modeled as hypergraphs, where a hyperedge can simultaneously connect an arbitrary number of vertices.\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 3, explains that many real-world relational data are better modeled as hypergraphs because they associate multiple objects through high-order relations, unlike graphs that rely on pairwise edges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Existing studies have shown that graphizing a hypergraph flattens the group-level identity information within hyperedges, and is therefore insufficient to preserve the native semantics of high-order relations.\\\",\\n      \\\"reason\\\": \\\"Section II.B, paragraph 2, explicitly states that expanding a hypergraph into pairwise edges loses high-order association information, which supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under finite context budgets, textual descriptions can compress or truncate the original hypergraph, while typed vertex-hyperedge incidence is not exposed as explicitly as in a structural representation.\\\",\\n      \\\"reason\\\": \\\"Section II.B, paragraph 3, explains that converting hypergraphs into text can lead to compression or truncation of high-order structural details.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our 'Hypergraph as Language' view does not describe a hypergraph only through textual narration; instead, it directly organizes native hypergraph structure into structural tokens that can be consumed by the LLM.\\\",\\n      \\\"reason\\\": \\\"Section II.B, paragraph 3, describes how the 'Hypergraph as Language' approach preserves native vertex-hyperedge incidence for direct LLM understanding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HIDT constructs a fixed-shape incidence tree from the vertex-hyperedge incidence bipartite perspective, where vertex layers and hyperedge layers strictly alternate.\\\",\\n      \\\"reason\\\": \\\"Section III.C.1, paragraph 1, explicitly describes the structure of the HIDT incidence tree and its alternating vertex and hyperedge layers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The second layer samples a fixed number of member vertices from each hyperedge in the first layer, excluding the parent vertex to avoid immediate backtracking.\\\",\\n      \\\"reason\\\": \\\"Section III.C.1, paragraph 2, explicitly states that sampling in HIDT avoids immediate backtracking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"By performing a level-order traversal over this tree, we obtain the detail sequence: ΠHIDT (c) = (u1 , . . . , uLD ), where each position corresponds to a deterministic structural role.\\\",\\n      \\\"reason\\\": \\\"Section III.C.1, paragraph 2, explains that level-order traversal and padding ensure deterministic roles for each slot in HIDT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instead, it provides a compressed summary for the center object, characterizing how hyperedges with different hop distances and different hyperedge degrees are distributed around it.\\\",\\n      \\\"reason\\\": \\\"Section III.C.2, paragraph 1, describes how the order-aware overview summarizes hyperedge hops and order buckets without causing sequence-length explosion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Through this process, we explicitly provide the structural information that is critical for high-order relations to the projector, rather than leaving it entirely to language modeling for implicit recovery.\\\",\\n      \\\"reason\\\": \\\"Section III.C.3, paragraph 3, explains that each token in HIDT-O combines semantic and structural information, including position, type, depth, hyperedge-order bucket, and vertex-degree bucket.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When c ∈ V, the first layer samples a fixed number of hyperedges from the incident hyperedges of c. The second layer samples a fixed number of member vertices from each hyperedge in the first layer, excluding the parent vertex to avoid immediate backtracking. The third layer further samples new incident hyperedges from these member vertices, excluding the parent hyperedge.\\\",\\n      \\\"reason\\\": \\\"Section III.C.1, paragraph 2, describes the expansion process for vertex queries in HIDT-O.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When c ∈ E, this procedure is dual to the case of c ∈ V: we first sample member vertices of the hyperedge, then expand from these members to other incident hyperedges, and so on.\\\",\\n      \\\"reason\\\": \\\"Section III.C.1, paragraph 2, describes the expansion process for hyperedge queries in HIDT-O.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Starting from c, we perform a restricted breadth first search (BFS) on the incidence bipartite graph and collect the set of hyperedges Sh (c) that lie strictly in the h-th hyperedge layer.\\\",\\n      \\\"reason\\\": \\\"Section III.C.2, paragraph 2, describes how restricted breadth-first search is used to form overview shells in HIDT-O.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The semantic aggregation depth is tied to its structural hop index. Rather than first propagating to a fixed maximum depth and then using the same final representations for all overview slots, we construct the slot at the h-th hop by using the hyperedge states at propagation step t = h.\\\",\\n      \\\"reason\\\": \\\"Section III.C.2, paragraph 3, explains that aggregation depth in HIDT-O matches each hop.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"If ui is a vertex token, we use the embedding of its textual attribute. If ui is a hyperedge token, we preferentially use the textual embedding of the hyperedge, and fall back to the average of its member vertex representations when no explicit hyperedge text is available. If ui is an overview token, we use the corresponding overview vector m̂h,b.\\\",\\n      \\\"reason\\\": \\\"Section III.C.3, paragraph 2, describes how semantics in HIDT-O are derived from vertex or hyperedge text, averaged members, or overview aggregation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HyperAlign-Bench contains two dual tasks: vertex classification (VC) and hyperedge classification (HEC). VC takes a queried vertex v ∈ V as the center and predicts its category from its textual attribute xv together with its query-centered incidence context. Symmetrically, HEC takes a queried hyperedge e ∈ E as the center and predicts its category from its textual attribute ze and the corresponding incidence context.\\\",\\n      \\\"reason\\\": \\\"Section IV, paragraph 2, describes the unified protocol for vertex and hyperedge classification in HyperAlign-Bench.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Arxiv-HG, which is built upon OGBN-Arxiv [38]. We convert paper citation relations into a co-citation hypergraph: each paper is represented as a vertex with its title and abstract as textual attributes.\\\",\\n      \\\"reason\\\": \\\"Section IV, paragraph 3, states that Arxiv-HG contains 169,343 vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Arxiv-HG, which is built upon OGBN-Arxiv [38]. We convert paper citation relations into a co-citation hypergraph: ... the set of papers it cites is regarded as a hyperedge.\\\",\\n      \\\"reason\\\": \\\"Section IV, paragraph 3, states that Arxiv-HG contains 123,826 hyperedges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This construction avoids flattening high-order co-citation relations into ordinary graph edges, resulting in a training and in-domain evaluation dataset with 169,343 vertices and 123,826 hyperedges.\\\",\\n      \\\"reason\\\": \\\"Section IV, paragraph 3, states that Arxiv-HG contains 1,116,231 incidences.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The main dataset is Arxiv-HG, which is built upon OGBN-Arxiv [38]. ... where both tasks use the 40 computer science categories of OGBN-Arxiv.\\\",\\n      \\\"reason\\\": \\\"Section IV, paragraph 3, confirms that Arxiv-HG contains 40 classes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists Cora-CC as containing 2,341 vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists Cora-CC as containing 2,219 hyperedges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists PubMed as containing 19,716 vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists PubMed as containing 13,011 hyperedges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists DBLP as containing 2,591 vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists DBLP as containing 2,463 hyperedges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists IMDB as containing 3,939 vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In addition to the main dataset, HyperAlign-Bench includes 4 reorganized datasets derived from HyperBERT [34], namely Cora-CC, PubMed, DBLP, and IMDB. ... The basic statistics of HyperAlign-Bench are summarized in Tab. I.\\\",\\n      \\\"reason\\\": \\\"Table I lists IMDB as containing 839 hyperedges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In-domain performance is roughly the same for both training methods, but joint training has a significant advantage in cross-domain zero-shot performance.\\\",\\n      \\\"reason\\\": \\\"Section V.C.3, Table VII, shows that joint training improves zero-shot vertex classification from 67.3% to 73.5%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Increasing the training length from one epoch to two epochs improves zero-shot transfer substantially, indicating that sufficient projector tuning is necessary for aligning high-order structures with the frozen LLM.\\\",\\n      \\\"reason\\\": \\\"Section V.C.4, Table VIII, shows that two epochs achieve the best zero-shot transfer performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Overall, the two stratified analyses lead to the same conclusion: Hyper-Align is effective in both low-order and high-order regimes, while its advantage becomes more pronounced as local high-order connectivity becomes richer.\\\",\\n      \\\"reason\\\": \\\"Section V.C.5, Fig. 5, shows that native-incidence gains increase with degree.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Hyper-Align compiles the query-object-centered high-order association structure into a sequence of continuous hypergraph tokens that can be directly consumed by a base LLM.\\\",\\n      \\\"reason\\\": \\\"Section III.B, paragraph 1, describes how Hyper-Align feeds query-centered hypergraph tokens directly into a frozen LLM.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HIDT preserves fine-grained local details of the hypergraph, while the overview suffix further supplements high-order structural distributions and cross-hop context across different hop distances and order buckets.\\\",\\n      \\\"reason\\\": \\\"Section III.C.2, paragraph 4, confirms that HIDT-O serializes local incidence and overview summaries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unlike the shared-MLP-style projectors commonly used in existing graph-LLM methods, our HIP explicitly decouples semantics and structure, distinguishing different roles such as vertices, hyperedges, and overview components. Moreover, it performs a high-order bidirectional message passing between vertices and hyperedges within the projector.\\\",\\n      \\\"reason\\\": \\\"Section III.D.1 and III.D.2 describe how HIP separates semantics and structure and performs bidirectional message passing.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, for each sample, Hyper-Align uniformly constructs the following three-part prompt: Prompt = Background ∥ Details ∥ Question.\\\",\\n      \\\"reason\\\": \\\"Section III.E, paragraph 2, describes the Background-Details-Question protocol for unifying vertex- and hyperedge-level question answering.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Notably, Hyper-Align is not limited to hypergraphs but naturally extends to ordinary graphs, since an ordinary graph can be viewed as a special hypergraph where each hyperedge associates exactly two vertices.\\\",\\n      \\\"reason\\\": \\\"Section III.A, paragraph 2, confirms that ordinary graphs remain supported as two-vertex hypergraphs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Hypergraph Incidence Projector (HIP) first maps the semantic vector and the structural vector separately. Given the semantic vector ai and structural vector si of the i-th token, it compresses the semantic side into a semantic core: ci = Wsem · LN(ai ). Then, the structural side is mapped into the structural patch space through a role-conditioned structural stem.\\\",\\n      \\\"reason\\\": \\\"Section III.D.1, paragraph 1, describes how HIP separately maps semantic cores and role-conditioned structural stems, then concatenates and normalizes them into compact states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For any hyperedge token e, the attention weights are defined as: ... The aggregated message from vertices to the hyperedge is obtained as: ... Then, we fuse this message with the current hyperedge state and update the hyperedge representation. ... We perform reverse aggregation in the hyperedge → vertex direction symmetrically.\\\",\\n      \\\"reason\\\": \\\"Section III.D.2, paragraphs 2-3, describe how set attention aggregates member vertices into hyperedges and associated hyperedges back into vertices.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For tokens that do not participate in the incidence update, such as overview and pad tokens, their states are directly carried over.\\\",\\n      \\\"reason\\\": \\\"Section III.D.2, paragraph 3, confirms that overview and padding tokens bypass incidence updates in HIP.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After the Hyper-Incidence Block, HIP uses a two-layer MLP to map the final hidden states into the word embedding space of the base LLM, thereby obtaining the complete hypergraph token sequence.\\\",\\n      \\\"reason\\\": \\\"Section III.D.2, paragraph 4, describes how a two-layer MLP maps all states into the base LLM’s word-embedding space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The dimension of hi is usually much smaller than the original text embedding dimension, which avoids linearly increasing the projector size as the text encoder changes.\\\",\\n      \\\"reason\\\": \\\"Section III.D.1, paragraph 1, explains how the shared semantic mapping in HIP compresses text embeddings to prevent projector size from scaling directly with embedding dimension.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unlike the shared-MLP-style projectors commonly used in existing graph-LLM methods, our HIP explicitly decouples semantics and structure, distinguishing different roles such as vertices, hyperedges, and overview components.\\\",\\n      \\\"reason\\\": \\\"Section III.D.1 explicitly states that HIP distinguishes roles such as vertices, hyperedges, overview, and padding.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Moreover, it performs a high-order bidirectional message passing between vertices and hyperedges within the projector, thereby mapping the native high-order association structures into the LLM token space.\\\",\\n      \\\"reason\\\": \\\"Section III.D.2 confirms that HIP uses bidirectional propagation to model high-order membership rather than independent token projection.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During the entire hypergraph alignment tuning process, only the parameters of HIP are updated. No task-specific head is introduced, and the backbone LLM remains unchanged.\\\",\\n      \\\"reason\\\": \\\"Section III.B confirms that the LLM is frozen, and Section III.F describes causal learning optimizing HIP and auxiliary heads.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During hypergraph alignment tuning, each sample is converted into a dialogue pair. The human side contains the three-part prompt P(c) defined in Sec. III-D, where the <hypergraph> placeholder is replaced by the hypergraph token sequence T(c), while the assistant side contains the target answer text.\\\",\\n      \\\"reason\\\": \\\"Section III.F explicitly states that training uses dialogue pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The overall training objective is given by: L = Llm + λord Lord + λrel Lrel.\\\",\\n      \\\"reason\\\": \\\"Section III.F confirms that the final objective combines language modeling with both reconstruction losses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"During training, the prompt and inserted hypergraph token regions are masked from supervision, and the language modeling loss is computed only over the response tokens.\\\",\\n      \\\"reason\\\": \\\"Section III.F explicitly states that language loss scores only target responses, with prompts and hypergraph tokens masked.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The first objective is the order bucket reconstruction loss. Let IE denote the set of non-padding hyperedge-token positions in the HIDT detail sequence, and let ei denote the hyperedge represented at position i. The hidden state of each such token is used to recover the order bucket of its corresponding hyperedge.\\\",\\n      \\\"reason\\\": \\\"Section III.F confirms that order reconstruction predicts each non-padding hyperedge’s degree bucket.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The second objective is the relation reconstruction loss. Let ID denote the set of non-padding positions in the HIDT detail sequence. We sample a set of token pairs Ω ⊆ ID × ID and predict their local structural relations: rij ∈ {unrelated, incidence, co-member}.\\\",\\n      \\\"reason\\\": \\\"Section III.F confirms that relation reconstruction distinguishes incidence, co-member, and unrelated detail-token pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Here, 'incidence' denotes a parent-child vertex-hyperedge pair in the HIDT incidence tree.\\\",\\n      \\\"reason\\\": \\\"Section III.F explicitly defines incidence as parent-child vertex-hyperedge pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Here, 'co-member' denotes two vertex tokens sampled as members of the same parent hyperedge.\\\",\\n      \\\"reason\\\": \\\"Section III.F explicitly defines co-member as vertices from the same hyperedge.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing the HIDT sequence causes the largest degradation. This confirms that fine-grained vertex-hyperedge incidence details are crucial for modeling native high-order associations.\\\",\\n      \\\"reason\\\": \\\"Table V shows that without HIDT details, scores fall to 70.4%/71.1% in-domain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing the HIDT sequence causes the largest degradation. This confirms that fine-grained vertex-hyperedge incidence details are crucial for modeling native high-order associations.\\\",\\n      \\\"reason\\\": \\\"Table V shows that without HIDT details, scores fall to 66.8%/58.9% zero-shot.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Replacing HIP with a plain MLP projector substantially hurts performance, especially under zero-shot transfer, showing that independent token projection is insufficient for aligning hypergraph structures with the LLM space.\\\",\\n      \\\"reason\\\": \\\"Table V shows that replacing HIP with an MLP gives 74.3%/75.0% in-domain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Replacing HIP with a plain MLP projector substantially hurts performance, especially under zero-shot transfer, showing that independent token projection is insufficient for aligning hypergraph structures with the LLM space.\\\",\\n      \\\"reason\\\": \\\"Table V shows that replacing HIP with an MLP gives 70.9%/62.1% zero-shot.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The auxiliary losses also bring consistent gains: removing either auxiliary reconstruction task degrades performance, while removing both leads to a larger drop.\\\",\\n      \\\"reason\\\": \\\"Table V shows that removing both auxiliary losses lowers zero-shot results from 73.5%/65.7% to 72.5%/64.4%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The text-only prompt variant, which removes <hypergraph> and relies only on textual Details, performs much worse than full Hyper-Align.\\\",\\n      \\\"reason\\\": \\\"Table V shows that text-only reaches 56.5%/62.0% in-domain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In contrast, the hypergraph-token-only variant remains competitive but still underperforms the full protocol, particularly in zero-shot evaluation.\\\",\\n      \\\"reason\\\": \\\"Table V shows that hypergraph tokens alone reach 75.2%/76.4% in-domain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Hyper-Align directly represents vertex-hyperedge incidence structures through a Hypergraph-as-Language protocol, encodes fine-grained high-order contexts with HIDT-O, and aligns hypergraph tokens with the LLM token space via HIP.\\\",\\n      \\\"reason\\\": \\\"Section III.B and III.D describe how Hyper-Align connects native hypergraphs directly to frozen LLMs using HIDT-O and bidirectional incidence propagation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further analyze Hyper-Align from two complementary structural views on Arxiv-HG. Fig. 5(a) stratifies HEC test hyperedges by their hyperedge degree, while Fig. 5(b) stratifies VC test vertices by the average degree of their incident hyperedges.\\\",\\n      \\\"reason\\\": \\\"Section V.C.5 and Fig. 5 confirm dual stratification examines vertex- and hyperedge-centered performance across degree ranges.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Overall, the two stratified analyses lead to the same conclusion: Hyper-Align is effective in both low-order and high-order regimes, while its advantage becomes more pronounced as local high-order connectivity becomes richer.\\\",\\n      \\\"reason\\\": \\\"Section V.C.5 concludes that gains over graph-centric alternatives show incidence structure must be preserved.\\\"\\n    }\\n  ]\\n}\"]"
+}

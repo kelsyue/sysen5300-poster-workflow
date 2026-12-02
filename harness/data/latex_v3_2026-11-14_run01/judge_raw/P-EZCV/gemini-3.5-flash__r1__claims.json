@@ -1,0 +1,552 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 30036,
+  "tokens_out": 26120,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "CAC-VLA adds a latent-action interface inside the VLM to guide continuous robot control.",
+        "poster_quote": "CAC-VLA adds a latent-action interface inside the VLM to guide continuous robot control.",
+        "label": "supported",
+        "paper_evidence": "We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.",
+        "reason": "Abstract. The paper explicitly states that CAC-VLA learns a lightweight latent-action interface directly within the VLM to condition the action expert."
+      },
+      {
+        "id": 2,
+        "text": "Query tokens predict coarse-to-fine future-action latents.",
+        "poster_quote": "Query tokens predict coarse-to-fine future-action latents",
+        "label": "supported",
+        "paper_evidence": "We append learnable latent query tokens q to the VLM input to elicit latent-action predictions from the visual-language context.",
+        "reason": "Section III-B. The paper states that learnable latent query tokens are used to predict latent actions, which represent future action segments."
+      },
+      {
+        "id": 3,
+        "text": "A context gate adapts the influence of future-action latents.",
+        "poster_quote": "while a context gate adapts their influence",
+        "label": "supported",
+        "paper_evidence": "and adaptively leverages them to condition the action expert via a context gate.",
+        "reason": "Abstract. The paper states that a context gate is used to adaptively leverage the latent actions to condition the action expert."
+      },
+      {
+        "id": 4,
+        "text": "An expert-aware mask routes guidance only through the conditioning module.",
+        "poster_quote": "an expert-aware mask routes guidance only through the conditioning module.",
+        "label": "supported",
+        "paper_evidence": "This ensures that the query tokens affect the expert only through the predicted latent actions and the subsequent context-gated conditioning module.",
+        "reason": "Section III-B. The paper explains that the expert-aware attention mask prevents direct attention, ensuring query tokens affect the expert only through the predicted latent actions and the conditioning module."
+      },
+      {
+        "id": 5,
+        "text": "CAC-VLA reaches 98.9% average LIBERO success.",
+        "poster_quote": "It reaches 98.9% average LIBERO success",
+        "label": "supported",
+        "paper_evidence": "achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively",
+        "reason": "Abstract. The paper reports a 98.9% average success rate on LIBERO."
+      },
+      {
+        "id": 6,
+        "text": "CAC-VLA reaches 90.4% success under supervised fine-tuning on LIBERO-Plus.",
+        "poster_quote": "and 90.4% under supervised fine-tuning on LIBEROPlus.",
+        "label": "supported",
+        "paper_evidence": "Under supervised fine-tuning, CAC-VLA achieves the highest average success rate of 90.4%.",
+        "reason": "Section IV-B. The paper reports a 90.4% average success rate under the supervised fine-tuning setting of LIBERO-Plus."
+      },
+      {
+        "id": 7,
+        "text": "CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.",
+        "poster_quote": "CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.",
+        "label": "supported",
+        "paper_evidence": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5 .",
+        "reason": "Section I. The paper explicitly states that the 5-task completion rate improves from 57.8% to 67.1% compared with π0.5."
+      },
+      {
+        "id": 8,
+        "text": "Standard VLA representations are not explicitly optimized around future action structure.",
+        "poster_quote": "Standard VLA representations are not explicitly optimized around future action structure",
+        "label": "supported",
+        "paper_evidence": "However, the representations passed from the VLM to the action expert are not explicitly organized around future action structure.",
+        "reason": "Section I. The paper states that standard VLM representations passed to the action expert are not explicitly organized around future action structure."
+      },
+      {
+        "id": 9,
+        "text": "The predicted latents are structured guidance rather than executable trajectories.",
+        "poster_quote": "The predicted latents are structured guidance rather than executable trajectories",
+        "label": "supported",
+        "paper_evidence": "Instead, they serve as non-executable conditioning signals for a continuous action expert, whose use of the latent guidance is modulated by the proposed context gate.",
+        "reason": "Section II-C. The paper states that the predicted latent actions are not treated as an executable action space, but rather serve as non-executable conditioning signals."
+      },
+      {
+        "id": 10,
+        "text": "The predicted latents summarize future action segments before continuous action generation.",
+        "poster_quote": "summarizing future action segments before continuous action generation.",
+        "label": "supported",
+        "paper_evidence": "Instead of generating executable trajectories, CAC-VLA trains the VLM to predict coarse-to-fine latent actions, which are structured representations encoded from future action segments",
+        "reason": "Abstract. The paper states that the VLM is trained to predict latent actions encoded from future action segments to provide structured guidance."
+      },
+      {
+        "id": 11,
+        "text": "The lightweight interface is embedded directly within the vision-language model.",
+        "poster_quote": "The lightweight interface is embedded directly within the vision-language model.",
+        "label": "supported",
+        "paper_evidence": "We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.",
+        "reason": "Abstract. The paper states that the lightweight latent-action interface is learned directly within the VLM."
+      },
+      {
+        "id": 12,
+        "text": "Ordered Action Tokenization encodes future segments into compact, coarse-to-fine latents.",
+        "poster_quote": "Ordered Action Tokenization encodes future segments into compact, coarse-to-fine latents",
+        "label": "supported",
+        "paper_evidence": "We therefore use OAT, whose ordered latent representation provides a natural coarse-to-fine target for VLM prediction and can be directly projected into the action expert’s conditioning space.",
+        "reason": "Section III-B. The paper states that OAT provides an ordered latent representation that serves as a natural coarse-to-fine target."
+      },
+      {
+        "id": 13,
+        "text": "The horizon of Ordered Action Tokenization latents may differ from the executable chunk.",
+        "poster_quote": "whose horizon may differ from the executable chunk.",
+        "label": "supported",
+        "paper_evidence": "Unlike the expert horizon He , Hl can be flexibly configured, allowing the latent representation to summarize action structure over different temporal ranges and provide broader temporal guidance for generating the current action chunk.",
+        "reason": "Section III-B. The paper states that the latent-action horizon Hl can be flexibly configured and differs from the expert horizon He."
+      },
+      {
+        "id": 14,
+        "text": "Learnable query tokens predict these latents from multimodal context under token-wise Smooth-L1 alignment.",
+        "poster_quote": "Learnable query tokens predict these latents from multimodal context under token-wise Smooth-L1 alignment.",
+        "label": "supported",
+        "paper_evidence": "We supervise the predicted latent actions with a token-wise Smooth-L1 loss over the raw OAT latent dimension",
+        "reason": "Section III-B. The paper states that the predicted latent actions are supervised with a token-wise Smooth-L1 loss."
+      },
+      {
+        "id": 15,
+        "text": "An expert-aware mask blocks direct attention from expert tokens.",
+        "poster_quote": "An expert-aware mask blocks direct attention from expert tokens",
+        "label": "supported",
+        "paper_evidence": "As shown in Fig. 1(b), we use an expert-aware attention mask that prevents action expert tokens from directly attending to these query tokens.",
+        "reason": "Section III-B. The paper states that an expert-aware attention mask prevents action expert tokens from directly attending to the query tokens."
+      },
+      {
+        "id": 16,
+        "text": "The expert-aware mask forces guidance through the conditioning module.",
+        "poster_quote": "forcing guidance through the conditioning module.",
+        "label": "supported",
+        "paper_evidence": "This ensures that the query tokens affect the expert only through the predicted latent actions and the subsequent context-gated conditioning module.",
+        "reason": "Section III-B. The paper states that the expert-aware mask ensures query tokens affect the expert only through the predicted latent actions and the conditioning module."
+      },
+      {
+        "id": 17,
+        "text": "Decoded predictions visualize coarse and full trajectories on LIBERO and zero-shot LIBERO-Plus.",
+        "poster_quote": "Decoded predictions visualize coarse and full trajectories on LIBERO and zero-shot LIBERO-Plus.",
+        "label": "supported",
+        "paper_evidence": "Fig. 2: Visualization of coarse-to-fine latent-action prediction using the same model trained on LIBERO. Panels (a) and (b) show the results on LIBERO, while panels (c) and (d) show the zero-shot results on LIBERO-Plus.",
+        "reason": "Figure 2 caption. The figure visualizes coarse and full trajectories decoded from VLM predictions on LIBERO and zero-shot LIBERO-Plus."
+      },
+      {
+        "id": 18,
+        "text": "CAC-VLA extends π0.5 with latent queries, an alignment head, and context-gated expert conditioning.",
+        "poster_quote": "CAC-VLA extends π0.5 with latent queries, an alignment head, and context-gated expert conditioning.",
+        "label": "supported",
+        "paper_evidence": "We implement CAC-VLA by extending the π0.5 architecture with VLM-side latent query tokens, an OAT-aligned latent-action prediction head, and context-gated expert conditioning.",
+        "reason": "Section IV-A. The paper states that CAC-VLA is implemented by extending the π0.5 architecture with these components."
+      },
+      {
+        "id": 19,
+        "text": "CAC-VLA uses 8 query tokens.",
+        "poster_quote": "It uses 8 query tokens",
+        "label": "supported",
+        "paper_evidence": "We use 8 learnable latent query tokens for latent-action prediction.",
+        "reason": "Section IV-A. The paper states that 8 learnable latent query tokens are used."
+      },
+      {
+        "id": 20,
+        "text": "CAC-VLA uses a 0.1 alignment weight.",
+        "poster_quote": "a 0.1 alignment weight",
+        "label": "supported",
+        "paper_evidence": "Unless otherwise specified, we set the latent-action loss weight to λalign = 0.1",
+        "reason": "Section IV-A. The paper states that the latent-action loss weight is set to 0.1."
+      },
+      {
+        "id": 21,
+        "text": "CAC-VLA uses latent and executable horizons of 10.",
+        "poster_quote": "and latent and executable horizons of 10.",
+        "label": "supported",
+        "paper_evidence": "and use Hl = He = 10, where Hl and He denote the latent-action and executable-action horizons, respectively.",
+        "reason": "Section IV-A. The paper states that both horizons are set to 10."
+      },
+      {
+        "id": 22,
+        "text": "Evaluation covers LIBERO, LIBERO-Plus, and CALVIN D-D.",
+        "poster_quote": "Evaluation covers LIBERO, LIBERO-Plus, and CALVIN D-D.",
+        "label": "supported",
+        "paper_evidence": "We evaluate CAC-VLA on the LIBERO, LIBERO-Plus, and CALVIN D-D manipulation benchmarks.",
+        "reason": "Section IV-A. The paper states that the evaluation is conducted on these three benchmarks."
+      },
+      {
+        "id": 23,
+        "text": "LIBERO-Plus compares zero-shot transfer from LIBERO with supervised fine-tuning on its training set.",
+        "poster_quote": "LIBERO-Plus compares zero-shot transfer from LIBERO with supervised fine-tuning on its training set.",
+        "label": "supported",
+        "paper_evidence": "Table II reports the results on LIBERO-Plus under both zero-shot transfer and supervised fine-tuning.",
+        "reason": "Section IV-B. The paper compares zero-shot transfer and supervised fine-tuning on LIBERO-Plus."
+      },
+      {
+        "id": 24,
+        "text": "Predicted latents show a coarse-to-fine structure on LIBERO and zero-shot LIBERO-Plus.",
+        "poster_quote": "Predicted latents show a coarse-to-fine structure on LIBERO and zero-shot LIBERO-Plus",
+        "label": "supported",
+        "paper_evidence": "The VLM-decoded trajectories exhibit a similar organization to the OAT reconstructions on both LIBERO and LIBERO-Plus. This structure is also preserved on LIBERO-Plus without additional fine-tuning",
+        "reason": "Section IV-D. The paper states that the coarse-to-fine organization is preserved on LIBERO-Plus without additional fine-tuning (zero-shot)."
+      },
+      {
+        "id": 25,
+        "text": "Effective conditioning varies across flow steps and approach, grasp, move, and drop phases.",
+        "poster_quote": "Effective conditioning varies across flow steps and approach, grasp, move, and drop phases.",
+        "label": "supported",
+        "paper_evidence": "Figure 3 visualizes the effective latent-conditioning strength across flow steps and manipulation phases. The manipulation phases include approach, grasp, move, and drop.",
+        "reason": "Section IV-D and Figure 3 caption. The paper states that the effective conditioning strength varies across flow steps and these four manipulation phases."
+      },
+      {
+        "id": 26,
+        "text": "Guidance strengthens during free-space movement.",
+        "poster_quote": "Guidance strengthens during free-space movement",
+        "label": "supported",
+        "paper_evidence": "latent-action guidance is generally stronger during free-space moving phases and becomes weaker during contact-intensive interaction phases.",
+        "reason": "Section IV-D. The paper states that guidance is stronger during free-space moving phases."
+      },
+      {
+        "id": 27,
+        "text": "Guidance weakens during contact.",
+        "poster_quote": "It weakens during contact",
+        "label": "supported",
+        "paper_evidence": "latent-action guidance is generally stronger during free-space moving phases and becomes weaker during contact-intensive interaction phases.",
+        "reason": "Section IV-D. The paper states that guidance becomes weaker during contact-intensive interaction phases."
+      },
+      {
+        "id": 28,
+        "text": "Benchmarking compares CAC-VLA with representative recent methods on LIBERO.",
+        "poster_quote": "Benchmarking compares CAC-VLA with representative recent methods on LIBERO.",
+        "label": "supported",
+        "paper_evidence": "Table I: Comparison with representative recent methods on the LIBERO benchmark.",
+        "reason": "Table I caption. The paper compares CAC-VLA with representative recent methods on LIBERO."
+      },
+      {
+        "id": 29,
+        "text": "A latent-action interface conveys future structure without executable trajectories.",
+        "poster_quote": "A latent-action interface conveys future structure without executable trajectories.",
+        "label": "supported",
+        "paper_evidence": "We introduce a latent-action interface for explicitly conveying future action structure from the VLM to a continuous action expert without generating executable intermediate trajectories.",
+        "reason": "Section I. The paper states that the latent-action interface conveys future structure without generating executable intermediate trajectories."
+      },
+      {
+        "id": 30,
+        "text": "Context-gated conditioning adjusts latent influence during generation.",
+        "poster_quote": "Context-gated conditioning adjusts latent influence during generation.",
+        "label": "supported",
+        "paper_evidence": "We propose CAC-VLA, a context-gated action conditioning framework that adaptively modulates the influence of VLM-predicted latent actions during continuous action generation.",
+        "reason": "Section I. The paper states that the framework adaptively modulates the influence of predicted latent actions during continuous action generation."
+      },
+      {
+        "id": 31,
+        "text": "Its influence is modulated during continuous action generation.",
+        "poster_quote": "Its influence is modulated during continuous action generation.",
+        "label": "supported",
+        "paper_evidence": "We propose CAC-VLA, a context-gated action conditioning framework that adaptively modulates the influence of VLM-predicted latent actions during continuous action generation.",
+        "reason": "Section I. The paper states that the influence of latent actions is modulated during continuous action generation."
+      },
+      {
+        "id": 32,
+        "text": "Evaluation spans four settings, plus horizon and gating ablations.",
+        "poster_quote": "Evaluation spans four settings, plus horizon and gating ablations.",
+        "label": "supported",
+        "paper_evidence": "We evaluate the proposed framework on LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation tasks, with ablations that analyze the effects of latent-action horizon and context-gated conditioning.",
+        "reason": "Section I. The paper states that the evaluation covers these four settings along with the two specified ablations."
+      },
+      {
+        "id": 33,
+        "text": "The settings are LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation.",
+        "poster_quote": "The settings are LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation.",
+        "label": "supported",
+        "paper_evidence": "We evaluate the proposed framework on LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation tasks",
+        "reason": "Section I. The paper lists these four evaluation settings."
+      },
+      {
+        "id": 34,
+        "text": "Latent actions provide guidance, not fixed commands.",
+        "poster_quote": "Latent actions provide guidance, not fixed commands.",
+        "label": "supported",
+        "paper_evidence": "Although latent actions encode structured future-action information, they should be used as guidance rather than fixed commands.",
+        "reason": "Section III-C. The paper states that latent actions should be used as guidance rather than fixed commands."
+      },
+      {
+        "id": 35,
+        "text": "Action states retrieve relevant conditioning tokens through cross-attention.",
+        "poster_quote": "Action states retrieve relevant conditioning tokens through cross-attention",
+        "label": "supported",
+        "paper_evidence": "The normalized action states query the latent-action conditioning tokens through cross-attention",
+        "reason": "Section III-C. The paper states that cross-attention is used to query the latent-action conditioning tokens using the normalized action states."
+      },
+      {
+        "id": 36,
+        "text": "A channel-wise context gate scales the residual update.",
+        "poster_quote": "then a channel-wise context gate scales the residual update.",
+        "label": "supported",
+        "paper_evidence": "where gl ∈ RB×1×D is a channel-wise gate shared across all action tokens. Finally, the retrieved latent-action update is injected through a gated residual connection: xl+ = xl + gl ⊙ ul.",
+        "reason": "Section III-C. The paper states that a channel-wise context gate scales the retrieved latent-action update in a residual connection."
+      },
+      {
+        "id": 37,
+        "text": "The context-gated action conditioning module is inserted between self-attention and feed-forward blocks.",
+        "poster_quote": "Inserted between self-attention and feed-forward blocks",
+        "label": "supported",
+        "paper_evidence": "We apply the conditioning module after self-attention and before the feed-forward block in each action expert layer.",
+        "reason": "Section III-C. The paper states that the conditioning module is applied after self-attention and before the feed-forward block."
+      },
+      {
+        "id": 38,
+        "text": "This separates retrieval from injection and preserves continuous action modeling.",
+        "poster_quote": "this separates retrieval from injection and preserves continuous action modeling.",
+        "label": "supported",
+        "paper_evidence": "This design separates retrieval from injection. ... Compared with fixed fusion, this adaptive residual injection better preserves the expert’s continuous action modeling capacity.",
+        "reason": "Section III-C. The paper states that this design separates retrieval from injection and preserves the expert's continuous action modeling capacity."
+      },
+      {
+        "id": 39,
+        "text": "Ablations separately remove the gate or all latent conditioning on LIBERO-Plus.",
+        "poster_quote": "Ablations separately remove the gate or all latent conditioning on LIBERO-Plus.",
+        "label": "supported",
+        "paper_evidence": "Table V compares the full model with variants that remove context gating or latent-action conditioning.",
+        "reason": "Section IV-C. The paper states that the ablation study compares the full model with variants that remove context gating or latent-action conditioning on LIBERO-Plus."
+      },
+      {
+        "id": 40,
+        "text": "Real-world evaluation is conducted on a UR7e with two RGB-D cameras.",
+        "poster_quote": "On a UR7e with two RGB-D cameras",
+        "label": "supported",
+        "paper_evidence": "We further evaluate CAC-VLA on two real-world tabletop manipulation tasks using a UR7e robotic arm: pick-and-place and block stacking. Both tasks use two Intel RealSense D435i RGB-D cameras",
+        "reason": "Section IV-E. The paper states that the real-world evaluation is conducted on a UR7e robotic arm with two RGB-D cameras."
+      },
+      {
+        "id": 41,
+        "text": "Each real-world task used 50 demonstrations.",
+        "poster_quote": "each real-world task used 50 demonstrations",
+        "label": "supported",
+        "paper_evidence": "For each task, we collect 50 demonstrations and fine-tune CAC-VLA and the π0.5 baseline separately using the same demonstrations, input modalities, and task-specific training settings.",
+        "reason": "Section IV-E, paragraph 1. The paper explicitly states that 50 demonstrations were collected for each task."
+      },
+      {
+        "id": 42,
+        "text": "Each real-world task used 25 trials per method.",
+        "poster_quote": "and 25 trials per method.",
+        "label": "supported",
+        "paper_evidence": "Each method is evaluated for 25 independent trials per task under the same robot, sensing, initialization, and language conditions.",
+        "reason": "Section IV-E, paragraph 1. The paper states that each method is evaluated for 25 independent trials per task."
+      },
+      {
+        "id": 43,
+        "text": "On pick-and-place, CAC-VLA reached 72% Task Score.",
+        "poster_quote": "Pick-and-place: CAC-VLA reached 72% Task Score",
+        "label": "supported",
+        "paper_evidence": "As shown in Fig. 5, CAC-VLA achieves a Task Score of 72% and a Full SR of 64% (16/25 successful trials) on pick-and-place",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Task Score of 72% on pick-and-place."
+      },
+      {
+        "id": 44,
+        "text": "On pick-and-place, CAC-VLA reached 64% full success (16 trials).",
+        "poster_quote": "and 64% full success (16 trials)",
+        "label": "supported",
+        "paper_evidence": "As shown in Fig. 5, CAC-VLA achieves a Task Score of 72% and a Full SR of 64% (16/25 successful trials) on pick-and-place",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Full SR of 64% (16/25 successful trials) on pick-and-place."
+      },
+      {
+        "id": 45,
+        "text": "On pick-and-place, π0.5 reached 48% Task Score.",
+        "poster_quote": "versus π0.5’s 48% Task Score",
+        "label": "supported",
+        "paper_evidence": "compared with 48% and 16% (4/25 successful trials) for the π0.5 baseline.",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that the baseline π0.5 achieves a Task Score of 48% on pick-and-place."
+      },
+      {
+        "id": 46,
+        "text": "On pick-and-place, π0.5 reached 16% full success (4 trials).",
+        "poster_quote": "and 16% full success (4 trials).",
+        "label": "supported",
+        "paper_evidence": "compared with 48% and 16% (4/25 successful trials) for the π0.5 baseline.",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that the baseline π0.5 achieves a Full SR of 16% (4/25 successful trials) on pick-and-place."
+      },
+      {
+        "id": 47,
+        "text": "On block stacking, CAC-VLA achieved 52% (13 trials).",
+        "poster_quote": "Block stacking: CAC-VLA achieved 52% (13 trials)",
+        "label": "supported",
+        "paper_evidence": "On block stacking, CAC-VLA achieves a Stacking SR of 52% (13/25 successful trials)",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Stacking SR of 52% (13/25 successful trials) on block stacking."
+      },
+      {
+        "id": 48,
+        "text": "On block stacking, π0.5 achieved 36% (9 trials).",
+        "poster_quote": "versus 36% (9 trials) for π0.5.",
+        "label": "supported",
+        "paper_evidence": "compared with 36% (9/25 successful trials) for π0.5 .",
+        "reason": "Section IV-E, subsection b, paragraph 1. The paper states that π0.5 achieves a Stacking SR of 36% (9/25 successful trials) on block stacking."
+      },
+      {
+        "id": 49,
+        "text": "CAC-VLA combines coarse-to-fine latents with adaptive gating for continuous control.",
+        "poster_quote": "CAC-VLA combines coarse-to-fine latents with adaptive gating for continuous control.",
+        "label": "supported",
+        "paper_evidence": "Instead of generating executable trajectories, CAC-VLA trains the VLM to predict coarse-to-fine latent actions, which are structured representations encoded from future action segments, and adaptively leverages them to condition the action expert via a context gate.",
+        "reason": "Abstract. The paper states that CAC-VLA predicts coarse-to-fine latent actions and adaptively leverages them via a context gate to condition the action expert."
+      },
+      {
+        "id": 50,
+        "text": "CAC-VLA achieves 98.9% on LIBERO.",
+        "poster_quote": "It achieves 98.9% on LIBERO",
+        "label": "supported",
+        "paper_evidence": "achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively",
+        "reason": "Abstract. The paper states that CAC-VLA achieves a 98.9% average success rate on LIBERO."
+      },
+      {
+        "id": 51,
+        "text": "CAC-VLA achieves 90.4% on LIBERO-Plus.",
+        "poster_quote": "and 90.4% on LIBERO-Plus.",
+        "label": "supported",
+        "paper_evidence": "achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively",
+        "reason": "Abstract. The paper states that CAC-VLA achieves a 90.4% average success rate on LIBERO-Plus."
+      },
+      {
+        "id": 52,
+        "text": "CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.",
+        "poster_quote": "CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.",
+        "label": "supported",
+        "paper_evidence": "On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5 .",
+        "reason": "Section I, paragraph 6. The paper states that CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% compared with π0.5."
+      },
+      {
+        "id": 53,
+        "text": "The expert-aware attention mask prevents action expert tokens from directly attending to latent-action query tokens.",
+        "poster_quote": "Expert-aware attention mask that prevents action expert tokens from directly attending to latent-action query tokens.",
+        "label": "supported",
+        "paper_evidence": "As shown in Fig. 1(b), we use an expert-aware attention mask that prevents action expert tokens from directly attending to these query tokens.",
+        "reason": "Section III-B, paragraph 3. The paper states that the expert-aware attention mask prevents action expert tokens from directly attending to the query tokens."
+      },
+      {
+        "id": 54,
+        "text": "The full and coarse trajectories correspond to k = 8 and k = 2, respectively.",
+        "poster_quote": "The full and coarse trajectories correspond to k = 8 and k = 2 , respectively.",
+        "label": "supported",
+        "paper_evidence": "The full and coarse trajectories correspond to k = 8 and k = 2, respectively.",
+        "reason": "Figure 2 caption. The paper states that the full and coarse trajectories correspond to k = 8 and k = 2, respectively."
+      },
+      {
+        "id": 55,
+        "text": "'GT' denotes the ground-truth action trajectories from the dataset.",
+        "poster_quote": "’GT’ denotes the ground-truth action trajectories from the dataset",
+        "label": "supported",
+        "paper_evidence": "“GT” denotes the ground-truth action trajectories from the dataset",
+        "reason": "Figure 2 caption. The paper states that 'GT' denotes the ground-truth action trajectories from the dataset."
+      },
+      {
+        "id": 56,
+        "text": "'OAT' denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder.",
+        "poster_quote": "’OAT’ denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder",
+        "label": "supported",
+        "paper_evidence": "“OAT” denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder",
+        "reason": "Figure 2 caption. The paper states that 'OAT' denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder."
+      },
+      {
+        "id": 57,
+        "text": "'VLM' denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.",
+        "poster_quote": "’VLM’ denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.",
+        "label": "supported",
+        "paper_evidence": "and “VLM” denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.",
+        "reason": "Figure 2 caption. The paper states that 'VLM' denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder."
+      },
+      {
+        "id": 58,
+        "text": "The manipulation phases include approach, grasp, move, and drop.",
+        "poster_quote": "The manipulation phases include approach, grasp, move, and drop.",
+        "label": "supported",
+        "paper_evidence": "The manipulation phases include approach, grasp, move, and drop.",
+        "reason": "Figure 3 caption. The paper states that the manipulation phases include approach, grasp, move, and drop."
+      },
+      {
+        "id": 59,
+        "text": "Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus.",
+        "poster_quote": "Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus",
+        "label": "supported",
+        "paper_evidence": "Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus",
+        "reason": "Table II caption. The paper states that Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus."
+      },
+      {
+        "id": 60,
+        "text": "Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.",
+        "poster_quote": "while Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.",
+        "label": "supported",
+        "paper_evidence": "while Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.",
+        "reason": "Table II caption. The paper states that Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set."
+      },
+      {
+        "id": 61,
+        "text": "All metrics in Table I are average success rates (%).",
+        "poster_quote": "All metrics are average success rates (%).",
+        "label": "supported",
+        "paper_evidence": "All metrics are average success rates (%).",
+        "reason": "Table I caption. The paper states that all metrics in Table I are average success rates (%)."
+      },
+      {
+        "id": 62,
+        "text": "Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.",
+        "poster_quote": "Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.",
+        "label": "supported",
+        "paper_evidence": "Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.",
+        "reason": "Table I caption. The paper states that results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols."
+      },
+      {
+        "id": 63,
+        "text": "'w/o Context-Gate' removes the context gate.",
+        "poster_quote": "’w/o Context-Gate’ removes the context gate",
+        "label": "supported",
+        "paper_evidence": "“w/o Context-Gate” removes the context gate",
+        "reason": "Table V caption. The paper states that 'w/o Context-Gate' removes the context gate."
+      },
+      {
+        "id": 64,
+        "text": "'w/o Latent' removes latent-action conditioning.",
+        "poster_quote": "while ’w/o Latent’ removes latentaction conditioning.",
+        "label": "supported",
+        "paper_evidence": "while “w/o Latent” removes latent-action conditioning.",
+        "reason": "Table V caption. The paper states that 'w/o Latent' removes latent-action conditioning."
+      },
+      {
+        "id": 65,
+        "text": "Columns 1-5 in Table III report the success rates for completing 1-5 consecutive tasks, respectively.",
+        "poster_quote": "Columns 1-5 report the success rates for completing 1-5 consecutive tasks, respectively.",
+        "label": "supported",
+        "paper_evidence": "Columns 1–5 report the success rates for completing 1–5 consecutive tasks, respectively.",
+        "reason": "Table III caption. The paper states that columns 1-5 report the success rates for completing 1-5 consecutive tasks, respectively."
+      },
+      {
+        "id": 66,
+        "text": "Avg. Len. denotes the average sequence length.",
+        "poster_quote": "Avg. Len. denotes the average sequence length.",
+        "label": "supported",
+        "paper_evidence": "Avg. Len. denotes the average sequence length.",
+        "reason": "Table III caption. The paper states that Avg. Len. denotes the average sequence length."
+      },
+      {
+        "id": 67,
+        "text": "The π 0.5 result in Table III is reproduced by us for fair comparison.",
+        "poster_quote": "The π 0 . 5 result is reproduced by us for fair comparison.",
+        "label": "supported",
+        "paper_evidence": "The π0.5 result is reproduced by us for fair comparison.",
+        "reason": "Table III caption. The paper states that the π0.5 result is reproduced by the authors for fair comparison."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"CAC-VLA adds a latent-action interface inside the VLM to guide continuous robot control.\\\",\\n      \\\"poster_quote\\\": \\\"CAC-VLA adds a latent-action interface inside the VLM to guide continuous robot control.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Query tokens predict coarse-to-fine future-action latents.\\\",\\n      \\\"poster_quote\\\": \\\"Query tokens predict coarse-to-fine future-action latents\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"A context gate adapts the influence of future-action latents.\\\",\\n      \\\"poster_quote\\\": \\\"while a context gate adapts their influence\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"An expert-aware mask routes guidance only through the conditioning module.\\\",\\n      \\\"poster_quote\\\": \\\"an expert-aware mask routes guidance only through the conditioning module.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"CAC-VLA reaches 98.9% average LIBERO success.\\\",\\n      \\\"poster_quote\\\": \\\"It reaches 98.9% average LIBERO success\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"CAC-VLA reaches 90.4% success under supervised fine-tuning on LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"and 90.4% under supervised fine-tuning on LIBEROPlus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.\\\",\\n      \\\"poster_quote\\\": \\\"CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Standard VLA representations are not explicitly optimized around future action structure.\\\",\\n      \\\"poster_quote\\\": \\\"Standard VLA representations are not explicitly optimized around future action structure\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"The predicted latents are structured guidance rather than executable trajectories.\\\",\\n      \\\"poster_quote\\\": \\\"The predicted latents are structured guidance rather than executable trajectories\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"The predicted latents summarize future action segments before continuous action generation.\\\",\\n      \\\"poster_quote\\\": \\\"summarizing future action segments before continuous action generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"The lightweight interface is embedded directly within the vision-language model.\\\",\\n      \\\"poster_quote\\\": \\\"The lightweight interface is embedded directly within the vision-language model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Ordered Action Tokenization encodes future segments into compact, coarse-to-fine latents.\\\",\\n      \\\"poster_quote\\\": \\\"Ordered Action Tokenization encodes future segments into compact, coarse-to-fine latents\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"The horizon of Ordered Action Tokenization latents may differ from the executable chunk.\\\",\\n      \\\"poster_quote\\\": \\\"whose horizon may differ from the executable chunk.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Learnable query tokens predict these latents from multimodal context under token-wise Smooth-L1 alignment.\\\",\\n      \\\"poster_quote\\\": \\\"Learnable query tokens predict these latents from multimodal context under token-wise Smooth-L1 alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"An expert-aware mask blocks direct attention from expert tokens.\\\",\\n      \\\"poster_quote\\\": \\\"An expert-aware mask blocks direct attention from expert tokens\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"The expert-aware mask forces guidance through the conditioning module.\\\",\\n      \\\"poster_quote\\\": \\\"forcing guidance through the conditioning module.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Decoded predictions visualize coarse and full trajectories on LIBERO and zero-shot LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"Decoded predictions visualize coarse and full trajectories on LIBERO and zero-shot LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"CAC-VLA extends π0.5 with latent queries, an alignment head, and context-gated expert conditioning.\\\",\\n      \\\"poster_quote\\\": \\\"CAC-VLA extends π0.5 with latent queries, an alignment head, and context-gated expert conditioning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"CAC-VLA uses 8 query tokens.\\\",\\n      \\\"poster_quote\\\": \\\"It uses 8 query tokens\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"CAC-VLA uses a 0.1 alignment weight.\\\",\\n      \\\"poster_quote\\\": \\\"a 0.1 alignment weight\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"CAC-VLA uses latent and executable horizons of 10.\\\",\\n      \\\"poster_quote\\\": \\\"and latent and executable horizons of 10.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Evaluation covers LIBERO, LIBERO-Plus, and CALVIN D-D.\\\",\\n      \\\"poster_quote\\\": \\\"Evaluation covers LIBERO, LIBERO-Plus, and CALVIN D-D.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"LIBERO-Plus compares zero-shot transfer from LIBERO with supervised fine-tuning on its training set.\\\",\\n      \\\"poster_quote\\\": \\\"LIBERO-Plus compares zero-shot transfer from LIBERO with supervised fine-tuning on its training set.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Predicted latents show a coarse-to-fine structure on LIBERO and zero-shot LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"Predicted latents show a coarse-to-fine structure on LIBERO and zero-shot LIBERO-Plus\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Effective conditioning varies across flow steps and approach, grasp, move, and drop phases.\\\",\\n      \\\"poster_quote\\\": \\\"Effective conditioning varies across flow steps and approach, grasp, move, and drop phases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Guidance strengthens during free-space movement.\\\",\\n      \\\"poster_quote\\\": \\\"Guidance strengthens during free-space movement\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Guidance weakens during contact.\\\",\\n      \\\"poster_quote\\\": \\\"It weakens during contact\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"Benchmarking compares CAC-VLA with representative recent methods on LIBERO.\\\",\\n      \\\"poster_quote\\\": \\\"Benchmarking compares CAC-VLA with representative recent methods on LIBERO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"A latent-action interface conveys future structure without executable trajectories.\\\",\\n      \\\"poster_quote\\\": \\\"A latent-action interface conveys future structure without executable trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Context-gated conditioning adjusts latent influence during generation.\\\",\\n      \\\"poster_quote\\\": \\\"Context-gated conditioning adjusts latent influence during generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Its influence is modulated during continuous action generation.\\\",\\n      \\\"poster_quote\\\": \\\"Its influence is modulated during continuous action generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Evaluation spans four settings, plus horizon and gating ablations.\\\",\\n      \\\"poster_quote\\\": \\\"Evaluation spans four settings, plus horizon and gating ablations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"The settings are LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation.\\\",\\n      \\\"poster_quote\\\": \\\"The settings are LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Latent actions provide guidance, not fixed commands.\\\",\\n      \\\"poster_quote\\\": \\\"Latent actions provide guidance, not fixed commands.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"Action states retrieve relevant conditioning tokens through cross-attention.\\\",\\n      \\\"poster_quote\\\": \\\"Action states retrieve relevant conditioning tokens through cross-attention\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"A channel-wise context gate scales the residual update.\\\",\\n      \\\"poster_quote\\\": \\\"then a channel-wise context gate scales the residual update.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"The context-gated action conditioning module is inserted between self-attention and feed-forward blocks.\\\",\\n      \\\"poster_quote\\\": \\\"Inserted between self-attention and feed-forward blocks\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"This separates retrieval from injection and preserves continuous action modeling.\\\",\\n      \\\"poster_quote\\\": \\\"this separates retrieval from injection and preserves continuous action modeling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"Ablations separately remove the gate or all latent conditioning on LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"Ablations separately remove the gate or all latent conditioning on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"Real-world evaluation is conducted on a UR7e with two RGB-D cameras.\\\",\\n      \\\"poster_quote\\\": \\\"On a UR7e with two RGB-D cameras\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Each real-world task used 50 demonstrations.\\\",\\n      \\\"poster_quote\\\": \\\"each real-world task used 50 demonstrations\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"Each real-world task used 25 trials per method.\\\",\\n      \\\"poster_quote\\\": \\\"and 25 trials per method.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"On pick-and-place, CAC-VLA reached 72% Task Score.\\\",\\n      \\\"poster_quote\\\": \\\"Pick-and-place: CAC-VLA reached 72% Task Score\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"On pick-and-place, CAC-VLA reached 64% full success (16 trials).\\\",\\n      \\\"poster_quote\\\": \\\"and 64% full success (16 trials)\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"On pick-and-place, π0.5 reached 48% Task Score.\\\",\\n      \\\"poster_quote\\\": \\\"versus π0.5’s 48% Task Score\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"On pick-and-place, π0.5 reached 16% full success (4 trials).\\\",\\n      \\\"poster_quote\\\": \\\"and 16% full success (4 trials).\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"On block stacking, CAC-VLA achieved 52% (13 trials).\\\",\\n      \\\"poster_quote\\\": \\\"Block stacking: CAC-VLA achieved 52% (13 trials)\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"On block stacking, π0.5 achieved 36% (9 trials).\\\",\\n      \\\"poster_quote\\\": \\\"versus 36% (9 trials) for π0.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"CAC-VLA combines coarse-to-fine latents with adaptive gating for continuous control.\\\",\\n      \\\"poster_quote\\\": \\\"CAC-VLA combines coarse-to-fine latents with adaptive gating for continuous control.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"CAC-VLA achieves 98.9% on LIBERO.\\\",\\n      \\\"poster_quote\\\": \\\"It achieves 98.9% on LIBERO\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"CAC-VLA achieves 90.4% on LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"and 90.4% on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.\\\",\\n      \\\"poster_quote\\\": \\\"CALVIN 5-task completion rises from 57.8% to 67.1% versus π0.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"The expert-aware attention mask prevents action expert tokens from directly attending to latent-action query tokens.\\\",\\n      \\\"poster_quote\\\": \\\"Expert-aware attention mask that prevents action expert tokens from directly attending to latent-action query tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"The full and coarse trajectories correspond to k = 8 and k = 2, respectively.\\\",\\n      \\\"poster_quote\\\": \\\"The full and coarse trajectories correspond to k = 8 and k = 2 , respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"'GT' denotes the ground-truth action trajectories from the dataset.\\\",\\n      \\\"poster_quote\\\": \\\"’GT’ denotes the ground-truth action trajectories from the dataset\\\"\\n    },\\n    {\\n      \\\"id\\\": 56,\\n      \\\"text\\\": \\\"'OAT' denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder.\\\",\\n      \\\"poster_quote\\\": \\\"’OAT’ denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder\\\"\\n    },\\n    {\\n      \\\"id\\\": 57,\\n      \\\"text\\\": \\\"'VLM' denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.\\\",\\n      \\\"poster_quote\\\": \\\"’VLM’ denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.\\\"\\n    },\\n    {\\n      \\\"id\\\": 58,\\n      \\\"text\\\": \\\"The manipulation phases include approach, grasp, move, and drop.\\\",\\n      \\\"poster_quote\\\": \\\"The manipulation phases include approach, grasp, move, and drop.\\\"\\n    },\\n    {\\n      \\\"id\\\": 59,\\n      \\\"text\\\": \\\"Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus.\\\",\\n      \\\"poster_quote\\\": \\\"Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus\\\"\\n    },\\n    {\\n      \\\"id\\\": 60,\\n      \\\"text\\\": \\\"Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.\\\",\\n      \\\"poster_quote\\\": \\\"while Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.\\\"\\n    },\\n    {\\n      \\\"id\\\": 61,\\n      \\\"text\\\": \\\"All metrics in Table I are average success rates (%).\\\",\\n      \\\"poster_quote\\\": \\\"All metrics are average success rates (%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 62,\\n      \\\"text\\\": \\\"Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.\\\",\\n      \\\"poster_quote\\\": \\\"Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.\\\"\\n    },\\n    {\\n      \\\"id\\\": 63,\\n      \\\"text\\\": \\\"'w/o Context-Gate' removes the context gate.\\\",\\n      \\\"poster_quote\\\": \\\"’w/o Context-Gate’ removes the context gate\\\"\\n    },\\n    {\\n      \\\"id\\\": 64,\\n      \\\"text\\\": \\\"'w/o Latent' removes latent-action conditioning.\\\",\\n      \\\"poster_quote\\\": \\\"while ’w/o Latent’ removes latentaction conditioning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 65,\\n      \\\"text\\\": \\\"Columns 1-5 in Table III report the success rates for completing 1-5 consecutive tasks, respectively.\\\",\\n      \\\"poster_quote\\\": \\\"Columns 1-5 report the success rates for completing 1-5 consecutive tasks, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 66,\\n      \\\"text\\\": \\\"Avg. Len. denotes the average sequence length.\\\",\\n      \\\"poster_quote\\\": \\\"Avg. Len. denotes the average sequence length.\\\"\\n    },\\n    {\\n      \\\"id\\\": 67,\\n      \\\"text\\\": \\\"The π 0.5 result in Table III is reproduced by us for fair comparison.\\\",\\n      \\\"poster_quote\\\": \\\"The π 0 . 5 result is reproduced by us for fair comparison.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper explicitly states that CAC-VLA learns a lightweight latent-action interface directly within the VLM to condition the action expert.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We append learnable latent query tokens q to the VLM input to elicit latent-action predictions from the visual-language context.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that learnable latent query tokens are used to predict latent actions, which represent future action segments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and adaptively leverages them to condition the action expert via a context gate.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that a context gate is used to adaptively leverage the latent actions to condition the action expert.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This ensures that the query tokens affect the expert only through the predicted latent actions and the subsequent context-gated conditioning module.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper explains that the expert-aware attention mask prevents direct attention, ensuring query tokens affect the expert only through the predicted latent actions and the conditioning module.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper reports a 98.9% average success rate on LIBERO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under supervised fine-tuning, CAC-VLA achieves the highest average success rate of 90.4%.\\\",\\n      \\\"reason\\\": \\\"Section IV-B. The paper reports a 90.4% average success rate under the supervised fine-tuning setting of LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5 .\\\",\\n      \\\"reason\\\": \\\"Section I. The paper explicitly states that the 5-task completion rate improves from 57.8% to 67.1% compared with π0.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"However, the representations passed from the VLM to the action expert are not explicitly organized around future action structure.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper states that standard VLM representations passed to the action expert are not explicitly organized around future action structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instead, they serve as non-executable conditioning signals for a continuous action expert, whose use of the latent guidance is modulated by the proposed context gate.\\\",\\n      \\\"reason\\\": \\\"Section II-C. The paper states that the predicted latent actions are not treated as an executable action space, but rather serve as non-executable conditioning signals.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instead of generating executable trajectories, CAC-VLA trains the VLM to predict coarse-to-fine latent actions, which are structured representations encoded from future action segments\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that the VLM is trained to predict latent actions encoded from future action segments to provide structured guidance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose CAC-VLA, a Context-Gated Action Conditioning framework that learns a lightweight latent-action interface directly within the VLM.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that the lightweight latent-action interface is learned directly within the VLM.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We therefore use OAT, whose ordered latent representation provides a natural coarse-to-fine target for VLM prediction and can be directly projected into the action expert’s conditioning space.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that OAT provides an ordered latent representation that serves as a natural coarse-to-fine target.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unlike the expert horizon He , Hl can be flexibly configured, allowing the latent representation to summarize action structure over different temporal ranges and provide broader temporal guidance for generating the current action chunk.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that the latent-action horizon Hl can be flexibly configured and differs from the expert horizon He.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We supervise the predicted latent actions with a token-wise Smooth-L1 loss over the raw OAT latent dimension\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that the predicted latent actions are supervised with a token-wise Smooth-L1 loss.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Fig. 1(b), we use an expert-aware attention mask that prevents action expert tokens from directly attending to these query tokens.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that an expert-aware attention mask prevents action expert tokens from directly attending to the query tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This ensures that the query tokens affect the expert only through the predicted latent actions and the subsequent context-gated conditioning module.\\\",\\n      \\\"reason\\\": \\\"Section III-B. The paper states that the expert-aware mask ensures query tokens affect the expert only through the predicted latent actions and the conditioning module.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Fig. 2: Visualization of coarse-to-fine latent-action prediction using the same model trained on LIBERO. Panels (a) and (b) show the results on LIBERO, while panels (c) and (d) show the zero-shot results on LIBERO-Plus.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The figure visualizes coarse and full trajectories decoded from VLM predictions on LIBERO and zero-shot LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We implement CAC-VLA by extending the π0.5 architecture with VLM-side latent query tokens, an OAT-aligned latent-action prediction head, and context-gated expert conditioning.\\\",\\n      \\\"reason\\\": \\\"Section IV-A. The paper states that CAC-VLA is implemented by extending the π0.5 architecture with these components.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use 8 learnable latent query tokens for latent-action prediction.\\\",\\n      \\\"reason\\\": \\\"Section IV-A. The paper states that 8 learnable latent query tokens are used.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unless otherwise specified, we set the latent-action loss weight to λalign = 0.1\\\",\\n      \\\"reason\\\": \\\"Section IV-A. The paper states that the latent-action loss weight is set to 0.1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and use Hl = He = 10, where Hl and He denote the latent-action and executable-action horizons, respectively.\\\",\\n      \\\"reason\\\": \\\"Section IV-A. The paper states that both horizons are set to 10.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate CAC-VLA on the LIBERO, LIBERO-Plus, and CALVIN D-D manipulation benchmarks.\\\",\\n      \\\"reason\\\": \\\"Section IV-A. The paper states that the evaluation is conducted on these three benchmarks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table II reports the results on LIBERO-Plus under both zero-shot transfer and supervised fine-tuning.\\\",\\n      \\\"reason\\\": \\\"Section IV-B. The paper compares zero-shot transfer and supervised fine-tuning on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The VLM-decoded trajectories exhibit a similar organization to the OAT reconstructions on both LIBERO and LIBERO-Plus. This structure is also preserved on LIBERO-Plus without additional fine-tuning\\\",\\n      \\\"reason\\\": \\\"Section IV-D. The paper states that the coarse-to-fine organization is preserved on LIBERO-Plus without additional fine-tuning (zero-shot).\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 3 visualizes the effective latent-conditioning strength across flow steps and manipulation phases. The manipulation phases include approach, grasp, move, and drop.\\\",\\n      \\\"reason\\\": \\\"Section IV-D and Figure 3 caption. The paper states that the effective conditioning strength varies across flow steps and these four manipulation phases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"latent-action guidance is generally stronger during free-space moving phases and becomes weaker during contact-intensive interaction phases.\\\",\\n      \\\"reason\\\": \\\"Section IV-D. The paper states that guidance is stronger during free-space moving phases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"latent-action guidance is generally stronger during free-space moving phases and becomes weaker during contact-intensive interaction phases.\\\",\\n      \\\"reason\\\": \\\"Section IV-D. The paper states that guidance becomes weaker during contact-intensive interaction phases.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table I: Comparison with representative recent methods on the LIBERO benchmark.\\\",\\n      \\\"reason\\\": \\\"Table I caption. The paper compares CAC-VLA with representative recent methods on LIBERO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We introduce a latent-action interface for explicitly conveying future action structure from the VLM to a continuous action expert without generating executable intermediate trajectories.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper states that the latent-action interface conveys future structure without generating executable intermediate trajectories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose CAC-VLA, a context-gated action conditioning framework that adaptively modulates the influence of VLM-predicted latent actions during continuous action generation.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper states that the framework adaptively modulates the influence of predicted latent actions during continuous action generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose CAC-VLA, a context-gated action conditioning framework that adaptively modulates the influence of VLM-predicted latent actions during continuous action generation.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper states that the influence of latent actions is modulated during continuous action generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate the proposed framework on LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation tasks, with ablations that analyze the effects of latent-action horizon and context-gated conditioning.\\\",\\n      \\\"reason\\\": \\\"Section I. The paper states that the evaluation covers these four settings along with the two specified ablations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate the proposed framework on LIBERO, LIBERO-Plus, CALVIN D-D, and real-world manipulation tasks\\\",\\n      \\\"reason\\\": \\\"Section I. The paper lists these four evaluation settings.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Although latent actions encode structured future-action information, they should be used as guidance rather than fixed commands.\\\",\\n      \\\"reason\\\": \\\"Section III-C. The paper states that latent actions should be used as guidance rather than fixed commands.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The normalized action states query the latent-action conditioning tokens through cross-attention\\\",\\n      \\\"reason\\\": \\\"Section III-C. The paper states that cross-attention is used to query the latent-action conditioning tokens using the normalized action states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"where gl ∈ RB×1×D is a channel-wise gate shared across all action tokens. Finally, the retrieved latent-action update is injected through a gated residual connection: xl+ = xl + gl ⊙ ul.\\\",\\n      \\\"reason\\\": \\\"Section III-C. The paper states that a channel-wise context gate scales the retrieved latent-action update in a residual connection.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We apply the conditioning module after self-attention and before the feed-forward block in each action expert layer.\\\",\\n      \\\"reason\\\": \\\"Section III-C. The paper states that the conditioning module is applied after self-attention and before the feed-forward block.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"This design separates retrieval from injection. ... Compared with fixed fusion, this adaptive residual injection better preserves the expert’s continuous action modeling capacity.\\\",\\n      \\\"reason\\\": \\\"Section III-C. The paper states that this design separates retrieval from injection and preserves the expert's continuous action modeling capacity.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table V compares the full model with variants that remove context gating or latent-action conditioning.\\\",\\n      \\\"reason\\\": \\\"Section IV-C. The paper states that the ablation study compares the full model with variants that remove context gating or latent-action conditioning on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further evaluate CAC-VLA on two real-world tabletop manipulation tasks using a UR7e robotic arm: pick-and-place and block stacking. Both tasks use two Intel RealSense D435i RGB-D cameras\\\",\\n      \\\"reason\\\": \\\"Section IV-E. The paper states that the real-world evaluation is conducted on a UR7e robotic arm with two RGB-D cameras.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each task, we collect 50 demonstrations and fine-tune CAC-VLA and the π0.5 baseline separately using the same demonstrations, input modalities, and task-specific training settings.\\\",\\n      \\\"reason\\\": \\\"Section IV-E, paragraph 1. The paper explicitly states that 50 demonstrations were collected for each task.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each method is evaluated for 25 independent trials per task under the same robot, sensing, initialization, and language conditions.\\\",\\n      \\\"reason\\\": \\\"Section IV-E, paragraph 1. The paper states that each method is evaluated for 25 independent trials per task.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Fig. 5, CAC-VLA achieves a Task Score of 72% and a Full SR of 64% (16/25 successful trials) on pick-and-place\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Task Score of 72% on pick-and-place.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Fig. 5, CAC-VLA achieves a Task Score of 72% and a Full SR of 64% (16/25 successful trials) on pick-and-place\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Full SR of 64% (16/25 successful trials) on pick-and-place.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"compared with 48% and 16% (4/25 successful trials) for the π0.5 baseline.\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that the baseline π0.5 achieves a Task Score of 48% on pick-and-place.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"compared with 48% and 16% (4/25 successful trials) for the π0.5 baseline.\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that the baseline π0.5 achieves a Full SR of 16% (4/25 successful trials) on pick-and-place.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On block stacking, CAC-VLA achieves a Stacking SR of 52% (13/25 successful trials)\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that CAC-VLA achieves a Stacking SR of 52% (13/25 successful trials) on block stacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"compared with 36% (9/25 successful trials) for π0.5 .\\\",\\n      \\\"reason\\\": \\\"Section IV-E, subsection b, paragraph 1. The paper states that π0.5 achieves a Stacking SR of 36% (9/25 successful trials) on block stacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Instead of generating executable trajectories, CAC-VLA trains the VLM to predict coarse-to-fine latent actions, which are structured representations encoded from future action segments, and adaptively leverages them to condition the action expert via a context gate.\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that CAC-VLA predicts coarse-to-fine latent actions and adaptively leverages them via a context gate to condition the action expert.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that CAC-VLA achieves a 98.9% average success rate on LIBERO.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"achieving 98.9% and 90.4% average success rates on LIBERO and LIBERO-Plus, respectively\\\",\\n      \\\"reason\\\": \\\"Abstract. The paper states that CAC-VLA achieves a 90.4% average success rate on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On CALVIN D-D, CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% and increases the average sequence length from 3.639 to 3.944 compared with π0.5 .\\\",\\n      \\\"reason\\\": \\\"Section I, paragraph 6. The paper states that CAC-VLA improves the 5-task completion rate from 57.8% to 67.1% compared with π0.5.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Fig. 1(b), we use an expert-aware attention mask that prevents action expert tokens from directly attending to these query tokens.\\\",\\n      \\\"reason\\\": \\\"Section III-B, paragraph 3. The paper states that the expert-aware attention mask prevents action expert tokens from directly attending to the query tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full and coarse trajectories correspond to k = 8 and k = 2, respectively.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper states that the full and coarse trajectories correspond to k = 8 and k = 2, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"“GT” denotes the ground-truth action trajectories from the dataset\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper states that 'GT' denotes the ground-truth action trajectories from the dataset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"“OAT” denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper states that 'OAT' denotes the trajectories obtained by encoding the ground-truth action chunks with the OAT encoder and decoding them with the OAT decoder.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"and “VLM” denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.\\\",\\n      \\\"reason\\\": \\\"Figure 2 caption. The paper states that 'VLM' denotes the trajectories obtained by decoding the latent actions predicted by the VLM with the OAT decoder.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The manipulation phases include approach, grasp, move, and drop.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption. The paper states that the manipulation phases include approach, grasp, move, and drop.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus\\\",\\n      \\\"reason\\\": \\\"Table II caption. The paper states that Zero-Shot Transfer methods are trained on LIBERO and directly evaluated on LIBERO-Plus.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.\\\",\\n      \\\"reason\\\": \\\"Table II caption. The paper states that Supervised Fine-Tuning methods are trained on the LIBERO-Plus training set.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All metrics are average success rates (%).\\\",\\n      \\\"reason\\\": \\\"Table I caption. The paper states that all metrics in Table I are average success rates (%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.\\\",\\n      \\\"reason\\\": \\\"Table I caption. The paper states that results for LAFM and Coarse-to-Control are reported under their respective LIBERO evaluation protocols.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"“w/o Context-Gate” removes the context gate\\\",\\n      \\\"reason\\\": \\\"Table V caption. The paper states that 'w/o Context-Gate' removes the context gate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"while “w/o Latent” removes latent-action conditioning.\\\",\\n      \\\"reason\\\": \\\"Table V caption. The paper states that 'w/o Latent' removes latent-action conditioning.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Columns 1–5 report the success rates for completing 1–5 consecutive tasks, respectively.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The paper states that columns 1-5 report the success rates for completing 1-5 consecutive tasks, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Avg. Len. denotes the average sequence length.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The paper states that Avg. Len. denotes the average sequence length.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The π0.5 result is reproduced by us for fair comparison.\\\",\\n      \\\"reason\\\": \\\"Table III caption. The paper states that the π0.5 result is reproduced by the authors for fair comparison.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

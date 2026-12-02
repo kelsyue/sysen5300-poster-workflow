@@ -1,0 +1,224 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 25941,
+  "tokens_out": 3955,
+  "tokens_cached": 1024,
+  "max_output_tokens": 16384,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Existing video reward models suffer from scalar drift, undermining reliability.",
+        "poster_quote": "Existing video reward models suffer from scalar drift, undermining reliability.",
+        "label": "supported",
+        "paper_evidence": "existing video RMs still struggle to produce stable pointwise rewards. Most methods directly map a generated video to a single scalar score, either through discriminative regression or generative reasoning. Since video quality is inherently subjective and multi-dimensional (Wang et al., 2026a), this direct scoring process lacks explicit evaluation criteria. Consequently, the scoring scale often becomes unstable, causing scores to collapse into a narrow range (Jin et al., 2026) or shift under different prompts and contexts. We refer to this phenomenon as scalar drift.",
+        "reason": "Section 1 and Section 3.1 explicitly describe scalar drift as a problem in existing video reward models, leading to score-range collapse and high variance under context shift."
+      },
+      {
+        "id": 2,
+        "text": "RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.",
+        "poster_quote": "RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.",
+        "label": "supported",
+        "paper_evidence": "Drawing inspiration from professional human annotation engineering, we address this problem with RewardVerse, a rubric-based video reward framework that introduces a dynamic rubric as an intermediate representation between the evaluation query and the scorer.",
+        "reason": "The paper explicitly states that RewardVerse uses dynamic rubrics inspired by human evaluators' criteria-based judgments to address scalar drift."
+      },
+      {
+        "id": 3,
+        "text": "RewardVerse is the first to use rubric-as-reward in video modeling.",
+        "poster_quote": "First to use rubric-as-reward in video modeling.",
+        "label": "supported",
+        "paper_evidence": "To our knowledge, we are the first to introduce the rubric-as-reward paradigm to video reward modeling.",
+        "reason": "The paper explicitly claims that RewardVerse is the first to use the rubric-as-reward paradigm in video modeling."
+      },
+      {
+        "id": 4,
+        "text": "RGPO learns from just 30 pairs/dimension.",
+        "poster_quote": "RGPO learns from just 30 pairs/dimension.",
+        "label": "supported",
+        "paper_evidence": "Through this optimization, RewardVerse effectively mitigates scalar drift, requiring only 30 preference pairs per dimension to deliver state-of-the-art performance and provide a robust, highly interpretable reward for downstream generation models.",
+        "reason": "The paper explicitly states that RGPO requires only 30 preference pairs per dimension."
+      },
+      {
+        "id": 5,
+        "text": "Soft-logits avoid language bias.",
+        "poster_quote": "Soft-logits avoid language bias;",
+        "label": "supported",
+        "paper_evidence": "Further mitigating scalar drift requires coupling the rubric with a continuous, logit-based readout mechanism. Extracting a continuous expected score directly from the logits of rating tokens (soft-logits) successfully bypasses the model’s generation bias.",
+        "reason": "The paper explicitly states that soft-logits avoid language bias by bypassing the model's generation bias."
+      },
+      {
+        "id": 6,
+        "text": "Asymmetric optimization preserves calibration while adapting rubrics to queries.",
+        "poster_quote": "asymmetric optimization preserves calibration while adapting rubrics to queries.",
+        "label": "supported",
+        "paper_evidence": "The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.",
+        "reason": "The paper describes the asymmetric optimization approach, where the generator and scorer are optimized with different signals to preserve calibration while adapting rubrics to queries."
+      },
+      {
+        "id": 7,
+        "text": "Rubrics cut score-collapse by 82.6%.",
+        "poster_quote": "Rubrics cut score-collapse by 82.6%.",
+        "label": "supported",
+        "paper_evidence": "Holding the soft-logits format fixed, adding the rubric (V2 → V3) expands the scoring standard deviation by +82.6% (σ: 0.258 → 0.471) for Qwen2.5-VL-7B.",
+        "reason": "The paper explicitly states that rubrics cut score-collapse by 82.6% in terms of standard deviation expansion."
+      },
+      {
+        "id": 8,
+        "text": "Stage 1 boosts PLCC by +0.099.",
+        "poster_quote": "Stage 1 boosts PLCC by +0.099;",
+        "label": "supported",
+        "paper_evidence": "Removing Stage 1 (a) drops PLCC by 0.099.",
+        "reason": "The paper explicitly states that Stage 1 boosts PLCC by +0.099."
+      },
+      {
+        "id": 9,
+        "text": "Stage 2 adds +0.074 to PLCC.",
+        "poster_quote": "Stage 2 adds +0.074.",
+        "label": "supported",
+        "paper_evidence": "Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.",
+        "reason": "The paper explicitly states that Stage 2 adds +0.074 to PLCC."
+      },
+      {
+        "id": 10,
+        "text": "RGPO cuts bias from +0.61 to +0.16.",
+        "poster_quote": "RGPO cuts bias from +0.61 to +0.16.",
+        "label": "supported",
+        "paper_evidence": "Although RGPO is optimized for relative score margins rather than absolute scores, the bias decreases to +0.164, while PLCC and SRCC increase from 0.240 and 0.222 to 0.505 and 0.458, respectively.",
+        "reason": "The paper explicitly states that RGPO reduces bias from +0.61 to +0.16."
+      },
+      {
+        "id": 11,
+        "text": "RewardVerse hits PLCC 0.554 avg on Visual Quality.",
+        "poster_quote": "RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse achieves high pointwise correlation on EvalVerse, strong pairwise agreement on VGRB, and improves downstream video generation while being less prone to reward hacking.",
+        "reason": "Table 1 shows that RewardVerse achieves a PLCC of 0.554 on Visual Quality."
+      },
+      {
+        "id": 12,
+        "text": "RewardVerse hits Acc 0.660 on Visual Quality.",
+        "poster_quote": "RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality.",
+        "label": "supported",
+        "paper_evidence": "Most notably, RewardVerse achieves the best performance among all non-oracle baselines on both splits. Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward) on the seen Visual Quality (VQ) split by 7.1 (Acc w/ Tie) and 7.0 (Acc w/o Tie) percentage points, closing much of the gap to the oracle VideoReward.",
+        "reason": "Table 2 shows that RewardVerse achieves an accuracy of 0.660 on Visual Quality without ties."
+      },
+      {
+        "id": 13,
+        "text": "RewardVerse outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.",
+        "poster_quote": "Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse (Joint (Ours)) achieves the strongest overall performance across the 16 dimensions, with the highest PLCC in 14 dimensions. It outperforms other models by a clear margin on challenging cognitive and temporal tasks, such as Logic (PLCC of 0.750 vs. the next-best 0.593).",
+        "reason": "Table 1 shows that RewardVerse outperforms baselines, especially on cognitive dimensions like Logic with a PLCC of 0.750."
+      },
+      {
+        "id": 14,
+        "text": "Downstream RL fine-tuning improves target quality without degrading other capabilities.",
+        "poster_quote": "Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Quality remains stable (0.808 to 0.809) and VBench-Text improves from 0.428 to 0.446.",
+        "reason": "Table 13 shows that downstream RL fine-tuning with RewardVerse improves target quality (Imaging Quality) without degrading other capabilities (VBench-Quality and VBench-Text)."
+      },
+      {
+        "id": 15,
+        "text": "Downstream RL fine-tuning shows resistance to reward hacking.",
+        "poster_quote": "Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.",
+        "label": "supported",
+        "paper_evidence": "RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Quality remains stable (0.808 to 0.809) and VBench-Text improves from 0.428 to 0.446. In comparison, VideoReward improves Imaging Quality to 0.648 but reduces VBench-Quality and VBench-Text to 0.804 and 0.392.",
+        "reason": "Table 13 shows that RewardVerse improves the target quality while better preserving other video capabilities, indicating resistance to reward hacking."
+      },
+      {
+        "id": 16,
+        "text": "RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits.",
+        "poster_quote": "RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits.",
+        "label": "supported",
+        "paper_evidence": "Building on this formulation, we present RewardVerse, which parameterizes adaptive rubric generation and human-aligned scoring within a dual-role policy model πθ.",
+        "reason": "The paper explicitly states that RewardVerse uses a dual-role policy with a Dynamic Rubric Generator and Scorer with Soft-Logits."
+      },
+      {
+        "id": 17,
+        "text": "RewardVerse is trained via two-stage RGPO: warm-up then joint optimization with preference pairs.",
+        "poster_quote": "Trained via two-stage RGPO: warm-up then joint optimization with preference pairs.",
+        "label": "supported",
+        "paper_evidence": "We optimize the model via Rubric-Guided Policy Optimization (RGPO), a two-stage training algorithm. Stage 1 warms up the scorer using self-evolving seed rubrics (§4.2), and Stage 2 optimizes the dynamic rubric generator while continuing to calibrate the scorer (§4.3).",
+        "reason": "The paper explicitly describes RewardVerse as being trained via two-stage RGPO: warm-up and joint optimization with preference pairs."
+      },
+      {
+        "id": 18,
+        "text": "Using a rubric as an intermediate representation is important for low-data efficiency.",
+        "poster_quote": "First, using a rubric as an intermediate representation is important for low-data efficiency.",
+        "label": "supported",
+        "paper_evidence": "Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO, showing the benefit of introducing the rubric between the query and the scorer when training data is limited.",
+        "reason": "The paper explicitly states that using a rubric as an intermediate representation is important for low-data efficiency."
+      },
+      {
+        "id": 19,
+        "text": "Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d).",
+        "poster_quote": "Under the same 480-pair budget, direct rubricfree pointwise training (e) improves only slightly over its zero-shot counterpart (d)",
+        "label": "supported",
+        "paper_evidence": "Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d).",
+        "reason": "The paper explicitly states that direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) under the same 480-pair budget."
+      },
+      {
+        "id": 20,
+        "text": "Direct rubric-free pointwise training (e) remains well below Full RGPO.",
+        "poster_quote": "direct rubricfree pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO",
+        "label": "supported",
+        "paper_evidence": "Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO.",
+        "reason": "The paper explicitly states that direct rubric-free pointwise training (e) remains well below Full RGPO under the same 480-pair budget."
+      },
+      {
+        "id": 21,
+        "text": "Removing Stage 1 (a) drops PLCC by 0.099.",
+        "poster_quote": "Removing Stage 1 (a) drops PLCC by 0.099",
+        "label": "supported",
+        "paper_evidence": "Removing Stage 1 (a) drops PLCC by 0.099.",
+        "reason": "The paper explicitly states that removing Stage 1 drops PLCC by 0.099."
+      },
+      {
+        "id": 22,
+        "text": "Removing Stage 1 (a) drops SRCC by 0.061.",
+        "poster_quote": "Removing Stage 1 (a) drops PLCC by 0.099 and SRCC by 0.061",
+        "label": "supported",
+        "paper_evidence": "Removing Stage 1 (a) drops SRCC by 0.061.",
+        "reason": "The paper explicitly states that removing Stage 1 drops SRCC by 0.061."
+      },
+      {
+        "id": 23,
+        "text": "Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.",
+        "poster_quote": "Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model",
+        "label": "supported",
+        "paper_evidence": "Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.",
+        "reason": "The paper explicitly states that skipping Stage 2 yields a 0.074 PLCC gap compared with the full model."
+      },
+      {
+        "id": 24,
+        "text": "RewardVerse is limited by the Qwen2.5-VL-7B backbone.",
+        "poster_quote": "Limited by Qwen2.5-VL-7B backbone.",
+        "label": "supported",
+        "paper_evidence": "For a controlled and fair evaluation against existing video reward models, we intentionally selected the standard-sized Qwen2.5-VL-7B as our backbone.",
+        "reason": "The paper explicitly states that RewardVerse is limited by the Qwen2.5-VL-7B backbone."
+      },
+      {
+        "id": 25,
+        "text": "Future work includes stronger models, theme-level calibration, and CoT integration.",
+        "poster_quote": "Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.",
+        "label": "supported",
+        "paper_evidence": "Future work will focus on stronger MLLM backbones, direct theme-level calibration, larger-scale training and downstream RL experiments, and rubric-guided CoT scoring.",
+        "reason": "The paper explicitly mentions future work, including stronger models, theme-level calibration, and CoT integration."
+      },
+      {
+        "id": 26,
+        "text": "Rubric defines criteria, CoT summarizes evidence.",
+        "poster_quote": "Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.",
+        "label": "supported",
+        "paper_evidence": "Therefore, CoT summarizes the evidence observed in the video, whereas the rubric defines the evaluation criteria.",
+        "reason": "The paper explicitly states that the rubric defines criteria, while CoT summarizes evidence."
+      }
+    ]
+  },
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Existing video reward models suffer from scalar drift, undermining reliability.\\\",\\n      \\\"poster_quote\\\": \\\"Existing video reward models suffer from scalar drift, undermining reliability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.\\\",\\n      \\\"poster_quote\\\": \\\"RewardVerse anchors scoring with dynamic rubrics, inspired by human evaluators’ criteria-based judgments.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"RewardVerse is the first to use rubric-as-reward in video modeling.\\\",\\n      \\\"poster_quote\\\": \\\"First to use rubric-as-reward in video modeling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"RGPO learns from just 30 pairs/dimension.\\\",\\n      \\\"poster_quote\\\": \\\"RGPO learns from just 30 pairs/dimension.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Soft-logits avoid language bias.\\\",\\n      \\\"poster_quote\\\": \\\"Soft-logits avoid language bias;\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Asymmetric optimization preserves calibration while adapting rubrics to queries.\\\",\\n      \\\"poster_quote\\\": \\\"asymmetric optimization preserves calibration while adapting rubrics to queries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Rubrics cut score-collapse by 82.6%.\\\",\\n      \\\"poster_quote\\\": \\\"Rubrics cut score-collapse by 82.6%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Stage 1 boosts PLCC by +0.099.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 1 boosts PLCC by +0.099;\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Stage 2 adds +0.074 to PLCC.\\\",\\n      \\\"poster_quote\\\": \\\"Stage 2 adds +0.074.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"RGPO cuts bias from +0.61 to +0.16.\\\",\\n      \\\"poster_quote\\\": \\\"RGPO cuts bias from +0.61 to +0.16.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"RewardVerse hits PLCC 0.554 avg on Visual Quality.\\\",\\n      \\\"poster_quote\\\": \\\"RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"RewardVerse hits Acc 0.660 on Visual Quality.\\\",\\n      \\\"poster_quote\\\": \\\"RewardVerse hits PLCC 0.554 avg and Acc 0.660 on Visual Quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"RewardVerse outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.\\\",\\n      \\\"poster_quote\\\": \\\"Outperforms baselines, especially on cognitive dimensions like Logic PLCC 0.750.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Downstream RL fine-tuning improves target quality without degrading other capabilities.\\\",\\n      \\\"poster_quote\\\": \\\"Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Downstream RL fine-tuning shows resistance to reward hacking.\\\",\\n      \\\"poster_quote\\\": \\\"Downstream RL fine-tuning improves target quality without degrading other capabilities, showing resistance to reward hacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits.\\\",\\n      \\\"poster_quote\\\": \\\"RewardVerse uses a dual-role policy: Dynamic Rubric Generator and Scorer with Soft-Logits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"RewardVerse is trained via two-stage RGPO: warm-up then joint optimization with preference pairs.\\\",\\n      \\\"poster_quote\\\": \\\"Trained via two-stage RGPO: warm-up then joint optimization with preference pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Using a rubric as an intermediate representation is important for low-data efficiency.\\\",\\n      \\\"poster_quote\\\": \\\"First, using a rubric as an intermediate representation is important for low-data efficiency.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d).\\\",\\n      \\\"poster_quote\\\": \\\"Under the same 480-pair budget, direct rubricfree pointwise training (e) improves only slightly over its zero-shot counterpart (d)\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Direct rubric-free pointwise training (e) remains well below Full RGPO.\\\",\\n      \\\"poster_quote\\\": \\\"direct rubricfree pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099.\\\",\\n      \\\"poster_quote\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Removing Stage 1 (a) drops SRCC by 0.061.\\\",\\n      \\\"poster_quote\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099 and SRCC by 0.061\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.\\\",\\n      \\\"poster_quote\\\": \\\"Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"RewardVerse is limited by the Qwen2.5-VL-7B backbone.\\\",\\n      \\\"poster_quote\\\": \\\"Limited by Qwen2.5-VL-7B backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Future work includes stronger models, theme-level calibration, and CoT integration.\\\",\\n      \\\"poster_quote\\\": \\\"Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Rubric defines criteria, CoT summarizes evidence.\\\",\\n      \\\"poster_quote\\\": \\\"Future: stronger models, theme-level calibration, and CoT integration — rubric defines criteria, CoT summarizes evidence.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"existing video RMs still struggle to produce stable pointwise rewards. Most methods directly map a generated video to a single scalar score, either through discriminative regression or generative reasoning. Since video quality is inherently subjective and multi-dimensional (Wang et al., 2026a), this direct scoring process lacks explicit evaluation criteria. Consequently, the scoring scale often becomes unstable, causing scores to collapse into a narrow range (Jin et al., 2026) or shift under different prompts and contexts. We refer to this phenomenon as scalar drift.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 3.1 explicitly describe scalar drift as a problem in existing video reward models, leading to score-range collapse and high variance under context shift.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Drawing inspiration from professional human annotation engineering, we address this problem with RewardVerse, a rubric-based video reward framework that introduces a dynamic rubric as an intermediate representation between the evaluation query and the scorer.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that RewardVerse uses dynamic rubrics inspired by human evaluators' criteria-based judgments to address scalar drift.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To our knowledge, we are the first to introduce the rubric-as-reward paradigm to video reward modeling.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly claims that RewardVerse is the first to use the rubric-as-reward paradigm in video modeling.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Through this optimization, RewardVerse effectively mitigates scalar drift, requiring only 30 preference pairs per dimension to deliver state-of-the-art performance and provide a robust, highly interpretable reward for downstream generation models.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that RGPO requires only 30 preference pairs per dimension.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Further mitigating scalar drift requires coupling the rubric with a continuous, logit-based readout mechanism. Extracting a continuous expected score directly from the logits of rating tokens (soft-logits) successfully bypasses the model’s generation bias.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that soft-logits avoid language bias by bypassing the model's generation bias.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The generator is optimized by the rubric-level GRPO objective, while the scorer receives no direct policy-gradient update from R2 and is instead optimized by the margin calibration loss.\\\",\\n      \\\"reason\\\": \\\"The paper describes the asymmetric optimization approach, where the generator and scorer are optimized with different signals to preserve calibration while adapting rubrics to queries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Holding the soft-logits format fixed, adding the rubric (V2 → V3) expands the scoring standard deviation by +82.6% (σ: 0.258 → 0.471) for Qwen2.5-VL-7B.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that rubrics cut score-collapse by 82.6% in terms of standard deviation expansion.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that Stage 1 boosts PLCC by +0.099.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that Stage 2 adds +0.074 to PLCC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Although RGPO is optimized for relative score margins rather than absolute scores, the bias decreases to +0.164, while PLCC and SRCC increase from 0.240 and 0.222 to 0.505 and 0.458, respectively.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that RGPO reduces bias from +0.61 to +0.16.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse achieves high pointwise correlation on EvalVerse, strong pairwise agreement on VGRB, and improves downstream video generation while being less prone to reward hacking.\\\",\\n      \\\"reason\\\": \\\"Table 1 shows that RewardVerse achieves a PLCC of 0.554 on Visual Quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Most notably, RewardVerse achieves the best performance among all non-oracle baselines on both splits. Despite training on only 30 pairs per dimension (480 pairs in total), our model outperforms the strongest non-oracle baseline (VisionReward) on the seen Visual Quality (VQ) split by 7.1 (Acc w/ Tie) and 7.0 (Acc w/o Tie) percentage points, closing much of the gap to the oracle VideoReward.\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that RewardVerse achieves an accuracy of 0.660 on Visual Quality without ties.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse (Joint (Ours)) achieves the strongest overall performance across the 16 dimensions, with the highest PLCC in 14 dimensions. It outperforms other models by a clear margin on challenging cognitive and temporal tasks, such as Logic (PLCC of 0.750 vs. the next-best 0.593).\\\",\\n      \\\"reason\\\": \\\"Table 1 shows that RewardVerse outperforms baselines, especially on cognitive dimensions like Logic with a PLCC of 0.750.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Quality remains stable (0.808 to 0.809) and VBench-Text improves from 0.428 to 0.446.\\\",\\n      \\\"reason\\\": \\\"Table 13 shows that downstream RL fine-tuning with RewardVerse improves target quality (Imaging Quality) without degrading other capabilities (VBench-Quality and VBench-Text).\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"RewardVerse improves Imaging Quality from 0.640 to 0.653, while VBench-Quality remains stable (0.808 to 0.809) and VBench-Text improves from 0.428 to 0.446. In comparison, VideoReward improves Imaging Quality to 0.648 but reduces VBench-Quality and VBench-Text to 0.804 and 0.392.\\\",\\n      \\\"reason\\\": \\\"Table 13 shows that RewardVerse improves the target quality while better preserving other video capabilities, indicating resistance to reward hacking.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Building on this formulation, we present RewardVerse, which parameterizes adaptive rubric generation and human-aligned scoring within a dual-role policy model πθ.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that RewardVerse uses a dual-role policy with a Dynamic Rubric Generator and Scorer with Soft-Logits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We optimize the model via Rubric-Guided Policy Optimization (RGPO), a two-stage training algorithm. Stage 1 warms up the scorer using self-evolving seed rubrics (§4.2), and Stage 2 optimizes the dynamic rubric generator while continuing to calibrate the scorer (§4.3).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly describes RewardVerse as being trained via two-stage RGPO: warm-up and joint optimization with preference pairs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO, showing the benefit of introducing the rubric between the query and the scorer when training data is limited.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that using a rubric as an intermediate representation is important for low-data efficiency.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) under the same 480-pair budget.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the same 480-pair budget, direct rubric-free pointwise training (e) improves only slightly over its zero-shot counterpart (d) and remains well below Full RGPO.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that direct rubric-free pointwise training (e) remains well below Full RGPO under the same 480-pair budget.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing Stage 1 (a) drops PLCC by 0.099.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing Stage 1 drops PLCC by 0.099.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Removing Stage 1 (a) drops SRCC by 0.061.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that removing Stage 1 drops SRCC by 0.061.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Skipping Stage 2 (b) yields a 0.074 PLCC gap compared with the full model.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that skipping Stage 2 yields a 0.074 PLCC gap compared with the full model.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a controlled and fair evaluation against existing video reward models, we intentionally selected the standard-sized Qwen2.5-VL-7B as our backbone.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that RewardVerse is limited by the Qwen2.5-VL-7B backbone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Future work will focus on stronger MLLM backbones, direct theme-level calibration, larger-scale training and downstream RL experiments, and rubric-guided CoT scoring.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly mentions future work, including stronger models, theme-level calibration, and CoT integration.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Therefore, CoT summarizes the evidence observed in the video, whereas the rubric defines the evaluation criteria.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the rubric defines criteria, while CoT summarizes evidence.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

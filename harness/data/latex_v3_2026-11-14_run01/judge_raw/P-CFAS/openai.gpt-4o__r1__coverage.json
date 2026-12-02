@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 4675,
+  "tokens_out": 940,
+  "tokens_cached": 2304,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Existing LLM work on relational data stays graph-centric, using pairwise adjacency or tokens derived from graphs. Real high-order relations such as co-citation or group interaction need clique expansion, which loses high-order information.",
+        "reason": "The poster accurately describes the problem of graph-centric LLM methods failing to preserve high-order semantics in hypergraph structures."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "We propose the Hypergraph as Language view and Hyper-Align, a hypergraph-native alignment framework for LLMs. It compiles query-centered hypergraph context into hypergraph tokens fed with text prompts into a frozen base LLM. With HIDT-O, HIP and HyperAlign-Bench, it handles vertex- and hyperedge-level tasks and beats existing methods in-domain and zero-shot.",
+        "reason": "The poster correctly describes Hyper-Align, including its serialization (HIDT-O) and mapping (HIP) components."
+      },
+      "chk_data": {
+        "label": "accurate",
+        "poster_evidence": "The first benchmark for hypergraph-language alignment treats hypergraphs as the basic data object with two dual tasks: vertex classification and hyperedge classification. Main dataset Arxiv-HG builds hyperedges from citation sets, giving 169,343 vertices and 123,826 hyperedges over 40 classes. Four datasets, Cora-CC, PubMed, DBLP and IMDB, support zero-shot transfer and show diverse degree distributions.",
+        "reason": "The poster lists the datasets used, including Arxiv-HG and the four zero-shot datasets, matching the reference."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "Hyper-Align is jointly trained for both tasks on Arxiv-HG and transferred zero-shot to four datasets. A frozen Qwen3-8B backbone is used; only HIP and its heads are trained on 4 A100 GPUs with DeepSpeed ZeRO-2 for 2 epochs at learning rate 2×10³ and sequence length 4096. Text is pre-encoded by Qwen3-Embedding-0.6B, and HIDT-O keeps at most 160 hypergraph tokens.",
+        "reason": "The poster provides details on the evaluation setup, including the backbone LLM, training protocol, and zero-shot transfer, consistent with the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Hyper-Align achieves the best performance on both vertex classification (76.9%) and hyperedge classification (78.2%) on the Arxiv-HG dataset.",
+        "reason": "The poster correctly reports the primary results for vertex and hyperedge classification on Arxiv-HG."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Hyper-Align achieves the best zero-shot performance across Cora-CC, PubMed, DBLP, and IMDB, with average accuracies of 73.5% (VC) and 65.7% (HEC).",
+        "reason": "The poster accurately reports the secondary zero-shot results across the four datasets."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Baselines span HGNNs, HyperBERT, general LLMs and graph-LLMs, the latter evaluated with clique expansion (of the dual hypergraph for hyperedge tasks).",
+        "reason": "The poster lists the baseline families and their evaluation methods, consistent with the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "We introduce the Hypergraph as Language perspective and Hyper-Align, the first hypergraph-native alignment framework for LLMs. Unlike existing graph-LLMs that rely on pairwise graph representations, Hyper-Align directly represents the vertex-hyperedge incidence structure, making high-order associations natively available to the language model.",
+        "reason": "The poster accurately summarizes the conclusion, emphasizing the novel perspective and performance benefits of Hyper-Align."
+      },
+      "chk_limitation": {
+        "label": "na",
+        "poster_evidence": "",
+        "reason": "The reference explicitly states that limitations are not applicable."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Existing LLM work on relational data stays graph-centric, using pairwise adjacency or tokens derived from graphs. Real high-order relations such as co-citation or group interaction need clique expansion, which loses high-order information.\",\n      \"reason\": \"The poster accurately describes the problem of graph-centric LLM methods failing to preserve high-order semantics in hypergraph structures.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We propose the Hypergraph as Language view and Hyper-Align, a hypergraph-native alignment framework for LLMs. It compiles query-centered hypergraph context into hypergraph tokens fed with text prompts into a frozen base LLM. With HIDT-O, HIP and HyperAlign-Bench, it handles vertex- and hyperedge-level tasks and beats existing methods in-domain and zero-shot.\",\n      \"reason\": \"The poster correctly describes Hyper-Align, including its serialization (HIDT-O) and mapping (HIP) components.\"\n    },\n    \"chk_data\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"The first benchmark for hypergraph-language alignment treats hypergraphs as the basic data object with two dual tasks: vertex classification and hyperedge classification. Main dataset Arxiv-HG builds hyperedges from citation sets, giving 169,343 vertices and 123,826 hyperedges over 40 classes. Four datasets, Cora-CC, PubMed, DBLP and IMDB, support zero-shot transfer and show diverse degree distributions.\",\n      \"reason\": \"The poster lists the datasets used, including Arxiv-HG and the four zero-shot datasets, matching the reference.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Hyper-Align is jointly trained for both tasks on Arxiv-HG and transferred zero-shot to four datasets. A frozen Qwen3-8B backbone is used; only HIP and its heads are trained on 4 A100 GPUs with DeepSpeed ZeRO-2 for 2 epochs at learning rate 2×10³ and sequence length 4096. Text is pre-encoded by Qwen3-Embedding-0.6B, and HIDT-O keeps at most 160 hypergraph tokens.\",\n      \"reason\": \"The poster provides details on the evaluation setup, including the backbone LLM, training protocol, and zero-shot transfer, consistent with the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Hyper-Align achieves the best performance on both vertex classification (76.9%) and hyperedge classification (78.2%) on the Arxiv-HG dataset.\",\n      \"reason\": \"The poster correctly reports the primary results for vertex and hyperedge classification on Arxiv-HG.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Hyper-Align achieves the best zero-shot performance across Cora-CC, PubMed, DBLP, and IMDB, with average accuracies of 73.5% (VC) and 65.7% (HEC).\",\n      \"reason\": \"The poster accurately reports the secondary zero-shot results across the four datasets.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Baselines span HGNNs, HyperBERT, general LLMs and graph-LLMs, the latter evaluated with clique expansion (of the dual hypergraph for hyperedge tasks).\",\n      \"reason\": \"The poster lists the baseline families and their evaluation methods, consistent with the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"We introduce the Hypergraph as Language perspective and Hyper-Align, the first hypergraph-native alignment framework for LLMs. Unlike existing graph-LLMs that rely on pairwise graph representations, Hyper-Align directly represents the vertex-hyperedge incidence structure, making high-order associations natively available to the language model.\",\n      \"reason\": \"The poster accurately summarizes the conclusion, emphasizing the novel perspective and performance benefits of Hyper-Align.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"na\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The reference explicitly states that limitations are not applicable.\"\n    }\n  }\n}\n```"
+}

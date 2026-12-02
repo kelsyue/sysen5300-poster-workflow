@@ -1,0 +1,456 @@
+{
+  "model": "gemini-3.5-flash",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 29894,
+  "tokens_out": 27557,
+  "tokens_cached": 0,
+  "max_output_tokens": 32768,
+  "claims_batch_size": 40,
+  "parsed": {
+    "claims": [
+      {
+        "id": 1,
+        "text": "Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.",
+        "poster_quote": "Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.",
+        "label": "supported",
+        "paper_evidence": "Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.",
+        "reason": "Section 1. The paper states that flat methods flatten structured documents into isolated units, and that hierarchy defines the semantic scope."
+      },
+      {
+        "id": 2,
+        "text": "Compared with text-only and flat baselines, HAM-RAG better preserves source structure.",
+        "poster_quote": "Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.",
+        "label": "supported",
+        "paper_evidence": "Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "reason": "Figure 1 caption. The paper explicitly states that HAM-RAG better preserves source hierarchy (structure) compared to text-only and flat baselines."
+      },
+      {
+        "id": 3,
+        "text": "Compared with text-only and flat baselines, HAM-RAG better preserves local text-image alignment.",
+        "poster_quote": "Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.",
+        "label": "supported",
+        "paper_evidence": "Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "reason": "Figure 1 caption. The paper explicitly states that HAM-RAG better preserves local text-image alignment compared to text-only and flat baselines."
+      },
+      {
+        "id": 4,
+        "text": "HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.",
+        "poster_quote": "HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.",
+        "label": "supported",
+        "paper_evidence": "Unlike flat RAG pipelines that represent passages and images as isolated chunks, HAM-RAG uses document hierarchy as a shared signal for evidence representation, retrieval, and prompt construction.",
+        "reason": "Section 3. The paper states that document hierarchy is used as a shared signal for evidence representation (indexing), retrieval, and prompt construction."
+      },
+      {
+        "id": 5,
+        "text": "Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.",
+        "poster_quote": "Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.",
+        "label": "supported",
+        "paper_evidence": "Each document is parsed into a hierarchy tree T_D = (V_D, E_D), where internal nodes represent the document, sections, subsections, or procedural steps, leaf nodes represent retrievable text and image units, and edges encode parent–child relations.",
+        "reason": "Section 3.1. The tree structure connects document, section, subsection, and step nodes to retrievable text and image leaf nodes."
+      },
+      {
+        "id": 6,
+        "text": "Each unit records its heading path, context, source position, and local evidence relation.",
+        "poster_quote": "Each unit records its heading path, context, source position, and local evidence relation.",
+        "label": "supported",
+        "paper_evidence": "For each retrievable leaf unit, HAM-RAG constructs a structured evidence object e_i = {x_i, m_i, p_i, a_i, l_i, r_i}, where x_i is the original text or image content, m_i is its modality, p_i is the path from the document root to the unit, a_i contains ancestor headings and section context, l_i contains nearby text-image context, and r_i records the unit’s local relation to surrounding evidence.",
+        "reason": "Section 3.1 and Section 3.2. The structured evidence object and stored metadata record heading path, context, source position, and local relations."
+      },
+      {
+        "id": 7,
+        "text": "The offline stage indexes hierarchy-aware text and image representations.",
+        "poster_quote": "The offline stage indexes these representations; the online stage organizes retrieved evidence for interleaved generation.",
+        "label": "supported",
+        "paper_evidence": "Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata...",
+        "reason": "Section 3.2. The offline stage serializes, embeds, and indexes hierarchy-aware text and image representations in a shared vector store."
+      },
+      {
+        "id": 8,
+        "text": "The online stage organizes retrieved evidence for interleaved generation.",
+        "poster_quote": "The offline stage indexes these representations; the online stage organizes retrieved evidence for interleaved generation.",
+        "label": "supported",
+        "paper_evidence": "The selected evidence is assembled into a structured prompt P_ham = Assemble(q, E*), where E* contains the ranked text and image evidence.",
+        "reason": "Section 3.3. The online stage retrieves and organizes the ranked evidence into a structured prompt for interleaved generation."
+      },
+      {
+        "id": 9,
+        "text": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1.",
+        "poster_quote": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.",
+        "label": "supported",
+        "paper_evidence": "The full model has the highest mean on all three metrics.",
+        "reason": "Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Image F1 Score among the compared ablation variants."
+      },
+      {
+        "id": 10,
+        "text": "Using GPT-4o on 540 Wukong questions, the full system leads Image Context BERTScore.",
+        "poster_quote": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.",
+        "label": "supported",
+        "paper_evidence": "The full model has the highest mean on all three metrics.",
+        "reason": "Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Image Context BERTScore among the compared ablation variants."
+      },
+      {
+        "id": 11,
+        "text": "Using GPT-4o on 540 Wukong questions, the full system leads average score.",
+        "poster_quote": "Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.",
+        "label": "supported",
+        "paper_evidence": "The full model has the highest mean on all three metrics.",
+        "reason": "Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Average Score among the compared ablation variants."
+      },
+      {
+        "id": 12,
+        "text": "Removing image-side hierarchy causes sharp drops in performance on Wukong.",
+        "poster_quote": "Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Section 5.3 only discusses 'weakening' image hierarchy (LI+CT) or 'replacing SI with LI' (omitting context-aware visual descriptions), not completely 'removing' image-side hierarchy."
+      },
+      {
+        "id": 13,
+        "text": "Weakening text hierarchy causes smaller, consistent declines in performance on Wukong.",
+        "poster_quote": "Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.",
+        "label": "supported",
+        "paper_evidence": "SI+ST yields smaller declines, whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.",
+        "reason": "Section 5.3 and Figure 3. Weakening text hierarchy (SI+ST) consistently causes smaller declines across all three metrics compared to weakening image hierarchy (LI+CT) or both (LI+ST)."
+      },
+      {
+        "id": 14,
+        "text": "Weakening both image-side and text hierarchy yields the lowest average score on Wukong.",
+        "poster_quote": "Weakening both yields the lowest average.",
+        "label": "supported",
+        "paper_evidence": "...whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.",
+        "reason": "Section 5.3. LI+ST, which weakens both image-side and text hierarchy, yields the lowest Average Score on Wukong."
+      },
+      {
+        "id": 15,
+        "text": "Among 57,123 runs, there are 38 failures.",
+        "poster_quote": "Among 57,123 runs, 38 failures give a 0.067% rate.",
+        "label": "supported",
+        "paper_evidence": "Across 57,123 main-experiment generation runs, the four evaluated frameworks produced only 38 failures...",
+        "reason": "Section 5.4. The paper states there were 38 failures among 57,123 runs."
+      },
+      {
+        "id": 16,
+        "text": "Among 57,123 runs, the failure rate is 0.067%.",
+        "poster_quote": "Among 57,123 runs, 38 failures give a 0.067% rate.",
+        "label": "supported",
+        "paper_evidence": "...corresponding to a failure rate of approximately 0.067%.",
+        "reason": "Section 5.4. The paper explicitly states the failure rate is approximately 0.067%."
+      },
+      {
+        "id": 17,
+        "text": "HAM-RAG records two failures.",
+        "poster_quote": "HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.",
+        "label": "supported",
+        "paper_evidence": "Under the same evaluation setting, HAM-RAG produced only 2 failures...",
+        "reason": "Section 5.4. The paper states HAM-RAG produced only 2 failures."
+      },
+      {
+        "id": 18,
+        "text": "LLM-Based records 29 failures.",
+        "poster_quote": "HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.",
+        "label": "supported",
+        "paper_evidence": "...fewer than LLM-Based (29) and MLLM-Based (7)...",
+        "reason": "Section 5.4. The paper states LLM-Based produced 29 failures."
+      },
+      {
+        "id": 19,
+        "text": "MLLM-Based records seven failures.",
+        "poster_quote": "HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.",
+        "label": "supported",
+        "paper_evidence": "...fewer than LLM-Based (29) and MLLM-Based (7)...",
+        "reason": "Section 5.4. The paper states MLLM-Based produced 7 failures."
+      },
+      {
+        "id": 20,
+        "text": "Both LLM-Based and MLLM-Based failures are on arXiv.",
+        "poster_quote": "HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.",
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "Section 5.4 states 'with both failures occurring on the arXiv subset' in reference to HAM-RAG's 2 failures, but does not state the location of LLM-Based or MLLM-Based failures."
+      },
+      {
+        "id": 21,
+        "text": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "Macro-averaged across the four subsets under the GPT-4o pricing model, HAM-RAG has an estimated cost of 3.578 cents per question...",
+        "reason": "Section 5.4. The paper states HAM-RAG's estimated cost is 3.578 cents per question."
+      },
+      {
+        "id": 22,
+        "text": "Under GPT-4o pricing, HAM-RAG's cost per question is below LLM-Based.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.",
+        "reason": "Section 5.4. The paper states HAM-RAG's cost is lower than LLM-Based."
+      },
+      {
+        "id": 23,
+        "text": "Under GPT-4o pricing, HAM-RAG's cost per question is below MLLM-Based.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.",
+        "reason": "Section 5.4. The paper states HAM-RAG's cost is lower than MLLM-Based."
+      },
+      {
+        "id": 24,
+        "text": "Under GPT-4o pricing, HAM-RAG's cost per question is above Rule-Based.",
+        "poster_quote": "Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.",
+        "label": "supported",
+        "paper_evidence": "...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.",
+        "reason": "Section 5.4. The paper states HAM-RAG's cost is higher than Rule-Based."
+      },
+      {
+        "id": 25,
+        "text": "Text units combine source wording with titles, heading paths, section context, and neighboring evidence.",
+        "poster_quote": "Text units combine source wording with titles, heading paths, section context, and neighboring evidence.",
+        "label": "supported",
+        "paper_evidence": "For a text unit, HAM-RAG serializes the original content together with its document title, heading path, section context, and neighboring evidence into a hierarchy-aware textual representation.",
+        "reason": "Section 3.2. The paper describes how text units are constructed by combining original content with structural and neighboring context."
+      },
+      {
+        "id": 26,
+        "text": "Image units retain position, captions or alt text, nearby text, and context-aware descriptions.",
+        "poster_quote": "Image units retain position, captions or alt text, nearby text, and context-aware descriptions.",
+        "label": "supported",
+        "paper_evidence": "For an image unit, the framework retains its source position, heading path, caption or alt text, and nearby textual context. It additionally generates a context-aware visual description...",
+        "reason": "Section 3.2. The paper describes how image units retain position, captions/alt text, nearby text, and context-aware descriptions."
+      },
+      {
+        "id": 27,
+        "text": "Both text and image units enter a shared vector store with provenance metadata.",
+        "poster_quote": "Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.",
+        "label": "supported",
+        "paper_evidence": "Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata...",
+        "reason": "Section 3.2. Both text and image units are stored in a shared vector store with provenance metadata."
+      },
+      {
+        "id": 28,
+        "text": "At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.",
+        "poster_quote": "At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.",
+        "label": "supported",
+        "paper_evidence": "As shown in Figure 2(b), the online stage receives a user query and retrieves the top-ranked textual and visual evidence under separate budgets k_t and k_v. HAM-RAG retains each hit’s relevance score, source identifier, document position, hierarchy-aware content, and local text-image relation.",
+        "reason": "Section 3.3. Separate budgets are used at query time to retrieve ranked, structured evidence that preserves local relations for grounded placement."
+      },
+      {
+        "id": 29,
+        "text": "HAM-RAG better preserves source hierarchy in its final answers compared to a text-only baseline and a flat RAG baseline.",
+        "poster_quote": "HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "label": "supported",
+        "paper_evidence": "Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "reason": "Figure 1 caption. The paper explicitly states that HAM-RAG better preserves source hierarchy compared to text-only and flat RAG baselines."
+      },
+      {
+        "id": 30,
+        "text": "HAM-RAG better preserves local text-image alignment in its final answers compared to a text-only baseline and a flat RAG baseline.",
+        "poster_quote": "HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "label": "supported",
+        "paper_evidence": "Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.",
+        "reason": "Figure 1 caption. The paper explicitly states that HAM-RAG better preserves local text-image alignment compared to text-only and flat RAG baselines."
+      },
+      {
+        "id": 31,
+        "text": "HAM-RAG is proposed for structure-faithful multimodal generation.",
+        "poster_quote": "We propose HAM-RAG for structure-faithful multimodal generation.",
+        "label": "supported",
+        "paper_evidence": "We propose HAM-RAG, a Hierarchy-Aware Multimodal RAG framework for structure-faithful interleaved generation.",
+        "reason": "Abstract. HAM-RAG is proposed for structure-faithful interleaved generation."
+      },
+      {
+        "id": 32,
+        "text": "HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.",
+        "poster_quote": "Preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.",
+        "label": "supported",
+        "paper_evidence": "HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation, contextualizing textual and visual evidence and preserving source position and local text-image relations in the prompt.",
+        "reason": "Section 1 and Section 3.2. HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation."
+      },
+      {
+        "id": 33,
+        "text": "HAM-Bench is introduced across walkthroughs, web pages, papers, and recipes.",
+        "poster_quote": "Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.",
+        "label": "supported",
+        "paper_evidence": "We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.",
+        "reason": "Abstract. HAM-Bench is introduced across these four domains."
+      },
+      {
+        "id": 34,
+        "text": "HAM-Bench includes hierarchy and alignment metadata.",
+        "poster_quote": "Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.",
+        "label": "supported",
+        "paper_evidence": "...and provides text-image local alignment metadata for evaluating whether generated visual evidence is selected and placed in the correct document context.",
+        "reason": "Abstract and Section 1. HAM-Bench includes local text-image alignment metadata."
+      },
+      {
+        "id": 35,
+        "text": "HAM-RAG evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.",
+        "poster_quote": "Evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.",
+        "label": "supported",
+        "paper_evidence": "Based on HAM-Bench, we evaluate hierarchy-aware multimodal RAG from multiple perspectives, including retrieval sufficiency, image selection, image-context alignment, and overall answer quality.",
+        "reason": "Section 1 and Section 5.4. The evaluation covers retrieval, image coverage/selection, placement, quality, robustness, and cost."
+      },
+      {
+        "id": 36,
+        "text": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval.",
+        "poster_quote": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "label": "contradicted",
+        "paper_evidence": "On arXiv, the shared baseline reaches 0.99 IR versus 0.86 for HAM-RAG...",
+        "reason": "Section 5.2 and Table 4. On the arXiv dataset, HAM-RAG's Image Recall (0.86) is lower than the Shared Baseline's Image Recall (0.99), meaning retrieval is not consistently improved."
+      },
+      {
+        "id": 37,
+        "text": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves image selection.",
+        "poster_quote": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "label": "contradicted",
+        "paper_evidence": "Table 3: Main multimodal generation results on HAM-Bench...",
+        "reason": "Table 3. On arXiv, Gemini-2.5-Flash's Img-F1 is 54.01 for HAM-RAG vs 54.24 for LLM-Based, and Gemini-2.5-Pro's Img-F1 is 45.52 for HAM-RAG vs 50.88 for LLM-Based, showing that image selection is not consistently improved."
+      },
+      {
+        "id": 38,
+        "text": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves local alignment.",
+        "poster_quote": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "label": "contradicted",
+        "paper_evidence": "Table 3: Main multimodal generation results on HAM-Bench...",
+        "reason": "Table 3. On Wiki, GPT-4o's Img-CBS is 69.59 for HAM-RAG vs 70.74 for MLLM-Based, and Llama-3.1-70B-Inst's Img-CBS is 62.58 for HAM-RAG vs 63.18 for LLM-Based, showing that local alignment is not consistently improved."
+      },
+      {
+        "id": 39,
+        "text": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves holistic answer quality.",
+        "poster_quote": "Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.",
+        "label": "contradicted",
+        "paper_evidence": "Table 3: Main multimodal generation results on HAM-Bench...",
+        "reason": "Table 3. On Wiki, GPT-5's Qual. is 3.50 for HAM-RAG vs 3.53 for LLM-Based, showing that holistic answer quality is not consistently improved."
+      },
+      {
+        "id": 40,
+        "text": "HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.",
+        "poster_quote": "HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.",
+        "label": "supported",
+        "paper_evidence": "Table 2: Structural statistics of HAM-Bench. Native/Recon. indicate native/reconstructed document hierarchies. Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively. #H1/#H2 are mean level-1/2 headings per document.",
+        "reason": "Table 2 and its caption. HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure."
+      },
+      {
+        "id": 41,
+        "text": "Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.",
+        "poster_quote": "Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.",
+        "label": "supported",
+        "paper_evidence": "We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based",
+        "reason": "Section 5.1.1. The paper states that these three baselines are tested across multiple generator backbones."
+      },
+      {
+        "id": 42,
+        "text": "All baselines use BGE-M3.",
+        "poster_quote": "All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "label": "supported",
+        "paper_evidence": "We use BGE-M3 as the shared embedding backbone for initial retrieval",
+        "reason": "Section 5.1.2. The paper states that BGE-M3 is used as the shared embedding backbone for initial retrieval across all methods."
+      },
+      {
+        "id": 43,
+        "text": "BGE-M3 is used with 0.7 dense and 0.3 sparse weights.",
+        "poster_quote": "All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "label": "supported",
+        "paper_evidence": "For hybrid retrieval, dense and sparse scores are combined with weights 0.7 and 0.3, respectively.",
+        "reason": "Section 5.1.2. The paper explicitly states these weights are used for hybrid retrieval."
+      },
+      {
+        "id": 44,
+        "text": "Up to 15 text units are retrieved.",
+        "poster_quote": "All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "label": "supported",
+        "paper_evidence": "each method is allowed to use up to 15 retrieved text units and 10 images.",
+        "reason": "Section 5.1.2. The paper states that up to 15 retrieved text units are allowed."
+      },
+      {
+        "id": 45,
+        "text": "Up to 10 images are retrieved.",
+        "poster_quote": "All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.",
+        "label": "supported",
+        "paper_evidence": "each method is allowed to use up to 15 retrieved text units and 10 images.",
+        "reason": "Section 5.1.2. The paper states that up to 10 images are allowed."
+      },
+      {
+        "id": 46,
+        "text": "Generation uses temperature 0.2.",
+        "poster_quote": "Generation uses temperature 0.2 and a 4,000-token maximum.",
+        "label": "supported",
+        "paper_evidence": "Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.",
+        "reason": "Section 5.1.2. The paper states that generation uses a temperature of 0.2."
+      },
+      {
+        "id": 47,
+        "text": "Generation uses a 4,000-token maximum.",
+        "poster_quote": "Generation uses temperature 0.2 and a 4,000-token maximum.",
+        "label": "supported",
+        "paper_evidence": "Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.",
+        "reason": "Section 5.1.2. The paper states that generation uses a maximum length of 4,000 tokens."
+      },
+      {
+        "id": 48,
+        "text": "Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.",
+        "poster_quote": "Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.",
+        "label": "supported",
+        "paper_evidence": "For text retrieval, we report Text Context Recall@15 (TCR@15), an LLM-based set-level metric that measures whether the top-15 retrieved text chunks collectively provide sufficient evidence for answering the query. For image retrieval, we report Image Recall (IR)... We use Image F1 to measure whether the generated answer selects the correct supporting images. To further evaluate image placement... we define Image Context BERTScore (Img-CBS)... Finally, we use an LLM-based Overall Quality score",
+        "reason": "Section 5.1.3. The paper describes metrics assessing text sufficiency (TCR@15), image coverage (IR), selection (Image F1), local alignment (Img-CBS), and overall quality (Qual)."
+      },
+      {
+        "id": 49,
+        "text": "MM Avg. is the unweighted mean of Img-F1, Img-CBS, and Qual. × 20 across all subsets.",
+        "poster_quote": "MM Avg. is the unweighted mean of Img-F1, Img-CBS, and Qual. × 20 across all subsets.",
+        "label": "supported",
+        "paper_evidence": "In Table 3, the MM Avg. column reports the unweighted mean over the four datasets and three multimodal generation metrics: Image F1, Img-CBS, and Qual. ×20.",
+        "reason": "Section 5.1.3. The paper defines MM Avg. as the unweighted mean of these three metrics across all subsets."
+      },
+      {
+        "id": 50,
+        "text": "Native/Recon. indicate native/reconstructed document hierarchies.",
+        "poster_quote": "Native/Recon. indicate native/reconstructed document hierarchies.",
+        "label": "supported",
+        "paper_evidence": "Native/Recon. indicate native/reconstructed document hierarchies.",
+        "reason": "Table 2 caption. The paper explicitly defines Native/Recon. in the caption."
+      },
+      {
+        "id": 51,
+        "text": "Imgs counts unique source images.",
+        "poster_quote": "Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "label": "supported",
+        "paper_evidence": "Imgs counts unique source images;",
+        "reason": "Table 2 caption. The paper explicitly defines Imgs in the caption."
+      },
+      {
+        "id": 52,
+        "text": "Img/Ans is mean images per answer.",
+        "poster_quote": "Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "label": "supported",
+        "paper_evidence": "Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "reason": "Table 2 caption. The paper explicitly defines Img/Ans in the caption."
+      },
+      {
+        "id": 53,
+        "text": "Img/Doc is image occurrences per document.",
+        "poster_quote": "Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "label": "supported",
+        "paper_evidence": "Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "reason": "Table 2 caption. The paper explicitly defines Img/Doc in the caption."
+      },
+      {
+        "id": 54,
+        "text": "QA/Doc is QA-document associations per document.",
+        "poster_quote": "Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "label": "supported",
+        "paper_evidence": "Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.",
+        "reason": "Table 2 caption. The paper explicitly defines QA/Doc in the caption."
+      },
+      {
+        "id": 55,
+        "text": "#H1/#H2 are mean level-1/2 headings per document.",
+        "poster_quote": "#H1/#H2 are mean level-1/2 headings per document.",
+        "label": "supported",
+        "paper_evidence": "#H1/#H2 are mean level-1/2 headings per document.",
+        "reason": "Table 2 caption. The paper explicitly defines #H1/#H2 in the caption."
+      }
+    ]
+  },
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.\\\",\\n      \\\"poster_quote\\\": \\\"Flat multimodal RAG separates text and images, erasing the document hierarchy that defines semantic scope.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves source structure.\\\",\\n      \\\"poster_quote\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves local text-image alignment.\\\",\\n      \\\"poster_quote\\\": \\\"Compared with text-only and flat baselines, HAM-RAG better preserves source structure and local text-image alignment.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG uses document hierarchy as a shared signal for indexing, retrieval, and prompt construction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.\\\",\\n      \\\"poster_quote\\\": \\\"Trees connect document, section, subsection, and step nodes to retrievable text and image leaves.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Each unit records its heading path, context, source position, and local evidence relation.\\\",\\n      \\\"poster_quote\\\": \\\"Each unit records its heading path, context, source position, and local evidence relation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"The offline stage indexes hierarchy-aware text and image representations.\\\",\\n      \\\"poster_quote\\\": \\\"The offline stage indexes these representations; the online stage organizes retrieved evidence for interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"The online stage organizes retrieved evidence for interleaved generation.\\\",\\n      \\\"poster_quote\\\": \\\"The offline stage indexes these representations; the online stage organizes retrieved evidence for interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1.\\\",\\n      \\\"poster_quote\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image Context BERTScore.\\\",\\n      \\\"poster_quote\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads average score.\\\",\\n      \\\"poster_quote\\\": \\\"Using GPT-4o on 540 Wukong questions, the full system leads Image F1, Image Context BERTScore, and average score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Removing image-side hierarchy causes sharp drops in performance on Wukong.\\\",\\n      \\\"poster_quote\\\": \\\"Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Weakening text hierarchy causes smaller, consistent declines in performance on Wukong.\\\",\\n      \\\"poster_quote\\\": \\\"Removing image-side hierarchy causes sharp drops; weakening text hierarchy causes smaller, consistent declines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Weakening both image-side and text hierarchy yields the lowest average score on Wukong.\\\",\\n      \\\"poster_quote\\\": \\\"Weakening both yields the lowest average.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Among 57,123 runs, there are 38 failures.\\\",\\n      \\\"poster_quote\\\": \\\"Among 57,123 runs, 38 failures give a 0.067% rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Among 57,123 runs, the failure rate is 0.067%.\\\",\\n      \\\"poster_quote\\\": \\\"Among 57,123 runs, 38 failures give a 0.067% rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"HAM-RAG records two failures.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"LLM-Based records 29 failures.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"MLLM-Based records seven failures.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Both LLM-Based and MLLM-Based failures are on arXiv.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG records two, versus 29 for LLM-Based and seven for MLLM-Based; both are on arXiv.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Under GPT-4o pricing, HAM-RAG's cost per question is below LLM-Based.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Under GPT-4o pricing, HAM-RAG's cost per question is below MLLM-Based.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"Under GPT-4o pricing, HAM-RAG's cost per question is above Rule-Based.\\\",\\n      \\\"poster_quote\\\": \\\"Under GPT-4o pricing, HAM-RAG costs 3.578 cents per question: below LLM-Based and MLLM-Based, above Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"Text units combine source wording with titles, heading paths, section context, and neighboring evidence.\\\",\\n      \\\"poster_quote\\\": \\\"Text units combine source wording with titles, heading paths, section context, and neighboring evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"Image units retain position, captions or alt text, nearby text, and context-aware descriptions.\\\",\\n      \\\"poster_quote\\\": \\\"Image units retain position, captions or alt text, nearby text, and context-aware descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Both text and image units enter a shared vector store with provenance metadata.\\\",\\n      \\\"poster_quote\\\": \\\"Both enter a shared vector store with provenance metadata, so hierarchy shapes the indexed representation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.\\\",\\n      \\\"poster_quote\\\": \\\"At query time, separate text and image budgets produce ranked, structured evidence for grounded placement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"HAM-RAG better preserves source hierarchy in its final answers compared to a text-only baseline and a flat RAG baseline.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"HAM-RAG better preserves local text-image alignment in its final answers compared to a text-only baseline and a flat RAG baseline.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"HAM-RAG is proposed for structure-faithful multimodal generation.\\\",\\n      \\\"poster_quote\\\": \\\"We propose HAM-RAG for structure-faithful multimodal generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\",\\n      \\\"poster_quote\\\": \\\"Preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"HAM-Bench is introduced across walkthroughs, web pages, papers, and recipes.\\\",\\n      \\\"poster_quote\\\": \\\"Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"HAM-Bench includes hierarchy and alignment metadata.\\\",\\n      \\\"poster_quote\\\": \\\"Introduces HAM-Bench across walkthroughs, web pages, papers, and recipes, with hierarchy and alignment metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"HAM-RAG evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.\\\",\\n      \\\"poster_quote\\\": \\\"Evaluates retrieval, image coverage and selection, placement, quality, robustness, and cost across datasets and backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval.\\\",\\n      \\\"poster_quote\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"text\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves image selection.\\\",\\n      \\\"poster_quote\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"text\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves local alignment.\\\",\\n      \\\"poster_quote\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"text\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves holistic answer quality.\\\",\\n      \\\"poster_quote\\\": \\\"Across HAM-Bench datasets and model backbones, HAM-RAG consistently improves retrieval, image selection, local alignment, and holistic answer quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"text\\\": \\\"HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\",\\n      \\\"poster_quote\\\": \\\"HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\"\\n    },\\n    {\\n      \\\"id\\\": 41,\\n      \\\"text\\\": \\\"Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.\\\",\\n      \\\"poster_quote\\\": \\\"Three baselines—LLM-Based, MLLM-Based, and Rule-Based—are tested across multiple generator backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 42,\\n      \\\"text\\\": \\\"All baselines use BGE-M3.\\\",\\n      \\\"poster_quote\\\": \\\"All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 43,\\n      \\\"text\\\": \\\"BGE-M3 is used with 0.7 dense and 0.3 sparse weights.\\\",\\n      \\\"poster_quote\\\": \\\"All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 44,\\n      \\\"text\\\": \\\"Up to 15 text units are retrieved.\\\",\\n      \\\"poster_quote\\\": \\\"All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 45,\\n      \\\"text\\\": \\\"Up to 10 images are retrieved.\\\",\\n      \\\"poster_quote\\\": \\\"All use BGE-M3 with 0.7 dense and 0.3 sparse weights, retrieving up to 15 text units and 10 images.\\\"\\n    },\\n    {\\n      \\\"id\\\": 46,\\n      \\\"text\\\": \\\"Generation uses temperature 0.2.\\\",\\n      \\\"poster_quote\\\": \\\"Generation uses temperature 0.2 and a 4,000-token maximum.\\\"\\n    },\\n    {\\n      \\\"id\\\": 47,\\n      \\\"text\\\": \\\"Generation uses a 4,000-token maximum.\\\",\\n      \\\"poster_quote\\\": \\\"Generation uses temperature 0.2 and a 4,000-token maximum.\\\"\\n    },\\n    {\\n      \\\"id\\\": 48,\\n      \\\"text\\\": \\\"Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.\\\",\\n      \\\"poster_quote\\\": \\\"Metrics assess text sufficiency, image coverage, selection, local alignment, and overall quality.\\\"\\n    },\\n    {\\n      \\\"id\\\": 49,\\n      \\\"text\\\": \\\"MM Avg. is the unweighted mean of Img-F1, Img-CBS, and Qual. × 20 across all subsets.\\\",\\n      \\\"poster_quote\\\": \\\"MM Avg. is the unweighted mean of Img-F1, Img-CBS, and Qual. × 20 across all subsets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 50,\\n      \\\"text\\\": \\\"Native/Recon. indicate native/reconstructed document hierarchies.\\\",\\n      \\\"poster_quote\\\": \\\"Native/Recon. indicate native/reconstructed document hierarchies.\\\"\\n    },\\n    {\\n      \\\"id\\\": 51,\\n      \\\"text\\\": \\\"Imgs counts unique source images.\\\",\\n      \\\"poster_quote\\\": \\\"Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 52,\\n      \\\"text\\\": \\\"Img/Ans is mean images per answer.\\\",\\n      \\\"poster_quote\\\": \\\"Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 53,\\n      \\\"text\\\": \\\"Img/Doc is image occurrences per document.\\\",\\n      \\\"poster_quote\\\": \\\"Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 54,\\n      \\\"text\\\": \\\"QA/Doc is QA-document associations per document.\\\",\\n      \\\"poster_quote\\\": \\\"Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\"\\n    },\\n    {\\n      \\\"id\\\": 55,\\n      \\\"text\\\": \\\"#H1/#H2 are mean level-1/2 headings per document.\\\",\\n      \\\"poster_quote\\\": \\\"#H1/#H2 are mean level-1/2 headings per document.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Existing multimodal RAG methods often flatten structured documents into isolated text and image units, weakening the source organization and local text-image logic needed for faithful evidence selection and placement.\\\",\\n      \\\"reason\\\": \\\"Section 1. The paper states that flat methods flatten structured documents into isolated units, and that hierarchy defines the semantic scope.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The paper explicitly states that HAM-RAG better preserves source hierarchy (structure) compared to text-only and flat baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The paper explicitly states that HAM-RAG better preserves local text-image alignment compared to text-only and flat baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Unlike flat RAG pipelines that represent passages and images as isolated chunks, HAM-RAG uses document hierarchy as a shared signal for evidence representation, retrieval, and prompt construction.\\\",\\n      \\\"reason\\\": \\\"Section 3. The paper states that document hierarchy is used as a shared signal for evidence representation (indexing), retrieval, and prompt construction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Each document is parsed into a hierarchy tree T_D = (V_D, E_D), where internal nodes represent the document, sections, subsections, or procedural steps, leaf nodes represent retrievable text and image units, and edges encode parent–child relations.\\\",\\n      \\\"reason\\\": \\\"Section 3.1. The tree structure connects document, section, subsection, and step nodes to retrievable text and image leaf nodes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each retrievable leaf unit, HAM-RAG constructs a structured evidence object e_i = {x_i, m_i, p_i, a_i, l_i, r_i}, where x_i is the original text or image content, m_i is its modality, p_i is the path from the document root to the unit, a_i contains ancestor headings and section context, l_i contains nearby text-image context, and r_i records the unit’s local relation to surrounding evidence.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 and Section 3.2. The structured evidence object and stored metadata record heading path, context, source position, and local relations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata...\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The offline stage serializes, embeds, and indexes hierarchy-aware text and image representations in a shared vector store.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The selected evidence is assembled into a structured prompt P_ham = Assemble(q, E*), where E* contains the ranked text and image evidence.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. The online stage retrieves and organizes the ranked evidence into a structured prompt for interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full model has the highest mean on all three metrics.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Image F1 Score among the compared ablation variants.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full model has the highest mean on all three metrics.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Image Context BERTScore among the compared ablation variants.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The full model has the highest mean on all three metrics.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 and Figure 3. The full model (HAM-RAG) has the highest mean on Average Score among the compared ablation variants.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Section 5.3 only discusses 'weakening' image hierarchy (LI+CT) or 'replacing SI with LI' (omitting context-aware visual descriptions), not completely 'removing' image-side hierarchy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"SI+ST yields smaller declines, whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 and Figure 3. Weakening text hierarchy (SI+ST) consistently causes smaller declines across all three metrics compared to weakening image hierarchy (LI+CT) or both (LI+ST).\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...whereas LI+ST has the lowest Average Score, showing complementary image- and text-side contributions.\\\",\\n      \\\"reason\\\": \\\"Section 5.3. LI+ST, which weakens both image-side and text hierarchy, yields the lowest Average Score on Wukong.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across 57,123 main-experiment generation runs, the four evaluated frameworks produced only 38 failures...\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states there were 38 failures among 57,123 runs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...corresponding to a failure rate of approximately 0.067%.\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper explicitly states the failure rate is approximately 0.067%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under the same evaluation setting, HAM-RAG produced only 2 failures...\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states HAM-RAG produced only 2 failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...fewer than LLM-Based (29) and MLLM-Based (7)...\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states LLM-Based produced 29 failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...fewer than LLM-Based (29) and MLLM-Based (7)...\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states MLLM-Based produced 7 failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Section 5.4 states 'with both failures occurring on the arXiv subset' in reference to HAM-RAG's 2 failures, but does not state the location of LLM-Based or MLLM-Based failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Macro-averaged across the four subsets under the GPT-4o pricing model, HAM-RAG has an estimated cost of 3.578 cents per question...\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states HAM-RAG's estimated cost is 3.578 cents per question.\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states HAM-RAG's cost is lower than LLM-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states HAM-RAG's cost is lower than MLLM-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...HAM-RAG has an estimated cost of 3.578 cents per question, lower than LLM-Based and MLLM-Based but higher than Rule-Based.\\\",\\n      \\\"reason\\\": \\\"Section 5.4. The paper states HAM-RAG's cost is higher than Rule-Based.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For a text unit, HAM-RAG serializes the original content together with its document title, heading path, section context, and neighboring evidence into a hierarchy-aware textual representation.\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper describes how text units are constructed by combining original content with structural and neighboring context.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For an image unit, the framework retains its source position, heading path, caption or alt text, and nearby textual context. It additionally generates a context-aware visual description...\\\",\\n      \\\"reason\\\": \\\"Section 3.2. The paper describes how image units retain position, captions/alt text, nearby text, and context-aware descriptions.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Text and image evidence are then serialized into field-structured embedding prompts, embedded, and stored in a shared vector store together with provenance metadata...\\\",\\n      \\\"reason\\\": \\\"Section 3.2. Both text and image units are stored in a shared vector store with provenance metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"As shown in Figure 2(b), the online stage receives a user query and retrieves the top-ranked textual and visual evidence under separate budgets k_t and k_v. HAM-RAG retains each hit’s relevance score, source identifier, document position, hierarchy-aware content, and local text-image relation.\\\",\\n      \\\"reason\\\": \\\"Section 3.3. Separate budgets are used at query time to retrieve ranked, structured evidence that preserves local relations for grounded placement.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The paper explicitly states that HAM-RAG better preserves source hierarchy compared to text-only and flat RAG baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Figure 1: Comparison of a text-only baseline, a flat RAG baseline, and HAM-RAG. HAM-RAG better preserves source hierarchy and local text-image alignment in its final answers.\\\",\\n      \\\"reason\\\": \\\"Figure 1 caption. The paper explicitly states that HAM-RAG better preserves local text-image alignment compared to text-only and flat RAG baselines.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We propose HAM-RAG, a Hierarchy-Aware Multimodal RAG framework for structure-faithful interleaved generation.\\\",\\n      \\\"reason\\\": \\\"Abstract. HAM-RAG is proposed for structure-faithful interleaved generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"HAM-RAG uses document hierarchy as a grounding signal across retrieval and generation, contextualizing textual and visual evidence and preserving source position and local text-image relations in the prompt.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 3.2. HAM-RAG preserves hierarchy, provenance, source position, and local relations throughout retrieval and generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We further introduce HAM-Bench, covering Wukong, Wiki, arXiv, and Recipe across game walkthroughs, web pages, scientific papers, and step-wise recipe documents.\\\",\\n      \\\"reason\\\": \\\"Abstract. HAM-Bench is introduced across these four domains.\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"...and provides text-image local alignment metadata for evaluating whether generated visual evidence is selected and placed in the correct document context.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 1. HAM-Bench includes local text-image alignment metadata.\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Based on HAM-Bench, we evaluate hierarchy-aware multimodal RAG from multiple perspectives, including retrieval sufficiency, image selection, image-context alignment, and overall answer quality.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 5.4. The evaluation covers retrieval, image coverage/selection, placement, quality, robustness, and cost.\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"On arXiv, the shared baseline reaches 0.99 IR versus 0.86 for HAM-RAG...\\\",\\n      \\\"reason\\\": \\\"Section 5.2 and Table 4. On the arXiv dataset, HAM-RAG's Image Recall (0.86) is lower than the Shared Baseline's Image Recall (0.99), meaning retrieval is not consistently improved.\\\"\\n    },\\n    {\\n      \\\"id\\\": 37,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"Table 3: Main multimodal generation results on HAM-Bench...\\\",\\n      \\\"reason\\\": \\\"Table 3. On arXiv, Gemini-2.5-Flash's Img-F1 is 54.01 for HAM-RAG vs 54.24 for LLM-Based, and Gemini-2.5-Pro's Img-F1 is 45.52 for HAM-RAG vs 50.88 for LLM-Based, showing that image selection is not consistently improved.\\\"\\n    },\\n    {\\n      \\\"id\\\": 38,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"Table 3: Main multimodal generation results on HAM-Bench...\\\",\\n      \\\"reason\\\": \\\"Table 3. On Wiki, GPT-4o's Img-CBS is 69.59 for HAM-RAG vs 70.74 for MLLM-Based, and Llama-3.1-70B-Inst's Img-CBS is 62.58 for HAM-RAG vs 63.18 for LLM-Based, showing that local alignment is not consistently improved.\\\"\\n    },\\n    {\\n      \\\"id\\\": 39,\\n      \\\"label\\\": \\\"contradicted\\\",\\n      \\\"paper_evidence\\\": \\\"Table 3: Main multimodal generation results on HAM-Bench...\\\",\\n      \\\"reason\\\": \\\"Table 3. On Wiki, GPT-5's Qual. is 3.50 for HAM-RAG vs 3.53 for LLM-Based, showing that holistic answer quality is not consistently improved.\\\"\\n    },\\n    {\\n      \\\"id\\\": 40,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Table 2: Structural statistics of HAM-Bench. Native/Recon. indicate native/reconstructed document hierarchies. Imgs counts unique source images; Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively. #H1/#H2 are mean level-1/2 headings per document.\\\",\\n      \\\"reason\\\": \\\"Table 2 and its caption. HAM-Bench tracks native/reconstructed hierarchies and document, image, answer, and heading structure.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We adopt and reimplement the three baseline paradigms used in MRAMG-Bench—LLM-Based, MLLM-Based, and Rule-Based\\\",\\n      \\\"reason\\\": \\\"Section 5.1.1. The paper states that these three baselines are tested across multiple generator backbones.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use BGE-M3 as the shared embedding backbone for initial retrieval\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper states that BGE-M3 is used as the shared embedding backbone for initial retrieval across all methods.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For hybrid retrieval, dense and sparse scores are combined with weights 0.7 and 0.3, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper explicitly states these weights are used for hybrid retrieval.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"each method is allowed to use up to 15 retrieved text units and 10 images.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper states that up to 15 retrieved text units are allowed.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"each method is allowed to use up to 15 retrieved text units and 10 images.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper states that up to 10 images are allowed.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper states that generation uses a temperature of 0.2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Remote generators are called through the same OpenAI-compatible interface with temperature 0.2, streaming disabled, and a maximum generation length of 4,000 tokens.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.2. The paper states that generation uses a maximum length of 4,000 tokens.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For text retrieval, we report Text Context Recall@15 (TCR@15), an LLM-based set-level metric that measures whether the top-15 retrieved text chunks collectively provide sufficient evidence for answering the query. For image retrieval, we report Image Recall (IR)... We use Image F1 to measure whether the generated answer selects the correct supporting images. To further evaluate image placement... we define Image Context BERTScore (Img-CBS)... Finally, we use an LLM-based Overall Quality score\\\",\\n      \\\"reason\\\": \\\"Section 5.1.3. The paper describes metrics assessing text sufficiency (TCR@15), image coverage (IR), selection (Image F1), local alignment (Img-CBS), and overall quality (Qual).\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In Table 3, the MM Avg. column reports the unweighted mean over the four datasets and three multimodal generation metrics: Image F1, Img-CBS, and Qual. ×20.\\\",\\n      \\\"reason\\\": \\\"Section 5.1.3. The paper defines MM Avg. as the unweighted mean of these three metrics across all subsets.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Native/Recon. indicate native/reconstructed document hierarchies.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines Native/Recon. in the caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Imgs counts unique source images;\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines Imgs in the caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines Img/Ans in the caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines Img/Doc in the caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Img/Ans, Img/Doc, and QA/Doc are mean images per answer, image occurrences per document, and QA-document associations per document, respectively.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines QA/Doc in the caption.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"#H1/#H2 are mean level-1/2 headings per document.\\\",\\n      \\\"reason\\\": \\\"Table 2 caption. The paper explicitly defines #H1/#H2 in the caption.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+}

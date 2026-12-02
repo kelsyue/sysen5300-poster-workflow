@@ -1,0 +1,60 @@
+{
+  "model": "openai.gpt-4o",
+  "repeat": 1,
+  "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
+  "error": null,
+  "tokens_in": 9313,
+  "tokens_out": 920,
+  "tokens_cached": 6784,
+  "max_output_tokens": 16384,
+  "parsed": {
+    "items": {
+      "chk_problem": {
+        "label": "accurate",
+        "poster_evidence": "Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks. Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.",
+        "reason": "The poster accurately describes the problem of large codebooks in Leech-lattice quantization and the inefficiency of VRAM reads, matching the reference."
+      },
+      "chk_method": {
+        "label": "accurate",
+        "poster_evidence": "Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices. Decoding uses six table loads and two small lookups.",
+        "reason": "The poster correctly describes the Tetra codebook and its decoding method, including the trellis structure and table lookups, consistent with the reference."
+      },
+      "chk_data": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention the dataset or sample studied, such as the DCLM-Edu dataset used for calibration in the paper."
+      },
+      "chk_setup": {
+        "label": "accurate",
+        "poster_evidence": "On GSM8K, through the kernel, they lose 3.26–9.63 points to FP16. On A100, launched once per matrix, they decode slower than FP16 in vLLM. Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.",
+        "reason": "The poster describes evaluation settings, including benchmarks (MMLU, GSM8K) and hardware (L40S, A100), matching the reference."
+      },
+      "chk_primary_result": {
+        "label": "accurate",
+        "poster_evidence": "Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16. On GSM8K, they lose 3.26–9.63 points to FP16.",
+        "reason": "The poster provides the primary results, including MMLU scores and generation speeds, consistent with the reference."
+      },
+      "chk_secondary_result": {
+        "label": "accurate",
+        "poster_evidence": "Beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at same bits, though slower to decode.",
+        "reason": "The poster includes secondary results comparing Tetra to llama.cpp’s IQ2_S, consistent with the reference."
+      },
+      "chk_baseline": {
+        "label": "accurate",
+        "poster_evidence": "Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16. On GSM8K, they lose 3.26–9.63 points to FP16. Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.",
+        "reason": "The poster compares Tetra against FP16, 4-bit AWQ, and llama.cpp’s IQ2_S, as required by the reference."
+      },
+      "chk_conclusion": {
+        "label": "accurate",
+        "poster_evidence": "Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks. Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.",
+        "reason": "The poster concludes that Tetra reduces memory usage while maintaining competitive performance, consistent with the reference."
+      },
+      "chk_limitation": {
+        "label": "missing",
+        "poster_evidence": "",
+        "reason": "The poster does not mention specific limitations or implications, such as test set selection bias or hardware constraints, described in the reference."
+      }
+    }
+  },
+  "raw": "```json\n{\n  \"items\": {\n    \"chk_problem\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks. Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.\",\n      \"reason\": \"The poster accurately describes the problem of large codebooks in Leech-lattice quantization and the inefficiency of VRAM reads, matching the reference.\"\n    },\n    \"chk_method\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra encodes 24-weight blocks via a Golay trellis with 64 states per cut, storing 48 bits: state, parity, and three 11-bit table indices. Decoding uses six table loads and two small lookups.\",\n      \"reason\": \"The poster correctly describes the Tetra codebook and its decoding method, including the trellis structure and table lookups, consistent with the reference.\"\n    },\n    \"chk_data\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention the dataset or sample studied, such as the DCLM-Edu dataset used for calibration in the paper.\"\n    },\n    \"chk_setup\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"On GSM8K, through the kernel, they lose 3.26–9.63 points to FP16. On A100, launched once per matrix, they decode slower than FP16 in vLLM. Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.\",\n      \"reason\": \"The poster describes evaluation settings, including benchmarks (MMLU, GSM8K) and hardware (L40S, A100), matching the reference.\"\n    },\n    \"chk_primary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16. On GSM8K, they lose 3.26–9.63 points to FP16.\",\n      \"reason\": \"The poster provides the primary results, including MMLU scores and generation speeds, consistent with the reference.\"\n    },\n    \"chk_secondary_result\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Beats llama.cpp’s IQ2_S by 2.89–9.08 MMLU points at same bits, though slower to decode.\",\n      \"reason\": \"The poster includes secondary results comparing Tetra to llama.cpp’s IQ2_S, consistent with the reference.\"\n    },\n    \"chk_baseline\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Tetra files score 63.37–75.66 MMLU, 2.46–4.76 points below 4-bit AWQ, and 2.8–8.0% higher perplexity than FP16. On GSM8K, they lose 3.26–9.63 points to FP16. Against llama.cpp’s IQ2_S at same bits, they score higher on MMLU and perplexity but decode slower.\",\n      \"reason\": \"The poster compares Tetra against FP16, 4-bit AWQ, and llama.cpp’s IQ2_S, as required by the reference.\"\n    },\n    \"chk_conclusion\": {\n      \"label\": \"accurate\",\n      \"poster_evidence\": \"Leech-lattice quantization at 2 bits/weight gives high quality but needs huge codebooks. Tetra fixes this with a trellis-based 48-bit block and 16 KiB table, cutting VRAM reads to 2.150 bits/weight.\",\n      \"reason\": \"The poster concludes that Tetra reduces memory usage while maintaining competitive performance, consistent with the reference.\"\n    },\n    \"chk_limitation\": {\n      \"label\": \"missing\",\n      \"poster_evidence\": \"\",\n      \"reason\": \"The poster does not mention specific limitations or implications, such as test set selection bias or hardware constraints, described in the reference.\"\n    }\n  }\n}\n```"
+}

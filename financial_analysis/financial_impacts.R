@@ -10,7 +10,14 @@ script_arg <- grep("^--file=", argv, value = TRUE)
 stopifnot(length(script_arg) == 1)
 analysis_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
 repo <- dirname(analysis_dir)
-out <- file.path(analysis_dir, "results")
+# Run set (default: latex-v3, main papers P06-P30, the same papers as harness/analysis/final_analysis.py).
+# The earlier 15-paper v2 analysis is reproduced with:
+#   FIN_DATA_DIR=harness/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results \
+#   FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R
+data_dir <- Sys.getenv("FIN_DATA_DIR", "harness/data/latex_v3_2026-11-14_run01")
+prices_file <- Sys.getenv("FIN_PRICES", "prices_snapshot_v3.csv")
+excluded_papers <- strsplit(Sys.getenv("FIN_EXCLUDE", "P01,P02,P03,P04,P05"), ",")[[1]]  # judge calibration/holdout
+out <- file.path(analysis_dir, Sys.getenv("FIN_OUT", "results_latex_v3"))
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 seed <- 5300L
 replicates <- 10000L
@@ -19,16 +26,26 @@ projection_n <- 30L
 # Sensitivity proxy only: not this team's wage, loaded labor cost, or time saving.
 hourly_wage <- 43.46
 baseline_model <- "claude-opus-5"
-comparison_model <- "qwen.qwen3-vl-235b-a22b"
+comparison_model <- Sys.getenv("FIN_COMPARE", "gpt-5.6-sol")  # lead replacement candidate in the v3 analysis
 
 read_log <- function(relative) {
   p <- file.path(repo, relative)
   stopifnot(file.exists(p))
   read.csv(p, stringsAsFactors = FALSE, check.names = FALSE, na.strings = c("", "NA"))
 }
-original <- read_log("harness/data/latex/runs.csv")
-recovery <- read_log("harness/data/latex/recovery_attempts.csv")
-prices <- read.csv(file.path(analysis_dir, "prices_snapshot.csv"), stringsAsFactors = FALSE)
+original <- read_log(file.path(data_dir, "runs.csv"))
+recovery <- read_log(file.path(data_dir, "recovery_attempts.csv"))
+original <- original[!original$input_paper_id %in% excluded_papers, ]
+recovery <- recovery[!recovery$input_paper_id %in% excluded_papers, ]
+prices <- read.csv(file.path(analysis_dir, prices_file), stringsAsFactors = FALSE)
+# Prompt-cache columns exist only in the v3 logs; older logs and price files have none.
+for (col in c("cached_tokens", "cache_write_tokens")) {
+  if (!col %in% names(original)) original[[col]] <- 0
+  if (!col %in% names(recovery)) recovery[[col]] <- 0
+}
+for (col in c("cache_read_per_million", "cache_write_per_million")) {
+  if (!col %in% names(prices)) prices[[col]] <- prices$input_per_million
+}
 stopifnot(!anyDuplicated(prices$model))
 stopifnot(!anyDuplicated(original$run_id), !anyDuplicated(recovery$run_id))
 stopifnot(!any(recovery$run_id %in% original$run_id))
@@ -40,7 +57,8 @@ stopifnot(all(original$attempt == 1))
 
 fields <- c(
   "run_id", "input_paper_id", "llm_model", "input_tokens", "output_tokens",
-  "token_usage", "generation_cost", "workflow_success", "failure_reason"
+  "token_usage", "generation_cost", "workflow_success", "failure_reason",
+  "cached_tokens", "cache_write_tokens"
 )
 initial <- original[, fields]
 initial$original_run_id <- original$run_id
@@ -51,6 +69,8 @@ later$original_run_id <- recovery$original_run_id
 later$completion_attempt <- recovery$completion_attempt
 later$source <- "recovery_attempts.csv"
 attempts <- rbind(initial, later)
+attempts$cached_tokens[is.na(attempts$cached_tokens)] <- 0
+attempts$cache_write_tokens[is.na(attempts$cache_write_tokens)] <- 0
 stopifnot(!anyNA(attempts[, c("input_tokens", "output_tokens", "token_usage", "generation_cost")]))
 stopifnot(all(attempts$input_tokens >= 0), all(attempts$output_tokens >= 0))
 stopifnot(all(attempts$token_usage == attempts$input_tokens + attempts$output_tokens))
@@ -62,7 +82,13 @@ stopifnot(
 )
 rate <- prices[match(attempts$llm_model, prices$model), ]
 stopifnot(!anyNA(rate$input_per_million), !anyNA(rate$output_per_million))
-attempts$cost_recomputed_usd <- (attempts$input_tokens * rate$input_per_million +
+# Same rule as harness/src/runner.py token_cost(): prompt tokens read from or written to the
+# prompt cache are priced at the cache-read / cache-write rates, the rest at the input rate.
+plain_input <- attempts$input_tokens - attempts$cached_tokens - attempts$cache_write_tokens
+stopifnot(all(plain_input >= 0))
+attempts$cost_recomputed_usd <- (plain_input * rate$input_per_million +
+  attempts$cached_tokens * rate$cache_read_per_million +
+  attempts$cache_write_tokens * rate$cache_write_per_million +
   attempts$output_tokens * rate$output_per_million) / 1e6
 # The workflow rounds each logged attempt to six decimals.
 stopifnot(all(abs(attempts$cost_recomputed_usd - attempts$generation_cost) <= 0.000000501))
@@ -202,14 +228,14 @@ illustration$assumed_cost_usd <- with(
 )
 write.csv(illustration, file.path(out, "draft_illustration_only.csv"), row.names = FALSE)
 
-# A deterministic 15-paper spend has no sampling uncertainty once logged.
+# A deterministic logged spend has no sampling uncertainty once logged.
 # These intervals concern expected mean savings for similar papers at fixed
 # prices and the observed recovery policy. They are not future-total prediction
 # intervals, invoice guarantees, or evidence that quality gates are met.
 inputs <- c(
-  file.path(repo, "harness/data/latex/runs.csv"),
-  file.path(repo, "harness/data/latex/recovery_attempts.csv"),
-  file.path(analysis_dir, "prices_snapshot.csv")
+  file.path(repo, data_dir, "runs.csv"),
+  file.path(repo, data_dir, "recovery_attempts.csv"),
+  file.path(analysis_dir, prices_file)
 )
 write.csv(data.frame(file = inputs, md5 = unname(tools::md5sum(inputs))),
   file.path(out, "input_fingerprints.csv"),
@@ -217,11 +243,11 @@ write.csv(data.frame(file = inputs, md5 = unname(tools::md5sum(inputs))),
 )
 metadata <- data.frame(
   key = c(
-    "bootstrap_replicates", "seed", "observed_papers",
+    "data_dir", "excluded_papers", "bootstrap_replicates", "seed", "observed_papers",
     "projection_papers", "wage_proxy_usd_per_hour", "R_version", "interval_type", "excluded_costs"
   ),
   value = c(
-    replicates, seed, length(papers), projection_n, hourly_wage,
+    data_dir, paste(excluded_papers, collapse = " "), replicates, seed, length(papers), projection_n, hourly_wage,
     R.version.string, "Paired paper-level percentile 95%; quantile type 7",
     "Judge/reference-sheet calls, labor, local compute, credits and unreported provider usage"
   )

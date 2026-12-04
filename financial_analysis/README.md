@@ -1,5 +1,24 @@
 # Financial impact analysis
 
+## Current run: latex-v3, main papers P06–P30 (2026-12-03)
+
+`financial_impacts.R` now defaults to the latex-v3 run
+(`harness/data/latex_v3_2026-11-14_run01`). It leaves out the judge calibration and holdout papers
+P01–P05, so it uses the same 25 papers as `harness/analysis/final_analysis.py`. It prices from
+`prices_snapshot_v3.csv` (gateway list prices of 2026-11-12, with prompt-cache read/write rates, the same
+rule as `harness/src/runner.py` `token_cost`) and writes to `results_latex_v3/`. The comparison printed for
+the report is Claude Opus 5 → GPT-5.6 Sol, the lead candidate. All candidates are in `paired_savings.csv`.
+
+| Switch from Claude to | Saving per requested paper (95% CI) | Reduction | Spend per workflow success |
+|---|---|---|---|
+| GPT-5.6 Sol | $0.158 ($0.095–0.224) | 33.6% (23.7–42.1%) | $0.340 (Claude $0.620) |
+| Qwen3-VL 235B | $0.453 ($0.378–0.529) | 96.2% | $0.035 |
+| Llama 4 Maverick | $0.466 ($0.388–0.543) | 98.9% | $0.011 |
+
+`results/` and the sections below describe the earlier 15-paper v2 analysis. To reproduce it:
+`FIN_DATA_DIR=harness/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R`.
+`build_report.py` (Financial_Impacts.docx) still has the v2 text and has not been rebuilt for v3.
+
 Run from the repository root:
 
 ```bash

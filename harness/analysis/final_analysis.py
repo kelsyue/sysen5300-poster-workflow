@@ -1,0 +1,542 @@
+"""Final-report analysis for the latex-v3 run (no model calls).
+
+Methods follow the course text (Fraser, SIGMA: "Design of Experiments", "Factorial Design",
+"Multivariate Regression", "Indices and Confidence Intervals for SPC", "Statistical Process Control").
+
+  1. Model-building table (per outcome), nested from simplest to fullest:
+       M0  y ~ 1                                  intercept only
+       M1  y ~ LLM                                one-way ANOVA (reference level = Claude Opus 5)
+       M2  y ~ LLM + paper                        two-way ANOVA, paper as a fixed block (RCBD)
+       M3  y ~ LLM + (1 | paper)                  linear mixed model, paper as a random block (ML fit)
+     Reported: R^2, adj. R^2, overall F (vs M0), nested F for the paper block (M2 vs M1),
+     F for the LLM given the paper (type II), log-likelihood, AIC, LR test of M3 vs M1
+     (variance on the boundary: p = 0.5 * P(chi2_1 > LR)), ICC, Shapiro-Wilk on M2 residuals.
+  2. Workflow success: k/n with exact (Clopper-Pearson) one-sided 95% bounds; chi-square test of
+     homogeneity across the four LLMs.
+  3. Requirements and capability per LLM: mean with 95% bootstrap CI vs the spec limit,
+     Ppk = |limit - mean| / (3 s) with its normal-approximation 95% CI, share of attempts meeting
+     every requirement (yield) and the equivalent process sigma (Z + 1.5 shift).
+  4. Figures: success + defect Pareto, content outcomes vs limits, cost per poster, I-MR baseline.
+
+Attempts that failed because the shared gateway key ran out of budget (E_BUDGET) are an external
+cause, not an LLM failure: they are left out of the success rate and yield denominators (they have
+no content scores either way). Content outcomes use the primary judge (GPT-4o, frozen prompt
+d68c41ba); Gemini 3.5 Flash is reported as a robustness check.
+
+Usage (from harness/, after build_dataset.py for the v3 run):
+    .venv/bin/python analysis/final_analysis.py
+"""
+from __future__ import annotations
+
+import warnings
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.patches  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import statsmodels.formula.api as smf  # noqa: E402
+from scipy import stats  # noqa: E402
+from statsmodels.stats.anova import anova_lm  # noqa: E402
+
+HARNESS = Path(__file__).resolve().parent.parent
+RUN = HARNESS / "results/latex_v3_2026-11-14_run01"
+DATASET = RUN / "analysis/dataset.csv"
+OUT = RUN / "final"
+FIG = OUT / "figures"
+
+REF = "claude-opus-5"
+MODELS = ["claude-opus-5", "gpt-5.6-sol", "meta.llama-4-maverick-17b-instruct", "qwen.qwen3-vl-235b-a22b"]
+LABELS = {"claude-opus-5": "Claude Opus 5", "gpt-5.6-sol": "GPT-5.6 Sol",
+          "meta.llama-4-maverick-17b-instruct": "Llama 4 Maverick", "qwen.qwen3-vl-235b-a22b": "Qwen3-VL 235B"}
+COLORS = {"claude-opus-5": "#C2410C", "gpt-5.6-sol": "#0F766E",
+          "meta.llama-4-maverick-17b-instruct": "#1D4ED8", "qwen.qwen3-vl-235b-a22b": "#7C3AED"}
+PRIMARY, SECOND = "openai.gpt-4o", "gemini-3.5-flash"
+EXTERNAL = {"E_BUDGET"}            # not a fault of the LLM under test
+SEED, BOOT = 5300, 2000
+
+# outcome -> (column, label, spec side, limit); cost/latency have no spec limit
+OUTCOMES = {
+    "coverage": ("coverage_pct", "Coverage (%)", "lsl", 90.0),
+    "quality": ("quality_score", "Quality (1-5)", "lsl", 4.0),
+    "halluc": ("halluc_pct", "Hallucination (% of claims)", "usl", 5.0),
+    "cost": ("log10_cost", "log10 cost (USD)", None, None),
+    "latency": ("log10_latency", "log10 latency (s)", None, None),
+}
+SUCCESS_LSL = 95.0
+
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.titlesize": 11, "axes.titleweight": "bold"})
+
+
+# --------------------------------------------------------------------------- data
+
+def load() -> pd.DataFrame:
+    d = pd.read_csv(DATASET)
+    d = d[d.split == "main"].copy()
+    d["valid_trial"] = ~d.final_failure_reason.isin(EXTERNAL)
+    ok = d.workflow_success == 1
+    d["log10_cost"] = np.where(ok, np.log10(d.generation_cost.where(d.generation_cost > 0)), np.nan)
+    d["log10_latency"] = np.where(ok, np.log10(d.latency.where(d.latency > 0)), np.nan)
+    for key in ("coverage", "quality", "halluc"):
+        col = OUTCOMES[key][0]
+        d[col] = d[f"{col}__{PRIMARY}"]
+        d[f"{col}_2nd"] = d[f"{col}__{SECOND}"]
+    d["llm"] = pd.Categorical(d.llm_model, MODELS)
+    return d
+
+
+# --------------------------------------------------------------------------- 1. model table
+
+def term(model: str) -> str:
+    return f"C(llm, Treatment('{REF}'))[T.{model}]"
+
+
+def fit_sequence(d: pd.DataFrame, y: str) -> dict:
+    x = d[[y, "llm", "input_paper_id"]].dropna().copy()
+    x["llm"] = x.llm.astype(str)
+    rhs = f"C(llm, Treatment('{REF}'))"
+    m0 = smf.ols(f"{y} ~ 1", x).fit()
+    m1 = smf.ols(f"{y} ~ {rhs}", x).fit()
+    m2 = smf.ols(f"{y} ~ {rhs} + C(input_paper_id, Sum)", x).fit()   # sum-coded: intercept = reference LLM at the average paper
+    block = anova_lm(m1, m2)                       # nested F: does the paper block help?
+    a2 = anova_lm(m2, typ=2)                       # F for the LLM, given the paper
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        m3 = smf.mixedlm(f"{y} ~ {rhs}", x, groups=x.input_paper_id).fit(reml=False)
+    tau2, sig2 = float(m3.cov_re.iloc[0, 0]), float(m3.scale)
+    lr = max(2 * (m3.llf - m1.llf), 0.0)
+    k3 = len(m3.fe_params) + 2                     # fixed effects + tau2 + sigma2
+    llm_row = a2.loc[rhs]
+    return dict(
+        n=int(m1.nobs), papers=x.input_paper_id.nunique(), m0=m0, m1=m1, m2=m2, m3=m3,
+        m1_r2=m1.rsquared, m1_adj=m1.rsquared_adj, m1_F=m1.fvalue, m1_df=(int(m1.df_model), int(m1.df_resid)),
+        m1_p=m1.f_pvalue,
+        m2_r2=m2.rsquared, m2_adj=m2.rsquared_adj, m2_F=m2.fvalue, m2_df=(int(m2.df_model), int(m2.df_resid)),
+        m2_p=m2.f_pvalue, m2_sigma=float(np.sqrt(m2.scale)),
+        block_F=float(block.F.iloc[1]), block_df=(int(block.df_diff.iloc[1]), int(block.df_resid.iloc[1])),
+        block_p=float(block["Pr(>F)"].iloc[1]),
+        llm_F=float(llm_row.F), llm_df=(int(llm_row.df), int(a2.loc["Residual", "df"])), llm_p=float(llm_row["PR(>F)"]),
+        ll=(m0.llf, m1.llf, m2.llf, m3.llf), aic=(m0.aic, m1.aic, m2.aic, -2 * m3.llf + 2 * k3),
+        lr=lr, lr_p=0.5 * stats.chi2.sf(lr, 1) if lr > 0 else 1.0, icc=tau2 / (tau2 + sig2) if tau2 + sig2 > 0 else np.nan,
+        m3_warn="; ".join(sorted({str(i.message).split(".")[0] for i in w})),
+        shapiro_p=stats.shapiro(m2.resid).pvalue,
+        kruskal_p=stats.kruskal(*[g[y].to_numpy() for _, g in x.groupby("llm")]).pvalue,
+    )
+
+
+def stars(p: float) -> str:
+    return "***" if p < .001 else "**" if p < .01 else "*" if p < .05 else ""
+
+
+def fmt_p(p: float) -> str:
+    return "< 0.001" if p < .001 else f"{p:.3f}"
+
+
+def model_table(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
+    fits = {k: fit_sequence(d, v[0]) for k, v in OUTCOMES.items()}
+    second = {k: fit_sequence(d, OUTCOMES[k][0] + "_2nd") for k in ("coverage", "quality", "halluc")}
+
+    rows, main_rows = {}, {}
+    for k, f in fits.items():
+        dec = 2 if k in ("coverage", "halluc") else 3
+        # model selection (course: nested F test): keep the paper block only if it significantly improves fit
+        use_block = f["block_p"] < 0.05
+        sel, sel_name = (f["m2"], "M2 two-way ANOVA (LLM + paper)") if use_block else (f["m1"], "M1 one-way ANOVA (LLM)")
+        f["selected"], f["selected_name"] = sel, sel_name
+        coef = {f"Intercept: {LABELS[REF]}": f"{sel.params['Intercept']:.{dec}f}{stars(sel.pvalues['Intercept'])} ({sel.bse['Intercept']:.{dec}f})"}
+        for m in MODELS[1:]:
+            coef[LABELS[m]] = f"{sel.params[term(m)]:+.{dec}f}{stars(sel.pvalues[term(m)])} ({sel.bse[term(m)]:.{dec}f})"
+        sF, sdf, sp = (f["m2_F"], f["m2_df"], f["m2_p"]) if use_block else (f["m1_F"], f["m1_df"], f["m1_p"])
+        sr2, sadj = (f["m2_r2"], f["m2_adj"]) if use_block else (f["m1_r2"], f["m1_adj"])
+        sel_rows = {
+            "Selected model": sel_name.split(" (")[0],
+            "N posters / papers": f"{f['n']} / {f['papers']}",
+            "Selected: R² / adj. R²": f"{sr2:.2f} / {sadj:.2f}",
+            "Selected: F vs intercept-only (p)": f"F({sdf[0]},{sdf[1]}) = {sF:.2f} ({fmt_p(sp)})",
+            "Selected: residual SE": f"{np.sqrt(sel.scale):.{dec}f}",
+        }
+        seq = {
+            "M1 + LLM: R² ; F vs M0 (p)": f"{f['m1_r2']:.2f} ; F({f['m1_df'][0]},{f['m1_df'][1]}) = {f['m1_F']:.2f} ({fmt_p(f['m1_p'])})",
+            "M2 + paper block: nested F vs M1 (p)": f"F({f['block_df'][0]},{f['block_df'][1]}) = {f['block_F']:.2f} ({fmt_p(f['block_p'])})",
+            "M3 random paper: LR χ²(1) vs M1 (p) ; ICC": f"{f['lr']:.2f} ({fmt_p(f['lr_p'])}) ; {f['icc']:.2f}",
+            "Log-likelihood M0 / M1 / M2 / M3": " / ".join(f"{v:.1f}" for v in f["ll"]),
+        }
+        main_rows[OUTCOMES[k][1]] = {**coef, **sel_rows, **seq}
+        col = dict(coef)
+        col["Paper block in selected model"] = "yes" if use_block else "no"
+        col.update(sel_rows)
+        col["M0 intercept only: log-lik / AIC"] = f"{f['ll'][0]:.1f} / {f['aic'][0]:.1f}"
+        col["M1 + LLM (one-way ANOVA): R² / adj. R²"] = f"{f['m1_r2']:.2f} / {f['m1_adj']:.2f}"
+        col["M1: F vs M0 (p)"] = f"F({f['m1_df'][0]},{f['m1_df'][1]}) = {f['m1_F']:.2f} ({fmt_p(f['m1_p'])})"
+        col["M1: log-lik / AIC"] = f"{f['ll'][1]:.1f} / {f['aic'][1]:.1f}"
+        col["M2 + paper (two-way ANOVA): R² / adj. R²"] = f"{f['m2_r2']:.2f} / {f['m2_adj']:.2f}"
+        col["M2: F vs M0 (p)"] = f"F({f['m2_df'][0]},{f['m2_df'][1]}) = {f['m2_F']:.2f} ({fmt_p(f['m2_p'])})"
+        col["M2 vs M1: nested F for paper block (p)"] = f"F({f['block_df'][0]},{f['block_df'][1]}) = {f['block_F']:.2f} ({fmt_p(f['block_p'])})"
+        col["M2: F for LLM given paper (p)"] = f"F({f['llm_df'][0]},{f['llm_df'][1]}) = {f['llm_F']:.2f} ({fmt_p(f['llm_p'])})"
+        col["M2: log-lik / AIC"] = f"{f['ll'][2]:.1f} / {f['aic'][2]:.1f}"
+        col["M3 LLM + random paper (LMM, ML): log-lik / AIC"] = f"{f['ll'][3]:.1f} / {f['aic'][3]:.1f}"
+        col["M3 vs M1: LR χ²(1) (p)"] = f"{f['lr']:.2f} ({fmt_p(f['lr_p'])})"
+        col["M3: ICC (share of variance between papers)"] = f"{f['icc']:.2f}"
+        col["Shapiro–Wilk p, selected-model residuals"] = fmt_p(stats.shapiro(sel.resid).pvalue)
+        col["Kruskal–Wallis p (nonparametric check of LLM effect)"] = fmt_p(f["kruskal_p"])
+        if k in second:
+            s2 = second[k]
+            g = s2["m2"] if use_block else s2["m1"]
+            col["Robustness, Gemini judge: same model, F for LLM (p)"] = (
+                f"F({s2['llm_df'][0]},{s2['llm_df'][1]}) = {s2['llm_F']:.2f} ({fmt_p(s2['llm_p'])})" if use_block else
+                f"F({s2['m1_df'][0]},{s2['m1_df'][1]}) = {s2['m1_F']:.2f} ({fmt_p(s2['m1_p'])})")
+        else:
+            col["Robustness, Gemini judge: same model, F for LLM (p)"] = "—"
+        rows[OUTCOMES[k][1]] = col
+    main_table = pd.DataFrame(main_rows)
+    table = pd.DataFrame(rows)
+
+    long = []
+    for k, f in fits.items():
+        for name, r2, adj, F, df, p, ll, aic in [
+            ("M0", np.nan, np.nan, np.nan, None, np.nan, f["ll"][0], f["aic"][0]),
+            ("M1", f["m1_r2"], f["m1_adj"], f["m1_F"], f["m1_df"], f["m1_p"], f["ll"][1], f["aic"][1]),
+            ("M2", f["m2_r2"], f["m2_adj"], f["m2_F"], f["m2_df"], f["m2_p"], f["ll"][2], f["aic"][2]),
+            ("M3", np.nan, np.nan, np.nan, None, np.nan, f["ll"][3], f["aic"][3]),
+        ]:
+            long.append(dict(outcome=k, model=name, n=f["n"], r2=r2, adj_r2=adj, F=F, df=df, p=p, loglik=ll, aic=aic,
+                             block_F=f["block_F"] if name == "M2" else np.nan,
+                             block_p=f["block_p"] if name == "M2" else np.nan,
+                             llm_F_given_paper=f["llm_F"] if name == "M2" else np.nan,
+                             llm_p_given_paper=f["llm_p"] if name == "M2" else np.nan,
+                             lr_vs_m1=f["lr"] if name == "M3" else np.nan, lr_p=f["lr_p"] if name == "M3" else np.nan,
+                             icc=f["icc"] if name == "M3" else np.nan, note=f["m3_warn"] if name == "M3" else ""))
+    return table, main_table, pd.DataFrame(long), fits
+
+
+# --------------------------------------------------------------------------- 2-3. success, capability
+
+def clopper(k: int, n: int, conf: float = 0.95, one_sided: bool = True) -> tuple[float, float]:
+    a = 1 - conf if one_sided else (1 - conf) / 2
+    lo = stats.beta.ppf(a, k, n - k + 1) if k > 0 else 0.0
+    hi = stats.beta.ppf(1 - a, k + 1, n - k) if k < n else 1.0
+    return lo, hi
+
+
+def boot_mean(v: np.ndarray, rng) -> tuple[float, float]:
+    if len(v) < 2:
+        return np.nan, np.nan
+    means = rng.choice(v, (BOOT, len(v)), replace=True).mean(axis=1)
+    return tuple(np.percentile(means, [2.5, 97.5]))
+
+
+def ppk(v: np.ndarray, side: str, limit: float) -> tuple[float, float, float]:
+    """Ppk = |limit - mean| / (3 s_total), signed so that the wrong side of the limit is negative;
+    95% CI from the normal approximation in Fraser (SIGMA) / Montgomery."""
+    n, mu, s = len(v), v.mean(), v.std(ddof=1)
+    if n < 2 or s == 0:
+        return np.nan, np.nan, np.nan
+    est = (mu - limit) / (3 * s) if side == "lsl" else (limit - mu) / (3 * s)
+    se = abs(est) * np.sqrt(1 / (2 * (n - 1)) + 1 / (9 * n * est ** 2)) if est != 0 else np.sqrt(1 / (9 * n))
+    z = stats.norm.ppf(0.975)
+    return est, est - z * se, est + z * se
+
+
+def decide(lo: float, hi: float, side: str, limit: float, n: int) -> str:
+    if n < 5 or np.isnan(lo):
+        return "Insufficient"
+    if side == "lsl":
+        return "Pass" if lo >= limit else "Fail" if hi < limit else "Inconclusive"
+    return "Pass" if hi < limit else "Fail" if lo >= limit else "Inconclusive"
+
+
+def meets_all(r: pd.Series) -> float:
+    if r.workflow_success != 1:
+        return 0.0
+    vals = [r.coverage_pct, r.quality_score, r.halluc_pct]
+    if any(pd.isna(v) for v in vals):
+        return np.nan                                # a judge task failed: unknown
+    return float(r.coverage_pct >= 90 and r.quality_score >= 4 and r.halluc_pct < 5)
+
+
+def capability(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    rng = np.random.default_rng(SEED)
+    valid = d[d.valid_trial]
+    table = pd.crosstab(valid.llm_model, valid.workflow_success).reindex(MODELS)
+    chi2, chi_p, chi_df, expected = stats.chi2_contingency(table.values)
+    rows = []
+    for m in MODELS:
+        g, gv = d[d.llm_model == m], valid[valid.llm_model == m]
+        k, n = int(gv.workflow_success.sum()), len(gv)
+        lo, hi = clopper(k, n)
+        row = dict(llm_model=m, attempts=len(g), external_failures=int((~g.valid_trial).sum()), valid_trials=n,
+                   successes=k, success_pct=100 * k / n, success_lb95=100 * lo, success_ub95=100 * hi,
+                   success_decision="Pass" if 100 * lo >= SUCCESS_LSL else "Fail" if 100 * hi < SUCCESS_LSL else "Inconclusive")
+        for key in ("coverage", "quality", "halluc"):
+            col, _, side, limit = OUTCOMES[key]
+            v = g[col].dropna().to_numpy(float)
+            blo, bhi = boot_mean(v, rng)
+            p, plo, phi = ppk(v, side, limit)
+            row.update({f"{key}_n": len(v), f"{key}_mean": v.mean() if len(v) else np.nan, f"{key}_sd": v.std(ddof=1) if len(v) > 1 else np.nan,
+                        f"{key}_ci_lo": blo, f"{key}_ci_hi": bhi, f"{key}_decision": decide(blo, bhi, side, limit, len(v)),
+                        f"{key}_share_meeting": float(np.mean(v >= limit if side == "lsl" else v < limit)) if len(v) else np.nan,
+                        f"{key}_ppk": p, f"{key}_ppk_lo": plo, f"{key}_ppk_hi": phi})
+        y = gv.apply(meets_all, axis=1).dropna()
+        yk, yn = int(y.sum()), len(y)
+        ylo, yhi = clopper(yk, yn, one_sided=False)
+        row.update(yield_k=yk, yield_n=yn, yield_pct=100 * yk / yn, yield_lo=100 * ylo, yield_hi=100 * yhi,
+                   process_sigma=stats.norm.ppf(yk / yn) + 1.5 if 0 < yk < yn else np.nan,
+                   cost_total=g.generation_cost.sum(), cost_per_usable=g.generation_cost.sum() / max(k, 1),
+                   cost_mean_poster=g.loc[g.workflow_success == 1, "generation_cost"].mean(),
+                   latency_mean_poster=g.loc[g.workflow_success == 1, "latency"].mean(),
+                   words_median=g.poster_word_count.median())
+        decisions = [row["success_decision"], row["coverage_decision"], row["quality_decision"], row["halluc_decision"]]
+        row["overall"] = "Reject" if "Fail" in decisions else "Accept" if all(x == "Pass" for x in decisions) else "Not yet decided"
+        rows.append(row)
+    cap = pd.DataFrame(rows)
+    return cap, dict(chi2=chi2, p=chi_p, df=chi_df, min_expected=expected.min(), n=int(table.values.sum()))
+
+
+def capability_markdown(cap: pd.DataFrame, chi: dict) -> str:
+    def cell(r, key, dec):
+        return (f"{r[f'{key}_mean']:.{dec}f} [{r[f'{key}_ci_lo']:.{dec}f}, {r[f'{key}_ci_hi']:.{dec}f}] "
+                f"**{r[f'{key}_decision']}**<br>Ppk {r[f'{key}_ppk']:.2f} [{r[f'{key}_ppk_lo']:.2f}, {r[f'{key}_ppk_hi']:.2f}]")
+    lines = ["| LLM | Workflow success ≥ 95% | Coverage ≥ 90% | Hallucination < 5% | Quality ≥ 4.0 | Yield: attempts meeting all four | Cost per usable poster | Decision |",
+             "|---|---|---|---|---|---|---|---|"]
+    for _, r in cap.iterrows():
+        sig = f"; {r.process_sigma:.2f}σ" if not np.isnan(r.process_sigma) else ""
+        lines.append(
+            f"| {LABELS[r.llm_model]} | {r.successes}/{r.valid_trials} = {r.success_pct:.0f}% (LB {r.success_lb95:.0f}%) **{r.success_decision}** "
+            f"| {cell(r, 'coverage', 1)} | {cell(r, 'halluc', 2)} | {cell(r, 'quality', 2)} "
+            f"| {r.yield_k}/{r.yield_n} = {r.yield_pct:.0f}% [{r.yield_lo:.0f}, {r.yield_hi:.0f}]{sig} "
+            f"| ${r.cost_per_usable:.3f} | **{r.overall}** |")
+    lines.append("")
+    lines.append(f"Success differs by LLM: χ²({chi['df']}) = {chi['chi2']:.2f}, p = {fmt_p(chi['p'])} "
+                 f"(n = {chi['n']} valid trials, smallest expected count {chi['min_expected']:.1f}).")
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- 4. figures
+
+def save(fig, name):
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIG / name, dpi=200)
+    plt.close(fig)
+    print(f"wrote {(FIG / name).relative_to(HARNESS)}")
+
+
+def strip(ax, vals, seed=0, show_n=False):
+    rng = np.random.default_rng(seed)
+    for i, (m, v) in enumerate(zip(MODELS, vals)):
+        ax.scatter(i + rng.uniform(-.14, .14, len(v)), v, s=20, alpha=.7, color=COLORS[m], edgecolor="white", lw=.5, zorder=3)
+    ax.set_xticks(range(len(MODELS)), [LABELS[m].replace(" ", "\n", 1) + (f"\n(n = {len(v)})" if show_n else "")
+                                       for m, v in zip(MODELS, vals)], fontsize=8)
+
+
+def right_label(ax, y, text, color="#374151"):
+    ax.annotate(text, xy=(1.01, y), xycoords=("axes fraction", "data"), va="center", ha="left", fontsize=8, color=color,
+                annotation_clip=False)
+
+
+def fig_success_pareto(d: pd.DataFrame, cap: pd.DataFrame):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4), gridspec_kw={"width_ratios": [1, 1.25]})
+    c = cap.set_index("llm_model").loc[MODELS]
+    x = np.arange(len(MODELS))
+    a.bar(x, c.success_pct, color=[COLORS[m] for m in MODELS], width=.6)
+    a.errorbar(x, c.success_pct, yerr=[c.success_pct - c.success_lb95, np.zeros(len(x))], fmt="none", ecolor="black", capsize=4)
+    for i, (_, r) in enumerate(c.iterrows()):
+        a.text(i, 3, f"{r.successes}/{r.valid_trials}", ha="center", color="white", fontsize=9, fontweight="bold")
+    a.axhline(SUCCESS_LSL, color="#B91C1C", ls="--", lw=1.2)
+    a.text(3.45, SUCCESS_LSL + 1, "target 95%", color="#B91C1C", ha="right", fontsize=8)
+    a.set_ylim(0, 105)
+    a.set_xticks(x, [LABELS[m].replace(" ", "\n", 1) for m in MODELS], fontsize=8)
+    a.set_ylabel("Workflow success (%)")
+    a.set_title("(a) Workflow success, one-sided 95% lower bound")
+
+    valid = d[d.valid_trial]
+    cats = {
+        "Quality < 4.0": lambda g: ((g.workflow_success == 1) & (g.quality_score < 4)).sum(),
+        "Pipeline failure\n(no poster)": lambda g: (g.final_failure_reason == "E_PIPELINE").sum(),
+        "Coverage < 90%": lambda g: ((g.workflow_success == 1) & (g.coverage_pct < 90)).sum(),
+        "Text overflow\n(no poster)": lambda g: (g.final_failure_reason == "E_OVERFLOW").sum(),
+        "Hallucination ≥ 5%": lambda g: ((g.workflow_success == 1) & (g.halluc_pct >= 5)).sum(),
+    }
+    counts = pd.DataFrame({k: [f(valid[valid.llm_model == m]) for m in MODELS] for k, f in cats.items()}, index=MODELS)
+    order = counts.sum().sort_values(ascending=False).index
+    counts = counts[order]
+    bottom = np.zeros(len(order))
+    for m in MODELS:
+        b.bar(range(len(order)), counts.loc[m], bottom=bottom, color=COLORS[m], width=.65, label=LABELS[m])
+        bottom += counts.loc[m].to_numpy()
+    tot = counts.sum()
+    for i, v in enumerate(tot):
+        b.text(i, v + 1, str(int(v)), ha="center", fontsize=9)
+    b2 = b.twinx()
+    b2.plot(range(len(order)), 100 * tot.cumsum() / tot.sum(), color="black", marker="o", ms=4, lw=1.2)
+    b2.set_ylim(0, 105)
+    b2.set_ylabel("Cumulative % of defects")
+    b2.spines["top"].set_visible(False)
+    b.set_xticks(range(len(order)), order, fontsize=8)
+    b.set_ylabel("Defects (count)")
+    b.set_ylim(0, tot.max() * 1.15)
+    b.legend(fontsize=7, frameon=False, loc="center right")
+    b.set_title(f"(b) Pareto of requirement defects, {len(valid)} valid attempts")
+    save(fig, "fig_success_pareto.png")
+    return counts
+
+
+def fig_content(d: pd.DataFrame, cap: pd.DataFrame):
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9))
+    c = cap.set_index("llm_model")
+    specs = [("coverage", (0, 105), "Coverage (%)"), ("halluc", (-1, 30), "Hallucination (% of claims)"),
+             ("quality", (0.8, 5.2), "Quality (1–5)")]
+    for ax, (key, ylim, ylab) in zip(axes, specs):
+        col, _, side, limit = OUTCOMES[key]
+        vals = [d.loc[d.llm_model == m, col].dropna().to_numpy(float) for m in MODELS]
+        jitter_y = [v + np.random.default_rng(1).uniform(-.08, .08, len(v)) for v in vals] if key == "quality" else vals
+        strip(ax, jitter_y, show_n=True)
+        for i, m in enumerate(MODELS):
+            mean, lo, hi = c.loc[m, [f"{key}_mean", f"{key}_ci_lo", f"{key}_ci_hi"]]
+            ax.errorbar(i + .3, mean, yerr=[[mean - lo], [hi - mean]], fmt="D", color="black", ms=5, capsize=3, zorder=4)
+        ax.axhline(limit, color="#B91C1C", ls="--", lw=1.2)
+        right_label(ax, limit, f"{'LSL' if side == 'lsl' else 'USL'}\n{limit:g}", "#B91C1C")
+        ax.set_ylim(*ylim)
+        ax.set_ylabel(ylab)
+    axes[0].set_title("(a) Key-information coverage")
+    axes[1].set_title("(b) Hallucination")
+    axes[2].set_title("(c) Poster quality")
+    save(fig, "fig_content_vs_limits.png")
+
+
+def fig_cost(d: pd.DataFrame, cap: pd.DataFrame):
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    ok = d[d.workflow_success == 1]
+    vals = [ok.loc[ok.llm_model == m, "generation_cost"].to_numpy(float) for m in MODELS]
+    ax.boxplot(vals, positions=range(len(MODELS)), widths=.5, showfliers=False, medianprops={"color": "black"})
+    strip(ax, vals)
+    ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:g}"))
+    c = cap.set_index("llm_model")
+    for i, m in enumerate(MODELS):
+        ax.text(i, vals[i].max() * 1.6, f"${c.loc[m, 'cost_per_usable']:.3f}\nper usable", ha="center", fontsize=7.5)
+    ax.set_ylim(top=max(v.max() for v in vals) * 6)
+    ax.set_ylabel("Generation cost per poster (USD, log)")
+    ax.set_title("Cost per poster by LLM")
+    save(fig, "fig_cost.png")
+
+
+def imr(x: np.ndarray):
+    mr = np.abs(np.diff(x))
+    mrbar = mr.mean()
+    sigma_s = mrbar / 1.128                       # d2 for n = 2
+    return x.mean(), sigma_s, mrbar
+
+
+def fig_imr(d: pd.DataFrame, model: str, key: str = "coverage") -> dict:
+    col, label, side, limit = OUTCOMES[key]
+    g = d[(d.llm_model == model) & d[col].notna()].sort_values("run_order")
+    x = g[col].to_numpy(float)
+    xbar, sig, mrbar = imr(x)
+    ucl, lcl = xbar + 3 * sig, xbar - 3 * sig
+    mr = np.abs(np.diff(x))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(8, 5.2), sharex=True, gridspec_kw={"height_ratios": [1.6, 1]})
+    idx = np.arange(1, len(x) + 1)
+    out = (x > ucl) | (x < lcl)
+    a.plot(idx, x, color=COLORS[model], marker="o", ms=4, lw=1)
+    a.scatter(idx[out], x[out], color="#B91C1C", zorder=4, s=36)
+    for v, ls, t in [(xbar, "-", f"mean {xbar:.1f}"), (ucl, "--", f"UCL {ucl:.1f}"), (lcl, "--", f"LCL {lcl:.1f}")]:
+        a.axhline(v, color="#374151", ls=ls, lw=1)
+        right_label(a, v, t)
+    a.axhline(limit, color="#B91C1C", ls=":", lw=1.2)
+    right_label(a, limit - 2.5, f"LSL {limit:g}", "#B91C1C")
+    a.set_ylabel(label)
+    a.set_title(f"Individuals chart: {LABELS[model]} {label.lower()} in run order")
+    b.plot(idx[1:], mr, color="#374151", marker="o", ms=3, lw=1)
+    b.axhline(mrbar, color="#374151", lw=1)
+    b.axhline(3.267 * mrbar, color="#374151", ls="--", lw=1)
+    right_label(b, 3.267 * mrbar, f"UCL {3.267 * mrbar:.1f}")
+    right_label(b, mrbar, f"mean MR {mrbar:.1f}")
+    b.set_xlim(0.5, len(x) + 0.5)
+    b.set_ylabel("Moving range")
+    b.set_xlabel("Poster in run order (paper P06 → P30)")
+    save(fig, f"fig_imr_{key}.png")
+    return dict(model=model, measure=key, n=len(x), mean=xbar, sigma_short=sig, mrbar=mrbar, ucl=ucl, lcl=lcl,
+                mr_ucl=3.267 * mrbar, points_out=int(out.sum()), out_papers=list(g.input_paper_id[out]))
+
+
+def fig_monitoring_map():
+    """Control plan diagram: GoLeanSixSigma monitoring plan map (swimlanes x process steps, I/P/O measures)."""
+    lanes = ["Harness owner", "LLM judge (automated)", "QA reviewer (human)", "Product owner"]
+    steps = [  # (lane, x, text, measure tag, kind)
+        (0, 0, "Fix configuration;\nswap candidate LLM", "I1  Config hashes", "I"),
+        (0, 1, "Generate posters\n(25-30 papers)", "P1  Workflow success\nP2  Cost per usable poster", "P"),
+        (1, 2, "Blind + score\nevery poster", "O1  Coverage\nO2  Hallucination\nO3  Quality", "O"),
+        (2, 3, "Audit 10% + all\nnear-limit posters", "P3  Judge-human\nagreement", "P"),
+        (3, 4, "Gate decision:\naccept / reject", "Spec limits +\ncontrol limits", ""),
+        (3, 5, "Deploy; monitor\neach batch", "I-MR / p-charts\non P1, O1-O3", ""),
+    ]
+    colors = {"I": "#FEF3C7", "P": "#DBEAFE", "O": "#DCFCE7", "": "#F3F4F6"}
+    fig, ax = plt.subplots(figsize=(12, 4.6))
+    H = 1.0
+    for i, lane in enumerate(lanes):
+        y = (len(lanes) - 1 - i) * H
+        ax.add_patch(plt.Rectangle((-1.75, y), 7.65, H, fc="white" if i % 2 else "#F9FAFB", ec="#D1D5DB", lw=.8))
+        ax.text(-1.7, y + H / 2, lane, va="center", ha="left", fontsize=9, fontweight="bold")
+    prev = None
+    for lane, x, text, tag, kind in steps:
+        y = (len(lanes) - 1 - lane) * H + H / 2
+        ax.add_patch(matplotlib.patches.FancyBboxPatch((x - .38, y - .3), .76, .6, boxstyle="round,pad=0.02",
+                                                       fc="white", ec="#374151", lw=1))
+        ax.text(x, y, text, ha="center", va="center", fontsize=7.5)
+        ax.text(x, y - .36, tag, ha="center", va="top", fontsize=6.8,
+                bbox=dict(boxstyle="round,pad=0.2", fc=colors[kind], ec="#9CA3AF", lw=.5))
+        if prev is not None:
+            ax.annotate("", xy=(x - .4, y), xytext=(prev[0] + .4, prev[1]),
+                        arrowprops=dict(arrowstyle="->", color="#374151", lw=1))
+        prev = (x, y)
+    ax.annotate("", xy=(0 + .0, (len(lanes) - 1) * H + H / 2 + .32), xytext=(5, H / 2 + .32),
+                arrowprops=dict(arrowstyle="->", color="#B91C1C", lw=1, ls="--", connectionstyle="arc3,rad=0.25"))
+    ax.text(2.5, 3.95, "trigger point crossed: react per response plan, re-run gate", color="#B91C1C", fontsize=7.5, ha="center")
+    ax.text(5.85, -0.25, "I = input, P = process, O = output measure (adapted from GoLeanSixSigma)", ha="right", fontsize=7, color="#6B7280")
+    ax.set_xlim(-1.8, 5.95)
+    ax.set_ylim(-0.4, len(lanes) * H + .3)
+    ax.axis("off")
+    ax.set_title("Control plan: monitoring plan map for the LLM replacement gate")
+    save(fig, "fig_monitoring_plan_map.png")
+
+
+# --------------------------------------------------------------------------- main
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    d = load()
+    table, main_table, long, fits = model_table(d)
+    table.to_csv(OUT / "model_table_full.csv")
+    long.to_csv(OUT / "model_sequence.csv", index=False)
+    note = ("\n\nCoefficients from the selected model (estimate, SE in parentheses); reference level = Claude Opus 5, "
+            "so each LLM row is its difference from Claude. Cost and latency on log10 scale. "
+            "* p < .05, ** p < .01, *** p < .001.\n")
+    for t, name in [(main_table, "model_table.md"), (table, "model_table_full.md")]:
+        md = ["| | " + " | ".join(t.columns) + " |", "|---" * (len(t.columns) + 1) + "|"]
+        md += [f"| {i} | " + " | ".join(str(v) for v in r) + " |" for i, r in t.iterrows()]
+        (OUT / name).write_text("\n".join(md) + note)
+    cap, chi = capability(d)
+    cap.to_csv(OUT / "capability.csv", index=False)
+    (OUT / "capability.md").write_text(capability_markdown(cap, chi) + "\n")
+    pareto = fig_success_pareto(d, cap)
+    pareto.to_csv(OUT / "defect_pareto.csv")
+    fig_content(d, cap)
+    fig_cost(d, cap)
+    fig_monitoring_map()
+    best = "gpt-5.6-sol"
+    spc = pd.DataFrame([fig_imr(d, best, "coverage")])
+    spc.to_csv(OUT / "imr_baseline.csv", index=False)
+    print(main_table.to_string())
+    print(cap.T.to_string())
+    print(chi)
+    print(pareto.to_string())
+    print(spc.T)
+    print(long[["outcome", "model", "note"]][long.note != ""])
+
+
+if __name__ == "__main__":
+    main()

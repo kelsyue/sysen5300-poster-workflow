@@ -1,4 +1,4 @@
-"""Build the report section from the R results; use the bundled document runtime."""
+"""Build the latex-v3 financial report from R results; use the bundled document runtime."""
 import csv
 import re
 from pathlib import Path
@@ -9,10 +9,11 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
+RESULTS = HERE / 'results_latex_v3'
 
 
 def read(name):
-    with (HERE / 'results' / name).open(newline='') as stream:
+    with (RESULTS / name).open(newline='') as stream:
         return list(csv.DictReader(stream))
 
 
@@ -36,30 +37,31 @@ def link(paragraph, text, url):
 
 
 def main():
-    row = next(r for r in read('paired_savings.csv') if r['candidate'] == 'qwen.qwen3-vl-235b-a22b')
+    row = next(r for r in read('paired_savings.csv') if r['candidate'] == 'gpt-5.6-sol')
     models = {r['model']: r for r in read('model_summary.csv')}
     before = models['claude-opus-5']
-    after = models['qwen.qwen3-vl-235b-a22b']
+    after = models['gpt-5.6-sol']
     v = lambda key: float(row[key])
     paragraphs = [
-        'The proposed change is to replace Claude Opus 5 with Qwen3 VL 235B A22B for '
-        'Paper2Poster generation, conditional on meeting the existing coverage, hallucination, '
-        'quality and workflow-success requirements. Cornell bills AI Platform usage by token '
-        'consumption and directs users to authenticated model pricing (Cornell Information '
-        'Technologies, n.d.). We therefore use the project’s dated gateway-price snapshot: '
-        'Claude costs $5/$25 and Qwen $0.53/$2.66 per million input/output tokens, respectively '
-        '(Project records, 2026). These are historical gross API rates, not verified batch discounts '
-        'or current invoice quotations.',
+        'GPT-5.6 Sol is the lead replacement candidate for Claude Opus 5 in Paper2Poster. '
+        'No model, including Claude, meets all acceptance requirements; deployment remains '
+        'conditional on improving quality and validating the complete workflow. The experiment '
+        'contains 30 papers and 120 paper/model combinations. This financial comparison uses '
+        'the 25 main papers, P06–P30 (100 combinations), excluding the five judge-calibration '
+        'and holdout papers. Costs use the November 12, 2026 gateway snapshot, including prompt-cache '
+        'read/write rates (Project records, 2026). These are historical gross API estimates, '
+        'not invoice quotations or evidence of a batch discount.',
 
-        f'Our available pilot comprises {int(before["papers_requested"])} matched papers, '
-        'not 30 completed papers. We reconstructed cost as (input tokens × input rate + output '
-        'tokens × output rate)/1,000,000, including every recorded initial and recovery attempt. '
+        'We reconstructed generation spend from recorded input, output and cached tokens, '
+        'including initial attempts, failed work and incremental recovery usage. '
         f'Claude’s total was ${float(before["total_generation_cost_usd"]):.2f}, versus '
-        f'${float(after["total_generation_cost_usd"]):.2f} for Qwen. Mean cost per requested paper '
+        f'${float(after["total_generation_cost_usd"]):.2f} for GPT. Mean cost per requested paper '
         f'was ${v("before_mean_usd"):.3f} before and ${v("after_mean_usd"):.3f} after the proposed '
         f'substitution: a gross reduction of ${v("savings_per_requested_paper_usd"):.3f} '
-        f'({v("relative_cost_reduction_pct"):.1f}%). Failed work remains in the denominator; '
-        'copied checkpoint token totals are not counted again.',
+        f'({v("relative_cost_reduction_pct"):.1f}%). Allocating all spend across automatic workflow '
+        f'successes gives ${float(before["spend_per_workflow_success_usd"]):.2f} per usable Claude '
+        f'poster and ${float(after["spend_per_workflow_success_usd"]):.2f} for GPT. '
+        'These are not costs per poster passing every content requirement.',
 
         'To quantify paper-to-paper uncertainty, our R script resamples entire paper IDs with '
         'replacement 10,000 times, retaining all model results together, and takes the 2.5th and '
@@ -68,17 +70,17 @@ def main():
         f'For 30 similar papers, projected expected spend is ${v("projected_before_usd"):.2f} '
         f'versus ${v("projected_after_usd"):.2f}, saving ${v("projected_savings_usd"):.2f} '
         f'(95% interval ${v("expected_savings_ci_low"):.2f}–${v("expected_savings_ci_high"):.2f}). '
-        'This interval is conditional on fixed prices, representative pilot papers and the '
+        'This interval is conditional on fixed prices, a similar paper mix and the '
         'recorded retry policy; it is not a prediction interval for a future invoice.',
 
-        f'Financial adoption is not yet justified: Qwen passed automatic workflow checks on '
-        f'{int(after["eventual_workflow_successes"])}/15 papers, versus '
-        f'{int(before["eventual_workflow_successes"])}/15 for Claude, and full quality qualification '
-        'remains unresolved. Judging, reference-sheet creation, local compute and staff time are '
+        f'GPT produced {int(after["eventual_workflow_successes"])}/{int(after["papers_requested"])} '
+        f'automatically usable posters versus {int(before["eventual_workflow_successes"])}/'
+        f'{int(before["papers_requested"])} for Claude. Both have mean quality near 3 against the '
+        '4.0 requirement. Judging, reference-sheet creation, local compute and staff time are '
         'excluded from these generation costs. Using the $43.46/hour technical-writer median wage '
         'only as a sensitivity proxy (U.S. Bureau of Labor Statistics, n.d.), approximately '
         f'{v("extra_review_break_even_seconds"):.0f} additional review seconds per paper would '
-        'consume the estimated API saving. No labor saving is claimed. Measure review and '
+        'consume the estimated API saving per requested paper. No labor saving is claimed. Measure review and '
         'correction time, include recurring evaluation and implementation expenses, and verify '
         'all acceptance gates before deployment. Cornell’s team-level monthly allowance may '
         'also reduce realized cash savings relative to gross token-cost savings.'
@@ -108,10 +110,11 @@ def main():
     link(p, 'AI Platform: Cost.', 'https://it.cornell.edu/aiplatform')
     p.add_run(' Retrieved November 1, 2026. Exact model prices require authenticated access; '
               'the financial calculations use the project’s historical snapshot.')
-    doc.add_paragraph('Project records. (2026, October 31). Cornell AI Gateway price snapshot '
+    doc.add_paragraph('Project records. (2026, November 12). Cornell AI Gateway price snapshot '
                      'and poster-generation attempt logs. Repository files: '
-                     'harness/config/prices.yaml; harness/data/latex/runs.csv; '
-                     'harness/data/latex/recovery_attempts.csv. Source identified in the snapshot: '
+                     'financial_analysis/prices_snapshot_v3.csv; '
+                     'harness/data/latex_v3_2026-11-14_run01/runs.csv; '
+                     'harness/data/latex_v3_2026-11-14_run01/recovery_attempts.csv. Source identified in the snapshot: '
                      'https://api.ai.it.cornell.edu/model/info (authenticated). '
                      'Reproducible analysis: financial_analysis/financial_impacts.R.')
     p = doc.add_paragraph('R boot documentation. (n.d.). ')
@@ -132,11 +135,11 @@ def main():
     field.set(qn('w:instr'), 'PAGE')
     footer._p.append(field)
     doc.core_properties.title = 'Financial Impacts — Paper2Poster Model Selection'
-    doc.core_properties.subject = 'Observed pilot API costs and paired bootstrap confidence intervals'
+    doc.core_properties.subject = 'Latex-v3 main comparison: observed API costs and paired bootstrap intervals'
     doc.core_properties.author = 'Project team'
     output = HERE / 'Financial_Impacts.docx'
     doc.save(output)
-    (HERE / 'results/report_word_count.txt').write_text(f'{count} words in the Discussion section; references excluded.\n')
+    (RESULTS / 'report_word_count.txt').write_text(f'{count} words in the financial section; references excluded.\n')
     print(f'Created {output}; body word count: {count}')
 
 

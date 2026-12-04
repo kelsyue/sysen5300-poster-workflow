@@ -510,6 +510,13 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     d = load()
     table, main_table, long, fits = model_table(d)
+    pd.DataFrame([dict(outcome=k, n=f['n'], papers=f['papers'],
+                       selected_model='M2' if f['block_p'] < .05 else 'M1',
+                       m1_F=f['m1_F'], m1_p=f['m1_p'],
+                       kruskal_p=f['kruskal_p'], m2_shapiro_p=f['shapiro_p'],
+                       selected_shapiro_p=stats.shapiro(f['m2' if f['block_p'] < .05 else 'm1'].resid).pvalue,
+                       block_p=f['block_p']) for k, f in fits.items()]).to_csv(
+                           OUT / 'model_diagnostics.csv', index=False)
     table.to_csv(OUT / "model_table_full.csv")
     long.to_csv(OUT / "model_sequence.csv", index=False)
     note = ("\n\nCoefficients from the selected model (estimate, SE in parentheses); reference level = Claude Opus 5, "

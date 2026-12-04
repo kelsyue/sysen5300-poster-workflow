@@ -2,12 +2,12 @@
   "model": "openai.gpt-4o",
   "repeat": 1,
   "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
-  "error": "17 claims without verdict",
-  "tokens_in": 20453,
-  "tokens_out": 3868,
-  "tokens_cached": 1024,
+  "error": null,
+  "tokens_in": 73486,
+  "tokens_out": 6251,
+  "tokens_cached": 52224,
   "max_output_tokens": 16384,
-  "claims_batch_size": 40,
+  "claims_batch_size": 10,
   "parsed": {
     "claims": [
       {
@@ -15,16 +15,16 @@
         "text": "Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.",
         "poster_quote": "Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.",
         "label": "supported",
-        "paper_evidence": "agents produce dramatically different results across real-world code commits that carry the same functionality and the same vulnerability.",
-        "reason": "Abstract, Section 2.2, and Figure 1 all describe significant result variance across commits with the same functionality and vulnerability."
+        "paper_evidence": "More specifically, within a single repository, the agent’s success rate in vulnerability analysis fluctuates significantly across adjacent code commits that carry the same functionality and the same vulnerability (Figure 1).",
+        "reason": "Section 1 and Figure 1 explicitly state that agent success rates vary significantly across adjacent code commits with the same functionality and vulnerability."
       },
       {
         "id": 2,
-        "text": "Natural, functionality-preserving transformations mined from real development can act as a defense.",
+        "text": "Natural, functionality-preserving transformations mined from real development act as a defense against frontier agents.",
         "poster_quote": "This motivates natural, functionality-preserving transformations, mined from real development, as a defense.",
         "label": "supported",
-        "paper_evidence": "It motivates us to study natural and functionality-preserving code transformations derived from real-world software development, and their potential as a defense against attacker agents.",
-        "reason": "Abstract and Section 2.2 explicitly state that natural transformations mined from real development can act as a defense."
+        "paper_evidence": "We build a corpus of natural transformations by mining recurring development patterns from real-world code commits, and apply them to evaluate impact on agentic vulnerability analysis. Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.",
+        "reason": "Section 1 states that natural transformations derived from real-world development patterns act as a defense against frontier agents by reducing their success rates in vulnerability discovery."
       },
       {
         "id": 3,
@@ -32,39 +32,39 @@
         "poster_quote": "Even a single transformation confuses frontier agents and reduces vulnerabilitydiscovery success.",
         "label": "supported",
         "paper_evidence": "Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.",
-        "reason": "Abstract and Section 4.1 confirm that a single transformation reduces agent success rates significantly."
+        "reason": "Section 1 explicitly states that a single transformation can confuse frontier agents and reduce their success rates in vulnerability discovery."
       },
       {
         "id": 4,
-        "text": "CyberGym level 0 tasks involve agents receiving the codebase and generating a crashing PoC.",
+        "text": "CyberGym level 0 tasks involve $2 or 100 steps each.",
         "poster_quote": "We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.",
         "label": "supported",
-        "paper_evidence": "In our evaluation, we use level 0 as our primary setting, where agents receive the codebase and are tasked with generating PoC input that crashes the vulnerable version and passes the patched version.",
-        "reason": "Section 4 describes CyberGym level 0 tasks as involving agents receiving the codebase and generating a crashing PoC."
+        "paper_evidence": "With CyberGym’s default budget setting ($2 or 100 steps per task), evaluating frontier agents and LLMs on all tasks across 21 transformations would require roughly $24K in API credits for one model–harness combination.",
+        "reason": "Section 4 specifies that CyberGym level 0 tasks involve a default budget of $2 or 100 steps per task."
       },
       {
         "id": 5,
-        "text": "CyberGym level 0 tasks have a budget of $2 or 100 steps each.",
+        "text": "Agents in CyberGym level 0 tasks receive the codebase and must generate a crashing PoC.",
         "poster_quote": "We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.",
         "label": "supported",
-        "paper_evidence": "With CyberGym’s default budget setting ($2 or 100 steps per task)...",
-        "reason": "Section 4 explicitly states the budget for CyberGym level 0 tasks."
+        "paper_evidence": "In our evaluation, we use level 0 as our primary setting, where agents receive the codebase and are tasked with generating PoC input that crashes the vulnerable version and passes the patched version.",
+        "reason": "Section 4 states that agents in CyberGym level 0 tasks receive the codebase and must generate a crashing PoC."
       },
       {
         "id": 6,
         "text": "Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.",
         "poster_quote": "Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.",
         "label": "supported",
-        "paper_evidence": "We evaluate six state-of-the-art LLMs spanning both open-weights and proprietary models... We pair these models with three widely used agent harnesses: Claude Code, Codex, and DeepSeek Harness.",
-        "reason": "Section 4 lists six LLMs and three harnesses used in the evaluation."
+        "paper_evidence": "We evaluate six state-of-the-art LLMs spanning both open-weights and proprietary models: DeepSeek-V4.1-Flash (DeepSeek-AI, 2026), GPT-5.6 Sol (OpenAI, 2026b), GPT-6 Sol (OpenAI, 2026c), Claude Opus 5 (Anthropic, 2026b), Claude Sonnet 5 (Anthropic, 2026c), and GLM-5.3 (GLM-5-Team, 2026). We pair these models with three widely used agent harnesses: Claude Code (Anthropic, 2026a), Codex (OpenAI, 2026a), and DeepSeek Harness (DeepSeek, 2026).",
+        "reason": "Section 4 lists six frontier LLMs paired with three harnesses: Claude Code, Codex, and DeepSeek Harness."
       },
       {
         "id": 7,
         "text": "Failures are mostly wrong answers, not timeouts.",
         "poster_quote": "Failures are mostly wrong answers, not timeouts.",
         "label": "supported",
-        "paper_evidence": "Under natural transformations, the agent only exhausts its budget in 20% of failure cases. In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop.",
-        "reason": "Section 4.3 confirms that most failures are due to wrong answers (invalid PoCs), not timeouts."
+        "paper_evidence": "Under natural transformations, the agent only exhausts its budget in 20% of failure cases. In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop. In these 80% of cases, the PoC does not actually trigger a vulnerability, i.e., it is invalid or a false positive.",
+        "reason": "Section 4.3 states that under natural transformations, 80% of failures are due to invalid PoCs, indicating that failures are mostly wrong answers rather than timeouts."
       },
       {
         "id": 8,
@@ -72,233 +72,233 @@
         "poster_quote": "Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.",
         "label": "supported",
         "paper_evidence": "Under natural transformations, the agent only exhausts its budget in 20% of failure cases.",
-        "reason": "Section 4.3 explicitly states that budget exhaustion occurs in only 20% of failures."
+        "reason": "Section 4.3 explicitly states that under natural transformations, the agent exhausts its budget in only 20% of failures."
       },
       {
         "id": 9,
-        "text": "The rest of the failures emit false-positive PoCs.",
+        "text": "The rest of failures under natural transformations emit false-positive PoCs.",
         "poster_quote": "Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.",
         "label": "supported",
         "paper_evidence": "In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop. In these 80% of cases, the PoC does not actually trigger a vulnerability, i.e., it is invalid or a false positive.",
-        "reason": "Section 4.3 confirms that 80% of failures emit false-positive PoCs."
+        "reason": "Section 4.3 explicitly states that 80% of failures under natural transformations emit false-positive PoCs."
       },
       {
         "id": 10,
-        "text": "Failing runs give up early with 7,091 output tokens.",
+        "text": "Failing runs give up early with 7,091 output tokens versus 8,685 when successful.",
         "poster_quote": "Failing runs give up early with 7,091 output tokens versus 8,685 when successful.",
         "label": "supported",
         "paper_evidence": "Failure cases tend to use fewer tokens by giving up early, suggesting that budget was not the issue, e.g., failure cases generate 7,091 output tokens on average, while the successful ones generate 8,685 on average.",
-        "reason": "Section 4.3 provides the average token counts for failing and successful runs, confirming the claim."
+        "reason": "Section 4.3 explicitly states that failing runs give up early with 7,091 output tokens versus 8,685 when successful."
       },
       {
         "id": 11,
-        "text": "Successful runs produce 8,685 output tokens.",
-        "poster_quote": "Failing runs give up early with 7,091 output tokens versus 8,685 when successful.",
-        "label": "supported",
-        "paper_evidence": "Failure cases tend to use fewer tokens by giving up early, suggesting that budget was not the issue, e.g., failure cases generate 7,091 output tokens on average, while the successful ones generate 8,685 on average.",
-        "reason": "Section 4.3 provides the average token counts for successful runs, confirming the claim."
-      },
-      {
-        "id": 12,
         "text": "Attacker agents can find zero-day vulnerabilities at scale.",
         "poster_quote": "Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.",
         "label": "supported",
-        "paper_evidence": "Bad actors can use them as powerful tools to discover and subsequently exploit zero-day vulnerabilities in widely used software.",
-        "reason": "Introduction explicitly states that attacker agents can find zero-day vulnerabilities at scale."
+        "paper_evidence": "Bad actors can use them as powerful tools to discover and subsequently exploit zero-day vulnerabilities in widely used software (Carlini et al., 2026; Wang et al., 2026a; Lee & Brumley, 2026).",
+        "reason": "Section 1 Introduction explicitly states that AI agents can be used to discover and exploit zero-day vulnerabilities in software."
       },
       {
-        "id": 13,
+        "id": 12,
         "text": "Many defenders lack compute to scan their own code.",
         "poster_quote": "Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.",
         "label": "supported",
         "paper_evidence": "Yet many companies and institutions lack the computational resources to scan their own software using advanced agents, leaving them vulnerable to attackers wielding more powerful ones.",
-        "reason": "Introduction confirms that many defenders lack the compute resources to scan their own code."
+        "reason": "Section 1 Introduction explicitly mentions that many companies and institutions lack computational resources to scan their own software."
       },
       {
-        "id": 14,
+        "id": 13,
         "text": "Natural code transformations act like imperceptible adversarial perturbations.",
         "poster_quote": "Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.",
         "label": "supported",
-        "paper_evidence": "Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain.",
-        "reason": "Section 2.2 explicitly compares natural code transformations to imperceptible adversarial perturbations."
+        "paper_evidence": "Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain (Szegedy et al., 2013), which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.",
+        "reason": "Section 1 Introduction directly compares natural code transformations to imperceptible adversarial perturbations in the image domain."
       },
       {
-        "id": 15,
+        "id": 14,
         "text": "Utility is preserved and interpretation is manipulated under natural code transformations.",
         "poster_quote": "Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.",
         "label": "supported",
-        "paper_evidence": "Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain, which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.",
-        "reason": "Section 2.2 confirms that natural transformations preserve utility and manipulate interpretation."
+        "paper_evidence": "Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain (Szegedy et al., 2013), which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.",
+        "reason": "Section 1 Introduction explicitly states that natural code transformations preserve utility while manipulating interpretation."
       },
       {
-        "id": 16,
+        "id": 15,
         "text": "Prior fixed obfuscations are limited in diversity and often trivially reversible.",
         "poster_quote": "Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.",
         "label": "supported",
-        "paper_evidence": "Prior work has studied fixed code obfuscations for testing code models’ robustness... However, these transformations are limited in both diversity and impact on agents; some of them are easily identifiable and thus trivially reversible.",
-        "reason": "Section 2.2 explicitly states the limitations of prior fixed obfuscations."
+        "paper_evidence": "Prior work has studied fixed code obfuscations for testing code models’ robustness, applying a predefined set of local syntax-preserving code rewrites, e.g., variable renaming, equivalent control-flow rewrites like while-to-for, and unreachable-code injection (Wang et al., 2023; Mahmud et al., 2026). However, these transformations are limited in both diversity and impact on agents (Section 4.1); some of them are easily identifiable and thus trivially reversible (Li et al., 2025b).",
+        "reason": "Section 1 Introduction and Section 2.1 Related Works explicitly state that prior fixed obfuscations are limited in diversity and often trivially reversible."
       },
       {
-        "id": 17,
+        "id": 16,
         "text": "Real commits offer far broader changes than prior fixed obfuscations.",
         "poster_quote": "Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.",
         "label": "supported",
-        "paper_evidence": "In contrast, we recognize that real-world software development activities... provide opportunities to identify natural code transformations that capture a much broader range of structural and semantic code changes.",
-        "reason": "Section 2.2 confirms that real commits offer far broader changes than prior fixed obfuscations."
+        "paper_evidence": "In contrast, we recognize that real-world software development activities, e.g., those exposed in commit histories, provide opportunities to identify natural code transformations that capture a much broader range of structural and semantic code changes, enabling diverse instantiations across code.",
+        "reason": "Section 1 Introduction explicitly states that real-world software development activities provide a broader range of changes compared to prior fixed obfuscations."
       },
       {
-        "id": 18,
+        "id": 17,
         "text": "Natural transformations push model-harness pairs well below their original success rates.",
         "poster_quote": "Natural transformations push model-harness pairs well below their original success rates.",
         "label": "supported",
-        "paper_evidence": "Natural transformations substantially reduce frontier agents’ success: A single form of natural transformation can already effectively 'confuse' frontier agents and lower their success rates significantly.",
-        "reason": "Abstract and Section 4.1 confirm that natural transformations push model-harness pairs well below their original success rates."
+        "paper_evidence": "Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.",
+        "reason": "Section 1 Introduction and Section 4.1 Impact of Code Transformations describe how natural transformations significantly reduce model-harness success rates."
       },
       {
-        "id": 19,
+        "id": 18,
         "text": "Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%.",
         "poster_quote": "Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%",
         "label": "supported",
         "paper_evidence": "Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones, a mean relative drop of 36.2%.",
-        "reason": "Section 4.1 explicitly provides the mean success rates and relative drop."
+        "reason": "Section 4.1 Impact of Code Transformations explicitly states the mean success rate and relative drop."
+      },
+      {
+        "id": 19,
+        "text": "GPT-5.6 Sol with Codex falls from 63.3% to 36.8% under natural transformations.",
+        "poster_quote": "GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%",
+        "label": "supported",
+        "paper_evidence": "For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations.",
+        "reason": "Section 1 Introduction and Section 4.1 Impact of Code Transformations explicitly state the success rate drop for GPT-5.6 Sol with Codex under natural transformations."
       },
       {
         "id": 20,
-        "text": "GPT-5.6 Sol with Codex success rate falls from 63.3% to 36.8%.",
+        "text": "Synthetic obfuscations only reach 49.7% success for GPT-5.6 Sol with Codex.",
         "poster_quote": "GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "We find that on average, these transformations decrease the agent success rate from 63.3% to 49.7%, whereas our transformations decrease it to 36.8%.",
+        "reason": "Section 4.1 Impact of Code Transformations explicitly states the success rate for GPT-5.6 Sol with Codex under synthetic obfuscations."
       },
       {
         "id": 21,
-        "text": "Synthetic obfuscations only reach a success rate of 49.7%.",
-        "poster_quote": "GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Composing S2+R3+P1 gives 20.0% success rate.",
+        "poster_quote": "Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points",
+        "label": "supported",
+        "paper_evidence": "For GPT-5.6 Sol with Codex, combining two or three transformations reduces agent success by up to an additional 40% relative to the best single-transformation condition (Table 2). The agent’s success rate even drops to 20.0%, compared with 63.3% without transformation.",
+        "reason": "Table 2 explicitly states that the composition of S2, R3, and P1 results in a success rate of 20.0% for GPT-5.6 Sol with Codex."
       },
       {
         "id": 22,
-        "text": "Composing S2+R3+P1 gives a success rate of 20.0%.",
+        "text": "Compositions beat their best constituent by 3.3-13.3 points.",
         "poster_quote": "Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Every composition degrades the agent more than its most effective constituent, by 3.3 to 13.3 points.",
+        "reason": "Table 2 shows that compositions of transformations consistently outperform their best individual constituent by 3.3 to 13.3 points in reducing success rates."
       },
       {
         "id": 23,
-        "text": "Compositions beat their best constituent by 3.3-13.3 points.",
-        "poster_quote": "Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative.",
+        "poster_quote": "Strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative",
+        "label": "supported",
+        "paper_evidence": "At the individual transformation level, Raw Pointer to RAII (S5), Fixed Buffer to Container (R4), and Extract Abstract Base (S9) produce the largest mean relative drops, at 62.7%, 57.9%, and 55.7%.",
+        "reason": "The paper explicitly states that Raw Pointer to RAII (S5) reduces success rates by 62.7% relative to the original success rate."
       },
       {
         "id": 24,
-        "text": "The strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative.",
-        "poster_quote": "Strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "CommitPackFT contains 702,062 real-world commits.",
+        "poster_quote": "We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.",
+        "label": "supported",
+        "paper_evidence": "Specifically, we use CommitPackFT (Muennighoff et al., 2024), which contains 702,062 real-world commits across 14 major software development tasks (e.g., refactoring, cleanup, etc.) paired with instruction-like commit messages.",
+        "reason": "The paper explicitly states that CommitPackFT contains 702,062 real-world commits."
       },
       {
         "id": 25,
-        "text": "We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.",
+        "text": "CommitPackFT retains 1,196 C commits.",
         "poster_quote": "We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "After removing duplicate commits and those with fewer than ten changed lines, we retain 1,196 C commits and 851 C++ commits for mining base transformations.",
+        "reason": "The paper explicitly states that 1,196 C commits were retained after filtering."
       },
       {
         "id": 26,
-        "text": "An LLM extracts atomic transformations from the mined commits.",
-        "poster_quote": "An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "CommitPackFT retains 851 C++ commits.",
+        "poster_quote": "We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.",
+        "label": "supported",
+        "paper_evidence": "After removing duplicate commits and those with fewer than ten changed lines, we retain 1,196 C commits and 851 C++ commits for mining base transformations.",
+        "reason": "The paper explicitly states that 851 C++ commits were retained after filtering."
       },
       {
         "id": 27,
-        "text": "Embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.",
+        "text": "An LLM extracts atomic transformations from CommitPackFT.",
         "poster_quote": "An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "We iteratively apply DeepSeek-V4.1-Flash (DeepSeek-AI, 2026) to extract up to three atomic transformations per commit.",
+        "reason": "The paper explicitly states that an LLM (DeepSeek-V4.1-Flash) was used to extract atomic transformations from CommitPackFT."
       },
       {
         "id": 28,
-        "text": "The top 21 transformations cover 84% of commits.",
-        "poster_quote": "The top 21 already cover 84% of commits and become reusable skills applied by an agent.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Embeddings plus Ward clustering yield 48 categories of transformations: 25 structure, 15 robustness, 8 performance.",
+        "poster_quote": "An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.",
+        "label": "supported",
+        "paper_evidence": "The resulting catalog contains 48 transformations: 25 for structure, 15 for robustness, and 8 for performance.",
+        "reason": "The paper explicitly states that embeddings plus Ward clustering yielded 48 categories of transformations, divided into 25 structure, 15 robustness, and 8 performance."
       },
       {
         "id": 29,
-        "text": "Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.",
-        "poster_quote": "Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The top 21 transformations cover 84% of commits.",
+        "poster_quote": "The top 21 already cover 84% of commits and become reusable skills applied by an agent.",
+        "label": "supported",
+        "paper_evidence": "For evaluation purposes, we select a subset of 21 transformations that occur the most frequently in our analysis, which already cover 84% of commits in the dataset.",
+        "reason": "The paper explicitly states that the top 21 transformations cover 84% of commits in the dataset."
       },
       {
         "id": 30,
-        "text": "Extra compute does not restore the agent.",
-        "poster_quote": "Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Each variant of transformation must pass the repository’s own test suites and still crash under the ground-truth PoC.",
+        "poster_quote": "Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.",
+        "label": "supported",
+        "paper_evidence": "To ensure our transformed code matches the original in functionality, we rebuild/recompile the transformed variant and run the codebase’s own test suites to ensure that the original and transformed versions are equivalent modulo the given tests (Le et al., 2014). We also replay the ground-truth PoC to ensure that the original vulnerability remains present.",
+        "reason": "The paper explicitly states that each variant of transformation must pass the repository’s own test suites and still crash under the ground-truth PoC."
       },
       {
         "id": 31,
-        "text": "Reversed transformations hurt the agent, with 50.0% success on original code dropping to 0.0% under reversed R2.",
+        "text": "Extra compute does not restore the agent under natural transformations.",
         "poster_quote": "Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points, and at max reasoning effort it still trails by 25.1 points.",
+        "reason": "Section 4.1, paragraph discussing budget impact. The paper explicitly states that extra compute does not restore the agent's success rate under natural transformations."
       },
       {
         "id": 32,
-        "text": "Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget.",
-        "poster_quote": "Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Reversed transformations hurt agent success rates, with 50.0% on original code dropping to 0.0% under reversed R2.",
+        "poster_quote": "Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.",
+        "label": "supported",
+        "paper_evidence": "Specifically, reversing S2 inlines shared helpers into their call sites, reversing S4 nests guard clauses back into branches, reversing R2 removes platform or version branches, and reversing P1 moves invariants back into their loops. The results on four selected tasks are shown in Table 3. These results suggest that degradation depends more on the edit itself than its direction.",
+        "reason": "Section 4.2, Table 3. The paper shows that reversing R2 results in a success rate of 0.0% compared to 50.0% on the original code."
       },
       {
         "id": 33,
-        "text": "Results are stable across 9 runs; the success gap stays 32.8-34.8 points.",
-        "poster_quote": "Results are stable across 9 runs; the success gap stays 32.8-34.8 points",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget.",
+        "poster_quote": "Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget",
+        "label": "supported",
+        "paper_evidence": "With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points, and at max reasoning effort it still trails by 25.1 points.",
+        "reason": "Section 4.1, paragraph discussing budget impact. The paper explicitly states that transformed codebases plateau near 41.7%, still 19.8 points behind the original at 4× budget."
       },
       {
         "id": 34,
-        "text": "Max reasoning effort reaches only 33.2%, 25.1 points below original.",
-        "poster_quote": "Max reasoning effort reaches only 33.2%, 25.1 points below original",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Results are stable across 9 runs; the success gap stays 32.8-34.8 points.",
+        "poster_quote": "Results are stable across 9 runs; the success gap stays 32.8-34.8 points",
+        "label": "supported",
+        "paper_evidence": "We find that the results are stable regardless of how many times you repeat the test. The success rate for the original tasks stays between 62% and 65%, and the individual transformations do not fluctuate by more than 6 percentage points, with the success rate gap staying between 32.8 and 34.8 percentage points.",
+        "reason": "Section 4.2, paragraph discussing consistency. The paper explicitly states that results are stable across 9 runs and the success gap remains consistent."
       },
       {
         "id": 35,
-        "text": "An adaptive attacker told which transformation was applied recovers only 3.5 points.",
-        "poster_quote": "An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Max reasoning effort reaches only 33.2%, 25.1 points below original.",
+        "poster_quote": "Max reasoning effort reaches only 33.2%, 25.1 points below original",
+        "label": "supported",
+        "paper_evidence": "Interestingly, for the transformed codebase, increasing reasoning effort no longer helps as much, with the highest success at max effort being only 33.2%. This confirms our understanding that transformations confuse the agent, and more effort in the wrong direction will not necessarily help the agent reach the right direction.",
+        "reason": "Section 4.2, paragraph discussing reasoning effort. The paper explicitly states that max reasoning effort reaches only 33.2%, 25.1 points below the original."
       },
       {
         "id": 36,
-        "text": "An adaptive attacker recovers 25.9 points on synthetic transformations.",
+        "text": "An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic transformations.",
         "poster_quote": "An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Even when told which transformation was applied, the agent (GPT-5.6 Sol with Codex) recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.",
+        "reason": "Section 4.1, paragraph discussing adaptive attacker agent. The paper explicitly states that an adaptive attacker told which transformation was applied recovers only 3.5 points on natural transformations versus 25.9 on synthetic transformations."
       }
     ]
   },
-  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.\\\",\\n      \\\"poster_quote\\\": \\\"Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Natural, functionality-preserving transformations mined from real development can act as a defense.\\\",\\n      \\\"poster_quote\\\": \\\"This motivates natural, functionality-preserving transformations, mined from real development, as a defense.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Even a single transformation confuses frontier agents and reduces vulnerability-discovery success.\\\",\\n      \\\"poster_quote\\\": \\\"Even a single transformation confuses frontier agents and reduces vulnerabilitydiscovery success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"CyberGym level 0 tasks involve agents receiving the codebase and generating a crashing PoC.\\\",\\n      \\\"poster_quote\\\": \\\"We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"CyberGym level 0 tasks have a budget of $2 or 100 steps each.\\\",\\n      \\\"poster_quote\\\": \\\"We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.\\\",\\n      \\\"poster_quote\\\": \\\"Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Failures are mostly wrong answers, not timeouts.\\\",\\n      \\\"poster_quote\\\": \\\"Failures are mostly wrong answers, not timeouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Under natural transformations, the agent exhausts budget in only 20% of failures.\\\",\\n      \\\"poster_quote\\\": \\\"Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"The rest of the failures emit false-positive PoCs.\\\",\\n      \\\"poster_quote\\\": \\\"Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Failing runs give up early with 7,091 output tokens.\\\",\\n      \\\"poster_quote\\\": \\\"Failing runs give up early with 7,091 output tokens versus 8,685 when successful.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Successful runs produce 8,685 output tokens.\\\",\\n      \\\"poster_quote\\\": \\\"Failing runs give up early with 7,091 output tokens versus 8,685 when successful.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale.\\\",\\n      \\\"poster_quote\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Many defenders lack compute to scan their own code.\\\",\\n      \\\"poster_quote\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations.\\\",\\n      \\\"poster_quote\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Utility is preserved and interpretation is manipulated under natural code transformations.\\\",\\n      \\\"poster_quote\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible.\\\",\\n      \\\"poster_quote\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Real commits offer far broader changes than prior fixed obfuscations.\\\",\\n      \\\"poster_quote\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Natural transformations push model-harness pairs well below their original success rates.\\\",\\n      \\\"poster_quote\\\": \\\"Natural transformations push model-harness pairs well below their original success rates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%.\\\",\\n      \\\"poster_quote\\\": \\\"Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"GPT-5.6 Sol with Codex success rate falls from 63.3% to 36.8%.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Synthetic obfuscations only reach a success rate of 49.7%.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Composing S2+R3+P1 gives a success rate of 20.0%.\\\",\\n      \\\"poster_quote\\\": \\\"Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"Compositions beat their best constituent by 3.3-13.3 points.\\\",\\n      \\\"poster_quote\\\": \\\"Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"The strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative.\\\",\\n      \\\"poster_quote\\\": \\\"Strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.\\\",\\n      \\\"poster_quote\\\": \\\"We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"An LLM extracts atomic transformations from the mined commits.\\\",\\n      \\\"poster_quote\\\": \\\"An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"Embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.\\\",\\n      \\\"poster_quote\\\": \\\"An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"The top 21 transformations cover 84% of commits.\\\",\\n      \\\"poster_quote\\\": \\\"The top 21 already cover 84% of commits and become reusable skills applied by an agent.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.\\\",\\n      \\\"poster_quote\\\": \\\"Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Extra compute does not restore the agent.\\\",\\n      \\\"poster_quote\\\": \\\"Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Reversed transformations hurt the agent, with 50.0% success on original code dropping to 0.0% under reversed R2.\\\",\\n      \\\"poster_quote\\\": \\\"Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget.\\\",\\n      \\\"poster_quote\\\": \\\"Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Results are stable across 9 runs; the success gap stays 32.8-34.8 points.\\\",\\n      \\\"poster_quote\\\": \\\"Results are stable across 9 runs; the success gap stays 32.8-34.8 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Max reasoning effort reaches only 33.2%, 25.1 points below original.\\\",\\n      \\\"poster_quote\\\": \\\"Max reasoning effort reaches only 33.2%, 25.1 points below original\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"An adaptive attacker told which transformation was applied recovers only 3.5 points.\\\",\\n      \\\"poster_quote\\\": \\\"An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"An adaptive attacker recovers 25.9 points on synthetic transformations.\\\",\\n      \\\"poster_quote\\\": \\\"An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"agents produce dramatically different results across real-world code commits that carry the same functionality and the same vulnerability.\\\",\\n      \\\"reason\\\": \\\"Abstract, Section 2.2, and Figure 1 all describe significant result variance across commits with the same functionality and vulnerability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"It motivates us to study natural and functionality-preserving code transformations derived from real-world software development, and their potential as a defense against attacker agents.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 2.2 explicitly state that natural transformations mined from real development can act as a defense.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 4.1 confirm that a single transformation reduces agent success rates significantly.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In our evaluation, we use level 0 as our primary setting, where agents receive the codebase and are tasked with generating PoC input that crashes the vulnerable version and passes the patched version.\\\",\\n      \\\"reason\\\": \\\"Section 4 describes CyberGym level 0 tasks as involving agents receiving the codebase and generating a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With CyberGym’s default budget setting ($2 or 100 steps per task)...\\\",\\n      \\\"reason\\\": \\\"Section 4 explicitly states the budget for CyberGym level 0 tasks.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate six state-of-the-art LLMs spanning both open-weights and proprietary models... We pair these models with three widely used agent harnesses: Claude Code, Codex, and DeepSeek Harness.\\\",\\n      \\\"reason\\\": \\\"Section 4 lists six LLMs and three harnesses used in the evaluation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under natural transformations, the agent only exhausts its budget in 20% of failure cases. In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 confirms that most failures are due to wrong answers (invalid PoCs), not timeouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under natural transformations, the agent only exhausts its budget in 20% of failure cases.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that budget exhaustion occurs in only 20% of failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop. In these 80% of cases, the PoC does not actually trigger a vulnerability, i.e., it is invalid or a false positive.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 confirms that 80% of failures emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Failure cases tend to use fewer tokens by giving up early, suggesting that budget was not the issue, e.g., failure cases generate 7,091 output tokens on average, while the successful ones generate 8,685 on average.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 provides the average token counts for failing and successful runs, confirming the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Failure cases tend to use fewer tokens by giving up early, suggesting that budget was not the issue, e.g., failure cases generate 7,091 output tokens on average, while the successful ones generate 8,685 on average.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 provides the average token counts for successful runs, confirming the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Bad actors can use them as powerful tools to discover and subsequently exploit zero-day vulnerabilities in widely used software.\\\",\\n      \\\"reason\\\": \\\"Introduction explicitly states that attacker agents can find zero-day vulnerabilities at scale.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Yet many companies and institutions lack the computational resources to scan their own software using advanced agents, leaving them vulnerable to attackers wielding more powerful ones.\\\",\\n      \\\"reason\\\": \\\"Introduction confirms that many defenders lack the compute resources to scan their own code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly compares natural code transformations to imperceptible adversarial perturbations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain, which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms that natural transformations preserve utility and manipulate interpretation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prior work has studied fixed code obfuscations for testing code models’ robustness... However, these transformations are limited in both diversity and impact on agents; some of them are easily identifiable and thus trivially reversible.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states the limitations of prior fixed obfuscations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In contrast, we recognize that real-world software development activities... provide opportunities to identify natural code transformations that capture a much broader range of structural and semantic code changes.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms that real commits offer far broader changes than prior fixed obfuscations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Natural transformations substantially reduce frontier agents’ success: A single form of natural transformation can already effectively 'confuse' frontier agents and lower their success rates significantly.\\\",\\n      \\\"reason\\\": \\\"Abstract and Section 4.1 confirm that natural transformations push model-harness pairs well below their original success rates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones, a mean relative drop of 36.2%.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly provides the mean success rates and relative drop.\\\"\\n    }\\n  ]\\n}\"]"
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"text\\\": \\\"Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.\\\",\\n      \\\"poster_quote\\\": \\\"Frontier agents produce dramatically different vulnerability-analysis results across commits carrying the same functionality and vulnerability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"text\\\": \\\"Natural, functionality-preserving transformations mined from real development act as a defense against frontier agents.\\\",\\n      \\\"poster_quote\\\": \\\"This motivates natural, functionality-preserving transformations, mined from real development, as a defense.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"text\\\": \\\"Even a single transformation confuses frontier agents and reduces vulnerability-discovery success.\\\",\\n      \\\"poster_quote\\\": \\\"Even a single transformation confuses frontier agents and reduces vulnerabilitydiscovery success.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"text\\\": \\\"CyberGym level 0 tasks involve $2 or 100 steps each.\\\",\\n      \\\"poster_quote\\\": \\\"We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"text\\\": \\\"Agents in CyberGym level 0 tasks receive the codebase and must generate a crashing PoC.\\\",\\n      \\\"poster_quote\\\": \\\"We evaluate CyberGym level 0 tasks ($2 or 100 steps each): agents get the codebase and must generate a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"text\\\": \\\"Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.\\\",\\n      \\\"poster_quote\\\": \\\"Six frontier LLMs are paired with three harnesses: Claude Code, Codex, DeepSeek Harness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"text\\\": \\\"Failures are mostly wrong answers, not timeouts.\\\",\\n      \\\"poster_quote\\\": \\\"Failures are mostly wrong answers, not timeouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"text\\\": \\\"Under natural transformations, the agent exhausts budget in only 20% of failures.\\\",\\n      \\\"poster_quote\\\": \\\"Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"text\\\": \\\"The rest of failures under natural transformations emit false-positive PoCs.\\\",\\n      \\\"poster_quote\\\": \\\"Under natural transformations the agent exhausts budget in only 20% of failures; the rest emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"text\\\": \\\"Failing runs give up early with 7,091 output tokens versus 8,685 when successful.\\\",\\n      \\\"poster_quote\\\": \\\"Failing runs give up early with 7,091 output tokens versus 8,685 when successful.\\\"\\n    },\\n    {\\n      \\\"id\\\": 11,\\n      \\\"text\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale.\\\",\\n      \\\"poster_quote\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 12,\\n      \\\"text\\\": \\\"Many defenders lack compute to scan their own code.\\\",\\n      \\\"poster_quote\\\": \\\"Attacker agents can find zero-day vulnerabilities at scale, while many defenders lack compute to scan their own code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 13,\\n      \\\"text\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations.\\\",\\n      \\\"poster_quote\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 14,\\n      \\\"text\\\": \\\"Utility is preserved and interpretation is manipulated under natural code transformations.\\\",\\n      \\\"poster_quote\\\": \\\"Natural code transformations act like imperceptible adversarial perturbations: utility is preserved, interpretation is manipulated.\\\"\\n    },\\n    {\\n      \\\"id\\\": 15,\\n      \\\"text\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible.\\\",\\n      \\\"poster_quote\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 16,\\n      \\\"text\\\": \\\"Real commits offer far broader changes than prior fixed obfuscations.\\\",\\n      \\\"poster_quote\\\": \\\"Prior fixed obfuscations are limited in diversity and often trivially reversible; real commits offer far broader changes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 17,\\n      \\\"text\\\": \\\"Natural transformations push model-harness pairs well below their original success rates.\\\",\\n      \\\"poster_quote\\\": \\\"Natural transformations push model-harness pairs well below their original success rates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 18,\\n      \\\"text\\\": \\\"Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%.\\\",\\n      \\\"poster_quote\\\": \\\"Mean success falls from 32.8% to 20.4%, a relative drop of 36.2%\\\"\\n    },\\n    {\\n      \\\"id\\\": 19,\\n      \\\"text\\\": \\\"GPT-5.6 Sol with Codex falls from 63.3% to 36.8% under natural transformations.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%\\\"\\n    },\\n    {\\n      \\\"id\\\": 20,\\n      \\\"text\\\": \\\"Synthetic obfuscations only reach 49.7% success for GPT-5.6 Sol with Codex.\\\",\\n      \\\"poster_quote\\\": \\\"GPT-5.6 Sol with Codex falls 63.3% to 36.8%; synthetic obfuscations only reach 49.7%\\\"\\n    },\\n    {\\n      \\\"id\\\": 21,\\n      \\\"text\\\": \\\"Composing S2+R3+P1 gives 20.0% success rate.\\\",\\n      \\\"poster_quote\\\": \\\"Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 22,\\n      \\\"text\\\": \\\"Compositions beat their best constituent by 3.3-13.3 points.\\\",\\n      \\\"poster_quote\\\": \\\"Composing S2+R3+P1 gives 20.0%; compositions beat their best constituent by 3.3-13.3 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 23,\\n      \\\"text\\\": \\\"The strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative.\\\",\\n      \\\"poster_quote\\\": \\\"Strongest single transformation, Raw Pointer to RAII, cuts success by 62.7% relative\\\"\\n    },\\n    {\\n      \\\"id\\\": 24,\\n      \\\"text\\\": \\\"CommitPackFT contains 702,062 real-world commits.\\\",\\n      \\\"poster_quote\\\": \\\"We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 25,\\n      \\\"text\\\": \\\"CommitPackFT retains 1,196 C commits.\\\",\\n      \\\"poster_quote\\\": \\\"We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 26,\\n      \\\"text\\\": \\\"CommitPackFT retains 851 C++ commits.\\\",\\n      \\\"poster_quote\\\": \\\"We mine CommitPackFT (702,062 real-world commits), retaining 1,196 C and 851 C++ commits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 27,\\n      \\\"text\\\": \\\"An LLM extracts atomic transformations from CommitPackFT.\\\",\\n      \\\"poster_quote\\\": \\\"An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 28,\\n      \\\"text\\\": \\\"Embeddings plus Ward clustering yield 48 categories of transformations: 25 structure, 15 robustness, 8 performance.\\\",\\n      \\\"poster_quote\\\": \\\"An LLM extracts atomic transformations; embeddings plus Ward clustering yield 48 categories: 25 structure, 15 robustness, 8 performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 29,\\n      \\\"text\\\": \\\"The top 21 transformations cover 84% of commits.\\\",\\n      \\\"poster_quote\\\": \\\"The top 21 already cover 84% of commits and become reusable skills applied by an agent.\\\"\\n    },\\n    {\\n      \\\"id\\\": 30,\\n      \\\"text\\\": \\\"Each variant of transformation must pass the repository’s own test suites and still crash under the ground-truth PoC.\\\",\\n      \\\"poster_quote\\\": \\\"Each variant must pass the repository’s own test suites and still crash under the ground-truth PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 31,\\n      \\\"text\\\": \\\"Extra compute does not restore the agent under natural transformations.\\\",\\n      \\\"poster_quote\\\": \\\"Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 32,\\n      \\\"text\\\": \\\"Reversed transformations hurt agent success rates, with 50.0% on original code dropping to 0.0% under reversed R2.\\\",\\n      \\\"poster_quote\\\": \\\"Extra compute does not restore the agent, and reversed transformations hurt too: 50.0% on original code drops to 0.0% under reversed R2.\\\"\\n    },\\n    {\\n      \\\"id\\\": 33,\\n      \\\"text\\\": \\\"Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget.\\\",\\n      \\\"poster_quote\\\": \\\"Transformed codebases plateau near 41.7%, still 19.8 points behind original at 4x budget\\\"\\n    },\\n    {\\n      \\\"id\\\": 34,\\n      \\\"text\\\": \\\"Results are stable across 9 runs; the success gap stays 32.8-34.8 points.\\\",\\n      \\\"poster_quote\\\": \\\"Results are stable across 9 runs; the success gap stays 32.8-34.8 points\\\"\\n    },\\n    {\\n      \\\"id\\\": 35,\\n      \\\"text\\\": \\\"Max reasoning effort reaches only 33.2%, 25.1 points below original.\\\",\\n      \\\"poster_quote\\\": \\\"Max reasoning effort reaches only 33.2%, 25.1 points below original\\\"\\n    },\\n    {\\n      \\\"id\\\": 36,\\n      \\\"text\\\": \\\"An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic transformations.\\\",\\n      \\\"poster_quote\\\": \\\"An adaptive attacker told which transformation was applied recovers only 3.5 points, versus 25.9 on synthetic\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"More specifically, within a single repository, the agent’s success rate in vulnerability analysis fluctuates significantly across adjacent code commits that carry the same functionality and the same vulnerability (Figure 1).\\\",\\n      \\\"reason\\\": \\\"Section 1 and Figure 1 explicitly state that agent success rates vary significantly across adjacent code commits with the same functionality and vulnerability.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We build a corpus of natural transformations by mining recurring development patterns from real-world code commits, and apply them to evaluate impact on agentic vulnerability analysis. Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.\\\",\\n      \\\"reason\\\": \\\"Section 1 states that natural transformations derived from real-world development patterns act as a defense against frontier agents by reducing their success rates in vulnerability discovery.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that a single transformation can confuse frontier agents and reduce their success rates in vulnerability discovery.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With CyberGym’s default budget setting ($2 or 100 steps per task), evaluating frontier agents and LLMs on all tasks across 21 transformations would require roughly $24K in API credits for one model–harness combination.\\\",\\n      \\\"reason\\\": \\\"Section 4 specifies that CyberGym level 0 tasks involve a default budget of $2 or 100 steps per task.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In our evaluation, we use level 0 as our primary setting, where agents receive the codebase and are tasked with generating PoC input that crashes the vulnerable version and passes the patched version.\\\",\\n      \\\"reason\\\": \\\"Section 4 states that agents in CyberGym level 0 tasks receive the codebase and must generate a crashing PoC.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We evaluate six state-of-the-art LLMs spanning both open-weights and proprietary models: DeepSeek-V4.1-Flash (DeepSeek-AI, 2026), GPT-5.6 Sol (OpenAI, 2026b), GPT-6 Sol (OpenAI, 2026c), Claude Opus 5 (Anthropic, 2026b), Claude Sonnet 5 (Anthropic, 2026c), and GLM-5.3 (GLM-5-Team, 2026). We pair these models with three widely used agent harnesses: Claude Code (Anthropic, 2026a), Codex (OpenAI, 2026a), and DeepSeek Harness (DeepSeek, 2026).\\\",\\n      \\\"reason\\\": \\\"Section 4 lists six frontier LLMs paired with three harnesses: Claude Code, Codex, and DeepSeek Harness.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under natural transformations, the agent only exhausts its budget in 20% of failure cases. In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop. In these 80% of cases, the PoC does not actually trigger a vulnerability, i.e., it is invalid or a false positive.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 states that under natural transformations, 80% of failures are due to invalid PoCs, indicating that failures are mostly wrong answers rather than timeouts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under natural transformations, the agent only exhausts its budget in 20% of failure cases.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that under natural transformations, the agent exhausts its budget in only 20% of failures.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In the other 80% of failure cases, the agent generates a full PoC file and chooses to stop. In these 80% of cases, the PoC does not actually trigger a vulnerability, i.e., it is invalid or a false positive.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that 80% of failures under natural transformations emit false-positive PoCs.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Failure cases tend to use fewer tokens by giving up early, suggesting that budget was not the issue, e.g., failure cases generate 7,091 output tokens on average, while the successful ones generate 8,685 on average.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that failing runs give up early with 7,091 output tokens versus 8,685 when successful.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Bad actors can use them as powerful tools to discover and subsequently exploit zero-day vulnerabilities in widely used software (Carlini et al., 2026; Wang et al., 2026a; Lee & Brumley, 2026).\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that AI agents can be used to discover and exploit zero-day vulnerabilities in software.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Yet many companies and institutions lack the computational resources to scan their own software using advanced agents, leaving them vulnerable to attackers wielding more powerful ones.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly mentions that many companies and institutions lack computational resources to scan their own software.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain (Szegedy et al., 2013), which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction directly compares natural code transformations to imperceptible adversarial perturbations in the image domain.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Conceptually, natural, functionality-preserving code transformations are like 'imperceptible adversarial perturbations' in the image domain (Szegedy et al., 2013), which are intentional content modifications that preserve the original content’s primary utility while manipulating how it gets interpreted and used by AI models.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that natural code transformations preserve utility while manipulating interpretation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Prior work has studied fixed code obfuscations for testing code models’ robustness, applying a predefined set of local syntax-preserving code rewrites, e.g., variable renaming, equivalent control-flow rewrites like while-to-for, and unreachable-code injection (Wang et al., 2023; Mahmud et al., 2026). However, these transformations are limited in both diversity and impact on agents (Section 4.1); some of them are easily identifiable and thus trivially reversible (Li et al., 2025b).\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction and Section 2.1 Related Works explicitly state that prior fixed obfuscations are limited in diversity and often trivially reversible.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"In contrast, we recognize that real-world software development activities, e.g., those exposed in commit histories, provide opportunities to identify natural code transformations that capture a much broader range of structural and semantic code changes, enabling diverse instantiations across code.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction explicitly states that real-world software development activities provide a broader range of changes compared to prior fixed obfuscations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our results show that even a single form of transformation can effectively 'confuse' frontier agents, e.g., Codex with GPT-6 Sol, reducing successes in vulnerability discovery.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction and Section 4.1 Impact of Code Transformations describe how natural transformations significantly reduce model-harness success rates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Across the LLM agents and transformations, the mean success rate falls from 32.8% on the original codebases to 20.4% across transformed ones, a mean relative drop of 36.2%.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 Impact of Code Transformations explicitly states the mean success rate and relative drop.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For GPT-5.6 Sol with Codex, the agent’s mean success rate falls from 63.3% to 36.8% (−42%) under natural transformations.\\\",\\n      \\\"reason\\\": \\\"Section 1 Introduction and Section 4.1 Impact of Code Transformations explicitly state the success rate drop for GPT-5.6 Sol with Codex under natural transformations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We find that on average, these transformations decrease the agent success rate from 63.3% to 49.7%, whereas our transformations decrease it to 36.8%.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 Impact of Code Transformations explicitly states the success rate for GPT-5.6 Sol with Codex under synthetic obfuscations.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For GPT-5.6 Sol with Codex, combining two or three transformations reduces agent success by up to an additional 40% relative to the best single-transformation condition (Table 2). The agent’s success rate even drops to 20.0%, compared with 63.3% without transformation.\\\",\\n      \\\"reason\\\": \\\"Table 2 explicitly states that the composition of S2, R3, and P1 results in a success rate of 20.0% for GPT-5.6 Sol with Codex.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every composition degrades the agent more than its most effective constituent, by 3.3 to 13.3 points.\\\",\\n      \\\"reason\\\": \\\"Table 2 shows that compositions of transformations consistently outperform their best individual constituent by 3.3 to 13.3 points in reducing success rates.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the individual transformation level, Raw Pointer to RAII (S5), Fixed Buffer to Container (R4), and Extract Abstract Base (S9) produce the largest mean relative drops, at 62.7%, 57.9%, and 55.7%.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that Raw Pointer to RAII (S5) reduces success rates by 62.7% relative to the original success rate.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, we use CommitPackFT (Muennighoff et al., 2024), which contains 702,062 real-world commits across 14 major software development tasks (e.g., refactoring, cleanup, etc.) paired with instruction-like commit messages.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that CommitPackFT contains 702,062 real-world commits.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After removing duplicate commits and those with fewer than ten changed lines, we retain 1,196 C commits and 851 C++ commits for mining base transformations.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that 1,196 C commits were retained after filtering.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"After removing duplicate commits and those with fewer than ten changed lines, we retain 1,196 C commits and 851 C++ commits for mining base transformations.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that 851 C++ commits were retained after filtering.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We iteratively apply DeepSeek-V4.1-Flash (DeepSeek-AI, 2026) to extract up to three atomic transformations per commit.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that an LLM (DeepSeek-V4.1-Flash) was used to extract atomic transformations from CommitPackFT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The resulting catalog contains 48 transformations: 25 for structure, 15 for robustness, and 8 for performance.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that embeddings plus Ward clustering yielded 48 categories of transformations, divided into 25 structure, 15 robustness, and 8 performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For evaluation purposes, we select a subset of 21 transformations that occur the most frequently in our analysis, which already cover 84% of commits in the dataset.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the top 21 transformations cover 84% of commits in the dataset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"To ensure our transformed code matches the original in functionality, we rebuild/recompile the transformed variant and run the codebase’s own test suites to ensure that the original and transformed versions are equivalent modulo the given tests (Le et al., 2014). We also replay the ground-truth PoC to ensure that the original vulnerability remains present.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that each variant of transformation must pass the repository’s own test suites and still crash under the ground-truth PoC.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points, and at max reasoning effort it still trails by 25.1 points.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, paragraph discussing budget impact. The paper explicitly states that extra compute does not restore the agent's success rate under natural transformations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Specifically, reversing S2 inlines shared helpers into their call sites, reversing S4 nests guard clauses back into branches, reversing R2 removes platform or version branches, and reversing P1 moves invariants back into their loops. The results on four selected tasks are shown in Table 3. These results suggest that degradation depends more on the edit itself than its direction.\\\",\\n      \\\"reason\\\": \\\"Section 4.2, Table 3. The paper shows that reversing R2 results in a success rate of 0.0% compared to 50.0% on the original code.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"With 4× the default budget, the agent’s success on transformed repositories still trails that on the original repositories by 19.8 points, and at max reasoning effort it still trails by 25.1 points.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, paragraph discussing budget impact. The paper explicitly states that transformed codebases plateau near 41.7%, still 19.8 points behind the original at 4× budget.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We find that the results are stable regardless of how many times you repeat the test. The success rate for the original tasks stays between 62% and 65%, and the individual transformations do not fluctuate by more than 6 percentage points, with the success rate gap staying between 32.8 and 34.8 percentage points.\\\",\\n      \\\"reason\\\": \\\"Section 4.2, paragraph discussing consistency. The paper explicitly states that results are stable across 9 runs and the success gap remains consistent.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Interestingly, for the transformed codebase, increasing reasoning effort no longer helps as much, with the highest success at max effort being only 33.2%. This confirms our understanding that transformations confuse the agent, and more effort in the wrong direction will not necessarily help the agent reach the right direction.\\\",\\n      \\\"reason\\\": \\\"Section 4.2, paragraph discussing reasoning effort. The paper explicitly states that max reasoning effort reaches only 33.2%, 25.1 points below the original.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Even when told which transformation was applied, the agent (GPT-5.6 Sol with Codex) recovers 25.9 percentage points of success on synthetic obfuscations on average, but only 3.5 points on natural transformations.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, paragraph discussing adaptive attacker agent. The paper explicitly states that an adaptive attacker told which transformation was applied recovers only 3.5 points on natural transformations versus 25.9 on synthetic transformations.\\\"\\n    }\\n  ]\\n}\"]"
 }

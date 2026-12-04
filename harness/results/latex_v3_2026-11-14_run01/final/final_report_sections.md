@@ -47,6 +47,19 @@ Appendix: A1 full model table (`model_table_full.md`), A2 I-MR baseline chart (`
 A3 cost per poster (`fig_cost.png`), A4 monitoring and response plan (§7), the price table, the charter, the
 research design form and the code. If the instructor counts the A4 table as main text, merge it with Fig 7.
 
+### 0.2 Open-item cleanup (2026-12-03)
+
+| Item | Status |
+|---|---|
+| Private key | All 87 paper/word-count matches verified against the original local key; private dataset Git-ignored |
+| Generation failure logs | All 26 logs diagnosed; per-run errors and category counts supplied in this folder |
+| Eight incomplete main GPT-4o audits | Seven repaired; P-TKBT/P10 has two unresolved claims in `claims_needing_human_review.csv`; hallucination now n = 66 of 67 |
+| Remaining Gemini main poster | P-FFJH/P29 still unscored: the retry stalled without a response and was stopped; Gemini main n = 66 of 67 |
+| Financial Word section | `financial_analysis/Financial_Impacts.docx` rebuilt for v3 and visually checked (two pages) |
+| Charter validation time | Not measured; no claim that the 4 h → 1 h target was achieved |
+| Named plan owners | Role placeholders retained; team confirmation required |
+| Main Word report integration | Updated report text is ready; the main Word file was not present locally or connected to this session |
+
 ---
 
 ## 2. Methodology
@@ -62,15 +75,18 @@ calibrate (P01–P03) and validate (P04–P05) the LLM judge. The main compariso
 
 Four attempts failed because the shared gateway key hit its $150 spending cap (`E_BUDGET`; Claude 2,
 Llama 1, Qwen 1). This is a cause in the test setup, not a fault of the LLM. These attempts are left out of
-the success-rate denominator, so 96 valid trials remain. The 67 successful posters were scored blind by two
-LLM judges. GPT-4o is the primary judge because it passed the holdout validation (§3.5). Gemini 3.5 Flash
-is a robustness check. On 8 main posters, GPT-4o's claim audit returned a response but gave a verdict on
-only 10–19 of each poster's 36–48 claims, leaving 17–30 claims unlabeled. It used about 3,000–5,100 of its
-16,384 output tokens, so the response was not cut off by the token limit. A hallucination percentage based
-on part of the claims would not be comparable, so these posters have no GPT-4o hallucination score. They
-are left out of that measure (n = 59 of 67), not counted as 0%. Their coverage and quality scores are
-complete. In the earlier v2 run, the same problem was fixed by re-running the audit with 10 claims per
-call instead of 40, which can be done here.
+the success-rate denominator, so 96 valid trials remain. The 67 successful posters form the blinded
+judge manifest. GPT-4o is the primary judge because it passed the holdout validation (§3.5). Gemini 3.5
+Flash is a robustness check with results on 66 of 67 main posters; P-FFJH/P29 remains unscored after a
+retry stalled without a response. Initially, eight main posters had incomplete GPT-4o claim audits, so
+only 59 of 67 had a hallucination score. On 2026-12-03, the same frozen rubric was rerun with
+10 claims per call, reusing completed coverage and quality tasks. Seven audits completed. The last
+(P10, poster P-TKBT) was narrowed to two unresolved claims out of 56 using smaller batches and
+individual checks, with source-page images also supplied. GPT-4o continued returning empty verdicts
+for those two claims. Therefore the hallucination analysis now includes **66 of 67 posters**; P-TKBT
+remains missing for this measure, rather than being counted as zero errors. The two claims and source
+passages are in `claims_needing_human_review.csv`; suggested dispositions there are not recorded human
+ratings or GPT-4o verdicts. Coverage and quality remain complete for all 67 posters.
 
 ### 2.2 Measures and specification limits
 
@@ -174,31 +190,33 @@ For workflow success per batch of n attempts we use a p-chart, with limits p̄ �
 
 ## 3. Results
 
-### 3.1 The LLM changes coverage, quality, cost and latency, but not hallucination (Table 1)
+### 3.1 The LLM changes coverage, quality, cost and latency; no detected effect on hallucination (Table 1)
 
 **Table 1. Model-building table.** Coefficients come from the selected model (estimate, SE). Reference
 level = Claude Opus 5, so each LLM row is its difference from Claude. Cost and latency are on the log10
 scale. * p < .05, ** p < .01, *** p < .001.
 
-| | Coverage (%) | Quality (1–5) | Hallucination (% of claims) | log10 cost (USD) | log10 latency (s) |
+| | Coverage (%) | Quality (1-5) | Hallucination (% of claims) | log10 cost (USD) | log10 latency (s) |
 |---|---|---|---|---|---|
-| Intercept: Claude Opus 5 | 95.83*** (2.66) | 3.263*** (0.088) | 0.39 (0.75) | −0.341*** (0.021) | 2.289*** (0.034) |
-| GPT-5.6 Sol | −3.56 (3.59) | −0.176 (0.119) | −0.01 (1.03) | −0.172*** (0.027) | −0.079 (0.046) |
-| Llama 4 Maverick | −35.18*** (4.27) | −0.680*** (0.142) | +2.00 (1.16) | −1.897*** (0.033) | −0.352*** (0.055) |
-| Qwen3-VL 235B | −8.97* (4.17) | −0.340* (0.139) | +0.75 (1.19) | −1.350*** (0.033) | −0.110 (0.055) |
-| **Selected model** | M1 one-way ANOVA | M1 one-way ANOVA | M1 one-way ANOVA | M2 two-way ANOVA | M2 two-way ANOVA |
-| N posters / papers | 67 / 25 | 67 / 25 | 59 / 25 | 67 / 25 | 67 / 25 |
-| R² / adj. R² (selected) | 0.55 / 0.53 | 0.28 / 0.25 | 0.07 / 0.01 | 0.99 / 0.99 | 0.76 / 0.60 |
-| F vs intercept-only (selected) | F(3,63) = 25.97, p < .001 | F(3,63) = 8.16, p < .001 | F(3,55) = 1.29, p = .287 | F(27,39) = 222.87, p < .001 | F(27,39) = 4.61, p < .001 |
-| Step M1 → M2: nested F for paper block | F(24,39) = 1.52, p = .120 | F(24,39) = 0.96, p = .534 | F(24,31) = 0.59, p = .907 | F(24,39) = 6.36, p < .001 | F(24,39) = 2.41, p = .007 |
-| Step M1 → M3: LR χ²(1); ICC | 3.25, p = .036; 0.20 | 0.01, p = .463; 0.01 | 0.00, p = 1.00; 0.00 | 30.78, p < .001; 0.67 | 8.31, p = .002; 0.36 |
-| Log-likelihood M0 / M1 / M2 / M3 | −284.1 / −257.1 / −235.0 / −255.5 | −40.1 / −29.1 / −13.6 / −29.1 | −150.1 / −148.1 / −137.0 / −148.1 | −79.7 / 36.0 / 89.3 / 51.4 | 7.3 / 24.8 / 55.3 / 29.0 |
+| Intercept: Claude Opus 5 | 95.83*** (2.66) | 3.263*** (0.088) | 0.56 (0.69) | -0.341*** (0.021) | 2.289*** (0.034) |
+| GPT-5.6 Sol | -3.56 (3.59) | -0.176 (0.119) | -0.01 (0.94) | -0.172*** (0.027) | -0.079 (0.046) |
+| Llama 4 Maverick | -35.18*** (4.27) | -0.680*** (0.142) | +1.84 (1.11) | -1.897*** (0.033) | -0.352*** (0.055) |
+| Qwen3-VL 235B | -8.97* (4.17) | -0.340* (0.139) | +0.71 (1.08) | -1.350*** (0.033) | -0.110 (0.055) |
+| Selected model | M1 one-way ANOVA | M1 one-way ANOVA | M1 one-way ANOVA | M2 two-way ANOVA | M2 two-way ANOVA |
+| N posters / papers | 67 / 25 | 67 / 25 | 66 / 25 | 67 / 25 | 67 / 25 |
+| Selected: R² / adj. R² | 0.55 / 0.53 | 0.28 / 0.25 | 0.05 / 0.01 | 0.99 / 0.99 | 0.76 / 0.60 |
+| Selected: F vs intercept-only (p) | F(3,63) = 25.97 (< 0.001) | F(3,63) = 8.16 (< 0.001) | F(3,62) = 1.20 (0.319) | F(27,39) = 222.87 (< 0.001) | F(27,39) = 4.61 (< 0.001) |
+| Selected: residual SE | 11.58 | 0.385 | 3.01 | 0.084 | 0.139 |
+| M1 + LLM: R² ; F vs M0 (p) | 0.55 ; F(3,63) = 25.97 (< 0.001) | 0.28 ; F(3,63) = 8.16 (< 0.001) | 0.05 ; F(3,62) = 1.20 (0.319) | 0.97 ; F(3,63) = 643.04 (< 0.001) | 0.41 ; F(3,63) = 14.49 (< 0.001) |
+| M2 + paper block: nested F vs M1 (p) | F(24,39) = 1.52 (0.120) | F(24,39) = 0.96 (0.534) | F(24,38) = 0.68 (0.844) | F(24,39) = 6.36 (< 0.001) | F(24,39) = 2.41 (0.007) |
+| M3 random paper: LR χ²(1) vs M1 (p) ; ICC | 3.25 (0.036) ; 0.20 | 0.01 (0.463) ; 0.01 | 0.00 (1.000) ; 0.00 | 30.78 (< 0.001) ; 0.67 | 8.31 (0.002) ; 0.36 |
+| Log-likelihood M0 / M1 / M2 / M3 | -284.1 / -257.1 / -235.0 / -255.5 | -40.1 / -29.1 / -13.6 / -29.1 | -166.2 / -164.4 / -152.6 / -164.4 | -79.7 / 36.0 / 89.3 / 51.4 | 7.3 / 24.8 / 55.3 / 29.0 |
 
 *How to read Table 1.* Moving down the sequence, adding the LLM to the intercept-only model (M0 → M1)
 improves the fit for every outcome except hallucination. Adding the paper block (M1 → M2) helps only for
 cost and latency. The papers differ in length, so a long paper costs more and takes longer for every LLM;
 the block explains this (ICC 0.67 for cost). For the three content outcomes the paper block is not
-significant (p = 0.12–0.91). Quality is the clearest case: once the block is added, the overall model is
+significant (p = 0.12–0.84). Quality is the clearest case: once the block is added, the overall model is
 no longer significantly better than the intercept-only model (F(27,39) = 1.74, p = 0.055; Table A1). The
 block spends 24 degrees of freedom and explains little. So the **one-way ANOVA (Equation 1) is the final
 model for content, and the two-way ANOVA (Equation 2) is the final model for cost and latency**. The mixed
@@ -213,7 +231,7 @@ The simpler ANOVA is therefore sufficient.
 - **GPT-5.6 Sol** shows no significant difference from Claude on any content outcome. The 95% intervals
   are −10.7 to +3.6 points for coverage and −0.41 to +0.06 for quality. These intervals still allow a
   small loss, so "no detected difference" is not proof of equivalence.
-- **Hallucination** does not depend on the LLM (F(3,55) = 1.29, p = .29; Kruskal–Wallis p = .69).
+- **Hallucination:** no LLM effect was detected (F(3,62) = 1.20, p = .319; Kruskal–Wallis p = .693). This is not evidence of equivalence.
 - On cost, GPT is 33% cheaper per poster than Claude (10^−0.172 = 0.67; 95% CI 0.59–0.76). Qwen costs
   4.5% of Claude's cost and Llama 1.3%.
 - Llama is 56% faster than Claude. GPT and Qwen are not significantly faster.
@@ -239,12 +257,19 @@ minor. The order matters for the Improve phase. Quality defects affect 74–100%
 to the shared pipeline (template, Painter prompt, layout) rather than to the LLM. Pipeline failures, by contrast, are concentrated in the two open-weight
 models.
 
+The local v3 logs now explain all 26 pipeline failures: 13 duplicate figure selections,
+11 references to nonexistent figures or tables, one invalid Painter JSON structure and one
+Painter response exceeding the four-bullet limit. Thus 24 of 26 failures occur at figure-selection
+validation. This identifies the failing contract; it does not establish why each model made the
+selection error. Per-run errors are in `pipeline_failures.csv`, with counts in
+`pipeline_failure_causes.csv`, regenerated by `analysis/diagnose_pipeline_failures.py`.
+
 ### 3.3 Content outcomes against the limits (Figure 5)
 
 Figure 5 shows each poster (dots) and each LLM's mean with its 95% bootstrap interval (diamonds) against
 the spec limit (dashed line).
 - **Coverage (a):** Claude and GPT cluster at 89–100%. Llama spreads down to 33%.
-- **Hallucination (b):** nearly every poster is at 0%. Only 4 of 59 exceed 5%, and three of these are
+- **Hallucination (b):** nearly every poster is at 0%. Only 4 of 66 exceed 5%, and three of these are
   Llama or Qwen.
 - **Quality (c):** every LLM sits at 3 ("usable draft"). Only 7 of 67 posters reach 4: 5 from Claude and
   2 from GPT.
@@ -256,17 +281,20 @@ decision, Ppk [95% CI]).
 
 | LLM | Workflow success ≥ 95% | Coverage ≥ 90% | Hallucination < 5% | Quality ≥ 4.0 | Yield: attempts meeting all four | Cost per usable poster | Decision |
 |---|---|---|---|---|---|---|---|
-| Claude Opus 5 | 19/23 = 83% (LB 65%) **Fail** | 95.8 [92.8, 98.8] **Pass**; Ppk 0.29 [0.11, 0.47] | 0.39 [0.00, 0.88] **Pass**; Ppk 1.63 [1.05, 2.22] | 3.26 [3.05, 3.47] **Fail**; Ppk −0.54 [−0.78, −0.31] | 4/21 = 19% [5, 42]; 0.6σ | $0.620 | **Reject** |
-| GPT-5.6 Sol | 23/25 = 92% (LB 77%) Inconclusive | 92.3 [88.4, 95.7] Inconclusive; Ppk 0.08 [−0.06, 0.22] | 0.38 [0.00, 0.97] **Pass**; Ppk 1.17 [0.76, 1.58] | 3.09 [3.00, 3.22] **Fail**; Ppk −1.06 [−1.40, −0.72] | 0/21 = 0% [0, 16] | $0.340 | **Reject** |
-| Llama 4 Maverick | 12/24 = 50% (LB 32%) **Fail** | 60.6 [50.9, 70.4] **Fail**; Ppk −0.54 [−0.83, −0.24] | 2.40 [0.00, 6.55] Inconclusive; Ppk 0.14 [−0.06, 0.34] | 2.58 [2.33, 2.83] **Fail**; Ppk −0.92 [−1.34, −0.49] | 0/24 = 0% [0, 14] | $0.011 | **Reject** |
-| Qwen3-VL 235B | 13/24 = 54% (LB 36%) **Fail** | 86.9 [79.9, 93.2] Inconclusive; Ppk −0.08 [−0.26, 0.11] | 1.15 [0.00, 2.56] **Pass**; Ppk 0.61 [0.28, 0.94] | 2.92 [2.77, 3.00] **Fail**; Ppk −1.29 [−1.84, −0.75] | 0/22 = 0% [0, 15] | $0.035 | **Reject** |
+| Claude Opus 5 | 19/23 = 83% (LB 65%) **Fail** | 95.8 [92.8, 98.8] **Pass**<br>Ppk 0.29 [0.11, 0.47] | 0.56 [0.09, 1.13] **Pass**<br>Ppk 1.23 [0.80, 1.66] | 3.26 [3.05, 3.47] **Fail**<br>Ppk -0.54 [-0.78, -0.31] | 4/23 = 17% [5, 39]; 0.56σ | $0.620 | **Reject** |
+| GPT-5.6 Sol | 23/25 = 92% (LB 77%) **Inconclusive** | 92.3 [88.4, 95.7] **Inconclusive**<br>Ppk 0.08 [-0.06, 0.22] | 0.54 [0.00, 1.26] **Pass**<br>Ppk 0.97 [0.65, 1.30] | 3.09 [3.00, 3.22] **Fail**<br>Ppk -1.06 [-1.40, -0.72] | 0/24 = 0% [0, 14] | $0.340 | **Reject** |
+| Llama 4 Maverick | 12/24 = 50% (LB 32%) **Fail** | 60.6 [50.9, 70.4] **Fail**<br>Ppk -0.54 [-0.83, -0.24] | 2.40 [0.00, 6.55] **Inconclusive**<br>Ppk 0.14 [-0.06, 0.34] | 2.58 [2.33, 2.83] **Fail**<br>Ppk -0.92 [-1.34, -0.49] | 0/24 = 0% [0, 14] | $0.011 | **Reject** |
+| Qwen3-VL 235B | 13/24 = 54% (LB 36%) **Fail** | 86.9 [80.0, 93.2] **Inconclusive**<br>Ppk -0.08 [-0.26, 0.11] | 1.27 [0.25, 2.43] **Pass**<br>Ppk 0.59 [0.29, 0.89] | 2.92 [2.77, 3.00] **Fail**<br>Ppk -1.29 [-1.84, -0.75] | 0/24 = 0% [0, 14] | $0.035 | **Reject** |
+
+Success differs by LLM: χ²(3) = 14.88, p = 0.002 (n = 96 valid trials, smallest expected count 6.9).
 
 No LLM passes the gate, and the binding requirement is the same for all four: **quality**. Every quality
 interval lies below 4.0, and every quality Ppk is negative, meaning the mean itself is on the wrong side
 of the limit. Coverage capability is low even where the mean passes. Claude's Ppk of 0.29 means its
-posters often fall one item short (6 of 19 below 90%). Hallucination is the one capable CTQ, with Ppk
-above 1 for Claude and GPT, although this rests on mostly-zero scores. Taken together, only Claude
-produced any poster that met all four requirements (4 of 21 attempts, a process sigma of about 0.6). The
+posters often fall one item short (6 of 19 below 90%). Mean hallucination passes for Claude, GPT and Qwen. Claude’s hallucination Ppk is 1.23 and GPT’s is
+0.97; neither lower confidence bound establishes Ppk ≥ 1. These estimates rest on mostly-zero scores.
+Taken together, only Claude produced any poster that met all four requirements (4 of 23 evaluable
+attempts, a process sigma of about 0.6). The
 other three LLMs produced none. The Gemini judge gives the same coverage and quality decisions for every LLM. It differs only on
 hallucination: Llama passes and Qwen is inconclusive, the reverse of GPT-4o. All four LLMs are rejected
 under both judges.
@@ -330,7 +358,7 @@ for technical writers, used for sensitivity only).
 
 Counting the spend on failed attempts, a usable poster costs 45% less with GPT ($0.34 vs $0.62), or about
 $280 saved per 1,000 usable posters. The saving is real but small in absolute terms. **Thirteen seconds of
-extra human editing per poster would cancel it**, so the business case for a switch rests on GPT matching
+extra human editing per requested paper would cancel the $0.158 saving per requested paper**, so the business case for a switch rests on GPT matching
 Claude on quality and editing effort, not on token price. The open-weight LLMs save 96–99%, but half of
 their attempts produce no poster and their posters cover less key information (Table 2). Their savings are
 the value at stake if the Improve phase fixes their pipeline failures; they are not a saving available
@@ -341,19 +369,19 @@ similar papers at fixed prices, not an invoice forecast.
 
 ## 6. Implementation plan (template: GoLeanSixSigma via course site)
 
-**Table 3. Implementation plan.** Names in brackets are suggestions; the team should confirm them.
+**Table 3. Implementation plan.** Responsible roles are listed; the team must assign named owners.
 
 | # | Action item | Person responsible | Due date |
 |---|---|---|---|
-| 1 | Freeze the gate as v1.0: Paper2Poster commit + patch, prompt and config hashes, judge prompt `d68c41ba`, spec limits, `final_analysis.py`. Tag the repository. | Harness owner [Kelly] | 2026-12-11 |
+| 1 | Freeze the gate as v1.0: Paper2Poster commit + patch, prompt and config hashes, judge prompt `d68c41ba`, spec limits, `final_analysis.py`. Tag the repository. | Harness owner (name pending) | 2026-12-11 |
 | 2 | Record the decision: keep Claude Opus 5; no replacement certified; GPT-5.6 Sol is the lead candidate. | Product owner / sponsor | 2026-12-11 |
-| 3 | Root-cause the 26 `E_PIPELINE` failures (23 from Llama/Qwen) from the run logs. Add one retry with error feedback to the figure-planning step. | Harness owner [Kelly] | 2026-12-18 |
-| 4 | Improve quality (the top Pareto defect) in the shared pipeline: conventional section headings, minimum section length, fill unused canvas. Verify on P01–P05 before the main papers. | Pipeline owner [Khai Xin] | 2027-01-15 |
-| 5 | Time one full validation run, including human review, to measure the charter's 4 h → 1 h goal. This has not been measured yet. | Analysis owner [Khai Xin] | 2027-01-15 |
-| 6 | Rerun the gate on Claude and GPT-5.6 Sol after step 4: 30 new papers, randomized run order, ≥ 59 attempts per LLM if the 95% success requirement must be demonstrable. | Harness owner [Kelly] | 2027-02-05 |
-| 7 | Recheck the judge on a new blind holdout (10% of posters) before the rerun counts. | QA owner [Allyanna] | 2027-02-05 |
+| 3 | Log diagnosis completed on 2026-12-03: 24 figure-selection failures, one JSON-structure failure and one bullet-limit failure. Test one retry with error feedback at figure-selection validation; keep new runs separate from the frozen comparison. | Harness owner (name pending) | 2026-12-18 |
+| 4 | Improve quality (the top Pareto defect) in the shared pipeline: conventional section headings, minimum section length, fill unused canvas. Verify on P01–P05 before the main papers. | Pipeline owner (name pending) | 2027-01-15 |
+| 5 | Time one full validation run, including human review, to measure the charter's 4 h → 1 h goal. This has not been measured yet. | Analysis owner (name pending) | 2027-01-15 |
+| 6 | Rerun the gate on Claude and GPT-5.6 Sol after step 4: 30 new papers, randomized run order, ≥ 59 attempts per LLM if the 95% success requirement must be demonstrable. | Harness owner (name pending) | 2027-02-05 |
+| 7 | Recheck the judge on a new blind holdout (10% of posters) before the rerun counts. | QA owner (name pending) | 2027-02-05 |
 | 8 | Go/no-go on switching to GPT-5.6 Sol (expected saving 45% per usable poster). Start the control plan (§7) on the deployed LLM. | Product owner / sponsor | 2027-02-12 |
-| 9 | Write the SOP and runbook for any future LLM swap (one config change, then the gate). Train the team. | QA owner [Allyanna] | 2027-02-12 |
+| 9 | Write the SOP and runbook for any future LLM swap (one config change, then the gate). Train the team. | QA owner (name pending) | 2027-02-12 |
 
 *Step-by-step description for the main text:*
 - Steps 1–2 lock in what was learned, so later results stay comparable.
@@ -394,23 +422,29 @@ values are shown because it is the lead candidate; recompute them for whichever 
 
 1. **Blind key (verified).** The analysis machine used a copy of the private key that links poster codes to
    LLMs, rebuilt by matching each poster's paper and word count. A team member checked it against the original
-   key from `src/blinder.py` on 2026-12-03: all 87 mappings match, and the dataset and outputs are
-   byte-for-byte identical. Blinding during judging was not affected.
-2. **Pipeline failures not diagnosed.** The run logs that explain the 26 `E_PIPELINE` failures are not in
-   the repository. In the earlier v2 run the same models failed on invalid figure plans, but that is not
-   confirmed for v3.
+   key from `src/blinder.py` on 2026-12-03: all 87 mappings match. The rebuilt dataset, report tables,
+   figures and financial results reproduce exactly; one diagnostic model-sequence CSV differs only
+   by floating-point roundoff below 10^-12 between machines. Blinding during judging was not affected.
+2. **Pipeline failure mechanisms need a prospective fix.** All 26 v3 logs were inspected locally:
+   13 duplicate figure selections, 11 nonexistent figure/table selections, one invalid Painter JSON
+   structure and one excess-bullet response. These errors explain where generation stopped, but a
+   proposed prompt/retry fix still needs a separately recorded validation run. The raw logs are
+   Git-ignored; the per-run diagnosis and category counts are supplied with the analysis.
 3. **Success requirement cannot be shown at this n.** With 25 trials even a perfect record gives a
    one-sided lower bound of 89%. At least 59 consecutive successes are needed.
 4. **Survivor-only content measures.** Llama and Qwen have content scores for only 12–13 posters.
-   GPT-4o left 17–30 claims without a verdict on 8 posters, so its hallucination measure has n = 59 of 67.
-   Re-running those 8 audits with 10 claims per call (as in v2) would close the gap.
+   Seven of the eight incomplete GPT-4o audits were repaired with 10-claim batches. P-TKBT/P10
+   still has two unresolved claims after smaller-batch, individual and source-image checks, so
+   hallucination has n = 66 of 67. Human adjudication is still needed for those two claims; the
+   complete poster stays excluded from that measure until the audit is resolved.
 5. **Discrete and skewed measures.** Coverage moves in 11-point steps, quality is in practice a 2/3/4
    scale, and hallucination is mostly 0%. The ANOVA results were confirmed with Kruskal–Wallis, and Ppk is
    descriptive for these measures.
 6. **Judge validation is small.** The holdout had 8 posters from one human scorer, and item-level coverage
    agreement missed its target.
-7. **Fixed run order and one generation per LLM per paper.** Run order within a paper was not randomized.
-   There are no replicates, so the LLM × paper interaction cannot be separated from error.
+7. **Sequential papers and one generation per LLM per paper.** Model order within papers was randomized
+   with seed 5300 (17 distinct orders across the 25 main papers), but papers were processed sequentially.
+   There are no generation replicates, so the LLM × paper interaction cannot be separated from error.
 8. **Charter metric not measured.** Validation hours (the 4 h → 1 h goal) were not timed.
 
 ## 9. References (methods only; add to the report's list)

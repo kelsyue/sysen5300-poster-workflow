@@ -2,12 +2,12 @@
   "model": "openai.gpt-4o",
   "repeat": 1,
   "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
-  "error": "26 claims without verdict",
-  "tokens_in": 16778,
-  "tokens_out": 2999,
-  "tokens_cached": 1024,
+  "error": "2 claims without verdict",
+  "tokens_in": 47404,
+  "tokens_out": 39,
+  "tokens_cached": 27648,
   "max_output_tokens": 16384,
-  "claims_batch_size": 40,
+  "claims_batch_size": 10,
   "parsed": {
     "claims": [
       {
@@ -16,122 +16,218 @@
         "poster_quote": "Benchmark scores reflect both a system and the chosen reference, yet reference construction receives little attention.",
         "label": "supported",
         "paper_evidence": "A benchmark score compares a system output against a reference, and methodological attention falls almost entirely on the first term. We measure the second.",
-        "reason": "Section 1, first paragraph, explicitly states that benchmark scores reflect both a system and the chosen reference."
+        "reason": "Section 1 explicitly states that benchmark scores reflect both a system and the chosen reference."
       },
       {
         "id": 2,
-        "text": "We reverse the usual design: hold each output fixed and exchange equally defensible references.",
-        "poster_quote": "We reverse the usual design: hold each output fixed and exchange equally defensible references.",
+        "text": "Reference construction receives little attention.",
+        "poster_quote": "Benchmark scores reflect both a system and the chosen reference, yet reference construction receives little attention.",
         "label": "supported",
-        "paper_evidence": "We invert the usual arrangement: instead of varying the system and fixing the reference, we hold the system output fixed and vary the reference, so any movement is attributable to reference choice alone.",
-        "reason": "Section 1, 'Our design' subsection, confirms the claim that the study reverses the usual design by holding outputs fixed and exchanging references."
+        "paper_evidence": "Almost all methodological attention falls on the first; the second is treated as a fixed property of the dataset, reported once and thereafter left implicit.",
+        "reason": "Section 1 highlights that reference construction receives little attention."
       },
       {
         "id": 3,
-        "text": "On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.",
-        "poster_quote": "On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.",
+        "text": "The study holds each output fixed and exchanges equally defensible references.",
+        "poster_quote": "We reverse the usual design: hold each output fixed and exchange equally defensible references.",
         "label": "supported",
-        "paper_evidence": "On it, the reviewer’s labelling differs from the delivered gold on 22.0% of prompts, from 17.3% in Portuguese to 29.9% in Arabic: roughly one gold label in five does not survive independent expert re-annotation.",
-        "reason": "Section 2.3, 'The audited subset,' explicitly states that delivered and reviewer gold differ on 22.0% of prompts."
+        "paper_evidence": "We invert the usual arrangement: instead of varying the system and fixing the reference, we hold the system output fixed and vary the reference, so any movement is attributable to reference choice alone.",
+        "reason": "Section 1 and Section 3 describe the study design as holding outputs fixed and exchanging references."
       },
       {
         "id": 4,
-        "text": "STRICT matches boundaries and type, while RELAXED ignores type.",
-        "poster_quote": "STRICT matches boundaries and type, while RELAXED ignores type.",
+        "text": "Score movement comes from reference choice alone.",
+        "poster_quote": "Any movement then comes from reference choice alone.",
         "label": "supported",
-        "paper_evidence": "We score under two matching rules. Under STRICT a span is the triple (start, end, type) and two spans match only if all three parts are equal; under RELAXED a span is the pair (start, end) and type is ignored.",
-        "reason": "Section 3.1, 'Setting and matching rules,' defines STRICT and RELAXED matching as described in the claim."
+        "paper_evidence": "The score moves by 4.95 F1 points for one output and 2.00 for the other (95% CIs [3.23, 6.27] and [0.26, 3.37]), and by 7.55 in the worst language.",
+        "reason": "Section 1 and Section 4.2 explicitly state that score movement comes from reference choice alone."
       },
       {
         "id": 5,
-        "text": "We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.",
-        "poster_quote": "We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.",
+        "text": "The study measures score movement and whether the comparison between outputs survives.",
+        "poster_quote": "We measure score movement and whether the comparison between outputs survives.",
         "label": "supported",
-        "paper_evidence": "All uncertainty is a paired prompt-level bootstrap, and the ranking claim is tested as an interaction rather than as two separate verdicts.",
-        "reason": "Section 3.4, 'Uncertainty,' confirms the use of 2,000 paired prompt-level bootstrap resamples and interaction tests."
+        "paper_evidence": "We then ask two questions. First, how far does one score move? [...] Second, does the ranking of two outputs survive?",
+        "reason": "Section 3.3 explicitly states that the study measures score movement and whether the comparison between outputs survives."
       },
       {
         "id": 6,
-        "text": "The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.",
-        "poster_quote": "The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.",
+        "text": "Both references come from one pipeline.",
+        "poster_quote": "Both references come from one pipeline, but its third pass sometimes skipped disagreements and covered agreed prompts.",
         "label": "supported",
-        "paper_evidence": "We study the annotation record of a production benchmark for PII span extraction across six languages (Hindi, Portuguese, Polish, Swedish, Chinese, and Arabic), holding 24,939 prompts after deduplication.",
-        "reason": "Section 2, 'The Dataset and Its Pipeline,' confirms the production PII benchmark contains 24,939 prompts across six languages."
+        "paper_evidence": "Both references are outputs of this one process.",
+        "reason": "Figure 1 and Section 2.2 confirm that both references come from one pipeline."
       },
       {
         "id": 7,
+        "text": "The third pass sometimes skipped disagreements and covered agreed prompts.",
+        "poster_quote": "Both references come from one pipeline, but its third pass sometimes skipped disagreements and covered agreed prompts.",
+        "label": "supported",
+        "paper_evidence": "The third pass fired on 25.1% of Polish prompts and 61.3% of Hindi ones, and Hindi triggers adjudication on roughly 40% of prompts where the annotators had already agreed, against 3–5% elsewhere.",
+        "reason": "Section 2.2 explicitly states that the third pass sometimes skipped disagreements and covered agreed prompts."
+      },
+      {
+        "id": 8,
+        "text": "On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.",
+        "poster_quote": "On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.",
+        "label": "supported",
+        "paper_evidence": "On it, the reviewer’s labelling differs from the delivered gold on 22.0% of prompts, from 17.3% in Portuguese to 29.9% in Arabic.",
+        "reason": "Section 2.3 explicitly states that delivered and reviewer gold differ on 22.0% of prompts in the audited subset."
+      },
+      {
+        "id": 9,
+        "text": "Each fixed pass is scored against both references.",
+        "poster_quote": "Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.",
+        "label": "supported",
+        "paper_evidence": "Holding each annotator’s output fixed and scoring it first against the delivered gold and then against the reviewer gold.",
+        "reason": "Section 4.2 explicitly states that each fixed pass is scored against both references."
+      },
+      {
+        "id": 10,
+        "text": "STRICT matching matches boundaries and type.",
+        "poster_quote": "Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.",
+        "label": "supported",
+        "paper_evidence": "Under STRICT a span is the triple (start, end, type) and two spans match only if all three parts are equal.",
+        "reason": "Section 3.1 explicitly defines STRICT matching as matching boundaries and type."
+      },
+      {
+        "id": 11,
+        "text": "RELAXED matching ignores type.",
+        "poster_quote": "Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.",
+        "label": "supported",
+        "paper_evidence": "Under RELAXED a span is the pair (start, end) and type is ignored.",
+        "reason": "Section 3.1 explicitly states that RELAXED matching ignores type."
+      },
+      {
+        "id": 12,
+        "text": "The study uses 2,000 paired prompt-level bootstrap resamples.",
+        "poster_quote": "We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.",
+        "label": "supported",
+        "paper_evidence": "Every headline number carries a bootstrap percentile confidence interval over 2,000 resamples with a fixed seed. Resampling is at the prompt level, because spans inside one prompt are not independent, and the pooled bootstrap is stratified by language.",
+        "reason": "Section 3.4 confirms the use of 2,000 paired prompt-level bootstrap resamples."
+      },
+      {
+        "id": 13,
+        "text": "The study uses Holm-adjust interaction tests.",
+        "poster_quote": "We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.",
+        "label": "supported",
+        "paper_evidence": "Holm-adjusted [Holm, 1979] over the fourteen tests in Table 6 it remains significant at p < 0.01.",
+        "reason": "Section 4.3 explicitly mentions Holm-adjusted interaction tests."
+      },
+      {
+        "id": 14,
+        "text": "Results audit one pipeline; their magnitude is not universal.",
+        "poster_quote": "Results audit one pipeline; their magnitude is not universal.",
+        "label": "supported",
+        "paper_evidence": "These are measurements of one annotation record, not a general law, and a pipeline with a neutral aggregation rule would show less.",
+        "reason": "The abstract and Section 5.3 clarify that the results are specific to one pipeline and not universally applicable."
+      },
+      {
+        "id": 15,
+        "text": "The procedure itself remains transferable.",
+        "poster_quote": "The procedure itself remains transferable.",
+        "label": "supported",
+        "paper_evidence": "We claim the method transfers, not the number.",
+        "reason": "Section 5.3 explicitly states that the procedure is transferable."
+      },
+      {
+        "id": 16,
+        "text": "The study audits the evaluation protocol rather than model performance.",
+        "poster_quote": "The study audits the evaluation protocol rather than model performance.",
+        "label": "supported",
+        "paper_evidence": "The outputs we score are human annotation passes, not model predictions. The object we audit, however, is the benchmark evaluation protocol: the same reference-construction process determines the gold against which model outputs would be scored.",
+        "reason": "The abstract and Section 1 confirm the study audits the evaluation protocol rather than model performance."
+      },
+      {
+        "id": 17,
+        "text": "The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.",
+        "poster_quote": "The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.",
+        "label": "supported",
+        "paper_evidence": "We use the annotation record of a production multilingual benchmark for personally identifiable information (PII) extraction, covering six languages and 24,939 prompts.",
+        "reason": "Section 2 confirms the benchmark contains 24,939 prompts across six languages."
+      },
+      {
+        "id": 18,
         "text": "Spans use character offsets and 21 shared or 77 locale-specific types.",
         "poster_quote": "Spans use character offsets and 21 shared or 77 locale-specific types.",
         "label": "supported",
         "paper_evidence": "A span is a character start offset, an end offset, and one type, drawn from 21 shared and 77 locale-specific types.",
-        "reason": "Section 2, 'The Dataset and Its Pipeline,' confirms spans use character offsets and 21 shared or 77 locale-specific types."
+        "reason": "Section 2 confirms spans use character offsets and 21 shared or 77 locale-specific types."
       },
       {
-        "id": 8,
+        "id": 19,
         "text": "The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.",
         "poster_quote": "The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.",
         "label": "supported",
         "paper_evidence": "The record retains up to four labellings per prompt: the redundancy that makes this study possible, and which most released datasets discard. Annotators A and B labelled each prompt independently, both present on 99.6% of prompts; the export carries no annotator identifier, so all agreement figures are pass-level, not person-level. The delivered gold is what the pipeline shipped as ground truth, and what any reported score would have been measured against. It is a selection, not a merge: on 94.9% of audited prompts it is character-identical to one of the two annotator labellings. The reviewer gold is an independent expert re-annotation from scratch covering 10.5% of the corpus.",
-        "reason": "Section 2, 'The Dataset and Its Pipeline,' confirms the annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations."
+        "reason": "Section 2 confirms the annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations."
       },
       {
-        "id": 9,
+        "id": 20,
+        "text": "The annotation record exposes per-language agreement, third-pass use, and silent reproduction of Annotator A.",
+        "poster_quote": "The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations. It exposes per-language agreement, third-pass use, and silent reproduction of Annotator A.",
+        "label": "supported",
+        "paper_evidence": "Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).",
+        "reason": "Section 2.1 and Table 1 provide evidence of per-language agreement, third-pass use, and silent reproduction of Annotator A."
+      },
+      {
+        "id": 21,
         "text": "Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language.",
         "poster_quote": "Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.",
         "label": "supported",
-        "paper_evidence": "When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases.",
-        "reason": "Section 2.2, 'Two pipeline mechanisms that shape the gold label,' confirms that delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language."
+        "paper_evidence": "The delivered gold reproduces Annotator A’s span set exactly on 83.4% of prompts and Annotator B’s on 76.1%. That is a skew of +7.3 points toward A, present in every language and ranging from +2.7 (Polish) to +12.9 (Swedish).",
+        "reason": "Section 4.1 and Table 3 confirm that the delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language."
       },
       {
-        "id": 10,
-        "text": "Reviewer gold does not reuse scored outputs.",
+        "id": 22,
+        "text": "Reviewer gold does not favour Annotator A.",
         "poster_quote": "Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.",
         "label": "supported",
-        "paper_evidence": "The reviewer gold is an independent expert re-annotation from scratch covering 10.5% of the corpus.",
-        "reason": "Section 2, 'The Dataset and Its Pipeline,' confirms that reviewer gold does not reuse scored outputs."
+        "paper_evidence": "The reviewer gold coincides with A on 70.55% and B on 70.51%, a pooled skew of +0.04. Per-language reviewer skews range from −2.3 (Hindi) to +5.3 (Swedish), so that near-zero is partly a cancellation, with four of six languages within 1 point of neutrality.",
+        "reason": "Section 4.1 and Table 3 confirm that the reviewer gold does not favour Annotator A."
       },
       {
-        "id": 11,
+        "id": 23,
         "text": "Removing matches to either pass leaves 135 prompts.",
         "poster_quote": "Removing matches to either pass leaves 135 prompts.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Repeating the analysis on the 135 prompts where the delivered gold copies neither annotator, A’s pooled advantage moves from +2.83 to −0.09 points, CI [−4.52, +4.51], and the interaction falls to +0.10, CI [−2.81, +2.94].",
+        "reason": "Section 4.4 explicitly states that removing matches to either pass leaves 135 prompts."
       },
       {
-        "id": 12,
-        "text": "Annotator A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51].",
+        "id": 24,
+        "text": "Annotator A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51] when matches to either pass are removed.",
         "poster_quote": "A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Repeating the analysis on the 135 prompts where the delivered gold copies neither annotator, A’s pooled advantage moves from +2.83 to −0.09 points, CI [−4.52, +4.51].",
+        "reason": "Section 4.4 confirms that Annotator A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51] when matches to either pass are removed."
       },
       {
-        "id": 13,
+        "id": 25,
         "text": "The interaction is +0.10 points [−2.81, 2.94].",
         "poster_quote": "A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Repeating the analysis on the 135 prompts where the delivered gold copies neither annotator, A’s pooled advantage moves from +2.83 to −0.09 points, CI [−4.52, +4.51], and the interaction falls to +0.10, CI [−2.81, +2.94].",
+        "reason": "Section 4.4 confirms that the interaction is +0.10 points [−2.81, 2.94] when matches to either pass are removed."
       },
       {
-        "id": 14,
+        "id": 26,
         "text": "The reviewer sample was called random, but the export cannot verify this.",
         "poster_quote": "The reviewer sample was called random, but the export cannot verify this.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "The data-preparation record states that reviewed texts were randomly selected at a 10–15% rate, and our measured 10.5% falls inside that range, but we could not verify the randomness itself from the export.",
+        "reason": "Section 2.3 explicitly states that the randomness of the reviewer sample could not be verified from the export, supporting the claim."
       },
       {
-        "id": 15,
+        "id": 27,
         "text": "The audited subset has higher agreement than the full corpus, potentially understating sensitivity.",
         "poster_quote": "The audited subset has higher agreement than the full corpus, potentially understating sensitivity.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).",
+        "reason": "The paper explicitly states that the audited subset has higher agreement than the full corpus, as shown in Table 1 and discussed in Section 2.1. The claim is supported."
       },
       {
-        "id": 16,
+        "id": 28,
         "text": "Missing annotator identifiers prevent person-level analysis or separating skill from convention.",
         "poster_quote": "Missing annotator identifiers prevent person-level analysis or separating skill from convention.",
         "label": null,
@@ -139,7 +235,7 @@
         "reason": ""
       },
       {
-        "id": 17,
+        "id": 29,
         "text": "Per-language and decontaminated tests lack power.",
         "poster_quote": "Per-language and decontaminated tests lack power; human passes may not represent independent systems.",
         "label": null,
@@ -147,158 +243,228 @@
         "reason": ""
       },
       {
-        "id": 18,
+        "id": 30,
         "text": "Human passes may not represent independent systems.",
         "poster_quote": "Per-language and decontaminated tests lack power; human passes may not represent independent systems.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 19,
-        "text": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
-        "poster_quote": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 20,
-        "text": "The pooled interaction is +2.95 points [1.97, 3.87].",
-        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 21,
-        "text": "The pooled interaction survives correction.",
-        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 22,
-        "text": "The pooled interaction reverses the Hindi margin.",
-        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 23,
-        "text": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
-        "poster_quote": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 24,
-        "text": "Pooled annotator agreement is 79.6 F1 under STRICT matching.",
-        "poster_quote": "Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 25,
-        "text": "Pooled annotator agreement is 82.2 F1 under RELAXED matching.",
-        "poster_quote": "Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 26,
-        "text": "STRICT agreement ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.",
-        "poster_quote": "STRICT ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 27,
-        "text": "Exact span sets are identical on 59.1% of prompts.",
-        "poster_quote": "Exact span sets are identical on 59.1% of prompts.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 28,
-        "text": "When offsets match, types agree 95.6–97.6% of the time.",
-        "poster_quote": "Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 29,
-        "text": "The delivered gold favours Annotator A in every language.",
-        "poster_quote": "The delivered gold favours Annotator A in every language; the reviewer gold does not.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 30,
-        "text": "The reviewer gold does not favour Annotator A in every language.",
-        "poster_quote": "The delivered gold favours Annotator A in every language; the reviewer gold does not.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Annotators A and B share guidelines, vendor, and protocol, so their outputs may be more correlated than independently developed systems.",
+        "reason": "Section 5.3 explicitly states that the annotators share guidelines, vendor, and protocol, which may lead to their outputs being more correlated than independent systems. This supports the claim that human passes may not represent independent systems."
       },
       {
         "id": 31,
-        "text": "The maximum score is obtained against the delivered gold in 13 of the 14 rows; the exception is Swedish B.",
-        "poster_quote": "The maximum is obtained against the delivered gold in 13 of the 14 rows; the exception is Swedish B.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Human passes share guidelines, vendor, and protocol, so sensitivity may differ for independently developed models.",
+        "poster_quote": "They share guidelines, vendor, and protocol, so sensitivity may differ for independently developed models.",
+        "label": "supported",
+        "paper_evidence": "The outputs we score are human annotation passes, not model predictions. The object we audit, however, is the benchmark evaluation protocol: the same reference-construction process determines the gold against which model outputs would be scored. Human passes are the only outputs this record supports, so whether the magnitude of reference sensitivity transfers to model outputs remains an empirical question.",
+        "reason": "The paper explicitly states that the outputs scored are human annotation passes, not model predictions, and acknowledges that sensitivity may differ for model outputs. This supports the claim."
       },
       {
         "id": 32,
-        "text": "Make reference sensitivity a standard benchmark result.",
-        "poster_quote": "Make reference sensitivity a standard benchmark result.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
+        "poster_quote": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
+        "label": "supported",
+        "paper_evidence": "Exchanging the reference moves the score by 4.95 F1 points for one annotator’s output (95% CI [3.23, 6.27]) and 2.00 for the other (CI [0.26, 3.37]), with each output held fixed. Most consequentially, it changes the comparison between two outputs: the paired interaction is +2.95 points, 95% CI [+1.97, +3.87], and survives Holm correction over all 14 tests we report; the Hindi margin changes sign (Section 4.3).",
+        "reason": "The paper explicitly states that fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language. This supports the claim."
       },
       {
         "id": 33,
-        "text": "Release independent passes, adjudications, and final aggregates.",
-        "poster_quote": "Release independent passes, adjudications, and final aggregates.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The pooled interaction is +2.95 points [1.97, 3.87].",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "The comparison between two outputs moves as well: the paired interaction between reference and system is +2.95 points (CI [+1.97, +3.87]), survives correction for multiple testing, and changes one language’s margin outright.",
+        "reason": "The paper explicitly states the pooled interaction is +2.95 points with a confidence interval of [1.97, 3.87]. This supports the claim."
       },
       {
         "id": 34,
-        "text": "Hold outputs fixed; report score movement and between-system margin movement.",
-        "poster_quote": "Hold outputs fixed; report score movement and between-system margin movement.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The pooled interaction survives correction.",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "The comparison between two outputs moves as well: the paired interaction between reference and system is +2.95 points (CI [+1.97, +3.87]), survives correction for multiple testing, and changes one language’s margin outright.",
+        "reason": "The paper explicitly states that the pooled interaction survives correction for multiple testing. This supports the claim."
       },
       {
         "id": 35,
-        "text": "Test the interaction directly rather than comparing significance labels.",
-        "poster_quote": "Test the interaction directly rather than comparing significance labels.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The pooled interaction reverses the Hindi margin.",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "The Hindi reversal. Hindi is the one language whose margin changes sign. Under the delivered gold A leads by 3.97 points, CI [+0.65, +7.14]; under the reviewer gold A trails by 1.30, CI [−4.39, +1.55]. The reversal survives the relaxed rule and all four duplicate-handling policies.",
+        "reason": "The paper explicitly states that the pooled interaction reverses the Hindi margin, with Annotator A leading under the delivered gold but trailing under the reviewer gold. This supports the claim."
       },
       {
         "id": 36,
-        "text": "Audit aggregation neutrality and publish per-language agreement and adjudication behaviour.",
-        "poster_quote": "Audit aggregation neutrality and publish per-language agreement and adjudication behaviour.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Without adjudication, the pipeline usually kept Annotator A.",
+        "poster_quote": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
+        "label": "supported",
+        "paper_evidence": "When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases. This occurred on 10.6% of prompts pooled, and 16.5% in Arabic (Table 1, 'Silent').",
+        "reason": "The paper explicitly states that the pipeline usually kept Annotator A when adjudication did not fire. This supports the claim."
+      },
+      {
+        "id": 37,
+        "text": "The pipeline embedded an undocumented default in every later score.",
+        "poster_quote": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
+        "label": "supported",
+        "paper_evidence": "The largest driver of our effect is mundane: an implementation default, not a documented methodological choice, made the shipped reference a partial copy of one of the things being compared. Any pipeline resolving ties by position rather than adjudication is open to the same defect.",
+        "reason": "The paper explicitly states that the pipeline embedded an undocumented default in every later score. This supports the claim."
+      },
+      {
+        "id": 38,
+        "text": "Scores measure systems and references alike.",
+        "poster_quote": "Scores measure systems and references alike.",
+        "label": "supported",
+        "paper_evidence": "The standard convention treats a benchmark score as a measurement of a system. Our results say it measures a system and a reference, and that the second term is not small: larger than every margin observed in this paper.",
+        "reason": "The paper explicitly states that scores measure systems and references alike. This supports the claim."
+      },
+      {
+        "id": 39,
+        "text": "Measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references.",
+        "poster_quote": "With retained annotation records, measuring it requires no new annotation—only scoring fixed outputs against multiple defensible references.",
+        "label": "supported",
+        "paper_evidence": "We suggest benchmarks report a reference-sensitivity band alongside the score. It is a property of the pipeline, not a constant to copy: what transfers is the procedure. Computing it costs no new annotation, only keeping the annotation record instead of discarding it, and scoring against more than one reference.",
+        "reason": "The paper explicitly states that measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references. This supports the claim."
+      },
+      {
+        "id": 40,
+        "text": "Pooled annotator agreement is 79.6 F1 under STRICT matching.",
+        "poster_quote": "Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.",
+        "label": "supported",
+        "paper_evidence": "Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).",
+        "reason": "The paper explicitly states that pooled annotator agreement is 79.6 F1 under STRICT matching. This supports the claim."
+      },
+      {
+        "id": 41,
+        "text": "Pooled annotator agreement is 82.2 F1 under RELAXED matching.",
+        "poster_quote": "Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.",
+        "label": "supported",
+        "paper_evidence": "Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).",
+        "reason": "The pooled annotator agreement under RELAXED matching is explicitly stated as 82.2 F1 in Table 1."
+      },
+      {
+        "id": 42,
+        "text": "STRICT agreement ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.",
+        "poster_quote": "STRICT ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.",
+        "label": "supported",
+        "paper_evidence": "Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).",
+        "reason": "STRICT agreement values for Arabic (71.7 F1) and Chinese (87.8 F1) are explicitly stated in Table 1."
+      },
+      {
+        "id": 43,
+        "text": "Exact span sets are identical on 59.1% of prompts.",
+        "poster_quote": "Exact span sets are identical on 59.1% of prompts.",
+        "label": "supported",
+        "paper_evidence": "Identical is the share of prompts on which their span sets match exactly. Pooled agreement F1 is 79.6 STRICT and 82.2 RELAXED; it is not a mean of the per-language values. Identical is 59.1%.",
+        "reason": "The exact span set match percentage of 59.1% is explicitly stated in Table 1."
+      },
+      {
+        "id": 44,
+        "text": "Most disputes concern boundaries.",
+        "poster_quote": "Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.",
+        "label": "supported",
+        "paper_evidence": "The disagreement is mostly about boundaries. Once both annotators select the same offsets they assign the same type 95.6–97.6% of the time, so they largely agree on the substantive question of whether a string is PII, and of what kind.",
+        "reason": "The paper explicitly states that most disputes concern boundaries."
+      },
+      {
+        "id": 45,
+        "text": "When offsets match, types agree 95.6–97.6% of the time.",
+        "poster_quote": "Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.",
+        "label": "supported",
+        "paper_evidence": "Once both annotators select the same offsets they assign the same type 95.6–97.6% of the time, so they largely agree on the substantive question of whether a string is PII, and of what kind.",
+        "reason": "The agreement on types when offsets match is explicitly stated as 95.6–97.6% in the paper."
+      },
+      {
+        "id": 46,
+        "text": "The delivered gold favours Annotator A in every language.",
+        "poster_quote": "The delivered gold favours Annotator A in every language; the reviewer gold does not.",
+        "label": "supported",
+        "paper_evidence": "The delivered gold reproduces Annotator A’s span set exactly on 83.4% of prompts and Annotator B’s on 76.1%. That is a skew of +7.3 points toward A, present in every language and ranging from +2.7 (Polish) to +12.9 (Swedish).",
+        "reason": "The paper explicitly states that the delivered gold favours Annotator A in every language."
+      },
+      {
+        "id": 47,
+        "text": "The reviewer gold does not favour Annotator A.",
+        "poster_quote": "The delivered gold favours Annotator A in every language; the reviewer gold does not.",
+        "label": "supported",
+        "paper_evidence": "The reviewer gold coincides with A on 70.55% and B on 70.51%, a pooled skew of +0.04. Per-language reviewer skews range from −2.3 (Hindi) to +5.3 (Swedish), so that near-zero is partly a cancellation, with four of six languages within 1 point of neutrality.",
+        "reason": "The paper explicitly states that the reviewer gold does not favour Annotator A."
+      },
+      {
+        "id": 48,
+        "text": "Fixed outputs move 2.00 to 4.95 F1 points across references.",
+        "poster_quote": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
+        "label": "supported",
+        "paper_evidence": "Holding each annotator’s output fixed and scoring it first against the delivered gold and then against the reviewer gold, Annotator A scores 91.62 and 86.67: a difference of 4.95 points, 95% CI [3.23, 6.27]. Annotator B moves by 2.00 points, CI [0.26, 3.37] (Table 2).",
+        "reason": "The paper explicitly states that fixed outputs move 2.00 to 4.95 F1 points across references."
+      },
+      {
+        "id": 49,
+        "text": "Fixed outputs reach 7.55 F1 points in one language.",
+        "poster_quote": "Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.",
+        "label": "supported",
+        "paper_evidence": "The effect is not uniform. It is largest in Hindi (7.55 points, CI [4.90, 10.91]) and Chinese (7.06, CI [4.40, 9.86]), and reaches significance in five of six languages for Annotator A.",
+        "reason": "The paper explicitly states that fixed outputs reach 7.55 F1 points in one language (Hindi)."
+      },
+      {
+        "id": 50,
+        "text": "The pooled interaction is +2.95 points [1.97, 3.87].",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "Treating the two annotator labellings as two fixed outputs, the quantity to test is the interaction: the margin between them under the delivered gold minus the margin under the reviewer gold. Observing that one margin excludes zero while the other does not is not evidence that the two differ [Gelman and Stern, 2006]; the difference itself must be tested. Pooled, the interaction is +2.95 points, 95% CI [+1.97, +3.87].",
+        "reason": "The pooled interaction of +2.95 points [1.97, 3.87] is explicitly stated in the paper."
+      },
+      {
+        "id": 51,
+        "text": "The pooled interaction survives correction.",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "Pooled, the interaction is +2.95 points, 95% CI [+1.97, +3.87]. Holm-adjusted [Holm, 1979] over the fourteen tests in Table 6 it remains significant at p < 0.01.",
+        "reason": "Section 4.3 and Table 6 confirm that the pooled interaction is significant and survives Holm correction."
+      },
+      {
+        "id": 52,
+        "text": "The pooled interaction reverses the Hindi margin.",
+        "poster_quote": "The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.",
+        "label": "supported",
+        "paper_evidence": "The Hindi reversal. Hindi is the one language whose margin changes sign. Under the delivered gold A leads by 3.97 points, CI [+0.65, +7.14]; under the reviewer gold A trails by 1.30, CI [−4.39, +1.55]. The reversal survives the relaxed rule and all four duplicate-handling policies.",
+        "reason": "Section 4.3 explicitly states that the pooled interaction reverses the Hindi margin, with supporting numerical evidence."
+      },
+      {
+        "id": 53,
+        "text": "Without adjudication, the pipeline usually kept Annotator A.",
+        "poster_quote": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
+        "label": "supported",
+        "paper_evidence": "When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases. This occurred on 10.6% of prompts pooled, and 16.5% in Arabic.",
+        "reason": "Section 2.2 describes the aggregation default that kept Annotator A when adjudication did not fire."
+      },
+      {
+        "id": 54,
+        "text": "The pipeline embedded an undocumented default in every later score.",
+        "poster_quote": "Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.",
+        "label": "supported",
+        "paper_evidence": "An aggregation default nobody documented put a measurable thumb on the scale of every score this benchmark reported.",
+        "reason": "Section 5.1 explicitly states that the pipeline embedded an undocumented default in every later score."
+      },
+      {
+        "id": 55,
+        "text": "Scores measure systems and references alike.",
+        "poster_quote": "Scores measure systems and references alike.",
+        "label": "supported",
+        "paper_evidence": "Our results say it measures a system and a reference, and that the second term is not small: larger than every margin observed in this paper.",
+        "reason": "Section 5.1 confirms that scores measure systems and references alike, with the reference sensitivity being significant."
+      },
+      {
+        "id": 56,
+        "text": "Measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references.",
+        "poster_quote": "With retained annotation records, measuring it requires no new annotation—only scoring fixed outputs against multiple defensible references.",
+        "label": "supported",
+        "paper_evidence": "Computing it costs no new annotation, only keeping the annotation record instead of discarding it, and scoring against more than one reference.",
+        "reason": "Section 5.2 explicitly states that measuring reference sensitivity requires no new annotation, only scoring fixed outputs against multiple defensible references."
       }
     ]
   },
-  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Benchmark scores reflect both a system and the chosen reference.\\\", \\\"poster_quote\\\": \\\"Benchmark scores reflect both a system and the chosen reference, yet reference construction receives little attention.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"We reverse the usual design: hold each output fixed and exchange equally defensible references.\\\", \\\"poster_quote\\\": \\\"We reverse the usual design: hold each output fixed and exchange equally defensible references.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.\\\", \\\"poster_quote\\\": \\\"On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"STRICT matches boundaries and type, while RELAXED ignores type.\\\", \\\"poster_quote\\\": \\\"STRICT matches boundaries and type, while RELAXED ignores type.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.\\\", \\\"poster_quote\\\": \\\"We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.\\\", \\\"poster_quote\\\": \\\"The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Spans use character offsets and 21 shared or 77 locale-specific types.\\\", \\\"poster_quote\\\": \\\"Spans use character offsets and 21 shared or 77 locale-specific types.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\", \\\"poster_quote\\\": \\\"The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language.\\\", \\\"poster_quote\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"Reviewer gold does not reuse scored outputs.\\\", \\\"poster_quote\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"Removing matches to either pass leaves 135 prompts.\\\", \\\"poster_quote\\\": \\\"Removing matches to either pass leaves 135 prompts.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"Annotator A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51].\\\", \\\"poster_quote\\\": \\\"A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"The interaction is +0.10 points [−2.81, 2.94].\\\", \\\"poster_quote\\\": \\\"A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The reviewer sample was called random, but the export cannot verify this.\\\", \\\"poster_quote\\\": \\\"The reviewer sample was called random, but the export cannot verify this.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"The audited subset has higher agreement than the full corpus, potentially understating sensitivity.\\\", \\\"poster_quote\\\": \\\"The audited subset has higher agreement than the full corpus, potentially understating sensitivity.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Missing annotator identifiers prevent person-level analysis or separating skill from convention.\\\", \\\"poster_quote\\\": \\\"Missing annotator identifiers prevent person-level analysis or separating skill from convention.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Per-language and decontaminated tests lack power.\\\", \\\"poster_quote\\\": \\\"Per-language and decontaminated tests lack power; human passes may not represent independent systems.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Human passes may not represent independent systems.\\\", \\\"poster_quote\\\": \\\"Per-language and decontaminated tests lack power; human passes may not represent independent systems.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\", \\\"poster_quote\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87].\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"The pooled interaction survives correction.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"The pooled interaction reverses the Hindi margin.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\", \\\"poster_quote\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT matching.\\\", \\\"poster_quote\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Pooled annotator agreement is 82.2 F1 under RELAXED matching.\\\", \\\"poster_quote\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"STRICT agreement ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.\\\", \\\"poster_quote\\\": \\\"STRICT ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Exact span sets are identical on 59.1% of prompts.\\\", \\\"poster_quote\\\": \\\"Exact span sets are identical on 59.1% of prompts.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"When offsets match, types agree 95.6–97.6% of the time.\\\", \\\"poster_quote\\\": \\\"Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"The delivered gold favours Annotator A in every language.\\\", \\\"poster_quote\\\": \\\"The delivered gold favours Annotator A in every language; the reviewer gold does not.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"The reviewer gold does not favour Annotator A in every language.\\\", \\\"poster_quote\\\": \\\"The delivered gold favours Annotator A in every language; the reviewer gold does not.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"The maximum score is obtained against the delivered gold in 13 of the 14 rows; the exception is Swedish B.\\\", \\\"poster_quote\\\": \\\"The maximum is obtained against the delivered gold in 13 of the 14 rows; the exception is Swedish B.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Make reference sensitivity a standard benchmark result.\\\", \\\"poster_quote\\\": \\\"Make reference sensitivity a standard benchmark result.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Release independent passes, adjudications, and final aggregates.\\\", \\\"poster_quote\\\": \\\"Release independent passes, adjudications, and final aggregates.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Hold outputs fixed; report score movement and between-system margin movement.\\\", \\\"poster_quote\\\": \\\"Hold outputs fixed; report score movement and between-system margin movement.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Test the interaction directly rather than comparing significance labels.\\\", \\\"poster_quote\\\": \\\"Test the interaction directly rather than comparing significance labels.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Audit aggregation neutrality and publish per-language agreement and adjudication behaviour.\\\", \\\"poster_quote\\\": \\\"Audit aggregation neutrality and publish per-language agreement and adjudication behaviour.\\\"}\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A benchmark score compares a system output against a reference, and methodological attention falls almost entirely on the first term. We measure the second.\\\",\\n      \\\"reason\\\": \\\"Section 1, first paragraph, explicitly states that benchmark scores reflect both a system and the chosen reference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We invert the usual arrangement: instead of varying the system and fixing the reference, we hold the system output fixed and vary the reference, so any movement is attributable to reference choice alone.\\\",\\n      \\\"reason\\\": \\\"Section 1, 'Our design' subsection, confirms the claim that the study reverses the usual design by holding outputs fixed and exchanging references.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On it, the reviewer’s labelling differs from the delivered gold on 22.0% of prompts, from 17.3% in Portuguese to 29.9% in Arabic: roughly one gold label in five does not survive independent expert re-annotation.\\\",\\n      \\\"reason\\\": \\\"Section 2.3, 'The audited subset,' explicitly states that delivered and reviewer gold differ on 22.0% of prompts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We score under two matching rules. Under STRICT a span is the triple (start, end, type) and two spans match only if all three parts are equal; under RELAXED a span is the pair (start, end) and type is ignored.\\\",\\n      \\\"reason\\\": \\\"Section 3.1, 'Setting and matching rules,' defines STRICT and RELAXED matching as described in the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"All uncertainty is a paired prompt-level bootstrap, and the ranking claim is tested as an interaction rather than as two separate verdicts.\\\",\\n      \\\"reason\\\": \\\"Section 3.4, 'Uncertainty,' confirms the use of 2,000 paired prompt-level bootstrap resamples and interaction tests.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We study the annotation record of a production benchmark for PII span extraction across six languages (Hindi, Portuguese, Polish, Swedish, Chinese, and Arabic), holding 24,939 prompts after deduplication.\\\",\\n      \\\"reason\\\": \\\"Section 2, 'The Dataset and Its Pipeline,' confirms the production PII benchmark contains 24,939 prompts across six languages.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A span is a character start offset, an end offset, and one type, drawn from 21 shared and 77 locale-specific types.\\\",\\n      \\\"reason\\\": \\\"Section 2, 'The Dataset and Its Pipeline,' confirms spans use character offsets and 21 shared or 77 locale-specific types.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The record retains up to four labellings per prompt: the redundancy that makes this study possible, and which most released datasets discard. Annotators A and B labelled each prompt independently, both present on 99.6% of prompts; the export carries no annotator identifier, so all agreement figures are pass-level, not person-level. The delivered gold is what the pipeline shipped as ground truth, and what any reported score would have been measured against. It is a selection, not a merge: on 94.9% of audited prompts it is character-identical to one of the two annotator labellings. The reviewer gold is an independent expert re-annotation from scratch covering 10.5% of the corpus.\\\",\\n      \\\"reason\\\": \\\"Section 2, 'The Dataset and Its Pipeline,' confirms the annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, 'Two pipeline mechanisms that shape the gold label,' confirms that delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The reviewer gold is an independent expert re-annotation from scratch covering 10.5% of the corpus.\\\",\\n      \\\"reason\\\": \\\"Section 2, 'The Dataset and Its Pipeline,' confirms that reviewer gold does not reuse scored outputs.\\\"\\n    }\\n  ]\\n}\\n```\"]"
+  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Benchmark scores reflect both a system and the chosen reference.\\\", \\\"poster_quote\\\": \\\"Benchmark scores reflect both a system and the chosen reference, yet reference construction receives little attention.\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Reference construction receives little attention.\\\", \\\"poster_quote\\\": \\\"Benchmark scores reflect both a system and the chosen reference, yet reference construction receives little attention.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"The study holds each output fixed and exchanges equally defensible references.\\\", \\\"poster_quote\\\": \\\"We reverse the usual design: hold each output fixed and exchange equally defensible references.\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Score movement comes from reference choice alone.\\\", \\\"poster_quote\\\": \\\"Any movement then comes from reference choice alone.\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"The study measures score movement and whether the comparison between outputs survives.\\\", \\\"poster_quote\\\": \\\"We measure score movement and whether the comparison between outputs survives.\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Both references come from one pipeline.\\\", \\\"poster_quote\\\": \\\"Both references come from one pipeline, but its third pass sometimes skipped disagreements and covered agreed prompts.\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"The third pass sometimes skipped disagreements and covered agreed prompts.\\\", \\\"poster_quote\\\": \\\"Both references come from one pipeline, but its third pass sometimes skipped disagreements and covered agreed prompts.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.\\\", \\\"poster_quote\\\": \\\"On the 2,628-prompt audited subset, delivered and reviewer gold differ on 22.0% of prompts.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Each fixed pass is scored against both references.\\\", \\\"poster_quote\\\": \\\"Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"STRICT matching matches boundaries and type.\\\", \\\"poster_quote\\\": \\\"Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"RELAXED matching ignores type.\\\", \\\"poster_quote\\\": \\\"Each fixed pass is scored against both references; STRICT matches boundaries and type, while RELAXED ignores type.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"The study uses 2,000 paired prompt-level bootstrap resamples.\\\", \\\"poster_quote\\\": \\\"We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"The study uses Holm-adjust interaction tests.\\\", \\\"poster_quote\\\": \\\"We use 2,000 paired prompt-level bootstrap resamples and Holm-adjust interaction tests.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"Results audit one pipeline; their magnitude is not universal.\\\", \\\"poster_quote\\\": \\\"Results audit one pipeline; their magnitude is not universal.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"The procedure itself remains transferable.\\\", \\\"poster_quote\\\": \\\"The procedure itself remains transferable.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"The study audits the evaluation protocol rather than model performance.\\\", \\\"poster_quote\\\": \\\"The study audits the evaluation protocol rather than model performance.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.\\\", \\\"poster_quote\\\": \\\"The production PII benchmark contains 24,939 prompts across six languages, seven domains, and twelve task categories.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Spans use character offsets and 21 shared or 77 locale-specific types.\\\", \\\"poster_quote\\\": \\\"Spans use character offsets and 21 shared or 77 locale-specific types.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\", \\\"poster_quote\\\": \\\"The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"The annotation record exposes per-language agreement, third-pass use, and silent reproduction of Annotator A.\\\", \\\"poster_quote\\\": \\\"The annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations. It exposes per-language agreement, third-pass use, and silent reproduction of Annotator A.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language.\\\", \\\"poster_quote\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Reviewer gold does not favour Annotator A.\\\", \\\"poster_quote\\\": \\\"Delivered gold reuses scored outputs, creating self-scoring and favouring Annotator A in every language; reviewer gold does not.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Removing matches to either pass leaves 135 prompts.\\\", \\\"poster_quote\\\": \\\"Removing matches to either pass leaves 135 prompts.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Annotator A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51] when matches to either pass are removed.\\\", \\\"poster_quote\\\": \\\"A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"The interaction is +0.10 points [−2.81, 2.94].\\\", \\\"poster_quote\\\": \\\"A’s advantage shifts from +2.83 points to −0.09 points [−4.52, 4.51]; the interaction is +0.10 points [−2.81, 2.94].\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"The reviewer sample was called random, but the export cannot verify this.\\\", \\\"poster_quote\\\": \\\"The reviewer sample was called random, but the export cannot verify this.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"The audited subset has higher agreement than the full corpus, potentially understating sensitivity.\\\", \\\"poster_quote\\\": \\\"The audited subset has higher agreement than the full corpus, potentially understating sensitivity.\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Missing annotator identifiers prevent person-level analysis or separating skill from convention.\\\", \\\"poster_quote\\\": \\\"Missing annotator identifiers prevent person-level analysis or separating skill from convention.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Per-language and decontaminated tests lack power.\\\", \\\"poster_quote\\\": \\\"Per-language and decontaminated tests lack power; human passes may not represent independent systems.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Human passes may not represent independent systems.\\\", \\\"poster_quote\\\": \\\"Per-language and decontaminated tests lack power; human passes may not represent independent systems.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Human passes share guidelines, vendor, and protocol, so sensitivity may differ for independently developed models.\\\", \\\"poster_quote\\\": \\\"They share guidelines, vendor, and protocol, so sensitivity may differ for independently developed models.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\", \\\"poster_quote\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87].\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"The pooled interaction survives correction.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"The pooled interaction reverses the Hindi margin.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"Without adjudication, the pipeline usually kept Annotator A.\\\", \\\"poster_quote\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"The pipeline embedded an undocumented default in every later score.\\\", \\\"poster_quote\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Scores measure systems and references alike.\\\", \\\"poster_quote\\\": \\\"Scores measure systems and references alike.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references.\\\", \\\"poster_quote\\\": \\\"With retained annotation records, measuring it requires no new annotation—only scoring fixed outputs against multiple defensible references.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT matching.\\\", \\\"poster_quote\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Pooled annotator agreement is 82.2 F1 under RELAXED matching.\\\", \\\"poster_quote\\\": \\\"Pooled annotator agreement is 79.6 F1 under STRICT and 82.2 F1 under RELAXED matching.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"STRICT agreement ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.\\\", \\\"poster_quote\\\": \\\"STRICT ranges from 71.7 F1 in Arabic to 87.8 F1 in Chinese.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Exact span sets are identical on 59.1% of prompts.\\\", \\\"poster_quote\\\": \\\"Exact span sets are identical on 59.1% of prompts.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Most disputes concern boundaries.\\\", \\\"poster_quote\\\": \\\"Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"When offsets match, types agree 95.6–97.6% of the time.\\\", \\\"poster_quote\\\": \\\"Most disputes concern boundaries; when offsets match, types agree 95.6–97.6% of the time.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"The delivered gold favours Annotator A in every language.\\\", \\\"poster_quote\\\": \\\"The delivered gold favours Annotator A in every language; the reviewer gold does not.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"The reviewer gold does not favour Annotator A.\\\", \\\"poster_quote\\\": \\\"The delivered gold favours Annotator A in every language; the reviewer gold does not.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references.\\\", \\\"poster_quote\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Fixed outputs reach 7.55 F1 points in one language.\\\", \\\"poster_quote\\\": \\\"Fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87].\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"The pooled interaction survives correction.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 52, \\\"text\\\": \\\"The pooled interaction reverses the Hindi margin.\\\", \\\"poster_quote\\\": \\\"The pooled interaction is +2.95 points [1.97, 3.87], survives correction, and reverses the Hindi margin.\\\"},\\n    {\\\"id\\\": 53, \\\"text\\\": \\\"Without adjudication, the pipeline usually kept Annotator A.\\\", \\\"poster_quote\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\"},\\n    {\\\"id\\\": 54, \\\"text\\\": \\\"The pipeline embedded an undocumented default in every later score.\\\", \\\"poster_quote\\\": \\\"Without adjudication, the pipeline usually kept Annotator A, embedding an undocumented default in every later score.\\\"},\\n    {\\\"id\\\": 55, \\\"text\\\": \\\"Scores measure systems and references alike.\\\", \\\"poster_quote\\\": \\\"Scores measure systems and references alike.\\\"},\\n    {\\\"id\\\": 56, \\\"text\\\": \\\"Measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references.\\\", \\\"poster_quote\\\": \\\"With retained annotation records, measuring it requires no new annotation—only scoring fixed outputs against multiple defensible references.\\\"}\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A benchmark score compares a system output against a reference, and methodological attention falls almost entirely on the first term. We measure the second.\\\",\\n      \\\"reason\\\": \\\"Section 1 explicitly states that benchmark scores reflect both a system and the chosen reference.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Almost all methodological attention falls on the first; the second is treated as a fixed property of the dataset, reported once and thereafter left implicit.\\\",\\n      \\\"reason\\\": \\\"Section 1 highlights that reference construction receives little attention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We invert the usual arrangement: instead of varying the system and fixing the reference, we hold the system output fixed and vary the reference, so any movement is attributable to reference choice alone.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 3 describe the study design as holding outputs fixed and exchanging references.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The score moves by 4.95 F1 points for one output and 2.00 for the other (95% CIs [3.23, 6.27] and [0.26, 3.37]), and by 7.55 in the worst language.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 4.2 explicitly state that score movement comes from reference choice alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We then ask two questions. First, how far does one score move? [...] Second, does the ranking of two outputs survive?\\\",\\n      \\\"reason\\\": \\\"Section 3.3 explicitly states that the study measures score movement and whether the comparison between outputs survives.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Both references are outputs of this one process.\\\",\\n      \\\"reason\\\": \\\"Figure 1 and Section 2.2 confirm that both references come from one pipeline.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The third pass fired on 25.1% of Polish prompts and 61.3% of Hindi ones, and Hindi triggers adjudication on roughly 40% of prompts where the annotators had already agreed, against 3–5% elsewhere.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states that the third pass sometimes skipped disagreements and covered agreed prompts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"On it, the reviewer’s labelling differs from the delivered gold on 22.0% of prompts, from 17.3% in Portuguese to 29.9% in Arabic.\\\",\\n      \\\"reason\\\": \\\"Section 2.3 explicitly states that delivered and reviewer gold differ on 22.0% of prompts in the audited subset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Holding each annotator’s output fixed and scoring it first against the delivered gold and then against the reviewer gold.\\\",\\n      \\\"reason\\\": \\\"Section 4.2 explicitly states that each fixed pass is scored against both references.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under STRICT a span is the triple (start, end, type) and two spans match only if all three parts are equal.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly defines STRICT matching as matching boundaries and type.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Under RELAXED a span is the pair (start, end) and type is ignored.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explicitly states that RELAXED matching ignores type.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Every headline number carries a bootstrap percentile confidence interval over 2,000 resamples with a fixed seed. Resampling is at the prompt level, because spans inside one prompt are not independent, and the pooled bootstrap is stratified by language.\\\",\\n      \\\"reason\\\": \\\"Section 3.4 confirms the use of 2,000 paired prompt-level bootstrap resamples.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Holm-adjusted [Holm, 1979] over the fourteen tests in Table 6 it remains significant at p < 0.01.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly mentions Holm-adjusted interaction tests.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These are measurements of one annotation record, not a general law, and a pipeline with a neutral aggregation rule would show less.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 5.3 clarify that the results are specific to one pipeline and not universally applicable.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We claim the method transfers, not the number.\\\",\\n      \\\"reason\\\": \\\"Section 5.3 explicitly states that the procedure is transferable.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The outputs we score are human annotation passes, not model predictions. The object we audit, however, is the benchmark evaluation protocol: the same reference-construction process determines the gold against which model outputs would be scored.\\\",\\n      \\\"reason\\\": \\\"The abstract and Section 1 confirm the study audits the evaluation protocol rather than model performance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We use the annotation record of a production multilingual benchmark for personally identifiable information (PII) extraction, covering six languages and 24,939 prompts.\\\",\\n      \\\"reason\\\": \\\"Section 2 confirms the benchmark contains 24,939 prompts across six languages.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A span is a character start offset, an end offset, and one type, drawn from 21 shared and 77 locale-specific types.\\\",\\n      \\\"reason\\\": \\\"Section 2 confirms spans use character offsets and 21 shared or 77 locale-specific types.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The record retains up to four labellings per prompt: the redundancy that makes this study possible, and which most released datasets discard. Annotators A and B labelled each prompt independently, both present on 99.6% of prompts; the export carries no annotator identifier, so all agreement figures are pass-level, not person-level. The delivered gold is what the pipeline shipped as ground truth, and what any reported score would have been measured against. It is a selection, not a merge: on 94.9% of audited prompts it is character-identical to one of the two annotator labellings. The reviewer gold is an independent expert re-annotation from scratch covering 10.5% of the corpus.\\\",\\n      \\\"reason\\\": \\\"Section 2 confirms the annotation record retains independent passes, delivered gold, selective adjudication, and reviewer re-annotations.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).\\\",\\n      \\\"reason\\\": \\\"Section 2.1 and Table 1 provide evidence of per-language agreement, third-pass use, and silent reproduction of Annotator A.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": []\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The outputs we score are human annotation passes, not model predictions. The object we audit, however, is the benchmark evaluation protocol: the same reference-construction process determines the gold against which model outputs would be scored. Human passes are the only outputs this record supports, so whether the magnitude of reference sensitivity transfers to model outputs remains an empirical question.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the outputs scored are human annotation passes, not model predictions, and acknowledges that sensitivity may differ for model outputs. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Exchanging the reference moves the score by 4.95 F1 points for one annotator’s output (95% CI [3.23, 6.27]) and 2.00 for the other (CI [0.26, 3.37]), with each output held fixed. Most consequentially, it changes the comparison between two outputs: the paired interaction is +2.95 points, 95% CI [+1.97, +3.87], and survives Holm correction over all 14 tests we report; the Hindi margin changes sign (Section 4.3).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that fixed outputs move 2.00 to 4.95 F1 points across references, reaching 7.55 points in one language. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The comparison between two outputs moves as well: the paired interaction between reference and system is +2.95 points (CI [+1.97, +3.87]), survives correction for multiple testing, and changes one language’s margin outright.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states the pooled interaction is +2.95 points with a confidence interval of [1.97, 3.87]. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The comparison between two outputs moves as well: the paired interaction between reference and system is +2.95 points (CI [+1.97, +3.87]), survives correction for multiple testing, and changes one language’s margin outright.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the pooled interaction survives correction for multiple testing. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Hindi reversal. Hindi is the one language whose margin changes sign. Under the delivered gold A leads by 3.97 points, CI [+0.65, +7.14]; under the reviewer gold A trails by 1.30, CI [−4.39, +1.55]. The reversal survives the relaxed rule and all four duplicate-handling policies.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the pooled interaction reverses the Hindi margin, with Annotator A leading under the delivered gold but trailing under the reviewer gold. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases. This occurred on 10.6% of prompts pooled, and 16.5% in Arabic (Table 1, 'Silent').\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the pipeline usually kept Annotator A when adjudication did not fire. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The largest driver of our effect is mundane: an implementation default, not a documented methodological choice, made the shipped reference a partial copy of one of the things being compared. Any pipeline resolving ties by position rather than adjudication is open to the same defect.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the pipeline embedded an undocumented default in every later score. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The standard convention treats a benchmark score as a measurement of a system. Our results say it measures a system and a reference, and that the second term is not small: larger than every margin observed in this paper.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that scores measure systems and references alike. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"We suggest benchmarks report a reference-sensitivity band alongside the score. It is a property of the pipeline, not a constant to copy: what transfers is the procedure. Computing it costs no new annotation, only keeping the annotation record instead of discarding it, and scoring against more than one reference.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that measuring reference sensitivity requires no new annotation—only scoring fixed outputs against multiple defensible references. This supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that pooled annotator agreement is 79.6 F1 under STRICT matching. This supports the claim.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).\\\",\\n      \\\"reason\\\": \\\"The pooled annotator agreement under RELAXED matching is explicitly stated as 82.2 F1 in Table 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Agreement between the two annotator labellings, as micro-averaged F1 on exact span matches, is 79.6 points strict and 82.2 relaxed pooled, ranging from 71.7 (Arabic) to 87.8 (Chinese), a 16-point spread between languages annotated under the same protocol, by the same vendor, at the same time (Table 1).\\\",\\n      \\\"reason\\\": \\\"STRICT agreement values for Arabic (71.7 F1) and Chinese (87.8 F1) are explicitly stated in Table 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Identical is the share of prompts on which their span sets match exactly. Pooled agreement F1 is 79.6 STRICT and 82.2 RELAXED; it is not a mean of the per-language values. Identical is 59.1%.\\\",\\n      \\\"reason\\\": \\\"The exact span set match percentage of 59.1% is explicitly stated in Table 1.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The disagreement is mostly about boundaries. Once both annotators select the same offsets they assign the same type 95.6–97.6% of the time, so they largely agree on the substantive question of whether a string is PII, and of what kind.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that most disputes concern boundaries.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Once both annotators select the same offsets they assign the same type 95.6–97.6% of the time, so they largely agree on the substantive question of whether a string is PII, and of what kind.\\\",\\n      \\\"reason\\\": \\\"The agreement on types when offsets match is explicitly stated as 95.6–97.6% in the paper.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The delivered gold reproduces Annotator A’s span set exactly on 83.4% of prompts and Annotator B’s on 76.1%. That is a skew of +7.3 points toward A, present in every language and ranging from +2.7 (Polish) to +12.9 (Swedish).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the delivered gold favours Annotator A in every language.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The reviewer gold coincides with A on 70.55% and B on 70.51%, a pooled skew of +0.04. Per-language reviewer skews range from −2.3 (Hindi) to +5.3 (Swedish), so that near-zero is partly a cancellation, with four of six languages within 1 point of neutrality.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that the reviewer gold does not favour Annotator A.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Holding each annotator’s output fixed and scoring it first against the delivered gold and then against the reviewer gold, Annotator A scores 91.62 and 86.67: a difference of 4.95 points, 95% CI [3.23, 6.27]. Annotator B moves by 2.00 points, CI [0.26, 3.37] (Table 2).\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that fixed outputs move 2.00 to 4.95 F1 points across references.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The effect is not uniform. It is largest in Hindi (7.55 points, CI [4.90, 10.91]) and Chinese (7.06, CI [4.40, 9.86]), and reaches significance in five of six languages for Annotator A.\\\",\\n      \\\"reason\\\": \\\"The paper explicitly states that fixed outputs reach 7.55 F1 points in one language (Hindi).\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Treating the two annotator labellings as two fixed outputs, the quantity to test is the interaction: the margin between them under the delivered gold minus the margin under the reviewer gold. Observing that one margin excludes zero while the other does not is not evidence that the two differ [Gelman and Stern, 2006]; the difference itself must be tested. Pooled, the interaction is +2.95 points, 95% CI [+1.97, +3.87].\\\",\\n      \\\"reason\\\": \\\"The pooled interaction of +2.95 points [1.97, 3.87] is explicitly stated in the paper.\\\"\\n    }\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Pooled, the interaction is +2.95 points, 95% CI [+1.97, +3.87]. Holm-adjusted [Holm, 1979] over the fourteen tests in Table 6 it remains significant at p < 0.01.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 and Table 6 confirm that the pooled interaction is significant and survives Holm correction.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The Hindi reversal. Hindi is the one language whose margin changes sign. Under the delivered gold A leads by 3.97 points, CI [+0.65, +7.14]; under the reviewer gold A trails by 1.30, CI [−4.39, +1.55]. The reversal survives the relaxed rule and all four duplicate-handling policies.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that the pooled interaction reverses the Hindi margin, with supporting numerical evidence.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When the two annotators disagreed and the third pass did not fire, the pipeline retained Annotator A in 98.7% of cases. This occurred on 10.6% of prompts pooled, and 16.5% in Arabic.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 describes the aggregation default that kept Annotator A when adjudication did not fire.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"An aggregation default nobody documented put a measurable thumb on the scale of every score this benchmark reported.\\\",\\n      \\\"reason\\\": \\\"Section 5.1 explicitly states that the pipeline embedded an undocumented default in every later score.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Our results say it measures a system and a reference, and that the second term is not small: larger than every margin observed in this paper.\\\",\\n      \\\"reason\\\": \\\"Section 5.1 confirms that scores measure systems and references alike, with the reference sensitivity being significant.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Computing it costs no new annotation, only keeping the annotation record instead of discarding it, and scoring against more than one reference.\\\",\\n      \\\"reason\\\": \\\"Section 5.2 explicitly states that measuring reference sensitivity requires no new annotation, only scoring fixed outputs against multiple defensible references.\\\"\\n    }\\n  ]\\n}\\n```\"]",
+  "repair_calls": [
+    "judge_raw/P-TKBT/missing_claim_repairs/d30a5f36d3dfaaf1e383c3e614eb6727144e63186193f14f5c89b1d147ae6d92.json",
+    "judge_raw/P-TKBT/missing_claim_repairs/8a19755577b977ab0cdec4d487f8fb32b5f4bb47118531c3a4e7531016067d9b.json",
+    "judge_raw/P-TKBT/missing_claim_repairs/7d2b856cf2cdfc1c8832ceef0bbc02f59288417313936d8642a2f71c520ca80a.json"
+  ],
+  "previous_claims_file": "openai.gpt-4o__r1__claims.before_missing_repair_6cb82238aeda.json"
 }

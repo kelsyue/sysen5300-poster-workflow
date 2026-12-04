@@ -17,21 +17,29 @@ the report is Claude Opus 5 → GPT-5.6 Sol, the lead candidate. All candidates 
 
 `results/` and the sections below describe the earlier 15-paper v2 analysis. To reproduce it:
 `FIN_DATA_DIR=harness/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R`.
-`build_report.py` (Financial_Impacts.docx) still has the v2 text and has not been rebuilt for v3.
+`build_report.py` now reads `results_latex_v3/` and builds `Financial_Impacts.docx` for the
+Claude → GPT-5.6 Sol comparison. The 355-word section and its references were rendered and
+visually checked on 2026-12-03. Its 13-second editing break-even is per **requested paper**;
+cost per automatically usable poster is a separate denominator.
 
 Run from the repository root:
 
 ```bash
 Rscript financial_analysis/financial_impacts.R
+/Users/jellies/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python financial_analysis/build_report.py
 ```
 
 The script needs only base R and does not run poster generation or judging. It
 reads the recorded attempts and produces auditable CSV results under `results/`.
-The existing `tim_example.R` and `process_control.R` are preserved. The example's
+The current run writes to `results_latex_v3/`. The existing `tim_example.R` and `process_control.R` are preserved. The example's
 idea of defining a financial statistic and bootstrapping it is retained, but
 control limits are not appropriate cost or quality acceptance limits here.
 
-## What is calculated
+## Earlier v2 analysis (historical; not the current report)
+
+The remaining calculations and counts below document the earlier 15-paper analysis.
+
+### What is calculated
 
 For every initial attempt or recovery:
 

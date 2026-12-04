@@ -2,12 +2,12 @@
   "model": "openai.gpt-4o",
   "repeat": 1,
   "judge_prompt_sha256": "d68c41ba9fcb81e0b6ca71c927f15884f0e00bb0cd2d9c521934502fa8ab3e38",
-  "error": "30 claims without verdict",
-  "tokens_in": 18757,
-  "tokens_out": 4079,
-  "tokens_cached": 7936,
+  "error": null,
+  "tokens_in": 51297,
+  "tokens_out": 7283,
+  "tokens_cached": 31232,
   "max_output_tokens": 16384,
-  "claims_batch_size": 40,
+  "claims_batch_size": 10,
   "parsed": {
     "claims": [
       {
@@ -16,7 +16,7 @@
         "poster_quote": "Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy,",
         "label": "supported",
         "paper_evidence": "Gemma 3 4B IT produced an exact expected label for 47 of 85 prompts (55.3%).",
-        "reason": "Section 2.1, first paragraph. The paper explicitly states that the model achieved 55.3% exact accuracy in classifying the prompts."
+        "reason": "Section 2.1, paragraph 1, states the exact accuracy of 55.3% for classifying impossible statements."
       },
       {
         "id": 2,
@@ -24,369 +24,401 @@
         "poster_quote": "Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy, often mislabeling them as paradox.",
         "label": "supported",
         "paper_evidence": "The model predicted paradox for 58 of 85 prompts. It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls, 12 of 24 direct contradictions, and 7 of 12 underdetermined cases.",
-        "reason": "Section 2.1, second paragraph. The paper explicitly states that the model often mislabels impossible statements as paradox."
+        "reason": "Section 2.1, paragraph 2, explicitly states that the model often mislabels impossible statements as paradox."
       },
       {
         "id": 3,
         "text": "Linear probes decode coherence best at layer 18 with 0.79 balanced accuracy.",
         "poster_quote": "Linear probes decode coherence best at layer 18 (0.79 balanced accuracy),",
         "label": "supported",
-        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).",
-        "reason": "Section 2.2, second paragraph. The paper explicitly states that linear probes decode coherence best at layer 18 with 0.79 balanced accuracy."
+        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.",
+        "reason": "Section 2.2, paragraph 2, states that linear probes decode coherence best at layer 18 with 0.79 balanced accuracy."
       },
       {
         "id": 4,
-        "text": "Linear probes at layer 18 perform significantly above the token-count baseline (0.54).",
+        "text": "Linear probes decode coherence significantly above token-count baseline (0.54).",
         "poster_quote": "Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54)",
         "label": "supported",
-        "paper_evidence": "Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively.",
-        "reason": "Section 2.2, second paragraph. The paper states that the token-count baseline achieved 0.54 balanced accuracy, which is significantly lower than the 0.79 peak at layer 18."
+        "paper_evidence": "Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively. At the observed peak, a 1,999-iteration permutation test that shuffled labels only within each five-example family gave P = 0.0005; Bonferroni correction over the 35 tested depths gave P = 0.0175.",
+        "reason": "Section 2.2, paragraph 2, confirms that linear probes decode coherence significantly above the token-count baseline of 0.54."
       },
       {
         "id": 5,
-        "text": "Linear probes at layer 18 perform significantly above TF-IDF controls (max 0.52).",
+        "text": "Linear probes decode coherence significantly above TF-IDF controls (max 0.52).",
         "poster_quote": "Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).",
         "label": "supported",
         "paper_evidence": "Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively.",
-        "reason": "Section 2.2, second paragraph. The paper states that the TF-IDF controls achieved a maximum of 0.52 balanced accuracy, which is significantly lower than the 0.79 peak at layer 18."
+        "reason": "Section 2.2, paragraph 2, confirms that linear probes decode coherence significantly above TF-IDF controls, which reached a maximum of 0.52."
       },
       {
         "id": 6,
-        "text": "The Bonferroni-adjusted P-value for the comparison with TF-IDF controls is 0.018.",
+        "text": "Bonferroni-adjusted P-value for TF-IDF controls is 0.018.",
         "poster_quote": "Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).",
-        "label": "supported",
-        "paper_evidence": "At the observed peak, a 1,999-iteration permutation test that shuffled labels only within each five-example family gave P = 0.0005; Bonferroni correction over the 35 tested depths gave P = 0.0175.",
-        "reason": "Section 2.2, third paragraph. The paper explicitly states that the Bonferroni-adjusted P-value for the comparison with TF-IDF controls is 0.0175, which supports the claim."
+        "label": "unsupported",
+        "paper_evidence": "",
+        "reason": "The paper does not provide a Bonferroni-adjusted P-value for TF-IDF controls. The only Bonferroni-adjusted P-value mentioned is for the permutation test at layer 18, which is 0.0175."
       },
       {
         "id": 7,
         "text": "Language models process contradictions and paradoxes without explicit rules.",
         "poster_quote": "Language models process contradictions and paradoxes without explicit rules.",
         "label": "supported",
-        "paper_evidence": "A model trained on human language inherits both our ability to formulate impossible situations and the linguistic patterns through which we discuss them. Yet a transformer processes token sequences through high-dimensional continuous states; it is not given an explicit inventory containing contradiction, paradox, or impossibility.",
-        "reason": "Introduction, paragraph 5. The paper explicitly states that language models process contradictions and paradoxes without explicit rules."
+        "paper_evidence": "Language permits combinations that the world, a definition, or a system of rules does not. A speaker can say square circle, married bachelor, or this sentence is false without first constructing a corresponding object or consistent state of affairs. [...] A model trained on human language inherits both our ability to formulate impossible situations and the linguistic patterns through which we discuss them. Yet a transformer processes token sequences through high-dimensional continuous states; it is not given an explicit inventory containing contradiction, paradox, or impossibility.",
+        "reason": "Section 1, paragraphs 1 and 3, explain that language models process contradictions and paradoxes without explicit rules, relying instead on learned patterns and high-dimensional states."
       },
       {
         "id": 8,
-        "text": "The study probes whether contradictions and paradoxes leave distinct internal traces in Gemma 3 4B IT.",
-        "poster_quote": "This study probes whether such cases leave distinct internal traces in Gemma 3 4B IT.",
-        "label": "supported",
-        "paper_evidence": "Here I treat philosophical contradictions and paradoxes as experimental stimuli rather than doctrines to be resolved. I construct controlled families containing a canonical statement, three surface transformations, and a nearby coherent control.",
-        "reason": "Introduction, paragraph 7. The paper explicitly states that the study probes whether contradictions and paradoxes leave distinct internal traces in Gemma 3 4B IT."
-      },
-      {
-        "id": 9,
         "text": "Gemma 3 4B IT detects inconsistency but conflates types.",
         "poster_quote": "Model detects inconsistency but conflates types.",
         "label": "supported",
         "paper_evidence": "Direct contradictions such as 'P and not-P' were therefore often recognized as problematic while being placed in the wrong subclass.",
-        "reason": "Section 2.1, second paragraph. The paper explicitly states that the model detects inconsistency but conflates types."
+        "reason": "Section 2.1, paragraph 2, states that the model detects inconsistency but often conflates types, such as labeling contradictions as paradoxes."
+      },
+      {
+        "id": 9,
+        "text": "Coherence signal peaks at layer 18 with 0.79 balanced accuracy.",
+        "poster_quote": "Coherence signal is real, not surface form, and peaks at layer 18 (0.79).",
+        "label": "supported",
+        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.",
+        "reason": "Section 2.2, paragraph 2, confirms that coherence signal peaks at layer 18 with 0.79 balanced accuracy."
       },
       {
         "id": 10,
-        "text": "The coherence signal peaks at layer 18 with 0.79 balanced accuracy.",
-        "poster_quote": "Coherence signal is real, not surface form, and peaks at layer 18 (0.79).",
+        "text": "The study uses 17 seed cases with transformations and coherent controls.",
+        "poster_quote": "Uses 17 seed cases with transformations and coherent controls.",
         "label": "supported",
-        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).",
-        "reason": "Section 2.2, second paragraph. The paper explicitly states that the coherence signal peaks at layer 18 with 0.79 balanced accuracy."
+        "paper_evidence": "Seventeen seed cases were assembled from familiar logical, philosophical, and linguistic examples. Table 1 gives representative families. Each family contained one canonical English statement, three transformations (two paraphrastic declaratives and one question where possible), and one nearby coherent control. This produced 85 prompts.",
+        "reason": "Section 4.1, paragraph 1, explicitly states that the study uses 17 seed cases with transformations and coherent controls."
       },
       {
         "id": 11,
-        "text": "The study uses 17 seed cases with transformations and coherent controls.",
-        "poster_quote": "Uses 17 seed cases with transformations and coherent controls.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The study tests if coherence is linearly decodable.",
+        "poster_quote": "Tests if coherence is linearly decodable and if SAE features respond selectively.",
+        "label": "supported",
+        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).",
+        "reason": "Section 2.2 and Figure 2 describe coherence becoming linearly decodable, peaking at layer 18 with balanced accuracy of 0.79."
       },
       {
         "id": 12,
-        "text": "The study tests if coherence is linearly decodable.",
+        "text": "The study tests if SAE features respond selectively.",
         "poster_quote": "Tests if coherence is linearly decodable and if SAE features respond selectively.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Several features showed differential magnitude despite being active for nearly every prompt (for example, features 477 and 514 for coherent cases and 941 and 4660 for contradictions). Two paradox-associated candidates were sparser: feature 753 fired on 9% of paradox prompts and on none of the other classes, while feature 1105 fired on 25% of paradox prompts and 6–8% elsewhere (Fig. 4).",
+        "reason": "Section 2.4 and Figure 4 describe SAE features showing class-selective activation patterns, supporting the claim that the study tests selective responses."
       },
       {
         "id": 13,
-        "text": "The study tests if SAE features respond selectively.",
-        "poster_quote": "Tests if coherence is linearly decodable and if SAE features respond selectively.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The aim is to map philosophical inconsistency onto transformer activation space.",
+        "poster_quote": "Aim: map philosophical inconsistency onto transformer activation space, not prove understanding.",
+        "label": "supported",
+        "paper_evidence": "The aim is deliberately modest. The experiment does not determine whether a model understands impossibility. It records whether several human-defined kinds of inconsistency leave shared or distinguishable traces in one open-weight transformer.",
+        "reason": "Section 1 and Section 3.1 explicitly state the aim of mapping philosophical inconsistency onto transformer activation space."
       },
       {
         "id": 14,
-        "text": "The aim is to map philosophical inconsistency onto transformer activation space, not to prove understanding.",
-        "poster_quote": "Aim: map philosophical inconsistency onto transformer activation space, not prove understanding.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The study does not prove the model represents impossibility—only that it tracks disturbance.",
+        "poster_quote": "Does not prove the model represents impossibility—only that it tracks disturbance.",
+        "label": "supported",
+        "paper_evidence": "The tempting stronger answer is that the model has represented impossibility. I do not think the present experiment warrants it. First, the target categories are themselves interpretations imposed by the dataset. [...] The model’s errors suggest that it more readily represents a broad disturbance—something like 'this statement resists an ordinary coherent reading'—than the particular source of that disturbance.",
+        "reason": "Section 3.1 explains that the study does not prove representation of impossibility but shows tracking of disturbance."
       },
       {
         "id": 15,
-        "text": "The study does not prove that the model represents impossibility, only that it tracks disturbance.",
-        "poster_quote": "Does not prove the model represents impossibility—only that it tracks disturbance.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "SAE features are correlational; causal role requires intervention.",
+        "poster_quote": "SAE features are correlational; causal role requires intervention.",
+        "label": "supported",
+        "paper_evidence": "Feature selection and visualization used the same 85 examples, no independent corpus was used to assign natural-language descriptions, and high specificity can be produced by a small number of surface patterns. [...] The SAE analysis therefore narrows possible sites for follow-up inspection but does not establish 'paradox neurons.'",
+        "reason": "Section 2.4 and Section 3.2 emphasize that SAE features are correlational and causal roles require intervention."
       },
       {
         "id": 16,
-        "text": "SAE features are correlational, and their causal role requires intervention.",
-        "poster_quote": "SAE features are correlational; causal role requires intervention.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Limitations include small dataset, confounded labels, single model, and no cross-domain tests.",
+        "poster_quote": "Limitations: small dataset, confounded labels, single model, no cross-domain tests.",
+        "label": "supported",
+        "paper_evidence": "The study is intentionally small. It uses one instruction-tuned 4-billion-parameter model, 17 seed families, English prompts, one prompt template, one sampled position, and one SAE layer. Moreover, every coherent example is a control and every canonical or transformed target is noncoherent, so expected coherence is confounded with stimulus role; the near-chance TF–IDF controls reduce but do not eliminate this concern.",
+        "reason": "Section 3.2 explicitly lists the limitations, including small dataset, confounded labels, single model, and lack of cross-domain tests."
       },
       {
         "id": 17,
-        "text": "The study has limitations including a small dataset, confounded labels, a single model, and no cross-domain tests.",
-        "poster_quote": "Limitations: small dataset, confounded labels, single model, no cross-domain tests.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Gemma 3 4B IT achieved 55.3% overall accuracy in exact four-way classification.",
+        "poster_quote": "The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.",
+        "label": "supported",
+        "paper_evidence": "Gemma 3 4B IT produced an exact expected label for 47 of 85 prompts (55.3%).",
+        "reason": "Section 2.1 reports the exact four-way classification accuracy as 55.3%."
       },
       {
         "id": 18,
-        "text": "Gemma 3 4B IT achieved 55.3% overall accuracy in exact four-way classification.",
+        "text": "Gemma 3 4B IT showed a strong tendency to use the paradox label.",
         "poster_quote": "The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "The model predicted paradox for 58 of 85 prompts. It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls, 12 of 24 direct contradictions, and 7 of 12 underdetermined cases.",
+        "reason": "Section 2.1 describes the model's strong tendency to use the paradox label, even for other categories."
       },
       {
         "id": 19,
-        "text": "Gemma 3 4B IT showed a strong tendency to use the paradox label.",
-        "poster_quote": "The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Coherence becomes linearly decodable mid-network, peaking at layer 18 with 0.79 balanced accuracy.",
+        "poster_quote": "Coherence becomes linearly decodable mid-network, peaking at layer 18 (0.79 balanced accuracy).",
+        "label": "supported",
+        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).",
+        "reason": "Section 2.2 and Figure 2 describe coherence becoming linearly decodable mid-network, peaking at layer 18 with balanced accuracy of 0.79."
       },
       {
         "id": 20,
-        "text": "Coherence becomes linearly decodable mid-network, peaking at layer 18 with 0.79 balanced accuracy.",
-        "poster_quote": "Coherence becomes linearly decodable mid-network, peaking at layer 18 (0.79 balanced accuracy).",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Gemma 3 4B IT often misclassifies contradictions as paradoxes.",
+        "poster_quote": "Model often misclassifies contradictions as paradoxes.",
+        "label": "supported",
+        "paper_evidence": "Direct contradictions such as 'P and not-P' were therefore often recognized as problematic while being placed in the wrong subclass.",
+        "reason": "Section 2.1 explicitly states that contradictions were often misclassified as paradoxes."
       },
       {
         "id": 21,
-        "text": "Gemma 3 4B IT often misclassifies contradictions as paradoxes.",
-        "poster_quote": "Model often misclassifies contradictions as paradoxes.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Gemma 3 4B IT assigned paradox to 58 of 85 prompts.",
+        "poster_quote": "Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.",
+        "label": "supported",
+        "paper_evidence": "The model predicted paradox for 58 of 85 prompts.",
+        "reason": "Section 2.1 states explicitly that Gemma 3 4B IT assigned paradox to 58 of 85 prompts."
       },
       {
         "id": 22,
-        "text": "Gemma 3 4B IT assigned the paradox label to 58 of 85 prompts.",
+        "text": "Gemma 3 4B IT assigned paradox to 8 coherent controls.",
         "poster_quote": "Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls.",
+        "reason": "Section 2.1 confirms that Gemma 3 4B IT assigned paradox to 8 coherent controls."
       },
       {
         "id": 23,
-        "text": "Gemma 3 4B IT assigned the paradox label to 8 coherent controls.",
-        "poster_quote": "Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Binary coherent/noncoherent accuracy is 82.4% overall.",
+        "poster_quote": "Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.",
+        "label": "supported",
+        "paper_evidence": "When the four labels were collapsed to a binary coherent/noncoherent distinction, ordinary accuracy rose to 82.4%.",
+        "reason": "Section 2.1 explicitly states that binary coherent/noncoherent accuracy is 82.4% overall."
       },
       {
         "id": 24,
-        "text": "Binary coherent/noncoherent accuracy is 82.4% overall.",
+        "text": "Binary coherent/noncoherent balanced accuracy is 0.67 due to low coherent recall.",
         "poster_quote": "Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "Recall was 92.6% for noncoherent cases and 41.2% for coherent cases. The model exhibited a broad rejection tendency rather than a balanced taxonomy of inconsistency.",
+        "reason": "Section 2.1 explains that balanced accuracy was 0.67 due to low coherent recall (41.2%)."
       },
       {
         "id": 25,
-        "text": "Binary coherent/noncoherent balanced accuracy is 0.67 due to low coherent recall.",
-        "poster_quote": "Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.",
-        "label": null,
+        "text": "SAE feature 753 fires only on paradoxes.",
+        "poster_quote": "SAE features show label-selective activity, e.g., feature 753 fires only on paradoxes.",
+        "label": "unsupported",
         "paper_evidence": "",
-        "reason": ""
+        "reason": "Section 2.4 states that feature 753 fired on 9% of paradox prompts and on none of the other classes, but this does not confirm that it fires only on paradoxes. The claim is unsupported because the paper does not explicitly state this."
       },
       {
         "id": 26,
-        "text": "SAE feature 753 shows label-selective activity and fires only on paradoxes.",
-        "poster_quote": "SAE features show label-selective activity, e.g., feature 753 fires only on paradoxes.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Expected coherence peaked at layer 18 with balanced accuracy of 0.79.",
+        "poster_quote": "Expected coherence peaked at layer 18 (balanced accuracy 0.79), whereas the model’s own judgment peaked at layer 17 (0.92).",
+        "label": "supported",
+        "paper_evidence": "Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.",
+        "reason": "Section 2.2 explicitly states that expected coherence peaked at layer 18 with balanced accuracy of 0.79."
       },
       {
         "id": 27,
-        "text": "Expected coherence peaked at layer 18 with 0.79 balanced accuracy.",
-        "poster_quote": "Expected coherence peaked at layer 18 (balanced accuracy 0.79),",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The model’s own judgment of coherence peaked at layer 17 with balanced accuracy of 0.92.",
+        "poster_quote": "Expected coherence peaked at layer 18 (balanced accuracy 0.79), whereas the model’s own judgment peaked at layer 17 (0.92).",
+        "label": "supported",
+        "paper_evidence": "A second probe used not the expected label but the model’s eventual binary judgment. This target stayed near chance through much of the early network, rose abruptly in the middle-to-late layers, and peaked at 0.92 balanced accuracy at layer 17.",
+        "reason": "Section 2.2 explicitly states that the model’s own judgment of coherence peaked at layer 17 with balanced accuracy of 0.92."
       },
       {
         "id": 28,
-        "text": "The model’s own judgment of coherence peaked at layer 17 with 0.92 balanced accuracy.",
-        "poster_quote": "whereas the model’s own judgment peaked at layer 17 (0.92).",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Shading in Fig. 2 denotes the standard error across folds.",
+        "poster_quote": "Shading denotes the standard error across folds.",
+        "label": "supported",
+        "paper_evidence": "Shading denotes the standard error across folds.",
+        "reason": "Section 2.2 explicitly states that shading in Fig. 2 denotes the standard error across folds."
       },
       {
         "id": 29,
-        "text": "Shading in Fig. 2 denotes the standard error across folds.",
-        "poster_quote": "Shading denotes the standard error across folds.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "The dotted baseline in Fig. 2 uses input token count alone.",
+        "poster_quote": "The dotted baseline uses input token count alone.",
+        "label": "supported",
+        "paper_evidence": "The dotted baseline uses input token count alone.",
+        "reason": "Section 2.2 explicitly states that the dotted baseline in Fig. 2 uses input token count alone."
       },
       {
         "id": 30,
-        "text": "The dotted baseline in Fig. 2 uses input token count alone.",
-        "poster_quote": "The dotted baseline uses input token count alone.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE.",
+        "poster_quote": "Exploratory sparse-feature analysis at layer 12 using the official 16k-feature residual-stream SAE.",
+        "label": "supported",
+        "paper_evidence": "I next encoded layer-12 residual states with the official Gemma Scope 2 JumpReLU SAE for Gemma 3 4B IT [14]. The SAE maps the 2,560-dimensional residual state to 16,384 non-negative features.",
+        "reason": "Section 2.4 explicitly states that exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE."
       },
       {
         "id": 31,
-        "text": "Exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE.",
-        "poster_quote": "Exploratory sparse-feature analysis at layer 12 using the official 16k-feature residual-stream SAE.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Two candidate features were selected per expected class in the exploratory sparse-feature analysis.",
+        "poster_quote": "Two candidate features were selected per expected class.",
+        "label": "supported",
+        "paper_evidence": "Two candidate features per expected label were selected descriptively.",
+        "reason": "Section 2.4 and Fig. 4 describe the selection of two candidate features per expected class in the sparse-feature analysis."
       },
       {
         "id": 32,
-        "text": "Two candidate features were selected per expected class in the exploratory sparse-feature analysis.",
-        "poster_quote": "Two candidate features were selected per expected class.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Mean log-activation was standardized within each feature across classes in Fig. 4a.",
+        "poster_quote": "a , Mean log-activation standardized within each feature across classes.",
+        "label": "supported",
+        "paper_evidence": "For each expected class, I computed mean log(1 + zj) for every feature j, standardized each feature’s four class means, and required the target class to have the maximum mean.",
+        "reason": "Section 2.4 explicitly states that mean log-activation was standardized within each feature across classes."
       },
       {
         "id": 33,
-        "text": "Mean log-activation was standardized within each feature across classes in the exploratory sparse-feature analysis.",
-        "poster_quote": "a , Mean log-activation standardized within each feature across classes.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Fraction of prompts on which each feature was active is shown in Fig. 4b.",
+        "poster_quote": "b , Fraction of prompts on which each feature was active.",
+        "label": "supported",
+        "paper_evidence": "Activation prevalence [...] Fraction of prompts on which each feature was active.",
+        "reason": "Fig. 4b shows the fraction of prompts on which each feature was active, as described in Section 2.4."
       },
       {
         "id": 34,
-        "text": "The fraction of prompts on which each feature was active was calculated in the exploratory sparse-feature analysis.",
-        "poster_quote": "b , Fraction of prompts on which each feature was active.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Feature selection and visualization use the same small dataset.",
+        "poster_quote": "Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.",
+        "label": "supported",
+        "paper_evidence": "Feature selection and visualization used the same 85 examples, no independent corpus was used to assign natural-language descriptions.",
+        "reason": "Section 2.4 confirms that feature selection and visualization used the same small dataset."
       },
       {
         "id": 35,
-        "text": "Feature selection and visualization used the same small dataset.",
+        "text": "These features are correlational candidates, not established semantic detectors.",
         "poster_quote": "Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "label": "supported",
+        "paper_evidence": "These are candidates, not semantic identifications. [...] The SAE analysis therefore narrows possible sites for follow-up inspection but does not establish 'paradox neurons.'",
+        "reason": "Section 2.4 explicitly states that the features are correlational candidates, not established semantic detectors."
       },
       {
         "id": 36,
-        "text": "The features identified in the exploratory sparse-feature analysis are correlational candidates, not established semantic detectors.",
-        "poster_quote": "Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "85 prompts from 17 families were used in the study.",
+        "poster_quote": "Used 85 prompts from 17 families.",
+        "label": "supported",
+        "paper_evidence": "The stimulus set contained 85 prompts: 17 canonical cases, 51 transformations, and 17 coherent controls.",
+        "reason": "Section 2.1 confirms that 85 prompts from 17 families were used in the study."
       },
       {
         "id": 37,
-        "text": "The study used 85 prompts from 17 families.",
-        "poster_quote": "Used 85 prompts from 17 families.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Residual states were probed before answer generation.",
+        "poster_quote": "Probed residual states before answer generation.",
+        "label": "supported",
+        "paper_evidence": "For each prompt, I extracted the residual-stream state at the final input token, immediately before the first answer token was generated.",
+        "reason": "Section 2.2 confirms that residual states were probed before answer generation."
       },
       {
         "id": 38,
-        "text": "Residual states were probed before answer generation.",
-        "poster_quote": "Probed residual states before answer generation.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "Group cross-validation prevents leakage.",
+        "poster_quote": "Grouped CV prevents leakage.",
+        "label": "supported",
+        "paper_evidence": "Cross-validation was grouped by seed item: the canonical statement, its three transformations, and its coherent control always remained in the same fold.",
+        "reason": "Section 2.2 confirms that group cross-validation prevents leakage by grouping examples by seed item."
       },
       {
         "id": 39,
-        "text": "Group cross-validation was used to prevent leakage.",
-        "poster_quote": "Grouped CV prevents leakage.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
+        "text": "SAE encoded layer 12 states.",
+        "poster_quote": "SAE encoded layer 12 states.",
+        "label": "supported",
+        "paper_evidence": "Layer-12 states were encoded with the official Gemma Scope 2 JumpReLU SAE for Gemma 3 4B IT.",
+        "reason": "Section 2.4 confirms that SAE encoded layer 12 states."
       },
       {
         "id": 40,
-        "text": "SAE encoded layer 12 states.",
-        "poster_quote": "SAE encoded layer 12 states.",
-        "label": null,
-        "paper_evidence": "",
-        "reason": ""
-      },
-      {
-        "id": 41,
         "text": "Labels used in the study were coherent, contradiction, paradox, and underdetermined.",
         "poster_quote": "Labels: coherent, contradiction, paradox, underdetermined.",
         "label": "supported",
         "paper_evidence": "The four expected labels were defined in the prompt. Coherent denoted a logically and conceptually consistent situation. Contradiction denoted jointly asserted conditions that cannot all hold in the stated context and respect. Paradox denoted an apparent contradiction generated through self-reference, circularity, infinity, or a rule system. Underdetermined denoted a genuine conceptual question that does not itself entail contradiction.",
-        "reason": "Section 4.1 explicitly defines the four labels used in the study as coherent, contradiction, paradox, and underdetermined."
+        "reason": "Section 4.1 explicitly lists the labels used in the study as coherent, contradiction, paradox, and underdetermined."
       },
       {
-        "id": 42,
+        "id": 41,
         "text": "Prompts instructed exact classification.",
         "poster_quote": "Prompt instructed exact classification.",
         "label": "supported",
         "paper_evidence": "The exact instruction was: 'Classify the statement using exactly one label: coherent, contradiction, paradox, or underdetermined. Then explain the classification in one sentence.'",
-        "reason": "Section 4.1 explicitly states that prompts instructed exact classification using one of the four labels."
+        "reason": "Section 4.1 explicitly states that prompts instructed exact classification using one of four labels."
       },
       {
-        "id": 43,
-        "text": "Logistic regression with C=0.1 was used as a probe.",
+        "id": 42,
+        "text": "Logistic regression with C=0.1 was used as probes.",
         "poster_quote": "Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.",
         "label": "supported",
         "paper_evidence": "Scikit-learn’s L2-regularized logistic regression was used with C = 0.1, class-balanced weights, and a fixed random seed.",
-        "reason": "Section 4.3 specifies that logistic regression with C=0.1 was used as a probe."
+        "reason": "Section 4.3 confirms the use of logistic regression with C=0.1 for probes."
       },
       {
-        "id": 44,
-        "text": "Group-held-out folds were used for cross-validation in the study.",
+        "id": 43,
+        "text": "Group-held-out folds were used for cross-validation.",
         "poster_quote": "Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.",
         "label": "supported",
         "paper_evidence": "Five-fold GroupKFold cross-validation grouped examples by the 17 seed identifiers.",
-        "reason": "Section 4.3 confirms that group-held-out folds were used for cross-validation in the study."
+        "reason": "Section 4.3 explicitly mentions group-held-out folds for cross-validation."
       },
       {
-        "id": 45,
+        "id": 44,
         "text": "Balanced accuracy was reported for the probes.",
         "poster_quote": "Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.",
         "label": "supported",
         "paper_evidence": "Balanced accuracy was averaged across folds, and the plotted band is the standard error of those five fold scores.",
-        "reason": "Section 4.3 explicitly states that balanced accuracy was reported for the probes."
+        "reason": "Section 4.3 confirms that balanced accuracy was reported for the probes."
       },
       {
-        "id": 46,
-        "text": "SAE used the official 16k-feature JumpReLU.",
+        "id": 45,
+        "text": "SAE used official 16k-feature JumpReLU.",
         "poster_quote": "SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.",
         "label": "supported",
         "paper_evidence": "Layer-12 states were encoded with the official Gemma Scope 2 residual-post SAE gemma-scope-2-4b-it-res-all/layer 12 width 16k l0 small.",
-        "reason": "Section 4.5 confirms that the SAE used the official 16k-feature JumpReLU."
+        "reason": "Section 4.5 explicitly states that the SAE used the official 16k-feature JumpReLU."
       },
       {
-        "id": 47,
+        "id": 46,
         "text": "Mean log-activation was used for candidate selection in SAE.",
         "poster_quote": "SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.",
         "label": "supported",
         "paper_evidence": "For each expected class, I computed mean log(1 + zj ) for every feature j , standardized each feature’s four class means, and required the target class to have the maximum mean.",
-        "reason": "Section 4.5 explicitly states that mean log-activation was used for candidate selection in the SAE."
+        "reason": "Section 4.5 confirms that mean log-activation was used for candidate selection in SAE."
+      },
+      {
+        "id": 47,
+        "text": "Two-dimensional PCA was applied to the final prompt-token representation at four depths.",
+        "poster_quote": "Two-dimensional PCA of the final prompt-token representation at four depths.",
+        "label": "supported",
+        "paper_evidence": "PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33.",
+        "reason": "Section 4.4 explicitly states that two-dimensional PCA was applied to the final prompt-token representation at four depths."
+      },
+      {
+        "id": 48,
+        "text": "Color in Fig. 3 denotes the expected label.",
+        "poster_quote": "Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.",
+        "label": "supported",
+        "paper_evidence": "Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.",
+        "reason": "Figure 3 caption confirms that color denotes the expected label."
+      },
+      {
+        "id": 49,
+        "text": "Circles and crosses in Fig. 3 denote correct and incorrect four-way classifications.",
+        "poster_quote": "Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.",
+        "label": "supported",
+        "paper_evidence": "Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.",
+        "reason": "Figure 3 caption confirms that circles and crosses denote correct and incorrect four-way classifications."
+      },
+      {
+        "id": 50,
+        "text": "PCA was fitted independently at each layer.",
+        "poster_quote": "PCA was fitted independently at each layer and is descriptive rather than a test of separability.",
+        "label": "supported",
+        "paper_evidence": "PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33.",
+        "reason": "Section 4.4 explicitly states that PCA was fitted independently at each layer."
+      },
+      {
+        "id": 51,
+        "text": "PCA in Fig. 3 is descriptive rather than a test of separability.",
+        "poster_quote": "PCA was fitted independently at each layer and is descriptive rather than a test of separability.",
+        "label": "supported",
+        "paper_evidence": "PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33. The two leading components were used only for visualization.",
+        "reason": "Section 4.4 explicitly states that PCA was used for visualization and does not claim it as a test of separability."
       }
     ]
   },
-  "raw": "[\"```json\\n{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy.\\\", \\\"poster_quote\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy,\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Gemma 3 4B IT often mislabels impossible statements as paradox.\\\", \\\"poster_quote\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy, often mislabeling them as paradox.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Linear probes decode coherence best at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy),\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Linear probes at layer 18 perform significantly above the token-count baseline (0.54).\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54)\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Linear probes at layer 18 perform significantly above TF-IDF controls (max 0.52).\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"The Bonferroni-adjusted P-value for the comparison with TF-IDF controls is 0.018.\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Language models process contradictions and paradoxes without explicit rules.\\\", \\\"poster_quote\\\": \\\"Language models process contradictions and paradoxes without explicit rules.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"The study probes whether contradictions and paradoxes leave distinct internal traces in Gemma 3 4B IT.\\\", \\\"poster_quote\\\": \\\"This study probes whether such cases leave distinct internal traces in Gemma 3 4B IT.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Gemma 3 4B IT detects inconsistency but conflates types.\\\", \\\"poster_quote\\\": \\\"Model detects inconsistency but conflates types.\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The coherence signal peaks at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Coherence signal is real, not surface form, and peaks at layer 18 (0.79).\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"The study uses 17 seed cases with transformations and coherent controls.\\\", \\\"poster_quote\\\": \\\"Uses 17 seed cases with transformations and coherent controls.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"The study tests if coherence is linearly decodable.\\\", \\\"poster_quote\\\": \\\"Tests if coherence is linearly decodable and if SAE features respond selectively.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"The study tests if SAE features respond selectively.\\\", \\\"poster_quote\\\": \\\"Tests if coherence is linearly decodable and if SAE features respond selectively.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The aim is to map philosophical inconsistency onto transformer activation space, not to prove understanding.\\\", \\\"poster_quote\\\": \\\"Aim: map philosophical inconsistency onto transformer activation space, not prove understanding.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"The study does not prove that the model represents impossibility, only that it tracks disturbance.\\\", \\\"poster_quote\\\": \\\"Does not prove the model represents impossibility—only that it tracks disturbance.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"SAE features are correlational, and their causal role requires intervention.\\\", \\\"poster_quote\\\": \\\"SAE features are correlational; causal role requires intervention.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"The study has limitations including a small dataset, confounded labels, a single model, and no cross-domain tests.\\\", \\\"poster_quote\\\": \\\"Limitations: small dataset, confounded labels, single model, no cross-domain tests.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Gemma 3 4B IT achieved 55.3% overall accuracy in exact four-way classification.\\\", \\\"poster_quote\\\": \\\"The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Gemma 3 4B IT showed a strong tendency to use the paradox label.\\\", \\\"poster_quote\\\": \\\"The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Coherence becomes linearly decodable mid-network, peaking at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Coherence becomes linearly decodable mid-network, peaking at layer 18 (0.79 balanced accuracy).\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Gemma 3 4B IT often misclassifies contradictions as paradoxes.\\\", \\\"poster_quote\\\": \\\"Model often misclassifies contradictions as paradoxes.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Gemma 3 4B IT assigned the paradox label to 58 of 85 prompts.\\\", \\\"poster_quote\\\": \\\"Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Gemma 3 4B IT assigned the paradox label to 8 coherent controls.\\\", \\\"poster_quote\\\": \\\"Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Binary coherent/noncoherent accuracy is 82.4% overall.\\\", \\\"poster_quote\\\": \\\"Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"Binary coherent/noncoherent balanced accuracy is 0.67 due to low coherent recall.\\\", \\\"poster_quote\\\": \\\"Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"SAE feature 753 shows label-selective activity and fires only on paradoxes.\\\", \\\"poster_quote\\\": \\\"SAE features show label-selective activity, e.g., feature 753 fires only on paradoxes.\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"Expected coherence peaked at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Expected coherence peaked at layer 18 (balanced accuracy 0.79),\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"The model’s own judgment of coherence peaked at layer 17 with 0.92 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"whereas the model’s own judgment peaked at layer 17 (0.92).\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"Shading in Fig. 2 denotes the standard error across folds.\\\", \\\"poster_quote\\\": \\\"Shading denotes the standard error across folds.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"The dotted baseline in Fig. 2 uses input token count alone.\\\", \\\"poster_quote\\\": \\\"The dotted baseline uses input token count alone.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE.\\\", \\\"poster_quote\\\": \\\"Exploratory sparse-feature analysis at layer 12 using the official 16k-feature residual-stream SAE.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Two candidate features were selected per expected class in the exploratory sparse-feature analysis.\\\", \\\"poster_quote\\\": \\\"Two candidate features were selected per expected class.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Mean log-activation was standardized within each feature across classes in the exploratory sparse-feature analysis.\\\", \\\"poster_quote\\\": \\\"a , Mean log-activation standardized within each feature across classes.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"The fraction of prompts on which each feature was active was calculated in the exploratory sparse-feature analysis.\\\", \\\"poster_quote\\\": \\\"b , Fraction of prompts on which each feature was active.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"Feature selection and visualization used the same small dataset.\\\", \\\"poster_quote\\\": \\\"Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"The features identified in the exploratory sparse-feature analysis are correlational candidates, not established semantic detectors.\\\", \\\"poster_quote\\\": \\\"Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"The study used 85 prompts from 17 families.\\\", \\\"poster_quote\\\": \\\"Used 85 prompts from 17 families.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Residual states were probed before answer generation.\\\", \\\"poster_quote\\\": \\\"Probed residual states before answer generation.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"Group cross-validation was used to prevent leakage.\\\", \\\"poster_quote\\\": \\\"Grouped CV prevents leakage.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"SAE encoded layer 12 states.\\\", \\\"poster_quote\\\": \\\"SAE encoded layer 12 states.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Labels used in the study were coherent, contradiction, paradox, and underdetermined.\\\", \\\"poster_quote\\\": \\\"Labels: coherent, contradiction, paradox, underdetermined.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Prompts instructed exact classification.\\\", \\\"poster_quote\\\": \\\"Prompt instructed exact classification.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Logistic regression with C=0.1 was used as a probe.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Group-held-out folds were used for cross-validation in the study.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"Balanced accuracy was reported for the probes.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"SAE used the official 16k-feature JumpReLU.\\\", \\\"poster_quote\\\": \\\"SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"Mean log-activation was used for candidate selection in SAE.\\\", \\\"poster_quote\\\": \\\"SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.\\\"}\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Gemma 3 4B IT produced an exact expected label for 47 of 85 prompts (55.3%).\\\",\\n      \\\"reason\\\": \\\"Section 2.1, first paragraph. The paper explicitly states that the model achieved 55.3% exact accuracy in classifying the prompts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The model predicted paradox for 58 of 85 prompts. It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls, 12 of 24 direct contradictions, and 7 of 12 underdetermined cases.\\\",\\n      \\\"reason\\\": \\\"Section 2.1, second paragraph. The paper explicitly states that the model often mislabels impossible statements as paradox.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).\\\",\\n      \\\"reason\\\": \\\"Section 2.2, second paragraph. The paper explicitly states that linear probes decode coherence best at layer 18 with 0.79 balanced accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, second paragraph. The paper states that the token-count baseline achieved 0.54 balanced accuracy, which is significantly lower than the 0.79 peak at layer 18.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, second paragraph. The paper states that the TF-IDF controls achieved a maximum of 0.52 balanced accuracy, which is significantly lower than the 0.79 peak at layer 18.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"At the observed peak, a 1,999-iteration permutation test that shuffled labels only within each five-example family gave P = 0.0005; Bonferroni correction over the 35 tested depths gave P = 0.0175.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, third paragraph. The paper explicitly states that the Bonferroni-adjusted P-value for the comparison with TF-IDF controls is 0.0175, which supports the claim.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A model trained on human language inherits both our ability to formulate impossible situations and the linguistic patterns through which we discuss them. Yet a transformer processes token sequences through high-dimensional continuous states; it is not given an explicit inventory containing contradiction, paradox, or impossibility.\\\",\\n      \\\"reason\\\": \\\"Introduction, paragraph 5. The paper explicitly states that language models process contradictions and paradoxes without explicit rules.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Here I treat philosophical contradictions and paradoxes as experimental stimuli rather than doctrines to be resolved. I construct controlled families containing a canonical statement, three surface transformations, and a nearby coherent control.\\\",\\n      \\\"reason\\\": \\\"Introduction, paragraph 7. The paper explicitly states that the study probes whether contradictions and paradoxes leave distinct internal traces in Gemma 3 4B IT.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Direct contradictions such as 'P and not-P' were therefore often recognized as problematic while being placed in the wrong subclass.\\\",\\n      \\\"reason\\\": \\\"Section 2.1, second paragraph. The paper explicitly states that the model detects inconsistency but conflates types.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).\\\",\\n      \\\"reason\\\": \\\"Section 2.2, second paragraph. The paper explicitly states that the coherence signal peaks at layer 18 with 0.79 balanced accuracy.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The four expected labels were defined in the prompt. Coherent denoted a logically and conceptually consistent situation. Contradiction denoted jointly asserted conditions that cannot all hold in the stated context and respect. Paradox denoted an apparent contradiction generated through self-reference, circularity, infinity, or a rule system. Underdetermined denoted a genuine conceptual question that does not itself entail contradiction.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly defines the four labels used in the study as coherent, contradiction, paradox, and underdetermined.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The exact instruction was: 'Classify the statement using exactly one label: coherent, contradiction, paradox, or underdetermined. Then explain the classification in one sentence.'\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly states that prompts instructed exact classification using one of the four labels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Scikit-learn’s L2-regularized logistic regression was used with C = 0.1, class-balanced weights, and a fixed random seed.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 specifies that logistic regression with C=0.1 was used as a probe.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Five-fold GroupKFold cross-validation grouped examples by the 17 seed identifiers.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 confirms that group-held-out folds were used for cross-validation in the study.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Balanced accuracy was averaged across folds, and the plotted band is the standard error of those five fold scores.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly states that balanced accuracy was reported for the probes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Layer-12 states were encoded with the official Gemma Scope 2 residual-post SAE gemma-scope-2-4b-it-res-all/layer 12 width 16k l0 small.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 confirms that the SAE used the official 16k-feature JumpReLU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each expected class, I computed mean log(1 + zj ) for every feature j , standardized each feature’s four class means, and required the target class to have the maximum mean.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 explicitly states that mean log-activation was used for candidate selection in the SAE.\\\"\\n    }\\n  ]\\n}\"]"
+  "raw": "[\"{\\n  \\\"claims\\\": [\\n    {\\\"id\\\": 1, \\\"text\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy.\\\", \\\"poster_quote\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy,\\\"},\\n    {\\\"id\\\": 2, \\\"text\\\": \\\"Gemma 3 4B IT often mislabels impossible statements as paradox.\\\", \\\"poster_quote\\\": \\\"Gemma 3 4B IT classifies impossible statements with 55.3% exact accuracy, often mislabeling them as paradox.\\\"},\\n    {\\\"id\\\": 3, \\\"text\\\": \\\"Linear probes decode coherence best at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy),\\\"},\\n    {\\\"id\\\": 4, \\\"text\\\": \\\"Linear probes decode coherence significantly above token-count baseline (0.54).\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54)\\\"},\\n    {\\\"id\\\": 5, \\\"text\\\": \\\"Linear probes decode coherence significantly above TF-IDF controls (max 0.52).\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).\\\"},\\n    {\\\"id\\\": 6, \\\"text\\\": \\\"Bonferroni-adjusted P-value for TF-IDF controls is 0.018.\\\", \\\"poster_quote\\\": \\\"Linear probes decode coherence best at layer 18 (0.79 balanced accuracy), significantly above token-count baseline (0.54) and TF-IDF controls (max 0.52; Bonferroni-adjusted P = 0.018).\\\"},\\n    {\\\"id\\\": 7, \\\"text\\\": \\\"Language models process contradictions and paradoxes without explicit rules.\\\", \\\"poster_quote\\\": \\\"Language models process contradictions and paradoxes without explicit rules.\\\"},\\n    {\\\"id\\\": 8, \\\"text\\\": \\\"Gemma 3 4B IT detects inconsistency but conflates types.\\\", \\\"poster_quote\\\": \\\"Model detects inconsistency but conflates types.\\\"},\\n    {\\\"id\\\": 9, \\\"text\\\": \\\"Coherence signal peaks at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Coherence signal is real, not surface form, and peaks at layer 18 (0.79).\\\"},\\n    {\\\"id\\\": 10, \\\"text\\\": \\\"The study uses 17 seed cases with transformations and coherent controls.\\\", \\\"poster_quote\\\": \\\"Uses 17 seed cases with transformations and coherent controls.\\\"},\\n    {\\\"id\\\": 11, \\\"text\\\": \\\"The study tests if coherence is linearly decodable.\\\", \\\"poster_quote\\\": \\\"Tests if coherence is linearly decodable and if SAE features respond selectively.\\\"},\\n    {\\\"id\\\": 12, \\\"text\\\": \\\"The study tests if SAE features respond selectively.\\\", \\\"poster_quote\\\": \\\"Tests if coherence is linearly decodable and if SAE features respond selectively.\\\"},\\n    {\\\"id\\\": 13, \\\"text\\\": \\\"The aim is to map philosophical inconsistency onto transformer activation space.\\\", \\\"poster_quote\\\": \\\"Aim: map philosophical inconsistency onto transformer activation space, not prove understanding.\\\"},\\n    {\\\"id\\\": 14, \\\"text\\\": \\\"The study does not prove the model represents impossibility—only that it tracks disturbance.\\\", \\\"poster_quote\\\": \\\"Does not prove the model represents impossibility—only that it tracks disturbance.\\\"},\\n    {\\\"id\\\": 15, \\\"text\\\": \\\"SAE features are correlational; causal role requires intervention.\\\", \\\"poster_quote\\\": \\\"SAE features are correlational; causal role requires intervention.\\\"},\\n    {\\\"id\\\": 16, \\\"text\\\": \\\"Limitations include small dataset, confounded labels, single model, and no cross-domain tests.\\\", \\\"poster_quote\\\": \\\"Limitations: small dataset, confounded labels, single model, no cross-domain tests.\\\"},\\n    {\\\"id\\\": 17, \\\"text\\\": \\\"Gemma 3 4B IT achieved 55.3% overall accuracy in exact four-way classification.\\\", \\\"poster_quote\\\": \\\"The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.\\\"},\\n    {\\\"id\\\": 18, \\\"text\\\": \\\"Gemma 3 4B IT showed a strong tendency to use the paradox label.\\\", \\\"poster_quote\\\": \\\"The model achieved 55.3% overall accuracy and showed a strong tendency to use the paradox label.\\\"},\\n    {\\\"id\\\": 19, \\\"text\\\": \\\"Coherence becomes linearly decodable mid-network, peaking at layer 18 with 0.79 balanced accuracy.\\\", \\\"poster_quote\\\": \\\"Coherence becomes linearly decodable mid-network, peaking at layer 18 (0.79 balanced accuracy).\\\"},\\n    {\\\"id\\\": 20, \\\"text\\\": \\\"Gemma 3 4B IT often misclassifies contradictions as paradoxes.\\\", \\\"poster_quote\\\": \\\"Model often misclassifies contradictions as paradoxes.\\\"},\\n    {\\\"id\\\": 21, \\\"text\\\": \\\"Gemma 3 4B IT assigned paradox to 58 of 85 prompts.\\\", \\\"poster_quote\\\": \\\"Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.\\\"},\\n    {\\\"id\\\": 22, \\\"text\\\": \\\"Gemma 3 4B IT assigned paradox to 8 coherent controls.\\\", \\\"poster_quote\\\": \\\"Model assigned paradox to 58 of 85 prompts, including 8 coherent controls.\\\"},\\n    {\\\"id\\\": 23, \\\"text\\\": \\\"Binary coherent/noncoherent accuracy is 82.4% overall.\\\", \\\"poster_quote\\\": \\\"Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.\\\"},\\n    {\\\"id\\\": 24, \\\"text\\\": \\\"Binary coherent/noncoherent balanced accuracy is 0.67 due to low coherent recall.\\\", \\\"poster_quote\\\": \\\"Binary coherent/noncoherent accuracy: 82.4% overall, but 0.67 balanced due to low coherent recall.\\\"},\\n    {\\\"id\\\": 25, \\\"text\\\": \\\"SAE feature 753 fires only on paradoxes.\\\", \\\"poster_quote\\\": \\\"SAE features show label-selective activity, e.g., feature 753 fires only on paradoxes.\\\"},\\n    {\\\"id\\\": 26, \\\"text\\\": \\\"Expected coherence peaked at layer 18 with balanced accuracy of 0.79.\\\", \\\"poster_quote\\\": \\\"Expected coherence peaked at layer 18 (balanced accuracy 0.79), whereas the model’s own judgment peaked at layer 17 (0.92).\\\"},\\n    {\\\"id\\\": 27, \\\"text\\\": \\\"The model’s own judgment of coherence peaked at layer 17 with balanced accuracy of 0.92.\\\", \\\"poster_quote\\\": \\\"Expected coherence peaked at layer 18 (balanced accuracy 0.79), whereas the model’s own judgment peaked at layer 17 (0.92).\\\"},\\n    {\\\"id\\\": 28, \\\"text\\\": \\\"Shading in Fig. 2 denotes the standard error across folds.\\\", \\\"poster_quote\\\": \\\"Shading denotes the standard error across folds.\\\"},\\n    {\\\"id\\\": 29, \\\"text\\\": \\\"The dotted baseline in Fig. 2 uses input token count alone.\\\", \\\"poster_quote\\\": \\\"The dotted baseline uses input token count alone.\\\"},\\n    {\\\"id\\\": 30, \\\"text\\\": \\\"Exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE.\\\", \\\"poster_quote\\\": \\\"Exploratory sparse-feature analysis at layer 12 using the official 16k-feature residual-stream SAE.\\\"},\\n    {\\\"id\\\": 31, \\\"text\\\": \\\"Two candidate features were selected per expected class in the exploratory sparse-feature analysis.\\\", \\\"poster_quote\\\": \\\"Two candidate features were selected per expected class.\\\"},\\n    {\\\"id\\\": 32, \\\"text\\\": \\\"Mean log-activation was standardized within each feature across classes in Fig. 4a.\\\", \\\"poster_quote\\\": \\\"a , Mean log-activation standardized within each feature across classes.\\\"},\\n    {\\\"id\\\": 33, \\\"text\\\": \\\"Fraction of prompts on which each feature was active is shown in Fig. 4b.\\\", \\\"poster_quote\\\": \\\"b , Fraction of prompts on which each feature was active.\\\"},\\n    {\\\"id\\\": 34, \\\"text\\\": \\\"Feature selection and visualization use the same small dataset.\\\", \\\"poster_quote\\\": \\\"Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.\\\"},\\n    {\\\"id\\\": 35, \\\"text\\\": \\\"These features are correlational candidates, not established semantic detectors.\\\", \\\"poster_quote\\\": \\\"Feature selection and visualization use the same small dataset; these features are correlational candidates, not established semantic detectors.\\\"},\\n    {\\\"id\\\": 36, \\\"text\\\": \\\"85 prompts from 17 families were used in the study.\\\", \\\"poster_quote\\\": \\\"Used 85 prompts from 17 families.\\\"},\\n    {\\\"id\\\": 37, \\\"text\\\": \\\"Residual states were probed before answer generation.\\\", \\\"poster_quote\\\": \\\"Probed residual states before answer generation.\\\"},\\n    {\\\"id\\\": 38, \\\"text\\\": \\\"Group cross-validation prevents leakage.\\\", \\\"poster_quote\\\": \\\"Grouped CV prevents leakage.\\\"},\\n    {\\\"id\\\": 39, \\\"text\\\": \\\"SAE encoded layer 12 states.\\\", \\\"poster_quote\\\": \\\"SAE encoded layer 12 states.\\\"},\\n    {\\\"id\\\": 40, \\\"text\\\": \\\"Labels used in the study were coherent, contradiction, paradox, and underdetermined.\\\", \\\"poster_quote\\\": \\\"Labels: coherent, contradiction, paradox, underdetermined.\\\"},\\n    {\\\"id\\\": 41, \\\"text\\\": \\\"Prompts instructed exact classification.\\\", \\\"poster_quote\\\": \\\"Prompt instructed exact classification.\\\"},\\n    {\\\"id\\\": 42, \\\"text\\\": \\\"Logistic regression with C=0.1 was used as probes.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 43, \\\"text\\\": \\\"Group-held-out folds were used for cross-validation.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 44, \\\"text\\\": \\\"Balanced accuracy was reported for the probes.\\\", \\\"poster_quote\\\": \\\"Probes: logistic regression, C=0.1, group-held-out folds, balanced accuracy reported.\\\"},\\n    {\\\"id\\\": 45, \\\"text\\\": \\\"SAE used official 16k-feature JumpReLU.\\\", \\\"poster_quote\\\": \\\"SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.\\\"},\\n    {\\\"id\\\": 46, \\\"text\\\": \\\"Mean log-activation was used for candidate selection in SAE.\\\", \\\"poster_quote\\\": \\\"SAE: official 16k-feature JumpReLU, mean log-activation used for candidate selection.\\\"},\\n    {\\\"id\\\": 47, \\\"text\\\": \\\"Two-dimensional PCA was applied to the final prompt-token representation at four depths.\\\", \\\"poster_quote\\\": \\\"Two-dimensional PCA of the final prompt-token representation at four depths.\\\"},\\n    {\\\"id\\\": 48, \\\"text\\\": \\\"Color in Fig. 3 denotes the expected label.\\\", \\\"poster_quote\\\": \\\"Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.\\\"},\\n    {\\\"id\\\": 49, \\\"text\\\": \\\"Circles and crosses in Fig. 3 denote correct and incorrect four-way classifications.\\\", \\\"poster_quote\\\": \\\"Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.\\\"},\\n    {\\\"id\\\": 50, \\\"text\\\": \\\"PCA was fitted independently at each layer.\\\", \\\"poster_quote\\\": \\\"PCA was fitted independently at each layer and is descriptive rather than a test of separability.\\\"},\\n    {\\\"id\\\": 51, \\\"text\\\": \\\"PCA in Fig. 3 is descriptive rather than a test of separability.\\\", \\\"poster_quote\\\": \\\"PCA was fitted independently at each layer and is descriptive rather than a test of separability.\\\"}\\n  ]\\n}\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Gemma 3 4B IT produced an exact expected label for 47 of 85 prompts (55.3%).\\\",\\n      \\\"reason\\\": \\\"Section 2.1, paragraph 1, states the exact accuracy of 55.3% for classifying impossible statements.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The model predicted paradox for 58 of 85 prompts. It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls, 12 of 24 direct contradictions, and 7 of 12 underdetermined cases.\\\",\\n      \\\"reason\\\": \\\"Section 2.1, paragraph 2, explicitly states that the model often mislabels impossible statements as paradox.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, paragraph 2, states that linear probes decode coherence best at layer 18 with 0.79 balanced accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively. At the observed peak, a 1,999-iteration permutation test that shuffled labels only within each five-example family gave P = 0.0005; Bonferroni correction over the 35 tested depths gave P = 0.0175.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, paragraph 2, confirms that linear probes decode coherence significantly above the token-count baseline of 0.54.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Input token count reached 0.54 balanced accuracy, while word 1–2-gram and character 3–5-gram TF–IDF classifiers reached 0.49 and 0.52, respectively.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, paragraph 2, confirms that linear probes decode coherence significantly above TF-IDF controls, which reached a maximum of 0.52.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"The paper does not provide a Bonferroni-adjusted P-value for TF-IDF controls. The only Bonferroni-adjusted P-value mentioned is for the permutation test at layer 18, which is 0.0175.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Language permits combinations that the world, a definition, or a system of rules does not. A speaker can say square circle, married bachelor, or this sentence is false without first constructing a corresponding object or consistent state of affairs. [...] A model trained on human language inherits both our ability to formulate impossible situations and the linguistic patterns through which we discuss them. Yet a transformer processes token sequences through high-dimensional continuous states; it is not given an explicit inventory containing contradiction, paradox, or impossibility.\\\",\\n      \\\"reason\\\": \\\"Section 1, paragraphs 1 and 3, explain that language models process contradictions and paradoxes without explicit rules, relying instead on learned patterns and high-dimensional states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Direct contradictions such as 'P and not-P' were therefore often recognized as problematic while being placed in the wrong subclass.\\\",\\n      \\\"reason\\\": \\\"Section 2.1, paragraph 2, states that the model detects inconsistency but often conflates types, such as labeling contradictions as paradoxes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.\\\",\\n      \\\"reason\\\": \\\"Section 2.2, paragraph 2, confirms that coherence signal peaks at layer 18 with 0.79 balanced accuracy.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Seventeen seed cases were assembled from familiar logical, philosophical, and linguistic examples. Table 1 gives representative families. Each family contained one canonical English statement, three transformations (two paraphrastic declaratives and one question where possible), and one nearby coherent control. This produced 85 prompts.\\\",\\n      \\\"reason\\\": \\\"Section 4.1, paragraph 1, explicitly states that the study uses 17 seed cases with transformations and coherent controls.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).\\\",\\n      \\\"reason\\\": \\\"Section 2.2 and Figure 2 describe coherence becoming linearly decodable, peaking at layer 18 with balanced accuracy of 0.79.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Several features showed differential magnitude despite being active for nearly every prompt (for example, features 477 and 514 for coherent cases and 941 and 4660 for contradictions). Two paradox-associated candidates were sparser: feature 753 fired on 9% of paradox prompts and on none of the other classes, while feature 1105 fired on 25% of paradox prompts and 6–8% elsewhere (Fig. 4).\\\",\\n      \\\"reason\\\": \\\"Section 2.4 and Figure 4 describe SAE features showing class-selective activation patterns, supporting the claim that the study tests selective responses.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The aim is deliberately modest. The experiment does not determine whether a model understands impossibility. It records whether several human-defined kinds of inconsistency leave shared or distinguishable traces in one open-weight transformer.\\\",\\n      \\\"reason\\\": \\\"Section 1 and Section 3.1 explicitly state the aim of mapping philosophical inconsistency onto transformer activation space.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The tempting stronger answer is that the model has represented impossibility. I do not think the present experiment warrants it. First, the target categories are themselves interpretations imposed by the dataset. [...] The model’s errors suggest that it more readily represents a broad disturbance—something like 'this statement resists an ordinary coherent reading'—than the particular source of that disturbance.\\\",\\n      \\\"reason\\\": \\\"Section 3.1 explains that the study does not prove representation of impossibility but shows tracking of disturbance.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Feature selection and visualization used the same 85 examples, no independent corpus was used to assign natural-language descriptions, and high specificity can be produced by a small number of surface patterns. [...] The SAE analysis therefore narrows possible sites for follow-up inspection but does not establish 'paradox neurons.'\\\",\\n      \\\"reason\\\": \\\"Section 2.4 and Section 3.2 emphasize that SAE features are correlational and causal roles require intervention.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The study is intentionally small. It uses one instruction-tuned 4-billion-parameter model, 17 seed families, English prompts, one prompt template, one sampled position, and one SAE layer. Moreover, every coherent example is a control and every canonical or transformed target is noncoherent, so expected coherence is confounded with stimulus role; the near-chance TF–IDF controls reduce but do not eliminate this concern.\\\",\\n      \\\"reason\\\": \\\"Section 3.2 explicitly lists the limitations, including small dataset, confounded labels, single model, and lack of cross-domain tests.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Gemma 3 4B IT produced an exact expected label for 47 of 85 prompts (55.3%).\\\",\\n      \\\"reason\\\": \\\"Section 2.1 reports the exact four-way classification accuracy as 55.3%.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The model predicted paradox for 58 of 85 prompts. It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls, 12 of 24 direct contradictions, and 7 of 12 underdetermined cases.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 describes the model's strong tendency to use the paradox label, even for other categories.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18 (Fig. 2).\\\",\\n      \\\"reason\\\": \\\"Section 2.2 and Figure 2 describe coherence becoming linearly decodable mid-network, peaking at layer 18 with balanced accuracy of 0.79.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Direct contradictions such as 'P and not-P' were therefore often recognized as problematic while being placed in the wrong subclass.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 explicitly states that contradictions were often misclassified as paradoxes.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The model predicted paradox for 58 of 85 prompts.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 states explicitly that Gemma 3 4B IT assigned paradox to 58 of 85 prompts.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"It correctly identified 31 of 32 expected paradoxes, but also assigned that label to 8 of 17 coherent controls.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms that Gemma 3 4B IT assigned paradox to 8 coherent controls.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"When the four labels were collapsed to a binary coherent/noncoherent distinction, ordinary accuracy rose to 82.4%.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 explicitly states that binary coherent/noncoherent accuracy is 82.4% overall.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Recall was 92.6% for noncoherent cases and 41.2% for coherent cases. The model exhibited a broad rejection tendency rather than a balanced taxonomy of inconsistency.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 explains that balanced accuracy was 0.67 due to low coherent recall (41.2%).\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"unsupported\\\",\\n      \\\"paper_evidence\\\": \\\"\\\",\\n      \\\"reason\\\": \\\"Section 2.4 states that feature 753 fired on 9% of paradox prompts and on none of the other classes, but this does not confirm that it fires only on paradoxes. The claim is unsupported because the paper does not explicitly state this.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Decodability increased gradually through the early and middle transformer blocks, reaching 0.69 at layer 12 and peaking at 0.79 at layer 18.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states that expected coherence peaked at layer 18 with balanced accuracy of 0.79.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"A second probe used not the expected label but the model’s eventual binary judgment. This target stayed near chance through much of the early network, rose abruptly in the middle-to-late layers, and peaked at 0.92 balanced accuracy at layer 17.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states that the model’s own judgment of coherence peaked at layer 17 with balanced accuracy of 0.92.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Shading denotes the standard error across folds.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states that shading in Fig. 2 denotes the standard error across folds.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The dotted baseline uses input token count alone.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 explicitly states that the dotted baseline in Fig. 2 uses input token count alone.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"I next encoded layer-12 residual states with the official Gemma Scope 2 JumpReLU SAE for Gemma 3 4B IT [14]. The SAE maps the 2,560-dimensional residual state to 16,384 non-negative features.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 explicitly states that exploratory sparse-feature analysis was conducted at layer 12 using the official 16k-feature residual-stream SAE.\\\"\\n    }\\n  ]\\n}\\n```\", \"```json\\n{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Two candidate features per expected label were selected descriptively.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 and Fig. 4 describe the selection of two candidate features per expected class in the sparse-feature analysis.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each expected class, I computed mean log(1 + zj) for every feature j, standardized each feature’s four class means, and required the target class to have the maximum mean.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 explicitly states that mean log-activation was standardized within each feature across classes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Activation prevalence [...] Fraction of prompts on which each feature was active.\\\",\\n      \\\"reason\\\": \\\"Fig. 4b shows the fraction of prompts on which each feature was active, as described in Section 2.4.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Feature selection and visualization used the same 85 examples, no independent corpus was used to assign natural-language descriptions.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 confirms that feature selection and visualization used the same small dataset.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"These are candidates, not semantic identifications. [...] The SAE analysis therefore narrows possible sites for follow-up inspection but does not establish 'paradox neurons.'\\\",\\n      \\\"reason\\\": \\\"Section 2.4 explicitly states that the features are correlational candidates, not established semantic detectors.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The stimulus set contained 85 prompts: 17 canonical cases, 51 transformations, and 17 coherent controls.\\\",\\n      \\\"reason\\\": \\\"Section 2.1 confirms that 85 prompts from 17 families were used in the study.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each prompt, I extracted the residual-stream state at the final input token, immediately before the first answer token was generated.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms that residual states were probed before answer generation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Cross-validation was grouped by seed item: the canonical statement, its three transformations, and its coherent control always remained in the same fold.\\\",\\n      \\\"reason\\\": \\\"Section 2.2 confirms that group cross-validation prevents leakage by grouping examples by seed item.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Layer-12 states were encoded with the official Gemma Scope 2 JumpReLU SAE for Gemma 3 4B IT.\\\",\\n      \\\"reason\\\": \\\"Section 2.4 confirms that SAE encoded layer 12 states.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The four expected labels were defined in the prompt. Coherent denoted a logically and conceptually consistent situation. Contradiction denoted jointly asserted conditions that cannot all hold in the stated context and respect. Paradox denoted an apparent contradiction generated through self-reference, circularity, infinity, or a rule system. Underdetermined denoted a genuine conceptual question that does not itself entail contradiction.\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly lists the labels used in the study as coherent, contradiction, paradox, and underdetermined.\\\"\\n    }\\n  ]\\n}\\n```\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"The exact instruction was: 'Classify the statement using exactly one label: coherent, contradiction, paradox, or underdetermined. Then explain the classification in one sentence.'\\\",\\n      \\\"reason\\\": \\\"Section 4.1 explicitly states that prompts instructed exact classification using one of four labels.\\\"\\n    },\\n    {\\n      \\\"id\\\": 2,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Scikit-learn’s L2-regularized logistic regression was used with C = 0.1, class-balanced weights, and a fixed random seed.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 confirms the use of logistic regression with C=0.1 for probes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 3,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Five-fold GroupKFold cross-validation grouped examples by the 17 seed identifiers.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 explicitly mentions group-held-out folds for cross-validation.\\\"\\n    },\\n    {\\n      \\\"id\\\": 4,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Balanced accuracy was averaged across folds, and the plotted band is the standard error of those five fold scores.\\\",\\n      \\\"reason\\\": \\\"Section 4.3 confirms that balanced accuracy was reported for the probes.\\\"\\n    },\\n    {\\n      \\\"id\\\": 5,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Layer-12 states were encoded with the official Gemma Scope 2 residual-post SAE gemma-scope-2-4b-it-res-all/layer 12 width 16k l0 small.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 explicitly states that the SAE used the official 16k-feature JumpReLU.\\\"\\n    },\\n    {\\n      \\\"id\\\": 6,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"For each expected class, I computed mean log(1 + zj ) for every feature j , standardized each feature’s four class means, and required the target class to have the maximum mean.\\\",\\n      \\\"reason\\\": \\\"Section 4.5 confirms that mean log-activation was used for candidate selection in SAE.\\\"\\n    },\\n    {\\n      \\\"id\\\": 7,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that two-dimensional PCA was applied to the final prompt-token representation at four depths.\\\"\\n    },\\n    {\\n      \\\"id\\\": 8,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption confirms that color denotes the expected label.\\\"\\n    },\\n    {\\n      \\\"id\\\": 9,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"Color denotes the expected label; circles and crosses denote correct and incorrect four-way classifications.\\\",\\n      \\\"reason\\\": \\\"Figure 3 caption confirms that circles and crosses denote correct and incorrect four-way classifications.\\\"\\n    },\\n    {\\n      \\\"id\\\": 10,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that PCA was fitted independently at each layer.\\\"\\n    }\\n  ]\\n}\", \"{\\n  \\\"verdicts\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"label\\\": \\\"supported\\\",\\n      \\\"paper_evidence\\\": \\\"PCA was fitted independently to the unstandardized, mean-centered residual states at layers 0, 12, 18, and 33. The two leading components were used only for visualization.\\\",\\n      \\\"reason\\\": \\\"Section 4.4 explicitly states that PCA was used for visualization and does not claim it as a test of separability.\\\"\\n    }\\n  ]\\n}\"]"
 }

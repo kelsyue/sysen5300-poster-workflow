@@ -100,223 +100,248 @@ ratings or GPT-4o verdicts. Coverage and quality remain complete for all 67 post
 
 ### 2.3 Model: does the LLM change each outcome?
 
-Following the course approach (Fraser, n.d., *Design of Experiments*; *Multivariate Regression*), we
-built the model one step at a time and kept a step only if it significantly improved the fit. For poster
-*i* from LLM *j* on paper *k*:
+We ask one question per outcome: *do the four LLMs give different average results?* Following the course
+(Fraser, n.d., *Design of Experiments*), we answer it with ANOVA. We start from the simplest model and add
+one term at a time, keeping a term only if it clearly improves the fit.
 
-**M0, intercept only:** y_jk = μ + ε_jk
+| Step | Model | Equation |
+|---|---|---|
+| M0 | Overall average only | y = μ + ε |
+| M1 | + which LLM made the poster (one-way ANOVA) | Equation 1 |
+| M2 | + which paper it came from (two-way ANOVA) | Equation 2 |
+| M3 | Paper as a random effect instead (mixed model) | Equation 3 |
 
-**M1, one-way ANOVA (LLM):**
+$$y_{jk} = \mu + \tau_j + \varepsilon_{jk} \tag{1}$$
 
-$$y_{jk} = \mu + \tau_j + \varepsilon_{jk}, \qquad \varepsilon_{jk} \sim N(0, \sigma^2) \tag{1}$$
-
-**M2, two-way ANOVA without interaction (RCBD; LLM + paper block):**
-
-$$y_{jk} = \mu + \tau_j + \beta_k + \varepsilon_{jk}, \qquad \textstyle\sum_k \beta_k = 0 \tag{2}$$
-
-**M3, linear mixed model (paper as a random block):**
+$$y_{jk} = \mu + \tau_j + \beta_k + \varepsilon_{jk} \tag{2}$$
 
 $$y_{jk} = \mu + \tau_j + b_k + \varepsilon_{jk}, \qquad b_k \sim N(0, \sigma_b^2) \tag{3}$$
 
-Here τ_j is the effect of LLM *j*. Claude Opus 5 is the reference level (τ_Claude = 0), so μ is
-Claude's mean and each τ_j is that LLM's difference from Claude. β_k is the effect of paper *k*. Cost
-and latency are modeled as log10(y), because the four LLMs differ by up to two orders of magnitude.
+Here y_jk is the score of LLM *j* on paper *k*. μ is Claude Opus 5's average, because Claude is the
+benchmark (the intercept). τ_j is how far LLM *j* is from Claude. β_k (or b_k) is how much paper *k*
+raises or lowers every LLM's score. ε is random error. Cost and latency are analysed as log10 values,
+because the LLMs' costs differ by about a factor of 100.
 
-Each model is compared with the intercept-only model by the overall F statistic. R² = 1 − SSE/SST is the
-share of the variance explained:
+Three tests decide between the models:
 
-$$F = \frac{(SST - SSE)/p}{SSE/(n - p - 1)} \tag{4}$$
+- **Is the model better than the overall average alone?** The F test compares the variance the model
+  explains with the variance left over. R² is the share explained.
 
-Adding the paper block (M1 → M2) is tested with the nested F test (Fraser, n.d., *Factorial Design*;
-Montgomery, 2017, ch. 4):
+$$R^2 = 1 - \frac{SSE}{SST}, \qquad F = \frac{(SST - SSE)/p}{SSE/(n - p - 1)} \tag{4}$$
 
-$$F_{block} = \frac{(SSE_{M1} - SSE_{M2})/(df_{M1} - df_{M2})}{SSE_{M2}/df_{M2}} \tag{5}$$
+- **Does adding the paper help (M1 → M2)?** This is the nested F test (Fraser, n.d., *Factorial Design*;
+  Montgomery, 2017). It checks whether the drop in leftover error is larger than chance:
 
-The random-block alternative (M3 vs M1) is tested with a likelihood-ratio test on maximum-likelihood fits,
-LR = 2(ℓ_M3 − ℓ_M1). Because σ_b² ≥ 0 lies on the boundary, p = ½ P(χ²₁ > LR) (Self & Liang, 1987).
+$$F = \frac{(SSE_{M1} - SSE_{M2}) / (df_{M1} - df_{M2})}{SSE_{M2} / df_{M2}} \tag{5}$$
 
-**Selection rule.** Keep the paper block only if Equation 5 gives p < 0.05. The mixed model is reported
-only to show whether treating papers as random changes any conclusion.
+- **Does a mixed model help (M1 → M3)?** This is the likelihood-ratio test, LR = 2(ℓ_M3 − ℓ_M1), where ℓ
+  is the log-likelihood. Its p-value is halved because a variance cannot be negative (Self & Liang, 1987).
 
-As checks, we tested the residuals for normality (Shapiro–Wilk) and repeated each LLM test with the
-Kruskal–Wallis rank test, because quality is discrete and hallucination is mostly 0%. We also refit the
-content models with the second judge (Gemini).
+**Rule:** keep the paper term only if Equation 5 gives p < 0.05.
 
-Workflow success is binary, so we compared LLMs with a χ² test of homogeneity (4 × 2 table). Each LLM's
-rate has an exact Clopper–Pearson one-sided 95% bound (Clopper & Pearson, 1934). An LLM passes if its
-lower bound is ≥ 95% and fails if its upper bound is < 95%.
+**Checks:** because quality takes only a few values and hallucination is mostly 0%, we repeated every test
+with the Kruskal–Wallis rank test, which does not assume normal data. We also reran it with the second
+judge (Gemini).
+
+**Workflow success** is yes/no, so we compared LLMs with a χ² test. For each LLM we computed an exact
+one-sided 95% bound on its success rate (Clopper & Pearson, 1934). It passes if the lower bound is at
+least 95% and fails if the upper bound is below 95%.
 
 ### 2.4 Process capability (Ppk)
 
-A capability index asks: *how many "3-sigma" distances fit between the process mean and the spec limit?*
-Ppk = 1 means the limit sits 3 standard deviations from the mean, so about 0.13% of posters would fall
-outside it if the scores were normal. Ppk < 1 means more fall outside, and Ppk < 0 means the mean itself
-is on the wrong side of the limit. Our limits are one-sided, so we use the one-sided form (Fraser, n.d.,
-*Indices and Confidence Intervals for SPC*; Montgomery, 2019, ch. 8):
+A capability index measures *how far the average is from the spec limit, in units of three standard
+deviations* (Fraser, n.d., *Indices and Confidence Intervals for SPC*; Montgomery, 2019). Our limits are
+one-sided, so:
 
-$$P_{pk} = \frac{\bar{x} - LSL}{3\,s_{total}} \;\;\text{(coverage, quality)}, \qquad P_{pk} = \frac{USL - \bar{x}}{3\,s_{total}} \;\;\text{(hallucination)} \tag{6}$$
+$$P_{pk} = \frac{\bar{x} - LSL}{3s} \;\;\text{(coverage, quality)}, \qquad P_{pk} = \frac{USL - \bar{x}}{3s} \;\;\text{(hallucination)} \tag{6}$$
 
-We report **Ppk** (overall standard deviation s_total) instead of **Cpk**, which uses the short-term
-σ_short = MR̄ / d₂ from a control chart:
+- **Ppk ≥ 1.33:** capable (the usual industry target).
+- **Ppk = 1:** the limit is 3 standard deviations from the average. With normal data, about 0.13% of
+  posters would miss it.
+- **0 < Ppk < 1:** a noticeable share of posters miss the limit.
+- **Ppk < 0:** the average itself misses the limit.
 
-$$C_{pk} = \frac{|E_{limit} - \bar{x}|}{3\,\sigma_{short}}, \qquad \sigma_{short} = \overline{MR}/d_2,\; d_2 = 1.128 \tag{7}$$
+Cpk is the same formula, but it uses the short-term spread from a control chart instead of the overall
+standard deviation s:
 
-The course text reserves Cp/Cpk for processes shown to be stable. With one pass of 12–23 posters per LLM
-we have not established stability, so the performance index Ppk is the honest choice. The 95% interval
-uses the normal approximation in the course text (Bissell, 1990):
+$$C_{pk} = \frac{|\text{limit} - \bar{x}|}{3\,\sigma_{short}}, \qquad \sigma_{short} = \frac{\overline{MR}}{1.128} \tag{7}$$
 
-$$SE(\hat P_{pk}) = \hat P_{pk}\sqrt{\frac{1}{2(n-1)} + \frac{1}{9 n \hat P_{pk}^2}}, \qquad \hat P_{pk} \pm 1.96\,SE \tag{8}$$
+The course uses Cpk only for processes already shown to be stable. We have one run per LLM, so we report
+Ppk. Its 95% interval uses the course formula (Bissell, 1990):
 
-We use **1.0 as the minimum and 1.33 as the usual industrial target** (Montgomery, 2019). Ppk assumes
-roughly normal scores. That is reasonable for coverage, rough for the 2/3/4 quality scale, and poor for
-hallucination (mostly 0%), so **the pass/fail decision does not rest on Ppk**. The decision uses the 95%
-bootstrap interval of each LLM's mean against the limit: pass if the whole interval is on the right side,
-fail if it is on the wrong side, inconclusive otherwise (2,000 resamples, seed 5300; Efron & Tibshirani,
-1993).
+$$SE = P_{pk}\sqrt{\frac{1}{2(n-1)} + \frac{1}{9\,n\,P_{pk}^2}}, \qquad P_{pk} \pm 1.96\,SE \tag{8}$$
 
-Finally, **yield** is the share of valid attempts whose poster meets all four requirements. We convert it
-to a short-term process sigma with the usual 1.5σ shift, Z = Φ⁻¹(yield) + 1.5 (Montgomery, 2019).
+**Ppk does not decide pass or fail.** It assumes roughly normal data, which does not hold for
+hallucination (mostly 0%). The decision uses a 95% bootstrap interval of each LLM's average:
+- **Pass:** the whole interval is on the right side of the limit.
+- **Fail:** the whole interval is on the wrong side.
+- **Inconclusive:** otherwise.
+
+The bootstrap used 2,000 resamples (Efron & Tibshirani, 1993).
+
+**Yield** is the share of attempts that meet all four requirements. Process sigma converts it to the Six
+Sigma scale: Z = Φ⁻¹(yield) + 1.5 (Montgomery, 2019).
 
 ### 2.5 Control charts
 
-For the control plan we set baseline limits with an individuals and moving-range (I-MR) chart
-(Fraser, n.d., *Statistical Process Control*):
+The control plan uses an individuals and moving-range (I-MR) chart (Fraser, n.d., *Statistical Process
+Control*). A point outside these limits signals that something has changed:
 
-$$UCL/LCL_{I} = \bar{x} \pm 3\,\frac{\overline{MR}}{d_2}, \qquad UCL_{MR} = D_4\,\overline{MR} = 3.267\,\overline{MR} \tag{9}$$
+$$\text{limits} = \bar{x} \pm 3\,\frac{\overline{MR}}{1.128}, \qquad \text{MR upper limit} = 3.267\,\overline{MR} \tag{9}$$
 
-For workflow success per batch of n attempts we use a p-chart, with limits p̄ ± 3√(p̄(1 − p̄)/n).
+Workflow success per batch of n attempts uses a p-chart, with limits p̄ ± 3√(p̄(1 − p̄)/n).
 
 ---
 
 ## 3. Results
 
-### 3.1 The LLM changes coverage, quality, cost and latency; no detected effect on hallucination (Table 1)
+### 3.1 The LLM matters for coverage, quality, cost and latency; no difference found for hallucination (Table 1)
 
-**Table 1. Model-building table.** Coefficients come from the selected model (estimate, SE). Reference
-level = Claude Opus 5, so each LLM row is its difference from Claude. Cost and latency are on the log10
-scale. * p < .05, ** p < .01, *** p < .001.
+**Table 1. Model table.** The top rows show each LLM's difference from Claude (standard error in
+brackets). Cost and latency are on the log10 scale. * p < .05, ** p < .01, *** p < .001.
 
-| | Coverage (%) | Quality (1-5) | Hallucination (% of claims) | log10 cost (USD) | log10 latency (s) |
+| | Coverage (%) | Quality (1–5) | Hallucination (%) | log10 cost | log10 latency |
 |---|---|---|---|---|---|
-| Intercept: Claude Opus 5 | 95.83*** (2.66) | 3.263*** (0.088) | 0.56 (0.69) | -0.341*** (0.021) | 2.289*** (0.034) |
-| GPT-5.6 Sol | -3.56 (3.59) | -0.176 (0.119) | -0.01 (0.94) | -0.172*** (0.027) | -0.079 (0.046) |
-| Llama 4 Maverick | -35.18*** (4.27) | -0.680*** (0.142) | +1.84 (1.11) | -1.897*** (0.033) | -0.352*** (0.055) |
-| Qwen3-VL 235B | -8.97* (4.17) | -0.340* (0.139) | +0.71 (1.08) | -1.350*** (0.033) | -0.110 (0.055) |
-| Selected model | M1 one-way ANOVA | M1 one-way ANOVA | M1 one-way ANOVA | M2 two-way ANOVA | M2 two-way ANOVA |
-| N posters / papers | 67 / 25 | 67 / 25 | 66 / 25 | 67 / 25 | 67 / 25 |
-| Selected: R² / adj. R² | 0.55 / 0.53 | 0.28 / 0.25 | 0.05 / 0.01 | 0.99 / 0.99 | 0.76 / 0.60 |
-| Selected: F vs intercept-only (p) | F(3,63) = 25.97 (< 0.001) | F(3,63) = 8.16 (< 0.001) | F(3,62) = 1.20 (0.319) | F(27,39) = 222.87 (< 0.001) | F(27,39) = 4.61 (< 0.001) |
-| Selected: residual SE | 11.58 | 0.385 | 3.01 | 0.084 | 0.139 |
-| M1 + LLM: R² ; F vs M0 (p) | 0.55 ; F(3,63) = 25.97 (< 0.001) | 0.28 ; F(3,63) = 8.16 (< 0.001) | 0.05 ; F(3,62) = 1.20 (0.319) | 0.97 ; F(3,63) = 643.04 (< 0.001) | 0.41 ; F(3,63) = 14.49 (< 0.001) |
-| M2 + paper block: nested F vs M1 (p) | F(24,39) = 1.52 (0.120) | F(24,39) = 0.96 (0.534) | F(24,38) = 0.68 (0.844) | F(24,39) = 6.36 (< 0.001) | F(24,39) = 2.41 (0.007) |
-| M3 random paper: LR χ²(1) vs M1 (p) ; ICC | 3.25 (0.036) ; 0.20 | 0.01 (0.463) ; 0.01 | 0.00 (1.000) ; 0.00 | 30.78 (< 0.001) ; 0.67 | 8.31 (0.002) ; 0.36 |
-| Log-likelihood M0 / M1 / M2 / M3 | -284.1 / -257.1 / -235.0 / -255.5 | -40.1 / -29.1 / -13.6 / -29.1 | -166.2 / -164.4 / -152.6 / -164.4 | -79.7 / 36.0 / 89.3 / 51.4 | 7.3 / 24.8 / 55.3 / 29.0 |
+| Claude Opus 5 (intercept) | 95.83*** (2.66) | 3.263*** (0.088) | 0.56 (0.69) | −0.341*** (0.021) | 2.289*** (0.034) |
+| GPT-5.6 Sol | −3.56 (3.59) | −0.176 (0.119) | −0.01 (0.94) | −0.172*** (0.027) | −0.079 (0.046) |
+| Llama 4 Maverick | −35.18*** (4.27) | −0.680*** (0.142) | +1.84 (1.11) | −1.897*** (0.033) | −0.352*** (0.055) |
+| Qwen3-VL 235B | −8.97* (4.17) | −0.340* (0.139) | +0.71 (1.08) | −1.350*** (0.033) | −0.110 (0.055) |
+| **Final model** | one-way ANOVA | one-way ANOVA | one-way ANOVA | two-way ANOVA | two-way ANOVA |
+| Posters | 67 | 67 | 66 | 67 | 67 |
+| R² | 0.55 | 0.28 | 0.05 | 0.99 | 0.76 |
+| F vs average only | 25.97, p < .001 | 8.16, p < .001 | 1.20, p = .32 | 222.87, p < .001 | 4.61, p < .001 |
+| Add paper (nested F) | p = .12 | p = .53 | p = .84 | **p < .001** | **p = .007** |
+| Mixed model (LR test) | p = .036 | p = .46 | p = 1.00 | p < .001 | p = .002 |
+| Log-likelihood M0 / M1 / M2 / M3 | −284 / −257 / −235 / −256 | −40 / −29 / −14 / −29 | −166 / −164 / −153 / −164 | −80 / 36 / 89 / 51 | 7 / 25 / 55 / 29 |
 
-*How to read Table 1.* Moving down the sequence, adding the LLM to the intercept-only model (M0 → M1)
-improves the fit for every outcome except hallucination. Adding the paper block (M1 → M2) helps only for
-cost and latency. The papers differ in length, so a long paper costs more and takes longer for every LLM;
-the block explains this (ICC 0.67 for cost). For the three content outcomes the paper block is not
-significant (p = 0.12–0.84). Quality is the clearest case: once the block is added, the overall model is
-no longer significantly better than the intercept-only model (F(27,39) = 1.74, p = 0.055; Table A1). The
-block spends 24 degrees of freedom and explains little. So the **one-way ANOVA (Equation 1) is the final
-model for content, and the two-way ANOVA (Equation 2) is the final model for cost and latency**. The mixed
-model (M3) was tested as the next step and changes no conclusion. For coverage its LR test is borderline
-(p = 0.036), but the LLM estimates move by less than 1 point (GPT −3.6 vs −3.8; Llama −35.2 vs −35.4).
-The simpler ANOVA is therefore sufficient.
+*Which model we kept, and why.*
+- Adding the LLM improves the fit for every outcome except hallucination.
+- Adding the paper helps only for **cost and latency**: longer papers cost more and take longer for every
+  LLM. For those two outcomes the two-way ANOVA is the final model.
+- For the three content outcomes the paper adds nothing (p = .12–.84), so the simpler **one-way ANOVA** is
+  the final model.
+- The mixed model changes no conclusion. For coverage its test is borderline (p = .036), but the LLM
+  estimates move by less than 1 point. We therefore do not need it.
 
-*What the coefficients say.*
-- **Llama 4 Maverick** covers 35 points less key information than Claude and scores 0.68 lower on quality
-  (both p < .001).
-- **Qwen3-VL** covers 9 points less (p = .03) and scores 0.34 lower on quality (p = .02).
-- **GPT-5.6 Sol** shows no significant difference from Claude on any content outcome. The 95% intervals
-  are −10.7 to +3.6 points for coverage and −0.41 to +0.06 for quality. These intervals still allow a
-  small loss, so "no detected difference" is not proof of equivalence.
-- **Hallucination:** no LLM effect was detected (F(3,62) = 1.20, p = .319; Kruskal–Wallis p = .693). This is not evidence of equivalence.
-- On cost, GPT is 33% cheaper per poster than Claude (10^−0.172 = 0.67; 95% CI 0.59–0.76). Qwen costs
-  4.5% of Claude's cost and Llama 1.3%.
-- Llama is 56% faster than Claude. GPT and Qwen are not significantly faster.
-
-*Checks.* The Kruskal–Wallis test agrees with every ANOVA result, so the non-normal residuals of quality
-and hallucination (Shapiro–Wilk p < .001) do not change any conclusion. The second judge agrees too:
-Gemini gives the same pattern for coverage (F(3,62) = 18.1, p < .001), quality (F = 23.4, p < .001) and
-hallucination (F = 2.4, p = .08).
+*What the results say.*
+- **Llama** covers 35 points less key information than Claude and scores 0.68 lower on quality (both
+  p < .001).
+- **Qwen** covers 9 points less (p = .03) and scores 0.34 lower on quality (p = .02).
+- **GPT-5.6 Sol** is not significantly different from Claude on any content measure. Its 95% intervals
+  (coverage −10.7 to +3.6 points, quality −0.41 to +0.06) still allow a small loss, so this is not proof
+  that GPT is as good as Claude.
+- **Hallucination:** no difference between LLMs was found (p = .32). That does not prove they are equal.
+- **Cost**, relative to Claude:
+  - GPT costs 33% less per poster (95% CI 24–41% less).
+  - Qwen costs 4.5% of Claude's cost, and Llama 1.3%.
+- **Speed:** Llama is about 56% faster than Claude. GPT and Qwen are not significantly faster.
+- **Checks:** the Kruskal–Wallis test and the second judge (Gemini) give the same conclusions.
 
 ### 3.2 Where the defects come from (Figure 4)
 
-Workflow success differs by LLM (χ²(3) = 14.88, p = .002; Figure 4a). GPT-5.6 Sol is the most reliable at
-23/25 (92%), but even 25 straight successes would leave the one-sided lower bound at 89%. At least 59
-consecutive successes are needed to show 95%, so GPT's result is *inconclusive* rather than a pass. Claude
-fails (19/23, upper bound 93.8%), and so do Llama (12/24) and Qwen (13/24). Nearly all of Llama's and
-Qwen's failures are pipeline errors (`E_PIPELINE`, 23 of 26), where no poster is produced.
+![Figure 4. (a) Workflow success with one-sided 95% lower bounds; (b) Pareto of requirement defects](figures/fig_success_pareto.png)
 
-The Pareto chart (Figure 4b) counts every way an attempt misses a requirement, across the 96 valid
-attempts. **Quality below 4.0 is the largest defect (60 of 130, 46%)**. Coverage below 90% adds 37 (75%
-cumulative), and pipeline failures add 26 (95% cumulative). Hallucination (4) and text overflow (3) are
-minor. The order matters for the Improve phase. Quality defects affect 74–100% of the posters from
-*every* LLM, including the incumbent (Claude 14/19, GPT 21/23, Llama 12/12, Qwen 13/13), so they point
-to the shared pipeline (template, Painter prompt, layout) rather than to the LLM. Pipeline failures, by contrast, are concentrated in the two open-weight
-models.
+**Figure 4.** (a) Workflow success per LLM; error bars are one-sided 95% lower bounds and the dashed line is
+the 95% target. (b) Pareto of requirement defects across the 96 valid attempts.
 
-The local v3 logs now explain all 26 pipeline failures: 13 duplicate figure selections,
-11 references to nonexistent figures or tables, one invalid Painter JSON structure and one
-Painter response exceeding the four-bullet limit. Thus 24 of 26 failures occur at figure-selection
-validation. This identifies the failing contract; it does not establish why each model made the
-selection error. Per-run errors are in `pipeline_failures.csv`, with counts in
-`pipeline_failure_causes.csv`, regenerated by `analysis/diagnose_pipeline_failures.py`.
+Workflow success differs by LLM (χ²(3) = 14.88, p = .002; Figure 4a).
+- **GPT-5.6 Sol** succeeded most often (23/25, 92%). That is still *inconclusive* against the 95% target,
+  because proving 95% needs at least 59 successes in a row; even 25/25 would only prove 89%.
+- **Claude** (19/23), **Llama** (12/24) and **Qwen** (13/24) fail the target. Most of Llama's and Qwen's
+  failures are pipeline errors that produce no poster (23 of the 26).
+
+The run logs explain all 26 pipeline failures (`pipeline_failures.csv`):
+
+| Cause | Failures |
+|---|---|
+| Picked the same figure twice | 13 |
+| Picked a figure or table that does not exist | 11 |
+| Invalid JSON from the Painter step | 1 |
+| Too many bullets from the Painter step | 1 |
+
+So 24 of the 26 failures happen when the LLM chooses figures. The logs show where the run stopped, not
+why the LLM made the mistake.
+
+Figure 4b is a Pareto chart of every way an attempt missed a requirement:
+
+| Defect | Count | Cumulative share |
+|---|---|---|
+| Quality below 4.0 | 60 | 46% |
+| Coverage below 90% | 37 | 75% |
+| Pipeline failure | 26 | 95% |
+| Hallucination at or above 5% | 4 | |
+| Text overflow | 3 | |
+
+Quality defects hit 74–100% of every LLM's posters, including Claude's: Claude 14/19, GPT 21/23,
+Llama 12/12, Qwen 13/13. That points to the shared poster pipeline, not to the choice of LLM.
 
 ### 3.3 Content outcomes against the limits (Figure 5)
 
-Figure 5 shows each poster (dots) and each LLM's mean with its 95% bootstrap interval (diamonds) against
-the spec limit (dashed line).
-- **Coverage (a):** Claude and GPT cluster at 89–100%. Llama spreads down to 33%.
-- **Hallucination (b):** nearly every poster is at 0%. Only 4 of 66 exceed 5%, and three of these are
-  Llama or Qwen.
-- **Quality (c):** every LLM sits at 3 ("usable draft"). Only 7 of 67 posters reach 4: 5 from Claude and
-  2 from GPT.
+![Figure 5. Coverage, hallucination and quality by LLM against the spec limits](figures/fig_content_vs_limits.png)
+
+**Figure 5.** Each poster (dots), each LLM's average with its 95% interval (diamonds), and the spec limit
+(dashed line).
+- **Coverage:** Claude and GPT sit at 89–100%. Llama drops as low as 33%.
+- **Hallucination:** almost every poster is at 0%. Only 4 of 66 are above 5%.
+- **Quality:**
+  - Most posters score 3 ("usable draft"), and Llama's average is 2.6.
+  - Only 7 of 67 posters reach 4: 5 from Claude and 2 from GPT.
 
 ### 3.4 Gate decision and capability (Table 2)
 
-**Table 2. Requirements, capability and cost per LLM** (primary judge GPT-4o; mean [95% bootstrap CI],
-decision, Ppk [95% CI]).
+**Table 2. Requirements, capability and cost per LLM.** Average [95% interval], decision, and Ppk [95%
+interval]. Primary judge: GPT-4o.
 
 | LLM | Workflow success ≥ 95% | Coverage ≥ 90% | Hallucination < 5% | Quality ≥ 4.0 | Yield: attempts meeting all four | Cost per usable poster | Decision |
 |---|---|---|---|---|---|---|---|
-| Claude Opus 5 | 19/23 = 83% (LB 65%) **Fail** | 95.8 [92.8, 98.8] **Pass**<br>Ppk 0.29 [0.11, 0.47] | 0.56 [0.09, 1.13] **Pass**<br>Ppk 1.23 [0.80, 1.66] | 3.26 [3.05, 3.47] **Fail**<br>Ppk -0.54 [-0.78, -0.31] | 4/23 = 17% [5, 39]; 0.56σ | $0.620 | **Reject** |
-| GPT-5.6 Sol | 23/25 = 92% (LB 77%) **Inconclusive** | 92.3 [88.4, 95.7] **Inconclusive**<br>Ppk 0.08 [-0.06, 0.22] | 0.54 [0.00, 1.26] **Pass**<br>Ppk 0.97 [0.65, 1.30] | 3.09 [3.00, 3.22] **Fail**<br>Ppk -1.06 [-1.40, -0.72] | 0/24 = 0% [0, 14] | $0.340 | **Reject** |
-| Llama 4 Maverick | 12/24 = 50% (LB 32%) **Fail** | 60.6 [50.9, 70.4] **Fail**<br>Ppk -0.54 [-0.83, -0.24] | 2.40 [0.00, 6.55] **Inconclusive**<br>Ppk 0.14 [-0.06, 0.34] | 2.58 [2.33, 2.83] **Fail**<br>Ppk -0.92 [-1.34, -0.49] | 0/24 = 0% [0, 14] | $0.011 | **Reject** |
-| Qwen3-VL 235B | 13/24 = 54% (LB 36%) **Fail** | 86.9 [80.0, 93.2] **Inconclusive**<br>Ppk -0.08 [-0.26, 0.11] | 1.27 [0.25, 2.43] **Pass**<br>Ppk 0.59 [0.29, 0.89] | 2.92 [2.77, 3.00] **Fail**<br>Ppk -1.29 [-1.84, -0.75] | 0/24 = 0% [0, 14] | $0.035 | **Reject** |
+| Claude Opus 5 | 19/23 = 83% (LB 65%) **Fail** | 95.8 [92.8, 98.8] **Pass**; Ppk 0.29 [0.11, 0.47] | 0.56 [0.09, 1.13] **Pass**; Ppk 1.23 [0.80, 1.66] | 3.26 [3.05, 3.47] **Fail**; Ppk −0.54 [−0.78, −0.31] | 4/23 = 17% [5, 39]; 0.56σ | $0.620 | **Reject** |
+| GPT-5.6 Sol | 23/25 = 92% (LB 77%) Inconclusive | 92.3 [88.4, 95.7] Inconclusive; Ppk 0.08 [−0.06, 0.22] | 0.54 [0.00, 1.26] **Pass**; Ppk 0.97 [0.65, 1.30] | 3.09 [3.00, 3.22] **Fail**; Ppk −1.06 [−1.40, −0.72] | 0/24 = 0% [0, 14] | $0.340 | **Reject** |
+| Llama 4 Maverick | 12/24 = 50% (LB 32%) **Fail** | 60.6 [50.9, 70.4] **Fail**; Ppk −0.54 [−0.83, −0.24] | 2.40 [0.00, 6.55] Inconclusive; Ppk 0.14 [−0.06, 0.34] | 2.58 [2.33, 2.83] **Fail**; Ppk −0.92 [−1.34, −0.49] | 0/24 = 0% [0, 14] | $0.011 | **Reject** |
+| Qwen3-VL 235B | 13/24 = 54% (LB 36%) **Fail** | 86.9 [80.0, 93.2] Inconclusive; Ppk −0.08 [−0.26, 0.11] | 1.27 [0.25, 2.43] **Pass**; Ppk 0.59 [0.29, 0.89] | 2.92 [2.77, 3.00] **Fail**; Ppk −1.29 [−1.84, −0.75] | 0/24 = 0% [0, 14] | $0.035 | **Reject** |
 
-Success differs by LLM: χ²(3) = 14.88, p = 0.002 (n = 96 valid trials, smallest expected count 6.9).
+- **No LLM passes, and quality is the reason for all four.** Every quality interval is below 4.0, and every
+  quality Ppk is negative: the average itself misses the limit.
+- **Coverage** passes on average for Claude, but its Ppk (0.29) is low, because 6 of its 19 posters miss
+  one checklist item.
+- **Hallucination** passes on average for Claude, GPT and Qwen. Claude's Ppk is 1.23 and GPT's is 0.97,
+  but neither interval's lower end reaches 1, so capability is not shown. These scores are also mostly 0%.
+- **Only Claude** made any poster that met all four requirements (4 of 23 attempts, 17%, about 0.6 sigma).
+  The other LLMs made none.
+- **The Gemini judge** gives the same coverage and quality decisions. It differs only on hallucination
+  (Llama passes and Qwen is inconclusive, the reverse of GPT-4o). All four LLMs are rejected under both
+  judges.
 
-No LLM passes the gate, and the binding requirement is the same for all four: **quality**. Every quality
-interval lies below 4.0, and every quality Ppk is negative, meaning the mean itself is on the wrong side
-of the limit. Coverage capability is low even where the mean passes. Claude's Ppk of 0.29 means its
-posters often fall one item short (6 of 19 below 90%). Mean hallucination passes for Claude, GPT and Qwen. Claude’s hallucination Ppk is 1.23 and GPT’s is
-0.97; neither lower confidence bound establishes Ppk ≥ 1. These estimates rest on mostly-zero scores.
-Taken together, only Claude produced any poster that met all four requirements (4 of 23 evaluable
-attempts, a process sigma of about 0.6). The
-other three LLMs produced none. The Gemini judge gives the same coverage and quality decisions for every LLM. It differs only on
-hallucination: Llama passes and Qwen is inconclusive, the reverse of GPT-4o. All four LLMs are rejected
-under both judges.
+### 3.5 Can we trust the judge? (Figure 6)
 
-### 3.5 The measurement system: can we trust the judge? (Figure 6)
+![Figure 6. Judge vs blind human quality scores, before and after calibration and on the unseen holdout](../report_figures/fig_judge_calibration_v3.png)
 
-Before the judge's scores could be used as the measurement system, we checked them against blind human
-scores. This is the measurement system analysis (MSA) step. The judge prompt was revised on P01–P03 and
-then frozen, and P04–P05 were held out and scored by a human before any judge output existed (Figure 6).
-On the unseen holdout, **GPT-4o met both quality targets**: weighted κ = 0.65 ≥ 0.60 and 100% of scores
-within ±1 (target ≥ 90%). It matched the human's hallucination pass/fail call on 8 of 8 posters. Its
-coverage ICC was 0.87. Gemini missed the quality and hallucination targets (κ = 0.45, 6/8), so it serves
-only as a second check. Item-level coverage agreement fell short for both judges, which is a limitation.
+**Figure 6.** Judge quality scores against blind human scores. The diagonal is perfect agreement, and the
+shaded band is within ±1.
 
-### 3.6 Stability (Appendix Figure A2)
+This is our measurement system check. We revised the judge prompt on P01–P03 and then froze it. A human
+scored P04–P05 blind before the judge saw them. On that unseen holdout, GPT-4o met every target:
 
-The I-MR chart of GPT-5.6 Sol coverage in run order shows no point outside the control limits
-(x̄ = 92.3, σ_short = MR̄/1.128 = 8.06, LCL = 68.1; the UCL of 116 exceeds the 100% scale). Its Cpk from
-σ_short (0.09) is close to its Ppk (0.08), which is what a stable process looks like. **GPT's coverage is
-stable but not capable.** The process is predictable, but its mean sits only 2.3 points above the LSL.
-Raising capability means moving the mean (making sure every checklist item reaches the poster), not
-reducing special-cause variation.
+| Check | Target | GPT-4o result |
+|---|---|---|
+| Quality agreement (weighted κ) | ≥ 0.60 | 0.65 |
+| Quality scores within ±1 of the human | ≥ 90% | 100% |
+| Hallucination pass/fail matches the human | ≥ 90% | 8/8 posters |
+| Coverage agreement (ICC) | | 0.87 |
+
+Gemini missed the quality and hallucination targets (κ = 0.45, 6/8 posters), so it is only a second check.
+Neither judge met the item-by-item coverage target.
+
+### 3.6 Is the process stable? (Appendix Figure A2)
+
+![Figure A2. I-MR chart of GPT-5.6 Sol coverage in run order](figures/fig_imr_coverage.png)
+
+**Figure A2 (appendix).** Individuals and moving-range chart of GPT-5.6 Sol coverage in run order.
+
+The I-MR chart of GPT-5.6 Sol's coverage, in run order, has no point outside its control limits
+(average 92.3, lower limit 68.1). Its Cpk (0.09) is almost the same as its Ppk (0.08), which is what a
+stable process looks like. **GPT's coverage is stable but not capable.** It is predictable, but its average
+is only 2.3 points above the limit. Improving it means raising the average (getting every checklist item
+onto the poster), not removing unusual variation.
 
 ---
 
@@ -332,7 +357,7 @@ reducing special-cause variation.
    detected loss on any content CTQ, had the highest workflow success (92% vs 83%), and costs 45% less per
    usable poster ($0.34 vs $0.62). Its intervals still allow up to about 11 coverage points and 0.4 quality
    points of loss, so it needs the re-run, ideally with a predeclared non-inferiority margin.
-4. **Llama 4 Maverick and Qwen3-VL are not viable yet**, despite costing 95–98% less. Half their attempts
+4. **Llama 4 Maverick and Qwen3-VL are not viable yet**, despite costing 96–99% less. Half their attempts
    produce no poster, and their posters cover less key information. Fixing their pipeline failures is a
    prerequisite for any re-test.
 
@@ -352,6 +377,10 @@ saving per requested paper relative to Claude Opus 5 ($0.471 per paper):
 | GPT-5.6 Sol (lead candidate) | $0.158 ($0.095–0.224) | 33.6% (23.7–42.1%) | $0.340 vs $0.620 | 13 s (8–19 s) |
 | Qwen3-VL 235B | $0.453 ($0.378–0.529) | 96.2% (95.3–96.9%) | $0.035 | 38 s |
 | Llama 4 Maverick | $0.466 ($0.388–0.543) | 98.9% (98.7–99.0%) | $0.011 | 39 s |
+
+![Figure A3. Generation cost per poster by LLM (log scale)](figures/fig_cost.png)
+
+**Figure A3 (appendix).** Cost per successful poster (log scale), with the cost per usable poster above each LLM.
 
 \*Extra human review per poster that would use up the API saving, at a $43.46/h wage proxy (BLS median
 for technical writers, used for sensitivity only).
@@ -392,6 +421,8 @@ similar papers at fixed prices, not an invoice forecast.
 - Steps 8–9 turn the result into a decision and a repeatable procedure.
 
 ## 7. Control plan (template: GoLeanSixSigma monitoring plan map + monitoring and response plan)
+
+![Figure 7. Control plan: monitoring plan map](figures/fig_monitoring_plan_map.png)
 
 **Figure 7** (`fig_monitoring_plan_map.png`) shows *who* measures *what* at each step:
 1. The harness owner fixes the configuration (I1) and generates posters (P1 success, P2 cost).

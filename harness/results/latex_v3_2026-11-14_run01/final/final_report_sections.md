@@ -392,10 +392,10 @@ values are shown because it is the lead candidate; recompute them for whichever 
 
 ## 8. Limitations
 
-1. **Blind key rebuilt.** The private key that links poster codes to LLMs was not in the repository. We
-   rebuilt it by matching each judged poster's paper and word count to the successful run. All 87 posters
-   matched one-to-one. Check it against the original key (`data/private/latex_v3_2026-11-14_run01/blind_key.csv`
-   on the machine that ran `src/blinder.py`).
+1. **Blind key (verified).** The analysis machine used a copy of the private key that links poster codes to
+   LLMs, rebuilt by matching each poster's paper and word count. A team member checked it against the original
+   key from `src/blinder.py` on 2026-12-03: all 87 mappings match, and the dataset and outputs are
+   byte-for-byte identical. Blinding during judging was not affected.
 2. **Pipeline failures not diagnosed.** The run logs that explain the 26 `E_PIPELINE` failures are not in
    the repository. In the earlier v2 run the same models failed on invalid figure plans, but that is not
    confirmed for v3.

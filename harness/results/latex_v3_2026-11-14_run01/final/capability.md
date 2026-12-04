@@ -12,4 +12,4 @@
 | Llama 4 Maverick | 0/12 | 10/12 | 0/12 | 0/24 = 0% [0, 14] | $0.011 | undefined (none) |
 | Qwen3-VL 235B | 5/13 | 12/13 | 0/13 | 0/24 = 0% [0, 14] | $0.035 | undefined (none) |
 
-Success differs by LLM: χ²(3) = 14.88, p = 0.002 (n = 96 valid trials, smallest expected count 6.9).
+Success differs by LLM: Cochran's Q(3) = 12.38, p = 0.006 (23 papers with all four attempts valid). For comparison, χ²(3) = 14.88, p = 0.002 (n = 96 valid trials, treated as independent).

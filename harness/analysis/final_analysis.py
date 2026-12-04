@@ -8,13 +8,15 @@ Methods follow the course text (Fraser, SIGMA: "Design of Experiments", "Factori
        M1  y ~ LLM                                one-way ANOVA (reference level = Claude Opus 5)
        M2  y ~ LLM + paper                        two-way ANOVA, paper as a fixed block (RCBD)
        M3  y ~ LLM + (1 | paper)                  linear mixed model, paper as a random block (ML fit)
+     The analysis model is M2 for every outcome: each paper is a block of the randomized complete
+     block design, so the block stays in the model whatever its significance (Montgomery 2017, ch. 4).
      Reported: R^2, adj. R^2, overall F (vs M0), nested F for the paper block (M2 vs M1),
      F for the LLM given the paper (type II), log-likelihood, AIC, LR test of M3 vs M1
      (variance on the boundary: p = 0.5 * P(chi2_1 > LR)), ICC, Shapiro-Wilk on M2 residuals.
-  2. Workflow success: k/n with exact (Clopper-Pearson) one-sided 95% bounds; chi-square test of
-     homogeneity across the four LLMs.
+  2. Workflow success: k/n with exact (Clopper-Pearson) one-sided 95% bounds; Cochran's Q across the
+     four LLMs on the papers with all four attempts valid (blocked); chi-square shown for comparison.
   3. Requirements and capability per LLM: mean with 95% bootstrap CI vs the spec limit,
-     Ppk = |limit - mean| / (3 s) with its normal-approximation 95% CI, share of attempts meeting
+     one-sided Ppk with its normal-approximation 95% CI, share of attempts meeting
      every requirement (yield) and the equivalent process sigma (Z + 1.5 shift).
   4. Figures: success + defect Pareto, content outcomes vs limits, cost per poster, I-MR baseline.
 
@@ -40,6 +42,7 @@ import pandas as pd  # noqa: E402
 import statsmodels.formula.api as smf  # noqa: E402
 from scipy import stats  # noqa: E402
 from statsmodels.stats.anova import anova_lm  # noqa: E402
+from statsmodels.stats.multitest import multipletests  # noqa: E402
 
 HARNESS = Path(__file__).resolve().parent.parent
 RUN = HARNESS / "results/latex_v3_2026-11-14_run01"
@@ -123,6 +126,8 @@ def fit_sequence(d: pd.DataFrame, y: str) -> dict:
         lr=lr, lr_p=0.5 * stats.chi2.sf(lr, 1) if lr > 0 else 1.0, icc=tau2 / (tau2 + sig2) if tau2 + sig2 > 0 else np.nan,
         m3_warn="; ".join(sorted({str(i.message).split(".")[0] for i in w})),
         shapiro_p=stats.shapiro(m2.resid).pvalue,
+        holm=multipletests([m2.pvalues[term(m)] for m in MODELS[1:]], method="holm")[1],
+        levene_p=stats.levene(*[g[y].to_numpy() for _, g in x.groupby("llm")], center="median").pvalue,
         kruskal_p=stats.kruskal(*[g[y].to_numpy() for _, g in x.groupby("llm")]).pvalue,
     )
 
@@ -142,8 +147,9 @@ def model_table(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
     rows, main_rows = {}, {}
     for k, f in fits.items():
         dec = 2 if k in ("coverage", "halluc") else 3
-        # model selection (course: nested F test): keep the paper block only if it significantly improves fit
-        use_block = f["block_p"] < 0.05
+        # RCBD: the paper block is part of the design and stays in the model (Montgomery 2017, ch. 4).
+        # The nested F (M2 vs M1) is reported as information, not used to drop the block.
+        use_block = True
         sel, sel_name = (f["m2"], "M2 two-way ANOVA (LLM + paper)") if use_block else (f["m1"], "M1 one-way ANOVA (LLM)")
         f["selected"], f["selected_name"] = sel, sel_name
         coef = {f"Intercept: {LABELS[REF]}": f"{sel.params['Intercept']:.{dec}f}{stars(sel.pvalues['Intercept'])} ({sel.bse['Intercept']:.{dec}f})"}
@@ -152,11 +158,13 @@ def model_table(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
         sF, sdf, sp = (f["m2_F"], f["m2_df"], f["m2_p"]) if use_block else (f["m1_F"], f["m1_df"], f["m1_p"])
         sr2, sadj = (f["m2_r2"], f["m2_adj"]) if use_block else (f["m1_r2"], f["m1_adj"])
         sel_rows = {
-            "Selected model": sel_name.split(" (")[0],
+            "Analysis model": sel_name.split(" (")[0],
             "N posters / papers": f"{f['n']} / {f['papers']}",
-            "Selected: R² / adj. R²": f"{sr2:.2f} / {sadj:.2f}",
-            "Selected: F vs intercept-only (p)": f"F({sdf[0]},{sdf[1]}) = {sF:.2f} ({fmt_p(sp)})",
-            "Selected: residual SE": f"{np.sqrt(sel.scale):.{dec}f}",
+            "M2: R² / adj. R²": f"{sr2:.2f} / {sadj:.2f}",
+            "M2: F vs intercept-only (p)": f"F({sdf[0]},{sdf[1]}) = {sF:.2f} ({fmt_p(sp)})",
+            "M2: F for LLM given paper (p)": f"F({f['llm_df'][0]},{f['llm_df'][1]}) = {f['llm_F']:.2f} ({fmt_p(f['llm_p'])})",
+            "Holm-adjusted p, each LLM vs Claude": " / ".join(fmt_p(v) for v in f["holm"]),
+            "M2: residual SE": f"{np.sqrt(sel.scale):.{dec}f}",
         }
         seq = {
             "M1 + LLM: R² ; F vs M0 (p)": f"{f['m1_r2']:.2f} ; F({f['m1_df'][0]},{f['m1_df'][1]}) = {f['m1_F']:.2f} ({fmt_p(f['m1_p'])})",
@@ -180,7 +188,7 @@ def model_table(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
         col["M3 LLM + random paper (LMM, ML): log-lik / AIC"] = f"{f['ll'][3]:.1f} / {f['aic'][3]:.1f}"
         col["M3 vs M1: LR χ²(1) (p)"] = f"{f['lr']:.2f} ({fmt_p(f['lr_p'])})"
         col["M3: ICC (share of variance between papers)"] = f"{f['icc']:.2f}"
-        col["Shapiro–Wilk p, selected-model residuals"] = fmt_p(stats.shapiro(sel.resid).pvalue)
+        col["Shapiro–Wilk p, M2 residuals"] = fmt_p(stats.shapiro(sel.resid).pvalue)
         col["Kruskal–Wallis p (nonparametric check of LLM effect)"] = fmt_p(f["kruskal_p"])
         if k in second:
             s2 = second[k]
@@ -267,6 +275,10 @@ def capability(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     valid = d[d.valid_trial]
     table = pd.crosstab(valid.llm_model, valid.workflow_success).reindex(MODELS)
     chi2, chi_p, chi_df, expected = stats.chi2_contingency(table.values)
+    # Cochran's Q: the blocked test for a 0/1 outcome, on papers where all four attempts are valid
+    w = valid.pivot(index="input_paper_id", columns="llm_model", values="workflow_success")[MODELS].dropna()
+    X = w.to_numpy(float); cs, rs, k4 = X.sum(0), X.sum(1), X.shape[1]
+    q = (k4 - 1) * (k4 * (cs ** 2).sum() - X.sum() ** 2) / (k4 * X.sum() - (rs ** 2).sum())
     rows = []
     for m in MODELS:
         g, gv = d[d.llm_model == m], valid[valid.llm_model == m]
@@ -303,7 +315,8 @@ def capability(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         row["overall"] = "Reject" if "Fail" in decisions else "Accept" if all(x == "Pass" for x in decisions) else "Not yet decided"
         rows.append(row)
     cap = pd.DataFrame(rows)
-    return cap, dict(chi2=chi2, p=chi_p, df=chi_df, min_expected=expected.min(), n=int(table.values.sum()))
+    return cap, dict(chi2=chi2, p=chi_p, df=chi_df, min_expected=expected.min(), n=int(table.values.sum()),
+                     q=q, q_p=stats.chi2.sf(q, k4 - 1), q_papers=len(w))
 
 
 def capability_markdown(cap: pd.DataFrame, chi: dict) -> str:
@@ -330,8 +343,9 @@ def capability_markdown(cap: pd.DataFrame, chi: dict) -> str:
                      f"| {r.yield_k}/{r.yield_n} = {r.yield_pct:.0f}% [{r.yield_lo:.0f}, {r.yield_hi:.0f}]{sig} "
                      f"| ${r.cost_per_generated:.3f} | {conf} |")
     lines.append("")
-    lines.append(f"Success differs by LLM: χ²({chi['df']}) = {chi['chi2']:.2f}, p = {fmt_p(chi['p'])} "
-                 f"(n = {chi['n']} valid trials, smallest expected count {chi['min_expected']:.1f}).")
+    lines.append(f"Success differs by LLM: Cochran's Q(3) = {chi['q']:.2f}, p = {fmt_p(chi['q_p'])} "
+                 f"({chi['q_papers']} papers with all four attempts valid). For comparison, χ²({chi['df']}) = "
+                 f"{chi['chi2']:.2f}, p = {fmt_p(chi['p'])} (n = {chi['n']} valid trials, treated as independent).")
     return "\n".join(lines)
 
 
@@ -525,6 +539,36 @@ def fig_monitoring_map():
     save(fig, "fig_monitoring_plan_map.png")
 
 
+# --------------------------------------------------------------------------- robustness
+
+def robustness(d: pd.DataFrame, fits: dict) -> pd.DataFrame:
+    """Checks that support, not replace, the main analysis."""
+    rows = []
+    ok = d[d.workflow_success == 1].copy()
+    for k in ("coverage", "quality", "halluc"):
+        col = OUTCOMES[k][0]
+        x = ok.dropna(subset=[col]).copy(); x["llm"] = x.llm.astype(str)
+        r = smf.ols(f"{col} ~ C(llm, Treatment('{REF}'))", x).fit(cov_type="HC3")
+        rows.append(dict(check=f"{k}: Levene (median) p", value=fits[k]["levene_p"]))
+        for m in MODELS[1:]:
+            rows.append(dict(check=f"{k}: one-way HC3 p, {LABELS[m]} vs Claude", value=r.pvalues[term(m)]))
+    # paper length: does log cost / latency rise with log input tokens, given the LLM?
+    for y in ("log10_cost", "log10_latency"):
+        f = smf.ols(f"{y} ~ C(llm) + np.log10(input_tokens)", ok.assign(llm=ok.llm.astype(str))).fit()
+        rows.append(dict(check=f"{y}: slope on log10 input tokens", value=f.params["np.log10(input_tokens)"]))
+        rows.append(dict(check=f"{y}: slope p", value=f.pvalues["np.log10(input_tokens)"]))
+    # workflow success counting the budget failures as failures (all 100 attempts)
+    for m in MODELS:
+        g = d[d.llm_model == m]
+        rows.append(dict(check=f"success incl. E_BUDGET as failure: {LABELS[m]}",
+                         value=f"{int(g.workflow_success.sum())}/{len(g)}"))
+    # defects: occurrences versus defective attempts
+    v = d[d.valid_trial]
+    bad = (v.workflow_success != 1) | (v.coverage_pct < 90) | (v.quality_score < 4) | (v.halluc_pct >= 5)
+    rows.append(dict(check="valid attempts with at least one defect", value=f"{int(bad.sum())}/{len(v)}"))
+    return pd.DataFrame(rows)
+
+
 # --------------------------------------------------------------------------- main
 
 def main() -> None:
@@ -532,14 +576,15 @@ def main() -> None:
     d = load()
     table, main_table, long, fits = model_table(d)
     pd.DataFrame([dict(outcome=k, n=f['n'], papers=f['papers'],
-                       selected_model='M2' if f['block_p'] < .05 else 'M1',
+                       selected_model='M2', levene_p=f['levene_p'],
+                       holm_gpt=f['holm'][0], holm_llama=f['holm'][1], holm_qwen=f['holm'][2],
                        m1_F=f['m1_F'], m1_p=f['m1_p'],
                        kruskal_p=f['kruskal_p'], m2_shapiro_p=f['shapiro_p'],
-                       selected_shapiro_p=stats.shapiro(f['m2' if f['block_p'] < .05 else 'm1'].resid).pvalue,
+                       selected_shapiro_p=f['shapiro_p'],
                        block_p=f['block_p']) for k, f in fits.items()]).to_csv(
                            OUT / 'model_diagnostics.csv', index=False)
-    # Sensitivity: keep the paper block (M2) for the content outcomes, so each LLM is compared with
-    # Claude on the same papers. Guards against the surviving papers being easier for some LLMs.
+    # Sensitivity: the one-way model (M1, paper block dropped) against the analysis model (M2) for the
+    # content outcomes. M2 compares each LLM with Claude on the same papers.
     blocked = []
     for k in ("coverage", "quality", "halluc"):
         f = fits[k]
@@ -553,7 +598,7 @@ def main() -> None:
     pd.DataFrame(blocked).to_csv(OUT / "blocked_sensitivity.csv", index=False)
     table.to_csv(OUT / "model_table_full.csv")
     long.to_csv(OUT / "model_sequence.csv", index=False)
-    note = ("\n\nCoefficients from the selected model (estimate, SE in parentheses); reference level = Claude Opus 5, "
+    note = ("\n\nCoefficients from the analysis model M2 (two-way ANOVA, paper block sum-coded) (estimate, SE in parentheses); reference level = Claude Opus 5, "
             "so each LLM row is its difference from Claude. Cost and latency on log10 scale. "
             "* p < .05, ** p < .01, *** p < .001.\n")
     for t, name in [(main_table, "model_table.md"), (table, "model_table_full.md")]:
@@ -565,6 +610,7 @@ def main() -> None:
     (OUT / "capability.md").write_text(capability_markdown(cap, chi) + "\n")
     pareto = fig_success_pareto(d, cap)
     pareto.to_csv(OUT / "defect_pareto.csv")
+    robustness(d, fits).to_csv(OUT / "robustness.csv", index=False)
     fig_content(d, cap)
     fig_cost(d, cap)
     fig_monitoring_map()

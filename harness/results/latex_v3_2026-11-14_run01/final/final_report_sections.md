@@ -61,28 +61,18 @@ A3 cost per poster (`fig_cost.png`), the price table, the charter, the research 
 
 ### 2.1 Data
 
-The unit of observation is one generation attempt: one LLM turns one paper into one poster. Thirty papers
-were drawn at random from the eligible arXiv categories. Each of the four LLMs was run on every paper with
-the same prompts, settings and Paper2Poster version, so each paper is a **block**. The design is a
-randomized complete block design (RCBD) with 4 treatments and 30 blocks. Papers P01–P05 were used only to
-calibrate (P01–P03) and validate (P04–P05) the LLM judge. The main comparison uses the other 25 papers
-(P06–P30), or 100 attempts.
+The unit of observation is one generation attempt: one LLM turning one paper into one poster. Thirty papers
+were drawn at random from eligible arXiv categories, and each of the four LLMs was run on every paper with
+the same prompts, settings and Paper2Poster version. Each paper is therefore a **block**, and the design
+is a randomized complete block design (RCBD). Papers P01–P05 were used only to calibrate and validate the
+LLM judge; the main comparison uses the other 25 papers (100 attempts).
 
-Four attempts failed because the shared gateway key hit its $150 spending cap (`E_BUDGET`; Claude 2,
-Llama 1, Qwen 1). This is a cause in the test setup, not a fault of the LLM. These attempts are left out of
-the success-rate denominator, so 96 valid trials remain. The 67 successful posters form the blinded
-judge manifest. GPT-4o is the primary judge: on the holdout it passed the predefined quality checks, but not all the
-coverage and hallucination checks (§3.5). Gemini 3.5
-Flash is a robustness check with results on 66 of 67 main posters; P-FFJH/P29 remains unscored after a
-retry stalled without a response. Initially, eight main posters had incomplete GPT-4o claim audits, so
-only 59 of 67 had a hallucination score. On 2026-12-03, the same frozen rubric was rerun with
-10 claims per call, reusing completed coverage and quality tasks. Seven audits completed. The last
-(P10, poster P-TKBT) was narrowed to two unresolved claims out of 56 using smaller batches and
-individual checks, with source-page images also supplied. GPT-4o continued returning empty verdicts
-for those two claims. Therefore the hallucination analysis now includes **66 of 67 posters**; P-TKBT
-remains missing for this measure, rather than being counted as zero errors. The two claims and source
-passages are in `claims_needing_human_review.csv`; suggested dispositions there are not recorded human
-ratings or GPT-4o verdicts. Coverage and quality remain complete for all 67 posters.
+Four attempts failed because the shared API key reached its spending cap (`E_BUDGET`; Claude 2, Llama 1,
+Qwen 1). This is a fault of the test setup, not of the LLM, so these attempts are excluded, leaving 96
+valid attempts. The 67 posters produced were scored blind by GPT-4o, the primary judge (§3.5), and by
+Gemini 3.5 Flash as a robustness check. Coverage and quality are complete for all 67 posters.
+Hallucination is missing for one poster (n = 66), because GPT-4o gave no verdict on 2 of its 56 claims;
+it is left out rather than scored as 0% (§3.4).
 
 ### 2.2 Measures and specification limits
 

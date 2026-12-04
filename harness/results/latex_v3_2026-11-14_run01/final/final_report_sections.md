@@ -21,14 +21,11 @@ and 60 attempts. Update every count in the draft, including the abstract, the ch
 | Report the likelihoods and the LR test | Table 1 gives the log-likelihood of M0–M3 and the LR χ² for M3 vs M1 |
 | Equations, R², F, and "better than the intercept-only model" | Equations 1–9. Table 1 gives R² and the F test against the intercept-only model; adjusted R² is in Table A1 |
 | Capability index: equations, source, spec-limit rationale, plain explanation | §2.2 justifies the limits, §2.4 gives Equations 6–8, citing Fraser (n.d.), Montgomery (2019) and Bissell (1990) |
-| Implementation and control plan from the templates | §6 follows the implementation plan template (action item / person / due date). §7 follows the control plan template (monitoring plan map plus the monitoring and response plan) |
 
-### 0.1 Exhibit plan (10 in the main text)
+### 0.1 Exhibit plan (8 in the main text)
 
-The rubric requires the charter, SIPOC, process map, VoC tree, research design form, implementation plan
-and control plan. Several of these are already "not in the word count" items. To stay near 10 exhibits, we
-suggest putting the **charter and research design form in the appendix**, because both are forms rather than
-evidence.
+The implementation plan and control plan are not part of this report. We suggest putting the **charter and
+research design form in the appendix**, because both are forms rather than evidence.
 
 | # | Main text | Supports |
 |---|---|---|
@@ -40,12 +37,9 @@ evidence.
 | Fig 5 | Content outcomes vs spec limits (`fig_content_vs_limits.png`) | Analyze: which CTQs pass |
 | Table 2 | (a) Mean decisions and Ppk; (b) poster conformance, yield and cost per poster | Analyze: the gate decision |
 | Fig 6 | Judge vs blind human scores (`../report_figures/fig_judge_calibration_v3.png`) | Measure: is the judge trustworthy? (MSA) |
-| Table 3 | Implementation plan | Improve |
-| Fig 7 | Control plan: monitoring plan map (`fig_monitoring_plan_map.png`) + Table A4 monitoring and response plan | Control |
 
 Appendix: A1 full model table (`model_table_full.md`), A2 I-MR baseline chart (`fig_imr_coverage.png`),
-A3 cost per poster (`fig_cost.png`), A4 monitoring and response plan (§7), the price table, the charter, the
-research design form and the code. If the instructor counts the A4 table as main text, merge it with Fig 7.
+A3 cost per poster (`fig_cost.png`), the price table, the charter, the research design form and the code.
 
 ### 0.2 Open-item cleanup (2026-12-03)
 
@@ -205,14 +199,13 @@ would count as *unknown* (left out) only if it passed everything scored and a sc
 not happen, so every valid attempt is in the yield. Process sigma converts yield to the Six Sigma scale:
 Z = Φ⁻¹(yield) + 1.5 (Montgomery, 2019).
 
-### 2.5 Control charts
+### 2.5 Stability check (control chart)
 
-The control plan uses an individuals and moving-range (I-MR) chart (Fraser, n.d., *Statistical Process
-Control*). A point outside these limits signals that something has changed:
+To check whether an LLM's output is stable from paper to paper, we use an individuals and moving-range
+(I-MR) chart (Fraser, n.d., *Statistical Process Control*). A point outside these limits signals that
+something has changed:
 
 $$\text{limits} = \bar{x} \pm 3\,\frac{\overline{MR}}{1.128}, \qquad \text{MR upper limit} = 3.267\,\overline{MR} \tag{9}$$
-
-Workflow success per batch of n attempts uses a p-chart, with limits p̄ ± 3√(p̄(1 − p̄)/n).
 
 ---
 
@@ -401,7 +394,15 @@ onto the poster), not removing unusual variation.
 
 ---
 
-## 4. Discussion and recommendation
+## 4. Conclusion and recommendations
+
+**Conclusion.** None of the four LLMs meets the full requirement set, including the incumbent Claude Opus 5.
+Quality is the requirement every LLM misses. The LLM choice still matters: Llama and Qwen cover less key
+information and score lower on quality, and they fail to produce a poster on about half their attempts.
+GPT-5.6 Sol showed no detected loss against Claude on any content measure, at about a third lower API cost
+per requested paper, but this study is too small to prove it is as good.
+
+**Recommendations.**
 
 1. **Keep Claude Opus 5 in production for now, and do not certify any replacement against the full gate.**
    No LLM meets the quality requirement, including the incumbent.
@@ -414,11 +415,15 @@ onto the poster), not removing unusual variation.
 3. **GPT-5.6 Sol is the replacement candidate to carry forward.** Relative to the incumbent, it showed no
    detected loss on any content CTQ, had the highest workflow success (92% vs 83%), and costs 45% less per
    successfully generated poster ($0.34 vs $0.62). None of its posters met all four requirements, so a
-   cost per fully conforming poster cannot be computed for it yet. Its intervals still allow up to about 11 coverage points and 0.4 quality
-   points of loss, so it needs the re-run, ideally with a predeclared non-inferiority margin.
+   cost per fully conforming poster cannot be computed for it yet. Its intervals still allow up to about
+   11 coverage points and 0.4 quality points of loss, so it should be re-tested on new papers before any
+   switch, with a predeclared non-inferiority margin and at least 59 attempts so that the 95% success
+   requirement can be shown.
 4. **Llama 4 Maverick and Qwen3-VL are not viable yet**, despite costing 96–99% less. Half their attempts
-   produce no poster, and their posters cover less key information. Fixing their pipeline failures is a
-   prerequisite for any re-test.
+   produce no poster, and their posters cover less key information. Fixing their pipeline failures (24 of
+   26 happen at figure selection) is a prerequisite for any re-test.
+5. **Measure human review time before switching.** About 13 seconds of extra editing per paper would cancel
+   GPT's API saving, and the charter's validation-time goal (4 h → 1 h) was never timed.
 
 ## 5. Financial impact (inputs for the financial section)
 
@@ -452,70 +457,15 @@ The saving is real but small in absolute terms. **Thirteen seconds of
 extra human editing per requested paper would cancel the $0.158 saving per requested paper**, so the business case for a switch rests on GPT matching
 Claude on quality and editing effort, not on token price. The open-weight LLMs save 96–99%, but half of
 their attempts produce no poster and their posters cover less key information (Table 2). Their savings are
-the value at stake if the Improve phase fixes their pipeline failures; they are not a saving available
+the value at stake if their pipeline failures are fixed; they are not a saving available
 today. These figures exclude judge costs, labor, credits and compute. They are expected averages for
 similar papers at fixed prices, not an invoice forecast. Because manual validation time was not measured
-(§8), this is a **conditional API-cost comparison, not yet evidence that switching lowers total operating
+(§6), this is a **conditional API-cost comparison, not yet evidence that switching lowers total operating
 cost**.
 
 ---
 
-## 6. Implementation plan (template: GoLeanSixSigma via course site)
-
-**Table 3. Implementation plan.** This is the recommended hand-off to the process owner: the project ends at
-the gate decision, and the team does not carry out these steps itself. Responsible roles are listed; the
-process owner assigns named people.
-
-| # | Action item | Person responsible | Due date |
-|---|---|---|---|
-| 1 | Freeze the gate as v1.0: Paper2Poster commit + patch, prompt and config hashes, judge prompt `d68c41ba`, spec limits, `final_analysis.py`. Tag the repository. | Harness owner (name pending) | 2026-12-11 |
-| 2 | Record the decision: keep Claude Opus 5; no replacement certified; GPT-5.6 Sol is the lead candidate. | Product owner / sponsor | 2026-12-11 |
-| 3 | Log diagnosis completed on 2026-12-03: 24 figure-selection failures, one JSON-structure failure and one bullet-limit failure. Test one retry with error feedback at figure-selection validation; keep new runs separate from the frozen comparison. | Harness owner (name pending) | 2026-12-18 |
-| 4 | Improve quality (the top Pareto defect) in the shared pipeline: conventional section headings, minimum section length, fill unused canvas. Verify on P01–P05 before the main papers. | Pipeline owner (name pending) | 2027-01-15 |
-| 5 | Time one full validation run, including human review, to measure the charter's 4 h → 1 h goal. This has not been measured yet. | Analysis owner (name pending) | 2027-01-15 |
-| 6 | Rerun the gate on Claude and GPT-5.6 Sol after step 4: 30 new papers, randomized run order, ≥ 59 attempts per LLM if the 95% success requirement must be demonstrable. | Harness owner (name pending) | 2027-02-05 |
-| 7 | Recheck the judge on a new blind holdout (10% of posters) before the rerun counts. | QA owner (name pending) | 2027-02-05 |
-| 8 | Go/no-go on switching to GPT-5.6 Sol (expected API saving 45% per successfully generated poster; confirm with measured review time). Start the control plan (§7) on the deployed LLM. | Product owner / sponsor | 2027-02-12 |
-| 9 | Write the SOP and runbook for any future LLM swap (one config change, then the gate). Train the team. | QA owner (name pending) | 2027-02-12 |
-
-*Step-by-step description for the main text:*
-- Steps 1–2 lock in what was learned, so later results stay comparable.
-- Steps 3–4 attack the two largest Pareto bars that are within the team's control.
-- Step 5 closes the gap in the charter's primary metric.
-- Steps 6–7 re-verify with enough trials to actually pass the success requirement, using a judge checked
-  on new data.
-- Steps 8–9 turn the result into a decision and a repeatable procedure.
-
-## 7. Control plan (template: GoLeanSixSigma monitoring plan map + monitoring and response plan)
-
-![Figure 7. Control plan: monitoring plan map](figures/fig_monitoring_plan_map.png)
-
-**Figure 7** (`fig_monitoring_plan_map.png`) shows *who* measures *what* at each step:
-1. The harness owner fixes the configuration (I1) and generates posters (P1 success, P2 cost).
-2. The LLM judge scores every poster blind (O1–O3).
-3. A human QA reviewer audits a random 10% and every near-limit poster (P3 judge–human agreement).
-4. The product owner makes the gate decision and, after deployment, reviews the control charts each batch.
-
-When any trigger point below is crossed, the dashed loop sends the process back to the harness owner, who
-reacts and reruns the gate.
-
-**Table A4. Monitoring and response plan.** Baseline limits come from the validation run. GPT-5.6 Sol
-values are shown because it is the lead candidate; recompute them for whichever LLM is deployed.
-
-| ID | Measure | I/P/O | Target | Data capture | Check frequency | Person responsible | Trigger point | Who responds | Reaction plan |
-|---|---|---|---|---|---|---|---|---|---|
-| I1 | Fixed configuration (P2P commit, patch, prompt, config and judge-prompt SHA-256) | I | Identical to the validated v1.0 hashes | `runs.csv` hash columns, checked automatically before each batch | Every batch | Harness owner | Any hash differs | Harness owner | Stop the batch; results are not comparable. Restore v1.0, or rerun the full gate. |
-| I2 | LLM version / provider notice | I | Validated version in use | Provider deprecation notices; gateway model ID | Monthly | Product owner | Deprecation or version change announced | Harness owner | Rerun the full gate on the replacement before the retirement date. |
-| P1 | Workflow success rate | P | ≥ 95% | p-chart per batch of 25 attempts; failure code per attempt | Every batch | Harness owner | Below the p-chart LCL (76% for GPT, p̄ = 0.92), or two batches in a row below 95% | Harness owner | Pareto the failure codes; fix the top cause; rerun the failed papers. |
-| P2 | Cost per successfully generated poster | P | ≤ validated baseline ($0.34 GPT) | `generation_cost` summed over attempts ÷ successes | Every batch | Product owner | Above the I-MR UCL on log cost, or a price-table change | Product owner | Update the price table and the financial analysis; check token growth. |
-| P3 | Judge–human agreement | P | Quality κ ≥ 0.60, within ±1 ≥ 90%, hallucination pass/fail agreement ≥ 90% | Human scores on a random 10% plus all near-limit posters (coverage 80–100, quality 3.5–4.5) | Every batch (rolling last 20 audited) | QA owner | Any target missed on the rolling 20 | QA owner | Freeze the judge's scores; recalibrate on a new calibration set and validate on a new holdout. |
-| O1 | Key-information coverage | O | ≥ 90% (all items) | Judge checklist per poster | Every poster; chart per batch | Harness owner | Poster below I-chart LCL (68%), or 8 in a row below the centerline (92%), or batch mean CI below 90 | QA owner | Human checks the missing items; if the pattern repeats, revise the Planner/Painter prompt and rerun. |
-| O2 | Hallucination | O | < 5% of claims | Judge claim audit; flagged claims listed | Every poster | QA owner | Any poster ≥ 5%, or a failed claim audit | QA owner | Block the poster; a human verifies each flagged claim and corrects it before release. |
-| O3 | Poster quality | O | ≥ 4.0 | Judge rubric score | Every poster; mean per batch | QA owner | Any poster < 4, or batch mean below 4.0 | QA owner | Route to human minor edit before release (today this is nearly every poster); feed the cited issues into Improve step 4. |
-
----
-
-## 8. Limitations
+## 6. Limitations
 
 1. **Blind key (verified).** The analysis machine used a copy of the private key that links poster codes to
    LLMs, rebuilt by matching each poster's paper and word count. A team member checked it against the original
@@ -546,13 +496,12 @@ values are shown because it is the lead candidate; recompute them for whichever 
    There are no generation replicates, so the LLM × paper interaction cannot be separated from error.
 8. **Charter metric not measured.** Validation hours (the 4 h → 1 h goal) were not timed.
 
-## 9. References (methods only; add to the report's list)
+## 7. References (methods only; add to the report's list)
 
 - Bissell, A. F. (1990). How reliable is your capability index? *Journal of the Royal Statistical Society, Series C (Applied Statistics)*, 39(3), 331–340.
 - Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika*, 26(4), 404–413.
 - Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall.
 - Fraser, T. (n.d.). *SIGMA: Quality and reliability engineering in R and Python* (chapters: Design of Experiments; Factorial Design and Interaction Effects; Multivariate Regression; Statistical Process Control; Indices and Confidence Intervals for Statistical Process Control). Cornell University. https://timothyfraser.com/sigma/
-- GoLeanSixSigma. (n.d.). *Implementation plan* and *Monitoring plan / control plan* templates (as adapted for SYSEN 5300).
 - Montgomery, D. C. (2017). *Design and analysis of experiments* (9th ed.). Wiley.
 - Montgomery, D. C. (2019). *Introduction to statistical quality control* (8th ed.). Wiley.
 - Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions. *Journal of the American Statistical Association*, 82(398), 605–610.

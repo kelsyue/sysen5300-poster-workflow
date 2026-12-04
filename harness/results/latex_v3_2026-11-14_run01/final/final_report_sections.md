@@ -567,6 +567,14 @@ advantage per generated poster is larger. Only the first two are demonstrated, a
 **Thirteen seconds of extra human editing per requested paper would cancel the $0.158 saving**, so the
 business case for a switch rests on GPT matching Claude on quality and editing effort, not on token price.
 
+**Human time dwarfs API cost.** The human scorer reports that scoring one poster against the full rubric
+took at least 20 minutes during judge calibration. This is an estimate: the scoring sheets have no recorded
+times. At the $43.46/h proxy, 20 minutes is about $14.50 per poster, roughly 23 times Claude's API cost per
+generated poster and 43 times GPT's. The 13-second break-even is about 1% of that time. Rubric scoring is
+an evaluation task, not the editing a poster would need in production, but the order of magnitude is
+clear: **any difference in human effort between LLMs outweighs the API saving.** It also shows why the
+LLM judge matters: scoring one candidate's 25 posters by hand would take more than 8 hours.
+
 The budget failures make this saving conservative. Claude's budget-failed attempt on P26 cost nothing, and
 the P25 attempt and its retry together cost $0.27, which lowers Claude's average cost per paper. Leaving
 out the two affected papers raises the saving to $0.183 per paper (36.5%).
@@ -615,7 +623,8 @@ switching lowers total operating cost**, and the charter's business-value target
    with seed 5300 (17 distinct orders across the 25 main papers), but papers were processed sequentially.
    There are no generation replicates, so the LLM × paper interaction cannot be separated from error.
 8. **Charter metric not measured.** Validation hours (the 4 h → 1 h goal) were not timed, so the project's
-   business value is not demonstrated.
+   business value is not demonstrated. The only time information is the scorer's estimate of at least
+   20 minutes per poster during calibration; the scoring sheets' time column was left empty.
 9. **The control chart cannot show stability.** Each point is a different paper, coverage is discrete and
    capped at 100%, and there are 23 points (§3.6).
 10. **No yield target.** The charter and gate set none, so poster conformance and yield are descriptive.

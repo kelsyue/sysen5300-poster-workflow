@@ -229,13 +229,14 @@ def boot_mean(v: np.ndarray, rng) -> tuple[float, float]:
 
 
 def ppk(v: np.ndarray, side: str, limit: float) -> tuple[float, float, float]:
-    """Ppk = |limit - mean| / (3 s_total), signed so that the wrong side of the limit is negative;
-    95% CI from the normal approximation in Fraser (SIGMA) / Montgomery."""
+    """One-sided Ppk = (mean - LSL) / (3 s) or (USL - mean) / (3 s): negative when the mean is on the wrong
+    side of the limit. 95% CI from the normal approximation (Bissell, 1990), written as
+    SE = sqrt(Ppk^2 / (2(n-1)) + 1/(9n)), which stays positive and is defined at Ppk = 0."""
     n, mu, s = len(v), v.mean(), v.std(ddof=1)
     if n < 2 or s == 0:
         return np.nan, np.nan, np.nan
     est = (mu - limit) / (3 * s) if side == "lsl" else (limit - mu) / (3 * s)
-    se = abs(est) * np.sqrt(1 / (2 * (n - 1)) + 1 / (9 * n * est ** 2)) if est != 0 else np.sqrt(1 / (9 * n))
+    se = np.sqrt(est ** 2 / (2 * (n - 1)) + 1 / (9 * n))
     z = stats.norm.ppf(0.975)
     return est, est - z * se, est + z * se
 
@@ -251,10 +252,14 @@ def decide(lo: float, hi: float, side: str, limit: float, n: int) -> str:
 def meets_all(r: pd.Series) -> float:
     if r.workflow_success != 1:
         return 0.0
-    vals = [r.coverage_pct, r.quality_score, r.halluc_pct]
-    if any(pd.isna(v) for v in vals):
-        return np.nan                                # a judge task failed: unknown
-    return float(r.coverage_pct >= 90 and r.quality_score >= 4 and r.halluc_pct < 5)
+    checks = [r.coverage_pct >= 90 if pd.notna(r.coverage_pct) else None,
+              r.quality_score >= 4 if pd.notna(r.quality_score) else None,
+              r.halluc_pct < 5 if pd.notna(r.halluc_pct) else None]
+    if any(c is False for c in checks):
+        return 0.0                                   # fails a scored requirement: a known defect
+    if any(c is None for c in checks):
+        return np.nan                                # passes what was scored, a score is missing: unknown
+    return 1.0
 
 
 def capability(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -279,12 +284,18 @@ def capability(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
                         f"{key}_ci_lo": blo, f"{key}_ci_hi": bhi, f"{key}_decision": decide(blo, bhi, side, limit, len(v)),
                         f"{key}_share_meeting": float(np.mean(v >= limit if side == "lsl" else v < limit)) if len(v) else np.nan,
                         f"{key}_ppk": p, f"{key}_ppk_lo": plo, f"{key}_ppk_hi": phi})
-        y = gv.apply(meets_all, axis=1).dropna()
+        y_all = gv.apply(meets_all, axis=1)
+        y = y_all.dropna()                            # unknown (a judge task missing) is left out
         yk, yn = int(y.sum()), len(y)
         ylo, yhi = clopper(yk, yn, one_sided=False)
-        row.update(yield_k=yk, yield_n=yn, yield_pct=100 * yk / yn, yield_lo=100 * ylo, yield_hi=100 * yhi,
+        row.update(yield_k=yk, yield_n=yn, yield_unknown=int(y_all.isna().sum()),
+                   yield_pct=100 * yk / yn, yield_lo=100 * ylo, yield_hi=100 * yhi,
                    process_sigma=stats.norm.ppf(yk / yn) + 1.5 if 0 < yk < yn else np.nan,
-                   cost_total=g.generation_cost.sum(), cost_per_usable=g.generation_cost.sum() / max(k, 1),
+                   cost_total=g.generation_cost.sum(),
+                   # all spend (failed attempts included) / successfully generated posters
+                   cost_per_generated=g.generation_cost.sum() / max(k, 1),
+                   # all spend / posters meeting every requirement; undefined when none qualify
+                   cost_per_conforming=g.generation_cost.sum() / yk if yk > 0 else np.nan,
                    cost_mean_poster=g.loc[g.workflow_success == 1, "generation_cost"].mean(),
                    latency_mean_poster=g.loc[g.workflow_success == 1, "latency"].mean(),
                    words_median=g.poster_word_count.median())
@@ -299,15 +310,25 @@ def capability_markdown(cap: pd.DataFrame, chi: dict) -> str:
     def cell(r, key, dec):
         return (f"{r[f'{key}_mean']:.{dec}f} [{r[f'{key}_ci_lo']:.{dec}f}, {r[f'{key}_ci_hi']:.{dec}f}] "
                 f"**{r[f'{key}_decision']}**<br>Ppk {r[f'{key}_ppk']:.2f} [{r[f'{key}_ppk_lo']:.2f}, {r[f'{key}_ppk_hi']:.2f}]")
-    lines = ["| LLM | Workflow success ≥ 95% | Coverage ≥ 90% | Hallucination < 5% | Quality ≥ 4.0 | Yield: attempts meeting all four | Cost per usable poster | Decision |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["| LLM | Workflow success ≥ 95% | Mean coverage ≥ 90% | Mean hallucination < 5% | Mean quality ≥ 4.0 | Decision |",
+             "|---|---|---|---|---|---|"]
     for _, r in cap.iterrows():
-        sig = f"; {r.process_sigma:.2f}σ" if not np.isnan(r.process_sigma) else ""
         lines.append(
             f"| {LABELS[r.llm_model]} | {r.successes}/{r.valid_trials} = {r.success_pct:.0f}% (LB {r.success_lb95:.0f}%) **{r.success_decision}** "
             f"| {cell(r, 'coverage', 1)} | {cell(r, 'halluc', 2)} | {cell(r, 'quality', 2)} "
-            f"| {r.yield_k}/{r.yield_n} = {r.yield_pct:.0f}% [{r.yield_lo:.0f}, {r.yield_hi:.0f}]{sig} "
-            f"| ${r.cost_per_usable:.3f} | **{r.overall}** |")
+            f"| **{r.overall}** |")
+    lines.append("")
+    lines.append("| LLM | Posters with coverage ≥ 90% | Posters with hallucination < 5% | Posters with quality ≥ 4 | "
+                 "Yield: valid attempts meeting all four [95% CI] | Cost per successfully generated poster | "
+                 "Cost per poster meeting all four |")
+    lines.append("|---|---|---|---|---|---|---|")
+    for _, r in cap.iterrows():
+        sig = f"; {r.process_sigma:.2f}σ" if not np.isnan(r.process_sigma) else ""
+        share = lambda key: f"{round(r[f'{key}_share_meeting'] * r[f'{key}_n'])}/{r[f'{key}_n']}"
+        conf = f"${r.cost_per_conforming:.2f}" if not np.isnan(r.cost_per_conforming) else "undefined (none)"
+        lines.append(f"| {LABELS[r.llm_model]} | {share('coverage')} | {share('halluc')} | {share('quality')} "
+                     f"| {r.yield_k}/{r.yield_n} = {r.yield_pct:.0f}% [{r.yield_lo:.0f}, {r.yield_hi:.0f}]{sig} "
+                     f"| ${r.cost_per_generated:.3f} | {conf} |")
     lines.append("")
     lines.append(f"Success differs by LLM: χ²({chi['df']}) = {chi['chi2']:.2f}, p = {fmt_p(chi['p'])} "
                  f"(n = {chi['n']} valid trials, smallest expected count {chi['min_expected']:.1f}).")
@@ -417,7 +438,7 @@ def fig_cost(d: pd.DataFrame, cap: pd.DataFrame):
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:g}"))
     c = cap.set_index("llm_model")
     for i, m in enumerate(MODELS):
-        ax.text(i, vals[i].max() * 1.6, f"${c.loc[m, 'cost_per_usable']:.3f}\nper usable", ha="center", fontsize=7.5)
+        ax.text(i, vals[i].max() * 1.6, f"${c.loc[m, 'cost_per_generated']:.3f}\nper generated", ha="center", fontsize=7.5)
     ax.set_ylim(top=max(v.max() for v in vals) * 6)
     ax.set_ylabel("Generation cost per poster (USD, log)")
     ax.set_title("Cost per poster by LLM")
@@ -468,7 +489,7 @@ def fig_monitoring_map():
     lanes = ["Harness owner", "LLM judge (automated)", "QA reviewer (human)", "Product owner"]
     steps = [  # (lane, x, text, measure tag, kind)
         (0, 0, "Fix configuration;\nswap candidate LLM", "I1  Config hashes", "I"),
-        (0, 1, "Generate posters\n(25-30 papers)", "P1  Workflow success\nP2  Cost per usable poster", "P"),
+        (0, 1, "Generate posters\n(25-30 papers)", "P1  Workflow success\nP2  Cost per generated poster", "P"),
         (1, 2, "Blind + score\nevery poster", "O1  Coverage\nO2  Hallucination\nO3  Quality", "O"),
         (2, 3, "Audit 10% + all\nnear-limit posters", "P3  Judge-human\nagreement", "P"),
         (3, 4, "Gate decision:\naccept / reject", "Spec limits +\ncontrol limits", ""),
@@ -517,6 +538,19 @@ def main() -> None:
                        selected_shapiro_p=stats.shapiro(f['m2' if f['block_p'] < .05 else 'm1'].resid).pvalue,
                        block_p=f['block_p']) for k, f in fits.items()]).to_csv(
                            OUT / 'model_diagnostics.csv', index=False)
+    # Sensitivity: keep the paper block (M2) for the content outcomes, so each LLM is compared with
+    # Claude on the same papers. Guards against the surviving papers being easier for some LLMs.
+    blocked = []
+    for k in ("coverage", "quality", "halluc"):
+        f = fits[k]
+        row = dict(outcome=k, n=f["n"], m1_F=f["m1_F"], m1_p=f["m1_p"],
+                   m2_llm_F=f["llm_F"], m2_llm_df1=f["llm_df"][0], m2_llm_df2=f["llm_df"][1], m2_llm_p=f["llm_p"])
+        for m in MODELS[1:]:
+            row[f"{LABELS[m]} M1"] = f["m1"].params[term(m)]
+            row[f"{LABELS[m]} M2"] = f["m2"].params[term(m)]
+            row[f"{LABELS[m]} M2 p"] = f["m2"].pvalues[term(m)]
+        blocked.append(row)
+    pd.DataFrame(blocked).to_csv(OUT / "blocked_sensitivity.csv", index=False)
     table.to_csv(OUT / "model_table_full.csv")
     long.to_csv(OUT / "model_sequence.csv", index=False)
     note = ("\n\nCoefficients from the selected model (estimate, SE in parentheses); reference level = Claude Opus 5, "

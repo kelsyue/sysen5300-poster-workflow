@@ -59,7 +59,7 @@ def main():
         f'was ${v("before_mean_usd"):.3f} before and ${v("after_mean_usd"):.3f} after the proposed '
         f'substitution: a gross reduction of ${v("savings_per_requested_paper_usd"):.3f} '
         f'({v("relative_cost_reduction_pct"):.1f}%). Allocating all spend across automatic workflow '
-        f'successes gives ${float(before["spend_per_workflow_success_usd"]):.2f} per usable Claude '
+        f'successes gives ${float(before["spend_per_workflow_success_usd"]):.2f} per successfully generated Claude '
         f'poster and ${float(after["spend_per_workflow_success_usd"]):.2f} for GPT. '
         'These are not costs per poster passing every content requirement.',
 
@@ -74,7 +74,7 @@ def main():
         'recorded retry policy; it is not a prediction interval for a future invoice.',
 
         f'GPT produced {int(after["eventual_workflow_successes"])}/{int(after["papers_requested"])} '
-        f'automatically usable posters versus {int(before["eventual_workflow_successes"])}/'
+        f'successfully generated posters versus {int(before["eventual_workflow_successes"])}/'
         f'{int(before["papers_requested"])} for Claude. Both have mean quality near 3 against the '
         '4.0 requirement. Judging, reference-sheet creation, local compute and staff time are '
         'excluded from these generation costs. Using the $43.46/hour technical-writer median wage '

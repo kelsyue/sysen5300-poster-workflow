@@ -20,7 +20,7 @@ and 60 attempts. Update every count in the draft, including the abstract, the ch
 | Benchmark model as the intercept | Claude Opus 5 (the incumbent frontier model) is the reference level |
 | Report the likelihoods and the LR test | Table 1 gives the log-likelihood of M0–M3 and the LR statistic with its p-value for M3 vs M1 |
 | Equations, R², F, and "better than the intercept-only model" | Equations 1–9. Table 1 gives R² and the F test against the intercept-only model; adjusted R² is in Table A1 |
-| Capability index: equations, source, spec-limit rationale, plain explanation | §2.2 justifies the limits, §2.4 gives Equations 6–8, citing Fraser (n.d.), Montgomery (2019) and Bissell (1990) |
+| Capability index: equations, source, spec-limit rationale, plain explanation | §2.2 justifies the limits, §2.4 gives Equations 6–8, citing Fraser (n.d.) and Montgomery (2019) |
 
 ### 0.1 Exhibit plan (8 in the main text)
 
@@ -103,8 +103,7 @@ sponsor.
 
 ### 2.3 Model: does the LLM change each outcome?
 
-We ask one question per outcome: *do the four LLMs give different average results?* Following the course
-(Fraser, n.d., *Design of Experiments*), we answer it with ANOVA. We start from the simplest model and add
+We ask one question per outcome: *do the four LLMs give different average results?* Following the course, we answer it with ANOVA. We start from the simplest model and add
 one term at a time, reporting how much each step improves the fit.
 
 | Step | Model | Equation |
@@ -139,38 +138,36 @@ Three tests compare the models:
 
 $$R^2 = 1 - \frac{SSE}{SST}, \qquad F = \frac{(SST - SSE)/p}{SSE/(n - p - 1)} \tag{4}$$
 
-- **How much does adding the paper help (M1 → M2)?** This is the nested F test (Fraser, n.d., *Factorial
-  Design*; Montgomery, 2017). It checks whether the drop in leftover error is larger than chance:
+- **How much does adding the paper help (M1 → M2)?** This is the nested F test. It checks whether the drop in leftover error is larger than chance:
 
 $$F = \frac{(SSE_{M1} - SSE_{M2}) / (df_{M1} - df_{M2})}{SSE_{M2} / df_{M2}} \tag{5}$$
 
 - **Does a mixed model help (M1 → M3)?** This is the likelihood-ratio test, LR = 2(ℓ_M3 − ℓ_M1), where ℓ
-  is the log-likelihood. Its p-value is halved because a variance cannot be negative (Self & Liang, 1987).
+  is the log-likelihood. Its p-value is halved because a variance cannot be negative.
 
 **Analysis model: M2, the two-way ANOVA, for every outcome.** Each paper was given to all four LLMs, so
 the paper is a block of the design. In a blocked design the block stays in the model whatever its
-significance, because it is part of how the data were collected (Montgomery, 2017, ch. 4). Keeping it
+significance, because it is part of how the data were collected. Keeping it
 also compares each LLM with Claude on the same papers. That matters here because Llama and Qwen produced
 posters for only about half the papers. The LLM effect is tested with its F given the paper. The nested F
 (Equation 5) is reported to show how much the papers differ; it is not used to drop the block. The mixed
 model (M3) is shown only to check whether treating the paper as random would change anything.
 
 **Planned comparisons.** Each outcome has three planned comparisons with the benchmark (each LLM vs
-Claude). Their p-values are Holm-adjusted (Holm, 1979). We do not adjust across the five outcomes,
+Claude). Their p-values are Holm-adjusted. We do not adjust across the five outcomes,
 because each answers a separate question.
 
 **Checks.** Quality takes only a few values and hallucination is mostly 0%, so we also ran:
-- Levene's test for equal variances (Levene, 1960).
-- The one-way comparison with heteroscedasticity-robust (HC3) standard errors (MacKinnon & White, 1985).
-- The Kruskal–Wallis rank test (Kruskal & Wallis, 1952), which drops the normality assumption but
+- Levene's test for equal variances.
+- The one-way comparison with heteroscedasticity-robust (HC3) standard errors.
+- The Kruskal–Wallis rank test, which drops the normality assumption but
   ignores the paper block, so it checks the distributional assumption only.
 - The second judge (Gemini).
 
 **Workflow success** is yes/no and paired by paper, so we compared the LLMs with Cochran's Q test, the
-blocked test for a yes/no outcome (Cochran, 1950). It uses the 23 papers where all four attempts were
+blocked test for a yes/no outcome. It uses the 23 papers where all four attempts were
 valid; the budget failures removed two papers. The χ² test, which treats the 96 attempts as independent,
-is shown for comparison. For each LLM we computed an exact one-sided 95% bound on its success rate
-(Clopper & Pearson, 1934). It passes if the lower bound is at least 95% and fails if the upper bound is
+is shown for comparison. For each LLM we computed an exact one-sided 95% bound on its success rate. It passes if the lower bound is at least 95% and fails if the upper bound is
 below 95%.
 
 ### 2.4 Process capability (Ppk)
@@ -193,7 +190,7 @@ standard deviation s:
 $$C_{pk} = \frac{\bar{x} - LSL}{3\,\sigma_{short}} \;\;\text{or}\;\; \frac{USL - \bar{x}}{3\,\sigma_{short}}, \qquad \sigma_{short} = \frac{\overline{MR}}{1.128} \tag{7}$$
 
 The course uses Cpk only for processes already shown to be stable. We have one run per LLM, so we report
-Ppk. Its 95% interval uses Bissell's normal approximation (Bissell, 1990), written so the standard error
+Ppk. Its 95% interval uses Bissell's normal approximation, written so the standard error
 stays positive when Ppk is zero or negative. It assumes roughly normal data:
 
 $$SE = \sqrt{\frac{P_{pk}^2}{2(n-1)} + \frac{1}{9\,n}}, \qquad P_{pk} \pm 1.96\,SE \tag{8}$$
@@ -205,17 +202,17 @@ LLM's average:
 - **Fail:** the whole interval is on the wrong side.
 - **Inconclusive:** otherwise.
 
-The bootstrap used 2,000 resamples (Efron & Tibshirani, 1993).
+The bootstrap used 2,000 resamples.
 
 **Yield** (level 3) is the share of valid attempts that meet all four requirements. A failed run counts as
 a defect. A poster that fails any scored requirement is a defect even if another score is missing; a poster
 would count as *unknown* (left out) only if it passed everything scored and a score was missing. That did
 not happen, so every valid attempt is in the yield. Process sigma converts yield to the Six Sigma scale:
-Z = Φ⁻¹(yield) + 1.5 (Montgomery, 2019).
+Z = Φ⁻¹(yield) + 1.5.
 
 ### 2.5 Exploratory control chart
 
-We use an individuals and moving-range (I-MR) chart (Fraser, n.d., *Statistical Process Control*) to look
+We use an individuals and moving-range (I-MR) chart to look
 for unusual posters in run order. A point outside these limits would signal a special cause:
 
 $$\text{limits} = \bar{x} \pm 3\,\frac{\overline{MR}}{1.128}, \qquad \text{MR upper limit} = 3.267\,\overline{MR} \tag{9}$$
@@ -412,7 +409,7 @@ shaded band is within ±1. "Meets targets" in a panel refers only to the two qua
 
 This is our measurement system analysis. We revised the judge prompt on P01–P03 and then froze it. A
 human scored the eight P04–P05 posters blind before the judge saw them. The thresholds were committed to the
-experiment configuration on 2026-10-31, before the holdout was scored (`judge_validation`; Landis & Koch, 1977; Koo & Li, 2016).
+experiment configuration on 2026-10-31, before the holdout was scored (`judge_validation`).
 GPT-4o's results on this unseen holdout:
 
 | Check | Predefined target | GPT-4o | Met? |
@@ -623,19 +620,7 @@ switching lowers total operating cost**, and the charter's business-value target
    capped at 100%, and there are 23 points (§3.6).
 10. **No yield target.** The charter and gate set none, so poster conformance and yield are descriptive.
 
-## 7. References (methods only; add to the report's list)
+## 7. References (capability index source, as the instructor requested)
 
-- Bissell, A. F. (1990). How reliable is your capability index? *Journal of the Royal Statistical Society, Series C (Applied Statistics)*, 39(3), 331–340.
-- Cochran, W. G. (1950). The comparison of percentages in matched samples. *Biometrika*, 37(3/4), 256–266.
-- Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika*, 26(4), 404–413.
-- Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall.
-- Fraser, T. (n.d.). *SIGMA: Quality and reliability engineering in R and Python* (chapters: Design of Experiments; Factorial Design and Interaction Effects; Multivariate Regression; Statistical Process Control; Indices and Confidence Intervals for Statistical Process Control). Cornell University. https://timothyfraser.com/sigma/
-- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70.
-- Koo, T. K., & Li, M. Y. (2016). A guideline of selecting and reporting intraclass correlation coefficients for reliability research. *Journal of Chiropractic Medicine*, 15(2), 155–163.
-- Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. *Journal of the American Statistical Association*, 47(260), 583–621.
-- Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. *Biometrics*, 33(1), 159–174.
-- Levene, H. (1960). Robust tests for equality of variances. In I. Olkin (Ed.), *Contributions to probability and statistics* (pp. 278–292). Stanford University Press.
-- MacKinnon, J. G., & White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. *Journal of Econometrics*, 29(3), 305–325.
-- Montgomery, D. C. (2017). *Design and analysis of experiments* (9th ed.). Wiley.
+- Fraser, T. (n.d.). *SIGMA: Quality and reliability engineering in R and Python* (chapter: Indices and Confidence Intervals for Statistical Process Control). Cornell University. https://timothyfraser.com/sigma/
 - Montgomery, D. C. (2019). *Introduction to statistical quality control* (8th ed.). Wiley.
-- Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions. *Journal of the American Statistical Association*, 82(398), 605–610.

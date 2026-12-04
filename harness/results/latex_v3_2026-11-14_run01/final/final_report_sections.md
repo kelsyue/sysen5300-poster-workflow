@@ -89,7 +89,7 @@ ratings or GPT-4o verdicts. Coverage and quality remain complete for all 67 post
 | CTQ (from the VoC tree) | Measure | Spec limit | Why this limit |
 |---|---|---|---|
 | Poster states the paper's key information | Coverage: % of the applicable checklist items shown correctly (9 items, or 8 when one does not apply) | LSL 90% | A poster exists to carry the paper's key facts. One missing item already gives 88.9% (or 87.5% with 8 items), so **LSL 90% means every applicable item must be present**. We kept the charter limit and state this reading openly. 16 of 67 posters missed by exactly one item. |
-| Poster does not misstate the paper | Hallucination: % of the poster's claims that the paper does not support | Below 5% (exactly 5% fails) | Charter: at most 1 unsupported claim in 20 (2 in a typical 40-claim poster). Above this, a reader is likely to meet an unsupported claim on every poster. |
+| Poster does not misstate the paper | Hallucination: % of the poster's claims that the paper does not support | Below 5% (exactly 5% fails) | Charter: fewer than 1 unsupported claim in 20. In a typical 40-claim poster at most 1 unsupported claim is allowed (2 of 40 is exactly 5% and fails). Above this, a reader is likely to meet an unsupported claim on every poster. |
 | Poster can be presented with light editing | Quality: 1–5 rubric score | LSL 4.0 | On the rubric, 4 means "presentable with minor edits" and 3 means "usable draft, several issues". The point of automation is a poster that needs only minor edits. |
 | The workflow runs without manual rescue | Workflow success: a poster is produced without error (0/1) | LSL 95% of attempts | Charter: at most 1 in 20 runs needs a re-run or manual fix. |
 | Cost to the business | Generation cost (USD) and latency (s) | none (reported) | Decision inputs, not quality requirements |
@@ -277,8 +277,10 @@ from Claude on the same papers (standard error in brackets). Cost and latency ar
   intervals still allow a loss of up to about 11 coverage points or 0.5 quality points.
 - **Hallucination:** no LLM effect was found (F(3,38) = 0.52, p = .67). That is not evidence that the LLMs
   are equal, and the hallucination measure did not pass its validation checks (§3.5).
-- **Cost:** GPT costs 33% less per successfully generated poster (95% CI 24–41% less). Qwen costs 4.5% of
-  Claude's cost, and Llama 1.3%.
+- **Cost:** on the same paper, a completed GPT poster typically costs 33% less than Claude's (1 − 10^−0.172;
+  95% CI 24–41% less). This is a ratio of geometric means from the log-scale model, not the same measure
+  as the cost per requested paper (33.6% less) or total spend per generated poster (45% less) in §5. Qwen
+  typically costs 4.5% of Claude's cost, and Llama 1.3%.
 - **Speed:** Llama is about 56% faster than Claude. GPT and Qwen are not significantly faster.
 - **Checks** (`robustness.csv`, `model_table_full.md`, `blocked_sensitivity.csv`):
   - Coverage variances differ between LLMs (Levene p = .04), because Llama's coverage spreads more. With
@@ -289,8 +291,9 @@ from Claude on the same papers (standard error in brackets). Cost and latency ar
   - Dropping the paper block (one-way ANOVA) gives the same conclusions, with slightly smaller gaps.
 
 *Survivor bias.* Content scores exist only for posters that were produced, so Llama and Qwen are scored on
-only 12–13 of the 25 papers. The within-paper comparison (M2) removes the effect of *which* papers
-survived. It cannot remove a selection that depends on the poster itself: if an LLM fails exactly on the
+only 12–13 of the 25 papers. The within-paper comparison (M2) adjusts for systematic differences
+between papers, which reduces the bias from each LLM having a different set of surviving papers. It
+assumes paper effects are additive, and it cannot fully remove selection bias from generation failures: if an LLM fails exactly on the
 papers it would have handled badly, its surviving posters overstate its ability. We checked the first
 part directly. Claude's and GPT's coverage on the papers Llama or Qwen completed is close to their
 coverage on the papers those LLMs failed (91–96% in both groups). Claude's quality is higher on the papers
@@ -372,8 +375,9 @@ judge measures did not pass all their validation checks (§3.5).
 | Llama 4 Maverick | 12/24 = 50% (LB 32%) **Fail** | 60.6 [50.9, 70.4] **Fail**; Ppk −0.54 [−0.83, −0.24] | 2.40 [0.00, 6.55] **Inconclusive**; Ppk 0.14 [−0.06, 0.34] | 2.58 [2.33, 2.83] **Fail**; Ppk −0.92 [−1.34, −0.49] | **Reject** |
 | Qwen3-VL 235B | 13/24 = 54% (LB 36%) **Fail** | 86.9 [80.0, 93.2] **Inconclusive**; Ppk −0.08 [−0.26, 0.11] | 1.27 [0.25, 2.43] **Pass**; Ppk 0.59 [0.29, 0.89] | 2.92 [2.77, 3.00] **Fail**; Ppk −1.29 [−1.84, −0.75] | **Reject** |
 
-**Table 2b. Poster conformance, yield and cost.** Conformance counts posters that were produced. Yield
-counts all valid attempts, with failed runs as defects. Cost includes the spend on failed attempts.
+**Table 2b. Poster conformance, yield and cost.** Conformance counts posters that were produced, as
+classified by the primary judge (coverage and hallucination provisional, §3.5). Yield counts all valid
+attempts, with failed runs as defects. Cost includes the spend on failed attempts.
 
 | LLM | Posters with coverage ≥ 90% | Posters with hallucination < 5% | Posters with quality ≥ 4 | Yield: valid attempts meeting all four [95% CI] | Cost per successfully generated poster | Cost per poster meeting all four |
 |---|---|---|---|---|---|---|
@@ -392,12 +396,16 @@ counts all valid attempts, with failed runs as defects. Cost includes the spend 
 - **Passing on average is not the same as conforming poster by poster.** Claude passes coverage on average,
   yet only 13 of its 19 posters reach 90%. Across all valid attempts (failed runs included), a poster with
   coverage ≥ 90% came from 13/23 Claude attempts (57%), 12/25 GPT (48%), 5/24 Qwen (21%) and 0/24 Llama.
-- **Only Claude** made any poster that met all four requirements (4 of 23 valid attempts, 17%, about 0.6
-  sigma). The other LLMs made none.
-- **The missing hallucination score cannot change any result.** GPT-4o rated 54 of P-TKBT's 56 claims
+- **Only Claude** made any poster classified as meeting all four requirements under the current judge
+  (4 of 23 valid attempts, 17%, about 0.6 sigma). The other LLMs made none. These are judge
+  classifications, not independently verified conformance: the coverage and hallucination parts were not
+  fully validated (§3.5).
+- **The missing hallucination score cannot change any decision.** GPT-4o rated 54 of P-TKBT's 56 claims
   supported and gave no verdict on 2, so its hallucination is between 0% and 3.6% whatever the verdicts:
   below the 5% limit either way. The poster also scored 3 on quality, so it fails regardless; GPT's yield
-  therefore counts all 25 attempts.
+  therefore counts all 25 attempts. The estimates would move a little: rerunning the analysis at both
+  extremes gives GPT a hallucination mean of 0.52–0.68% (Ppk 0.89–1.00) and an LLM effect p of .65–.66,
+  so no decision or significance result changes.
 - **Cost per poster meeting all four** is $2.94 for Claude and *undefined* for the others, because none of
   their posters qualified. The $0.62 and $0.34 figures are cost per *successfully generated* poster.
 - **The Gemini judge** gives the same coverage and quality decisions. It differs only on hallucination
@@ -473,8 +481,10 @@ means no unusual poster was detected. It does **not** show that the process is s
 - There are only 23 points and no repeated generations of the same paper.
 
 Cpk (0.09) is close to Ppk (0.08), which says only that the short-term and overall spread are similar.
-What the chart does show clearly is that **GPT's coverage is not capable**: its average is only 2.3 points
-above the limit, and 11 of its 23 posters fall below it. The chart is kept in the appendix as an
+What the chart does show is that **GPT's coverage, as measured by the current judge, is not capable**: its
+average is only 2.3 points above the limit, and 11 of its 23 posters fall below it. The judge was not
+validated at the coverage limit, but on the holdout its errors were false passes (§3.5), so true
+capability is unlikely to be better. The chart is kept in the appendix as an
 exploratory check.
 
 ---
@@ -511,12 +521,22 @@ validation-time target (4 h → 1 h) was not measured.
    requirements, so its cost per fully conforming poster cannot be computed yet. For the re-test:
    - **Workflow success:** showing 95% with a one-sided 95% exact bound needs at least 59 successes with no
      failure. To have an 80% chance of showing it, about 124 attempts are needed if the true success rate is
-     99%, and about 290 if it is 98%. At GPT's observed 92% it cannot be shown at any sample size, so
-     recommendation 3 comes first.
-   - **Content (non-inferiority):** the team must first agree a margin. For example, with this study's
-     within-paper SDs (10.6 coverage points, 0.39 quality points), one-sided α = .05 and 80% power, a
-     5-point coverage margin needs about 56 papers and a 0.25-point quality margin about 30, with both
-     LLMs on every paper, plus extra attempts to cover generation failures.
+     99%, and about 290 if it is 98%. If GPT's true rate is near its observed 92%, the chance of showing
+     95% is at most 5% (the test's error rate) and shrinks as the sample grows; at 59 attempts it is 0.7%.
+     So recommendation 3 comes first.
+   - **Content (non-inferiority):** the team must first agree a margin and an assumed true difference.
+     With this study's within-paper SDs (10.6 coverage points, 0.39 quality points), one-sided α = .05,
+     80% power and both LLMs on every paper:
+
+     | Margin | Assumed true difference (GPT vs Claude) | Papers needed |
+     |---|---|---|
+     | 5 coverage points | 0 (equally good) | about 56 |
+     | 5 coverage points | 2 points worse | about 154 |
+     | 0.25 quality points | 0 (equally good) | about 30 |
+     | 0.25 quality points | 0.1 points worse | about 83 |
+
+     Extra attempts are needed on top of these to cover generation failures.
+
 6. **Measure human review time before any switch.** About 13 seconds of extra editing per requested paper
    would cancel GPT's API saving, and the charter's validation-time target was never measured.
 7. **Do not pursue Llama 4 Maverick or Qwen3-VL until their pipeline failures are fixed**, despite costing

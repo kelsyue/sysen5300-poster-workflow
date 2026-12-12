@@ -1,6 +1,6 @@
 # 05 — Analysis Specification (Python)
 
-Revised 2026-11-01. The analysis is in Python (`harness/analysis/`), not R; methods follow the course SIGMA chapters (Fraser, n.d.-a to -g). Each measure is analyzed and reported on its own (Ma et al., 2024): an update can improve one measure while worsening another.
+Revised 2026-11-01. The analysis is in Python (`evaluation/analysis/`), not R; methods follow the course SIGMA chapters (Fraser, n.d.-a to -g). Each measure is analyzed and reported on its own (Ma et al., 2024): an update can improve one measure while worsening another.
 
 Why the methods changed from v0.1: the study has 12 main papers (≈ 12 posters per model, fewer after failures), content scores are bounded and discrete (coverage in steps of one checklist item, quality 1–5, hallucination mostly 0%), and failed attempts leave cells empty. Cpk and control charts assume roughly normal, stable data and about 20+ points, so they are kept as exploratory; decisions use intervals that hold for small, discrete samples.
 
@@ -63,9 +63,11 @@ P(all) = P(success) × P(cov ≥ 90 | success) × P(halluc < 5 | success) × P(q
 
 compared with the observed share of attempts meeting all of them (failed attempts count as not meeting). A large gap means the measures are not independent.
 
-## AR-7 Judge analysis — `harness/judge/pilot_agreement.py`
+## AR-7 Judge analysis — `evaluation/judge/pilot_agreement.py`
 
 Agreement with humans, test–retest, detection and false-flag rates, Bayes posterior, parallel-system detection, independence and self-preference checks, human–human agreement (`08_llm_judge.md` §5). As run, measured on the calibration papers only (see `04_experiment_protocol.md`, As run).
+
+Until the per-item human scores are in, `analysis/judge_validation.py` compares each judge × prompt version with the human totals from the scoring sheet (bias, MAE, exact / within ±1, weighted kappa, Spearman, coverage ICC(2,1), hallucination flags → `judge_validation.csv`) and the two judges with each other on the main posters (plus Wilcoxon for a systematic difference → `judge_vs_judge.csv`).
 
 ## AR-8 Effort
 
@@ -78,7 +80,7 @@ Not built: no `effort_log` was kept in this study.
 - Same model order and colours across figures.
 - Limitations listed in every report: used-run rule and recovery path confounded with model, code versions behind the posters, fixed run order, survivor-only content measures, GR-4 unreachable at this n, exploratory Ppk/Cpk/SPC, judge validated only on the calibration papers, claim-splitting dependence of the hallucination %.
 
-Usage (from `harness/`):
+Usage (from `evaluation/`):
 
 ```bash
 python analysis/build_dataset.py            # -> results/latex/analysis/dataset.csv

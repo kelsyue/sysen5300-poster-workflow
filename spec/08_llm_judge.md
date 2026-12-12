@@ -1,6 +1,6 @@
 # 08 — LLM-as-Judge Workflow
 
-Implements component 3b (judge runner) and the judge pilot in `04_experiment_protocol.md` §5. Code: `harness/judge/judge.py`, `harness/judge/pilot_agreement.py`, `harness/judge/reference_sheet.py`, prompts in `harness/judge/prompts/` (the reference-sheet prompts in `prompts/reference/` are hashed separately). The Blinder (`harness/src/blinder.py`, component 2) prepares its input.
+Implements component 3b (judge runner) and the judge pilot in `04_experiment_protocol.md` §5. Code: `evaluation/judge/judge.py`, `evaluation/judge/pilot_agreement.py`, `evaluation/judge/reference_sheet.py`, prompts in `evaluation/judge/prompts/` (the reference-sheet prompts in `prompts/reference/` are hashed separately). The Blinder (`evaluation/src/blinder.py`, component 2) prepares its input.
 
 Judges score the **LaTeX poster** (the `latex-only-v2` workflow's PDF). The PPTX workflow is historical and is not judged.
 
@@ -54,7 +54,7 @@ Hallucination follows the FActScore approach (Min et al., 2023): break text into
 
 The quality prompt states the printed size (from `poster_width_inches` × `poster_height_inches`) and tells the judge that blurry text in the downscaled image is not by itself a readability problem; otherwise every 48 × 36 in poster looks unreadable at 2,000 px.
 
-Since judge prompt revision 2 (2026-11-01), before scoring the quality judge records eight yes/no observations (empty space, overflow, duplicated visual, small figure/table text, dense text, caption mismatch, unclear order, hidden main result) with locations. They are kept in `judge_raw/` only; `quality_score` is still the judge's holistic 1–5 rating, and no column or formula changed. Revision 2 also gives the quality judge a code measurement of blank canvas (`canvas_map`: share of blank cells and a 12 × 9 map), because GPT-4o did not notice a half-empty poster without it, and treats unused canvas as a layout weakness (judged by blank space, not word count) and makes claim verification recompute derived numbers. See `harness/judge/calibration_revision_note.md`.
+Since judge prompt revision 2 (2026-11-01), before scoring the quality judge records eight yes/no observations (empty space, overflow, duplicated visual, small figure/table text, dense text, caption mismatch, unclear order, hidden main result) with locations. They are kept in `judge_raw/` only; `quality_score` is still the judge's holistic 1–5 rating, and no column or formula changed. Revision 2 also gives the quality judge a code measurement of blank canvas (`canvas_map`: share of blank cells and a 12 × 9 map), because GPT-4o did not notice a half-empty poster without it, and treats unused canvas as a layout weakness (judged by blank space, not word count) and makes claim verification recompute derived numbers. See `evaluation/judge/calibration_revision_note.md`.
 
 ## 4. Reliability handling
 

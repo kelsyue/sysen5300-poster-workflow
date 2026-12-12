@@ -3,10 +3,10 @@
 ## Current run: latex-v3, main papers P06–P30 (2026-12-03)
 
 `financial_impacts.R` now defaults to the latex-v3 run
-(`harness/data/latex_v3_2026-11-14_run01`). It leaves out the judge calibration and holdout papers
-P01–P05, so it uses the same 25 papers as `harness/analysis/final_analysis.py`. It prices from
+(`evaluation/data/latex_v3_2026-11-14_run01`). It leaves out the judge calibration and holdout papers
+P01–P05, so it uses the same 25 papers as `evaluation/analysis/final_analysis.py`. It prices from
 `prices_snapshot_v3.csv` (gateway list prices of 2026-11-12, with prompt-cache read/write rates, the same
-rule as `harness/src/runner.py` `token_cost`) and writes to `results_latex_v3/`. The comparison printed for
+rule as `evaluation/src/runner.py` `token_cost`) and writes to `results_latex_v3/`. The comparison printed for
 the report is Claude Opus 5 → GPT-5.6 Sol, the lead candidate. All candidates are in `paired_savings.csv`.
 
 | Switch from Claude to | Saving per requested paper (95% CI) | Reduction | Spend per workflow success |
@@ -16,24 +16,20 @@ the report is Claude Opus 5 → GPT-5.6 Sol, the lead candidate. All candidates 
 | Llama 4 Maverick | $0.466 ($0.388–0.543) | 98.9% | $0.011 |
 
 `results/` and the sections below describe the earlier 15-paper v2 analysis. To reproduce it:
-`FIN_DATA_DIR=harness/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R`.
-`build_report.py` now reads `results_latex_v3/` and builds `Financial_Impacts.docx` for the
-Claude → GPT-5.6 Sol comparison. The 355-word section and its references were rendered and
-visually checked on 2026-12-03. Its 13-second editing break-even is per **requested paper**;
-cost per automatically usable poster is a separate denominator.
+`FIN_DATA_DIR=evaluation/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R`.
+The 13-second editing break-even is per **requested paper**; cost per automatically usable
+poster is a separate denominator.
 
 Run from the repository root:
 
 ```bash
 Rscript financial_analysis/financial_impacts.R
-/Users/jellies/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python financial_analysis/build_report.py
 ```
 
 The script needs only base R and does not run poster generation or judging. It
 reads the recorded attempts and produces auditable CSV results under `results/`.
-The current run writes to `results_latex_v3/`. The existing `tim_example.R` and `process_control.R` are preserved. The example's
-idea of defining a financial statistic and bootstrapping it is retained, but
-control limits are not appropriate cost or quality acceptance limits here.
+The current run writes to `results_latex_v3/`. Control limits are not appropriate cost or
+quality acceptance limits here.
 
 ## Earlier v2 analysis (historical; not the current report)
 
@@ -89,7 +85,7 @@ generalization; multiple cost comparisons are exploratory and unadjusted.
 
 ## Pricing and corrections to the draft
 
-`prices_snapshot.csv` transcribes `harness/config/prices.yaml`, dated 2026-10-31,
+`prices_snapshot.csv` transcribes `evaluation/config/prices.yaml`, dated 2026-10-31,
 whose stated source is the Cornell gateway `/model/info` endpoint. These rates
 reproduce the historical logs. No authenticated price refresh was made and they
 are not represented as a current price quotation or invoice.
@@ -100,12 +96,6 @@ are not represented as a current price quotation or invoice.
   $5/$30 in the draft. Judge rates also differ. Keep rates, route and dates explicit.
 - The client makes ordinary chat-completion requests; do not label these rates
   “Batch” or apply a batch discount without evidence of that billing route.
-- The draft's illustrative $0.302775 and $0.059973 arithmetic is correct for its
-  assumed 98,100/3,000 token counts and quoted rates. Its workload and price
-  provenance are not established for this workflow. `draft_illustration_only.csv`
-  reproduces the arithmetic without treating it as empirical evidence.
-- `draft_price_sensitivity.csv` separately reprices observed token counts using
-  the candidate prices supplied in the draft; these are unverified scenarios.
 
 Cornell's public page says charges depend on token consumption and directs users
 to login-protected model pricing. It does not independently verify the exact
@@ -149,16 +139,6 @@ break-even time transforms only the bootstrap cost interval at that fixed proxy.
 - `results/bootstrap_model_means.csv`: 10,000 replicates, all model costs paired.
 - `results/input_fingerprints.csv`: input hashes for reproducing this run.
 - `results/analysis_metadata.csv` and `R_session.txt`: settings and runtime.
-- `Financial_Impacts.docx`: 300–500 word report section plus references.
-
-Rebuild the document after running R with the bundled document-runtime Python:
-
-```bash
-/Users/jellies/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python financial_analysis/build_report.py
-```
-
-Render and visually verify after document changes using the documents skill's
-`render_docx.py --renderer artifact-tool` before submitting it.
 
 ## Sources checked online
 
@@ -174,8 +154,8 @@ Render and visually verify after document changes using the documents skill's
    and https://stat.ethz.ch/R-manual/R-devel/library/boot/html/boot.ci.html
    (accessed 2026-11-01). Base R implements the paper-level percentile calculation
    directly; the `boot` package is not a dependency of this script.
-4. Project records: `harness/config/prices.yaml`, `harness/data/latex/runs.csv`,
-   `harness/data/latex/recovery_attempts.csv`. Price snapshot dated 2026-10-31.
+4. Project records: `evaluation/config/prices.yaml`, `evaluation/data/latex/runs.csv`,
+   `evaluation/data/latex/recovery_attempts.csv`. Price snapshot dated 2026-10-31.
 
 The broad generative-AI adoption statistic and the upstream fixed-token estimate
 are unnecessary to the measured pilot cost argument and are omitted from the

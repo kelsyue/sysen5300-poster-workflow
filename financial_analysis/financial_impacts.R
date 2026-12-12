@@ -1,8 +1,7 @@
 #!/usr/bin/env Rscript
 # Run from anywhere: Rscript /path/to/financial_analysis/financial_impacts.R
 # Base R only. Reads logs without editing them. No credentials or API calls.
-# Adapted conceptually from tim_example.R: define a financial statistic and
-# resample its observational units. Here the unit is a whole paper, paired
+# Defines a financial statistic and resamples its observational units. Here the unit is a whole paper, paired
 # across models, not an attempt or an individual token.
 
 argv <- commandArgs(trailingOnly = FALSE)
@@ -10,11 +9,11 @@ script_arg <- grep("^--file=", argv, value = TRUE)
 stopifnot(length(script_arg) == 1)
 analysis_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
 repo <- dirname(analysis_dir)
-# Run set (default: latex-v3, main papers P06-P30, the same papers as harness/analysis/final_analysis.py).
+# Run set (default: latex-v3, main papers P06-P30, the same papers as evaluation/analysis/final_analysis.py).
 # The earlier 15-paper v2 analysis is reproduced with:
-#   FIN_DATA_DIR=harness/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results \
+#   FIN_DATA_DIR=evaluation/data/latex FIN_PRICES=prices_snapshot.csv FIN_EXCLUDE= FIN_OUT=results \
 #   FIN_COMPARE=qwen.qwen3-vl-235b-a22b Rscript financial_analysis/financial_impacts.R
-data_dir <- Sys.getenv("FIN_DATA_DIR", "harness/data/latex_v3_2026-11-14_run01")
+data_dir <- Sys.getenv("FIN_DATA_DIR", "evaluation/data/latex_v3_2026-11-14_run01")
 prices_file <- Sys.getenv("FIN_PRICES", "prices_snapshot_v3.csv")
 excluded_papers <- strsplit(Sys.getenv("FIN_EXCLUDE", "P01,P02,P03,P04,P05"), ",")[[1]]  # judge calibration/holdout
 out <- file.path(analysis_dir, Sys.getenv("FIN_OUT", "results_latex_v3"))
@@ -82,7 +81,7 @@ stopifnot(
 )
 rate <- prices[match(attempts$llm_model, prices$model), ]
 stopifnot(!anyNA(rate$input_per_million), !anyNA(rate$output_per_million))
-# Same rule as harness/src/runner.py token_cost(): prompt tokens read from or written to the
+# Same rule as evaluation/src/runner.py token_cost(): prompt tokens read from or written to the
 # prompt cache are priced at the cache-read / cache-write rates, the rest at the input rate.
 plain_input <- attempts$input_tokens - attempts$cached_tokens - attempts$cache_write_tokens
 stopifnot(all(plain_input >= 0))
@@ -195,38 +194,6 @@ write.csv(data.frame(replicate = seq_len(replicates), bootstrap_means),
   file.path(out, "bootstrap_model_means.csv"),
   row.names = FALSE
 )
-
-# Optional, explicitly UNVERIFIED reprice using the user's draft candidate rates.
-# These are not substituted for the observed historical costs.
-draft_in <- c(5, 5, 0.24, 0.53)
-draft_out <- c(25, 30, 0.97, 2.66)
-names(draft_in) <- names(draft_out) <- c(
-  "claude-opus-5", "gpt-5.6-sol",
-  "meta.llama-4-maverick-17b-instruct", "qwen.qwen3-vl-235b-a22b"
-)
-sensitivity <- do.call(rbind, lapply(models, function(model) {
-  part <- paper_model[paper_model$model == model, ]
-  hypothetical <- (part$input_tokens * draft_in[model] + part$output_tokens * draft_out[model]) / 1e6
-  data.frame(
-    model = model, logged_historical_cost_usd = sum(part$cost_usd),
-    repriced_draft_table_usd = sum(hypothetical),
-    status = "Draft rates supplied by user; not verified gateway charges"
-  )
-}))
-write.csv(sensitivity, file.path(out, "draft_price_sensitivity.csv"), row.names = FALSE)
-
-# Reproduce the arithmetic of the user's illustrative fixed-token example only.
-# Its token counts are an assumption, not measured counts from this workflow.
-illustration <- data.frame(
-  model = c("openai.gpt-4o", comparison_model),
-  assumed_input_tokens = 98100, assumed_output_tokens = 3000,
-  draft_input_rate = c(2.75, 0.53), draft_output_rate = c(11, 2.66)
-)
-illustration$assumed_cost_usd <- with(
-  illustration,
-  (assumed_input_tokens * draft_input_rate + assumed_output_tokens * draft_output_rate) / 1e6
-)
-write.csv(illustration, file.path(out, "draft_illustration_only.csv"), row.names = FALSE)
 
 # A deterministic logged spend has no sampling uncertainty once logged.
 # These intervals concern expected mean savings for similar papers at fixed

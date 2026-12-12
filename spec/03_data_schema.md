@@ -79,7 +79,7 @@
 
 ### 2.4 `judge_scores` — one row per (poster, judge, repeat)
 
-Same scoring fields as `human_scores`, with `judge_model` instead of `evaluator_id`, plus `judge_repeat` (for test–retest), `judge_prompt_sha256` (rubric version), `parse_ok` (0/1) and `failed_tasks`, the per-measure detail (`coverage_pct`, `n_claims_contradicted`, `halluc_per1k`, `quality_layout` / `_readability` / `_fidelity`), `evidence_found_rate`, `paper_truncated`, `used_reference_sheet`, `latency_s`, `tokens_in` / `tokens_out` and `judged_at`. Raw responses are stored in `judge_raw/` rather than in the CSV. Exact columns: `OUT_COLUMNS` in `harness/judge/judge.py`.
+Same scoring fields as `human_scores`, with `judge_model` instead of `evaluator_id`, plus `judge_repeat` (for test–retest), `judge_prompt_sha256` (rubric version), `parse_ok` (0/1) and `failed_tasks`, the per-measure detail (`coverage_pct`, `n_claims_contradicted`, `halluc_per1k`, `quality_layout` / `_readability` / `_fidelity`), `evidence_found_rate`, `paper_truncated`, `used_reference_sheet`, `latency_s`, `tokens_in` / `tokens_out` and `judged_at`. Raw responses are stored in `judge_raw/` rather than in the CSV. Exact columns: `OUT_COLUMNS` in `evaluation/judge/judge.py`.
 
 ### 2.5 `review_queue`
 

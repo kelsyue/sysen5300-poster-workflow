@@ -30,7 +30,7 @@ The harness holds everything constant except `llm_model`. It is the engineering 
 | [08_llm_judge.md](08_llm_judge.md) | LLM-as-judge design: the four judge calls, inputs, reliability handling, pilot validation and prompt revision, token cost |
 | [config.example.yaml](config.example.yaml) | Reference configuration for one experiment |
 
-The harness implementation lives in [`../harness/`](../harness/README.md), including `scripts/gateway_check.py` (Cornell AI Gateway smoke test) and `src/runner.py`.
+The harness implementation lives in [`../evaluation/`](../evaluation/README.md), including `scripts/gateway_check.py` (Cornell AI Gateway smoke test) and `src/runner.py`.
 
 ## LaTeX-only workflow revision (2026-10-30)
 
@@ -82,7 +82,7 @@ before it can't share a runs file with runs made after):
 | Prompt | Paper2Poster's built-in agent prompts at the pinned commit (`utils/prompt_templates/`), not tuned per model |
 | LLM judges | Gemini Flash (`gemini-3.5-flash`), GPT-4o (`openai.gpt-4o`) (used only after pilot validation) |
 | Human evaluators | Paper authors, blinded, target ≥ 2 per paper |
-| Analysis | Python (`harness/analysis/`), per course SIGMA chapters (Fraser, n.d.); R in v0.1 |
+| Analysis | Python (`evaluation/analysis/`), per course SIGMA chapters (Fraser, n.d.); R in v0.1 |
 
 ## Source documents
 

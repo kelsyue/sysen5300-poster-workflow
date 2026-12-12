@@ -21,7 +21,7 @@ The token budget cut the study from 30 papers to 15 and the posters are not rege
   used to revise the judge prompts. Agreement (§5) is measured on those 12 posters; there is no
   independent holdout, so agreement is optimistic and the judge's use on the 12 main papers rests
   on it. The bias check (§5 step 6) is run on the same posters.
-- **Analysis:** Python (`harness/analysis/`), methods in `05_analysis_spec.md`.
+- **Analysis:** Python (`evaluation/analysis/`), methods in `05_analysis_spec.md`.
 
 ## 1. Design
 
@@ -33,8 +33,8 @@ The token budget cut the study from 30 papers to 15 and the posters are not rege
 
 ## 2. Pre-run checklist
 
-1. Check out Paper2Poster at `623d042f283acee782b2644d6abd63f75eccfa1f` in `harness/vendor/Paper2Poster`, with no local changes. The Runner checks this and records the hash.
-2. Freeze the judge prompts (`harness/judge/prompts/`; `judge.py` records their SHA-256 as `judge_prompt_sha256` on every row, and the one allowed revision after the pilot gets a new hash, see `08_llm_judge.md` §5). The generation prompts are Paper2Poster's own templates at the pinned commit; the Runner hashes them per run. No edits to either after the first run.
+1. Check out Paper2Poster at `623d042f283acee782b2644d6abd63f75eccfa1f` in `evaluation/vendor/Paper2Poster`, with no local changes. The Runner checks this and records the hash.
+2. Freeze the judge prompts (`evaluation/judge/prompts/`; `judge.py` records their SHA-256 as `judge_prompt_sha256` on every row, and the one allowed revision after the pilot gets a new hash, see `08_llm_judge.md` §5). The generation prompts are Paper2Poster's own templates at the pinned commit; the Runner hashes them per run. No edits to either after the first run.
 3. Collect 30 papers; assign `input_paper_id`; confirm each author agrees to evaluate.
 4. Fill `prices.yaml` from the gateway's current price list; set `as_of`.
 5. Dry run: 1 paper × 4 models (`python src/runner.py --dry-run`). Confirm all four model IDs respond, usage is returned, and outputs parse. Dry-run posters go to `data/dry_run/` and are excluded from analysis.

@@ -43,6 +43,11 @@ import statsmodels.formula.api as smf  # noqa: E402
 from scipy import stats  # noqa: E402
 from statsmodels.stats.anova import anova_lm  # noqa: E402
 from statsmodels.stats.multitest import multipletests  # noqa: E402
+from PIL import Image  # noqa: E402
+from plotnine import (aes, annotate, coord_cartesian, element_blank, element_line, element_rect,  # noqa: E402
+                      element_text, geom_col, geom_hline, geom_line, geom_linerange, geom_point, geom_rect, geom_segment, geom_text, ggplot,
+                      labs, position_stack, scale_fill_manual, scale_x_continuous, scale_y_continuous, theme,
+                      theme_matplotlib)
 
 HARNESS = Path(__file__).resolve().parent.parent
 RUN = HARNESS / "results/latex_v3_2026-11-14_run01"
@@ -372,20 +377,112 @@ def right_label(ax, y, text, color="#374151"):
                 annotation_clip=False)
 
 
+GG_PT = 1 / np.sqrt(np.pi)   # plotnine line widths and point sizes are in units of sqrt(pi) points
+GG_DPI = 200
+
+
+def gg_theme(**extra) -> theme:
+    """plotnine theme matching this script's Matplotlib settings: DejaVu Sans 10 pt, bold 11 pt titles,
+    left and bottom spines only, outward 3.5 pt ticks, 8 pt category labels."""
+    return theme_matplotlib() + theme(
+        text=element_text(family="DejaVu Sans", size=10, color="black"),
+        # Matplotlib puts the title baseline 6 pt above the axes and the y title 4 pt from the tick labels;
+        # plotnine measures from the text box and counts the tick length again, hence the smaller margins
+        plot_title=element_text(size=11, weight="bold", ha="center", margin={"b": 3.85, "units": "pt"}),
+        axis_title_x=element_blank(),
+        axis_title_y=element_text(size=10, margin={"r": 1.4, "units": "pt"}),
+        axis_text_x=element_text(size=8, color="black", linespacing=1.2, va="top", margin={"t": 3.5, "units": "pt"}),
+        axis_text_y=element_text(size=10, color="black", margin={"r": 3.5, "units": "pt"}),
+        axis_line_x=element_line(color="black", size=.8),
+        axis_line_y=element_line(color="black", size=.8),
+        axis_ticks_major=element_line(color="black", size=.8),
+        axis_ticks_minor=element_blank(),
+        axis_ticks_length_major=3.5,
+        axis_ticks_direction="out",
+        panel_border=element_blank(),
+        panel_grid=element_blank(),
+        panel_background=element_blank(),
+        plot_background=element_rect(fill="white", color="white"),
+        legend_position="none",
+        dpi=GG_DPI,
+    ) + theme(**extra)
+
+
+def gg_save(panels, size_px, top_px, bottom_px, name):
+    """Draw each ggplot panel on a transparent canvas of the full figure size and layer them, as
+    plt.subplots(1, n) placed them.
+
+    panels: (builder, panel left px, panel right px), the positions the Matplotlib tight_layout of these
+    figures gave. A builder takes the panel's (x, y) data units per point and returns (ggplot, (points the
+    panel extends past its right data edge, and below its baseline)): ticks and labels outside the data
+    range are drawn as geoms there, since plotnine has no secondary axis or unclipped annotation. The plot
+    margins are adjusted until the panel lands on its target box, and the titles are centred on the data
+    area, as Matplotlib centres them on the axes."""
+    FIG.mkdir(parents=True, exist_ok=True)
+    width, height = size_px
+    canvas = Image.new("RGBA", size_px, "white")
+    for build, left, right in panels:
+        per_pt, margin, title_just, ytitle_just = (.01, .1), np.array([.05, .05, .05, .05]), .5, .5   # margins: l, r, t, b
+        for _ in range(10):
+            p, (extend_right, extend_down) = build(per_pt)
+            fig = (p + theme(figure_size=((width + .01) / GG_DPI, (height + .01) / GG_DPI),
+                             plot_margin_left=margin[0], plot_margin_right=margin[1],
+                             plot_margin_top=margin[2], plot_margin_bottom=margin[3],
+                             plot_title=element_text(ha=title_just), axis_title_y=element_text(va=ytitle_just),
+                             plot_background=element_rect(fill="none", color="none"))).draw()
+            fig.canvas.draw()
+            box = fig.axes[0].bbox
+            extend_px, drop_px = extend_right * GG_DPI / 72, extend_down * GG_DPI / 72
+            got = np.array([box.x0, box.x1 - extend_px, height - box.y1, height - box.y0 - drop_px])
+            want = np.array([left, right, top_px, bottom_px])
+            margin = margin + np.array([1, -1, 1, -1]) * (want - got) / width   # plotnine margins are fractions of the width
+            per_pt = (np.ptp(fig.axes[0].get_xlim()) / (box.width * 72 / GG_DPI),
+                      np.ptp(fig.axes[0].get_ylim()) / (box.height * 72 / GG_DPI))
+            title = next(t for t in fig.texts if t.get_text() == p.labels.get("title", None))
+            w = title.get_window_extent().width
+            title_just = (box.width - extend_px - w) / (2 * (box.width - w))
+            ytitle = next(t for t in fig.texts if t.get_text() == p.labels.get("y", None))
+            h = ytitle.get_window_extent().height
+            ytitle_just = (drop_px + (box.height - drop_px - h) / 2) / (box.height - h)
+            layer = Image.frombuffer("RGBA", size_px, bytes(fig.canvas.buffer_rgba()))
+            plt.close(fig)
+        canvas.alpha_composite(layer)
+    canvas.save(FIG / name, dpi=(GG_DPI, GG_DPI))
+    print(f"wrote {(FIG / name).relative_to(HARNESS)}")
+
+
+def gg_errorbar(df, x, lo, hi, cap_pt, px):
+    """Matplotlib's errorbar: a 1.5 pt bar with 1 pt caps cap_pt long at both ends."""
+    return [geom_linerange(df, aes(x=x, ymin=lo, ymax=hi), inherit_aes=False, size=1.5 * GG_PT),
+            geom_segment(df, aes(x=f"{x} - {cap_pt / 2 * px}", xend=f"{x} + {cap_pt / 2 * px}", y=lo, yend=lo),
+                         inherit_aes=False, size=GG_PT),
+            geom_segment(df, aes(x=f"{x} - {cap_pt / 2 * px}", xend=f"{x} + {cap_pt / 2 * px}", y=hi, yend=hi),
+                         inherit_aes=False, size=GG_PT)]
+
+
 def fig_success_pareto(d: pd.DataFrame, cap: pd.DataFrame):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4), gridspec_kw={"width_ratios": [1, 1.25]})
     c = cap.set_index("llm_model").loc[MODELS]
     x = np.arange(len(MODELS))
-    a.bar(x, c.success_pct, color=[COLORS[m] for m in MODELS], width=.6)
-    a.errorbar(x, c.success_pct, yerr=[c.success_pct - c.success_lb95, np.zeros(len(x))], fmt="none", ecolor="black", capsize=4)
-    for i, (_, r) in enumerate(c.iterrows()):
-        a.text(i, 3, f"{r.successes}/{r.valid_trials}", ha="center", color="white", fontsize=9, fontweight="bold")
-    a.axhline(SUCCESS_LSL, color="#B91C1C", ls="--", lw=1.2)
-    a.text(3.45, SUCCESS_LSL + 1, "target 95%", color="#B91C1C", ha="right", fontsize=8)
-    a.set_ylim(0, 105)
-    a.set_xticks(x, [LABELS[m].replace(" ", "\n", 1) for m in MODELS], fontsize=8)
-    a.set_ylabel("Workflow success (%)")
-    a.set_title("(a) Workflow success, one-sided 95% lower bound")
+    succ = pd.DataFrame({"x": x, "llm": pd.Categorical(MODELS, MODELS), "pct": c.success_pct.to_numpy(float),
+                         "lb": c.success_lb95.to_numpy(float),
+                         "lab": [f"{r.successes}/{r.valid_trials}" for _, r in c.iterrows()]})
+    span = len(x) - 1 + .6
+    lo_a, hi_a = -.3 - .05 * span, len(x) - .7 + .05 * span   # Matplotlib's 5% margin around the bars
+
+    def panel_a(per_pt):
+        return (ggplot(succ, aes("x", "pct"))
+                + geom_col(aes(fill="llm"), width=.6)
+                + gg_errorbar(succ, "x", "lb", "pct", 8, per_pt[0])
+                + geom_hline(yintercept=SUCCESS_LSL, color="#B91C1C", linetype="dashed", size=1.2 * GG_PT)
+                + annotate("text", x=3.45, y=SUCCESS_LSL + 1, label="target 95%", color="#B91C1C", ha="right",
+                           va="baseline", size=8)
+                + geom_text(aes(y=3, label="lab"), color="white", size=9, fontweight="bold", va="baseline")
+                + scale_fill_manual(values=COLORS)
+                + scale_x_continuous(breaks=list(x), labels=[LABELS[m].replace(" ", "\n", 1) for m in MODELS])
+                + scale_y_continuous(breaks=list(range(0, 101, 20)))
+                + coord_cartesian(xlim=(lo_a, hi_a), ylim=(0, 105), expand=False)
+                + labs(title="(a) Workflow success, one-sided 95% lower bound", y="Workflow success (%)")
+                + gg_theme()), (0, 0)
 
     valid = d[d.valid_trial]
     cats = {
@@ -398,48 +495,107 @@ def fig_success_pareto(d: pd.DataFrame, cap: pd.DataFrame):
     counts = pd.DataFrame({k: [f(valid[valid.llm_model == m]) for m in MODELS] for k, f in cats.items()}, index=MODELS)
     order = counts.sum().sort_values(ascending=False).index
     counts = counts[order]
-    bottom = np.zeros(len(order))
-    for m in MODELS:
-        b.bar(range(len(order)), counts.loc[m], bottom=bottom, color=COLORS[m], width=.65, label=LABELS[m])
-        bottom += counts.loc[m].to_numpy()
     tot = counts.sum()
-    for i, v in enumerate(tot):
-        b.text(i, v + 1, str(int(v)), ha="center", fontsize=9)
-    b2 = b.twinx()
-    b2.plot(range(len(order)), 100 * tot.cumsum() / tot.sum(), color="black", marker="o", ms=4, lw=1.2)
-    b2.set_ylim(0, 105)
-    b2.set_ylabel("Cumulative % of defects")
-    b2.spines["top"].set_visible(False)
-    b.set_xticks(range(len(order)), order, fontsize=8)
-    b.set_ylabel("Defects (count)")
-    b.set_ylim(0, tot.max() * 1.15)
-    b.legend(fontsize=7, frameon=False, loc="center right")
-    b.set_title(f"(b) Pareto of requirement defects, {len(valid)} valid attempts")
-    save(fig, "fig_success_pareto.png")
+    pos = np.arange(len(order))
+    stack = pd.DataFrame([{"x": i, "llm": m, "n": counts.loc[m, k]} for m in MODELS for i, k in enumerate(order)])
+    stack["llm"] = pd.Categorical(stack.llm, MODELS)
+    top = tot.max() * 1.15
+    cum = pd.DataFrame({"x": pos, "y": (100 * tot.cumsum() / tot.sum()).to_numpy() * top / 105})   # right axis 0-105
+    totals = pd.DataFrame({"x": pos, "y": tot.to_numpy() + 1, "lab": [str(int(v)) for v in tot]})
+    span = len(pos) - 1 + .65
+    lo_b, hi_b = -.325 - .05 * span, len(pos) - .675 + .05 * span
+    right_ticks = np.arange(0, 101, 20)
+    extend = 50   # points past the data for the right axis
+
+    def panel_b(per_pt):
+        px, py = per_pt
+        drop = 6 * py   # room below the baseline for the right axis's "0", as Matplotlib's unclipped tick label
+        ry = right_ticks * top / 105
+        # legend as Matplotlib's loc="center right", frameon=False: 7 pt labels, 14 x 4.9 pt keys, 10.3 pt apart
+        # (drawn as geoms: plotnine 0.13 draws every legend key square, ignoring legend_key_height)
+        key_x = hi_b - (3.5 + 2.8 + 61.6 + 5.6 + 14) * px
+        key_y = top / 2 + (1.5 - np.arange(len(MODELS))) * 10.32 * py
+        legend = pd.DataFrame({"x0": key_x, "x1": key_x + 14 * px, "y": key_y, "y0": key_y - 2.45 * py,
+                               "y1": key_y + 2.45 * py, "llm": pd.Categorical(MODELS, MODELS),
+                               "lab": [LABELS[m] for m in MODELS]})
+        return (ggplot(stack, aes("x", "n"))
+                + geom_col(aes(fill="llm"), width=.65, position=position_stack(reverse=True))
+                + geom_text(totals, aes("x", "y", label="lab"), size=9, va="baseline")
+                + geom_rect(legend, aes(xmin="x0", xmax="x1", ymin="y0", ymax="y1", fill="llm"), inherit_aes=False)
+                + geom_text(legend, aes(x=key_x + 19.6 * px, y=key_y + .9 * py, label="lab"), inherit_aes=False, size=7,
+                            ha="left", va="center_baseline")
+                + geom_line(cum, aes("x", "y"), color="black", size=1.2 * GG_PT)
+                + geom_point(cum, aes("x", "y"), color="black", size=3 * GG_PT, stroke=GG_PT)   # ms 4, 1 pt edge
+                # spines and bottom ticks, which stop at the data range
+                + annotate("segment", x=lo_b, xend=hi_b, y=0, yend=0, size=.8 * GG_PT)
+                + annotate("segment", x=lo_b + .4 * px, xend=lo_b + .4 * px, y=0, yend=top, size=.8 * GG_PT)
+                + annotate("segment", x=pos, xend=pos, y=0, yend=-3.5 * py, size=.8 * GG_PT)
+                # right axis: cumulative % of defects, on the count scale
+                + annotate("segment", x=hi_b, xend=hi_b + 3.5 * px, y=ry, yend=ry, size=.8 * GG_PT)
+                + annotate("text", x=hi_b + 7 * px, y=ry, label=[str(t) for t in right_ticks], ha="left",
+                           va="center_baseline", size=10)
+                + annotate("text", x=hi_b + (7 + 19.1 + 4) * px, y=top / 2, label="Cumulative % of defects",
+                           angle=90, ha="left", va="center", size=10)
+                + scale_fill_manual(values=COLORS)
+                + scale_x_continuous(breaks=list(pos), labels=list(order))
+                + scale_y_continuous(breaks=list(range(0, int(top) + 1, 10)))
+                + coord_cartesian(xlim=(lo_b, hi_b + extend * px), ylim=(-drop, top), expand=False)
+                + labs(title=f"(b) Pareto of requirement defects, {len(valid)} valid attempts", y="Defects (count)")
+                + gg_theme(axis_line_x=element_blank(), axis_line_y=element_blank(), axis_ticks_major_x=element_blank(),
+                           axis_ticks_length_major_x=0, axis_text_x=element_text(margin={"t": 1, "units": "pt"}))), (extend, 6)
+
+    # panel boxes of the Matplotlib layout: figsize (11, 4), width ratios 1 : 1.25, tight_layout, 200 dpi
+    gg_save([(panel_a, 141.4, 938.4), (panel_b, 1062.2, 2058.6)], (2200, 800), 70.6, 707.4, "fig_success_pareto.png")
     return counts
 
 
 def fig_content(d: pd.DataFrame, cap: pd.DataFrame):
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9))
     c = cap.set_index("llm_model")
-    specs = [("coverage", (0, 105), "Coverage (%)"), ("halluc", (-1, 30), "Hallucination (% of claims)"),
-             ("quality", (0.8, 5.2), "Quality (1–5)")]
-    for ax, (key, ylim, ylab) in zip(axes, specs):
+    specs = [("coverage", (0, 105), "Coverage (%)", "(a) Key-information coverage", np.arange(0, 101, 20), "{:g}"),
+             ("halluc", (-1, 30), "Hallucination (% of claims)", "(b) Hallucination", np.arange(0, 31, 5), "{:g}"),
+             ("quality", (0.8, 5.2), "Quality (1–5)", "(c) Poster quality", np.arange(1, 5.01, .5), "{:.1f}")]
+
+    def builder(key, ylim, ylab, title, breaks, fmt):
         col, _, side, limit = OUTCOMES[key]
         vals = [d.loc[d.llm_model == m, col].dropna().to_numpy(float) for m in MODELS]
         jitter_y = [v + np.random.default_rng(1).uniform(-.08, .08, len(v)) for v in vals] if key == "quality" else vals
-        strip(ax, jitter_y, show_n=True)
-        for i, m in enumerate(MODELS):
-            mean, lo, hi = c.loc[m, [f"{key}_mean", f"{key}_ci_lo", f"{key}_ci_hi"]]
-            ax.errorbar(i + .3, mean, yerr=[[mean - lo], [hi - mean]], fmt="D", color="black", ms=5, capsize=3, zorder=4)
-        ax.axhline(limit, color="#B91C1C", ls="--", lw=1.2)
-        right_label(ax, limit, f"{'LSL' if side == 'lsl' else 'USL'}\n{limit:g}", "#B91C1C")
-        ax.set_ylim(*ylim)
-        ax.set_ylabel(ylab)
-    axes[0].set_title("(a) Key-information coverage")
-    axes[1].set_title("(b) Hallucination")
-    axes[2].set_title("(c) Poster quality")
-    save(fig, "fig_content_vs_limits.png")
+        rng = np.random.default_rng(0)   # the same horizontal jitter as before
+        pts = pd.concat([pd.DataFrame({"x": i + rng.uniform(-.14, .14, len(v)), "y": v, "llm": m})
+                         for i, (m, v) in enumerate(zip(MODELS, jitter_y))])
+        pts["llm"] = pd.Categorical(pts.llm, MODELS)
+        ci = pd.DataFrame([dict(zip(("mean", "lo", "hi"), c.loc[m, [f"{key}_mean", f"{key}_ci_lo", f"{key}_ci_hi"]]),
+                                x=i + .3) for i, m in enumerate(MODELS)])
+        names = [LABELS[m].replace(" ", "\n", 1) + f"\n(n = {len(v)})" for m, v in zip(MODELS, vals)]
+        x_lo, x_hi = min(pts.x.min(), ci.x.min()), max(pts.x.max(), ci.x.max())
+        lo, hi = x_lo - .05 * (x_hi - x_lo), x_hi + .05 * (x_hi - x_lo)
+        spec = f"{'LSL' if side == 'lsl' else 'USL'}\n{limit:g}"
+        extend = 18   # points past the data for the spec-limit label
+
+        def panel(per_pt):
+            px, py = per_pt
+            label_x = hi + .01 * (hi - lo)
+            return (ggplot(pts, aes("x", "y"))
+                    + annotate("segment", x=lo, xend=hi, y=limit, yend=limit, color="#B91C1C", linetype="dashed",
+                               size=1.2 * GG_PT)
+                    + geom_point(aes(fill="llm"), color="white", shape="o", size=(np.sqrt(20) - .5) * GG_PT,
+                                 stroke=.5 * GG_PT, alpha=.7)
+                    + gg_errorbar(ci, "x", "lo", "hi", 6, px)
+                    + geom_point(ci, aes("x", "mean"), inherit_aes=False, shape="D", color="black", fill="black",
+                                 size=4 * GG_PT, stroke=GG_PT)   # ms 5 with Matplotlib's 1 pt marker edge
+                    + annotate("text", x=label_x, y=limit, label=spec, color="#B91C1C", ha="left", va="center",
+                               size=8, lineheight=1.2)
+                    + annotate("segment", x=lo, xend=hi, y=ylim[0] + .4 * py, yend=ylim[0] + .4 * py, size=.8 * GG_PT)
+                    + scale_fill_manual(values=COLORS)
+                    + scale_x_continuous(breaks=list(range(len(MODELS))), labels=names)
+                    + scale_y_continuous(breaks=list(breaks), labels=[fmt.format(b) for b in breaks])
+                    + coord_cartesian(xlim=(lo, hi + extend * px), ylim=ylim, expand=False)
+                    + labs(title=title, y=ylab)
+                    + gg_theme(axis_line_x=element_blank())), (extend, 0)
+        return panel
+
+    # panel boxes of the Matplotlib layout: figsize (12, 3.9), three equal panels, tight_layout, 200 dpi
+    gg_save([(builder(*specs[0]), 141.4, 748.6), (builder(*specs[1]), 929.6, 1537.0), (builder(*specs[2]), 1718.0, 2325.2)],
+            (2400, 780), 70.6, 664.2, "fig_content_vs_limits.png")
 
 
 def fig_cost(d: pd.DataFrame, cap: pd.DataFrame):
